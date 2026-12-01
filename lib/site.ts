@@ -342,8 +342,11 @@ export const CAMPAIGN = {
  * Prova social — PRD 8.2. Só números confirmados pelo cliente.
  * ------------------------------------------------------------------ */
 export const STATS = [
-  { n: "80+", l: "marcas atendidas" },
-  { n: "+1000", l: "pessoas impactadas" }, // cursos + palestras + eventos; formados são 500,
+  // Números liberados pela copy 5.0 (registro interno, base 2026). 500 alunos,
+  // 70% mulheres, +1000 impactados e +50 com renda estão suspensos até a
+  // reconciliação (docs/plano-site-5-0.md, Etapa 0): não voltar com eles.
+  { n: "200+", l: "jovens formados nos últimos 2 anos" },
+  { n: "80+", l: "marcas e instituições atendidas" },
   { n: "2x", l: "congressos Amazon Marketing Day" },
   { n: "1x", l: "liderança do WCD, Dia Mundial da Criatividade" },
 ];

@@ -90,10 +90,10 @@ const FATOS = [
   "A primeira turma foi a Imersão ABC do Marketing Digital, em janeiro de 2020, em Brasil Novo (PA). Em 2022 o curso passou a se chamar Destrave.",
   "Realizou duas edições do Amazon Marketing Day, congresso de marketing digital na Amazônia (2022 e 2023).",
   "Mais de 80 marcas atendidas, entre elas Sicredi, Fundação CERTI e projetos da Amazônia como a Associação Indígena Berê Xikrin.",
-  "500 alunos formados desde 2020 (250 em turmas presenciais em Altamira e Brasil Novo, 250 online pelo Norte) e mais de 1.000 pessoas impactadas somando palestras e eventos.",
+  "Mais de 200 jovens formados nos últimos dois anos, em turmas presenciais em Altamira e online pelo Norte (registro interno, base 2026).",
   "Lançou em fevereiro de 2026 a Comunidade Creators da Amazônia.",
   "Atende em todo o Brasil; as turmas online podem ser feitas de qualquer lugar.",
-  "Compromisso com os ODS da ONU: 4 (educação de qualidade), 8 (trabalho decente), 10 (redução das desigualdades), 5 (igualdade de gênero) e 17 (parcerias). 70% dos alunos são mulheres e mais de 50 já ganham dinheiro com o que aprenderam.",
+  "Compromisso com os ODS da ONU: 4 (educação de qualidade), 8 (trabalho decente), 10 (redução das desigualdades), 5 (igualdade de gênero) e 17 (parcerias). Cerca de 30 jovens estão ativos na trilha de UGC, e 10 deles já receberam por trabalho com negócios locais (registro interno, base 2026).",
 ];
 
 const TEMAS = [
