@@ -11,6 +11,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
+import { PLATAFORMA_URL } from "@/lib/site";
 
 /**
  * "Como funciona" da Plataforma de Creators da Amazônia, na home.
@@ -18,7 +19,7 @@ import { Reveal } from "@/components/ui/Reveal";
  * empresa e talento aceitam.
  */
 
-const URL_PLATAFORMA = "https://comunidade.ousadiamarketing.com.br";
+const URL_PLATAFORMA = PLATAFORMA_URL;
 
 const PASSOS = [
   {

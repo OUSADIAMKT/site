@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
+import { PLATAFORMA_URL } from "@/lib/site";
 import { Leaf } from "@/components/ui/Motifs";
 import { KeneField, KeneStrip } from "@/components/ui/graphics/Kene";
 
 /** Plataforma Creators da Amazônia (marketplace de talentos), em outro projeto. */
-const COMUNIDADE_URL = "https://comunidade.ousadiamarketing.com.br";
+const COMUNIDADE_URL = PLATAFORMA_URL;
 
 /**
  * O ecossistema da Ousadia como um mapa de linhas (opção 4 de 09/11/2026, no

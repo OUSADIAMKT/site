@@ -22,7 +22,7 @@ import {
   KeneStrip,
   SectionDivider,
 } from "@/components/ui/graphics/Kene";
-import { STATS, wa } from "@/lib/site";
+import { PLATAFORMA_CADASTRO_TALENTO, STATS, wa } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -319,7 +319,7 @@ export default function HomePage() {
         links={{
           agencia: "/agencia",
           escola: "/escola",
-          comunidade: "https://comunidade.ousadiamarketing.com.br/cadastro?perfil=talento",
+          comunidade: PLATAFORMA_CADASTRO_TALENTO,
         }}
         externos={{ comunidade: true }}
       />

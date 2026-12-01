@@ -173,6 +173,15 @@ export function waOficinaDestrave(
  * Grupo de WhatsApp aberto da Comunidade Creators da Amazônia — a porta de
  * entrada gratuita de `/comunidade` (link passado pelo usuário em 28/10/2026).
  */
+/**
+ * Plataforma Creators da Amazônia (projeto separado, na Vercel). Toda página
+ * que leva para ela usa estas constantes: se a URL mudar, muda aqui.
+ * O cadastro de empresa ainda não foi confirmado; só o de talento.
+ */
+export const PLATAFORMA_URL = "https://comunidade.ousadiamarketing.com.br" as const;
+export const PLATAFORMA_CADASTRO_TALENTO =
+  `${PLATAFORMA_URL}/cadastro?perfil=talento` as const;
+
 export const GRUPO_COMUNIDADE = "https://chat.whatsapp.com/FxdBVhLfvJ2L3WKoB9KjCE";
 
 /**
@@ -218,6 +227,20 @@ const WA_MESSAGES = {
   contato: "Oi! Vim pelo site e quero falar com o time da Ousadia.",
   sobre: "Oi! Vi a história da Ousadia no site e quero conversar.",
   portfolio: "Oi! Vi os cases no site e quero um resultado desses.",
+  // Copy 5.0 (seção 12). Vão para o número geral até o CRM com IA existir;
+  // quando ele chegar, o destino muda só em wa().
+  campanha:
+    "Oi! Vim pelo site da OUSADIA e quero uma proposta de campanha com creators da Amazônia.",
+  squad: "Oi! Vim pelo site e quero entender como funciona o Squad Mensal.",
+  origem:
+    "Oi! Tenho um produto da sociobiodiversidade e quero conversar sobre o pacote Origem.",
+  patrocinio:
+    "Oi! Represento uma organização e quero conversar sobre patrocinar uma turma.",
+  formacao: "Oi! Quero saber as próximas turmas e as condições de inscrição.",
+  institucional:
+    "Oi! Quero conhecer o modelo de negócio, as evidências e as possibilidades de parceria.",
+  demonstracao:
+    "Oi! Quero uma demonstração da plataforma Creators da Amazônia.",
 } as const;
 
 export type WaContext = keyof typeof WA_MESSAGES;
@@ -466,7 +489,7 @@ export const NAV_LINKS: NavLink[] = [
     ],
   },
   { label: "Agência", href: "/agencia" },
-  { label: "Comunidade", href: "https://comunidade.ousadiamarketing.com.br" },
+  { label: "Comunidade", href: PLATAFORMA_URL },
   { label: "Blog", href: "/conteudo" },
   {
     // Um teste por área (pedido de 18/10/2026).
