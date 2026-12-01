@@ -95,7 +95,7 @@ const FAQ = [
 ];
 
 /** Checkout do Template Portfólio UGC (Hero Spark). */
-const COMPRA_URL = "https://ousadiamkt.herospark.co/template-portfolio-ugc-canva";
+const COMPRA_URL = "https://pay.herospark.com/oferta-555809";
 
 export default function TemplatePortfolioUgcPage() {
   const waHref = waTemplatePortfolioUgc();
