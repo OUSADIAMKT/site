@@ -90,3 +90,22 @@ export function ofertasAgencia(): Oferta[] {
     (o) => ["squad", "origem", "cobertura"].includes(o.id) && o.publicada,
   );
 }
+
+/**
+ * Enquanto as ofertas não têm escopo conferido (P1), home e /agencia descrevem
+ * o trabalho sem nome de pacote.
+ */
+export const CONTRATAR_GENERICO = [
+  {
+    t: "Conteúdo todo mês.",
+    d: "Uma equipe de creators cuidando do seu conteúdo: roteiro, gravação, revisão nossa e relatório. O creator aprende a sua marca.",
+  },
+  {
+    t: "Gravação onde o produto nasce.",
+    d: "A gente sobe a cadeia e grava a colheita, a cooperativa, o beneficiamento. Para quem vende origem e precisa provar.",
+  },
+  {
+    t: "Cobertura de evento.",
+    d: "Evento, feira, expedição, lançamento. Equipe no local e cortes prontos para rede.",
+  },
+];

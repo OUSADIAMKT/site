@@ -12,7 +12,7 @@ import { Leaf, Paddle, Canoe } from "@/components/ui/Motifs";
 import { KeneField, KeneRule, KeneStrip } from "@/components/ui/graphics/Kene";
 import { getCurso, wa } from "@/lib/site";
 import { FONTE_REGISTRO, numerosLiberados } from "@/lib/numeros";
-import { FRASE_OFERTAS, ofertasAgencia } from "@/lib/ofertas";
+import { CONTRATAR_GENERICO, FRASE_OFERTAS, ofertasAgencia } from "@/lib/ofertas";
 
 /**
  * Home da versão 5.0 (docs/copy-site-5-0-ousadia.md, seção 4; plano em
@@ -84,22 +84,6 @@ const CICLO: { n: string; t: string; estagio: EstagioTipo; d: string }[] = [
     t: "Conectar",
     estagio: "teste",
     d: "O creator ganha perfil na plataforma Creators da Amazônia e passa a ser contratado direto. A conexão já acontece nos grupos de WhatsApp, e a plataforma web está em teste.",
-  },
-];
-
-/** Enquanto as ofertas não têm escopo conferido (P1), a dobra 5 descreve o trabalho sem nome de pacote. */
-const CONTRATAR_GENERICO = [
-  {
-    t: "Conteúdo todo mês.",
-    d: "Uma equipe de creators cuidando do seu conteúdo: roteiro, gravação, revisão nossa e relatório. O creator aprende a sua marca.",
-  },
-  {
-    t: "Gravação onde o produto nasce.",
-    d: "A gente sobe a cadeia e grava a colheita, a cooperativa, o beneficiamento. Para quem vende origem e precisa provar.",
-  },
-  {
-    t: "Cobertura de evento.",
-    d: "Evento, feira, expedição, lançamento. Equipe no local e cortes prontos para rede.",
   },
 ];
 
