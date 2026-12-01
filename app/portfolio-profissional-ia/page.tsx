@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ArrowRight, Check, ExternalLink } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { WaveDivider } from "@/components/ui/WaveDivider";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaFinal } from "@/components/sections/CtaFinal";
 import { FaqList } from "@/components/sections/Faq";
-import { AutoScrollPreview } from "@/components/ui/AutoScrollPreview";
 import { GrafismoDiamonds, Paddle } from "@/components/ui/Motifs";
 import { SITE, PORTFOLIO_IA_NO_GOOGLE, waPortfolioProfissionalIa } from "@/lib/site";
 
@@ -175,9 +175,7 @@ export default function PortfolioProfissionalIaPage() {
                 </h2>
                 <p className="text-body mt-5 max-w-2xl">
                   Esse é o site que eu uso pra apresentar meu trabalho às
-                  marcas — feito exatamente nesse formato. A prévia ao lado
-                  rola sozinha pra você ver o portfólio inteiro, de cima a
-                  baixo.
+                  marcas — feito exatamente nesse formato.
                 </p>
               </Reveal>
               <Reveal delay={0.1}>
@@ -200,13 +198,15 @@ export default function PortfolioProfissionalIaPage() {
               </Reveal>
             </div>
             <Reveal delay={0.08}>
-              <AutoScrollPreview
-                src="/portfolio-profissional-ia/exemplo-scroll.webp"
-                width={900}
-                height={6791}
-                frameHeight={640}
-                alt="Prévia rolando do portfólio de Juliana Araújo, de cima a baixo"
-              />
+              <figure className="overflow-hidden rounded-2xl border-2 border-amarelo bg-ink shadow-[0_28px_70px_rgba(0,0,0,.45)]">
+                <Image
+                  src="/portfolio-profissional-ia/exemplo-capa.webp"
+                  alt="Capa do portfólio de Juliana Araújo, com foto, bio e números de resultado"
+                  width={2160}
+                  height={1550}
+                  className="h-full w-full object-cover"
+                />
+              </figure>
             </Reveal>
           </div>
         </div>
