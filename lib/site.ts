@@ -244,6 +244,24 @@ export function waPortfolioProfissionalIa(
  */
 export const PORTFOLIO_IA_NO_GOOGLE = false;
 
+/**
+ * Link de WhatsApp da Análise de Portfólio e Abordagem — também cai na Juh.
+ * R$ 197, checkout próprio na Hero Spark.
+ */
+export function waAnaliseDePortfolioEAbordagem(
+  texto = "Oi, Juh! Quero a Análise de Portfólio e Abordagem.",
+) {
+  return waAulaoUgc(texto);
+}
+
+/**
+ * A página `/analise-de-portfolio-e-abordagem` está no ar para quem recebe o
+ * link, mas fica fora do Google (sem sitemap e com `noindex`) até a Juh
+ * confirmar que está tudo pronto para lançar. No lançamento, troque para
+ * `true`.
+ */
+export const ANALISE_PORTFOLIO_NO_GOOGLE = false;
+
 /** Mensagens pré-preenchidas por contexto (PRD 6.6). */
 const WA_MESSAGES = {
   home: "Oi! Vim pelo site e quero entrar pra Ousadia.",
