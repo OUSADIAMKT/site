@@ -166,22 +166,41 @@ export default function PortfolioProfissionalIaPage() {
           color="var(--ink)"
         />
         <div className="container-site relative section-padding">
-          <Reveal>
-            <p className="eyebrow mb-4">Exemplo real</p>
-            <h2 className="headline-section max-w-2xl">
-              O meu próprio portfólio foi feito assim
-            </h2>
-            <p className="text-body mt-5 max-w-2xl">
-              Esse é o site que eu uso pra apresentar meu trabalho às marcas —
-              feito exatamente nesse formato.
-            </p>
-          </Reveal>
-
-          <div className="mt-10 grid gap-5 sm:grid-cols-2">
-            <Reveal>
-              <figure className="overflow-hidden rounded-xl border-2 border-amarelo/55 bg-ink shadow-[0_14px_34px_rgba(0,0,0,.3)]">
+          <div className="grid gap-10 lg:grid-cols-[1fr_.85fr] lg:items-center">
+            <div>
+              <Reveal>
+                <p className="eyebrow mb-4">Exemplo real</p>
+                <h2 className="headline-section max-w-2xl">
+                  O meu próprio portfólio foi feito assim
+                </h2>
+                <p className="text-body mt-5 max-w-2xl">
+                  Esse é o site que eu uso pra apresentar meu trabalho às
+                  marcas — feito exatamente nesse formato.
+                </p>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <a
+                  href={EXEMPLO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="card-surface mt-8 flex max-w-xl items-center justify-between gap-4 p-6 transition hover:border-amarelo"
+                >
+                  <div>
+                    <p className="font-display text-base">
+                      Ver o portfólio completo
+                    </p>
+                    <p className="text-body mt-1 text-sm">
+                      Juliana Araújo · Atriz e Creator na Amazônia
+                    </p>
+                  </div>
+                  <ExternalLink size={20} className="shrink-0 text-amarelo" />
+                </a>
+              </Reveal>
+            </div>
+            <Reveal delay={0.08}>
+              <figure className="overflow-hidden rounded-2xl border-2 border-amarelo bg-ink shadow-[0_28px_70px_rgba(0,0,0,.45)]">
                 <Image
-                  src="/portfolio-profissional-ia/exemplo-hero.webp"
+                  src="/portfolio-profissional-ia/exemplo-capa.webp"
                   alt="Capa do portfólio de Juliana Araújo, com foto, bio e números de resultado"
                   width={2160}
                   height={1550}
@@ -189,37 +208,7 @@ export default function PortfolioProfissionalIaPage() {
                 />
               </figure>
             </Reveal>
-            <Reveal delay={0.06}>
-              <figure className="overflow-hidden rounded-xl border-2 border-amarelo/55 bg-ink shadow-[0_14px_34px_rgba(0,0,0,.3)]">
-                <Image
-                  src="/portfolio-profissional-ia/exemplo-grid.webp"
-                  alt="Grade de vídeos do portfólio de Juliana Araújo, organizados por marca e nicho"
-                  width={2160}
-                  height={2500}
-                  className="h-full w-full object-cover"
-                />
-              </figure>
-            </Reveal>
           </div>
-
-          <Reveal delay={0.1}>
-            <a
-              href={EXEMPLO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="card-surface mt-8 flex max-w-xl items-center justify-between gap-4 p-6 transition hover:border-amarelo"
-            >
-              <div>
-                <p className="font-display text-base">
-                  Ver o portfólio completo
-                </p>
-                <p className="text-body mt-1 text-sm">
-                  Juliana Araújo · Atriz e Creator na Amazônia
-                </p>
-              </div>
-              <ExternalLink size={20} className="shrink-0 text-amarelo" />
-            </a>
-          </Reveal>
         </div>
       </section>
 
