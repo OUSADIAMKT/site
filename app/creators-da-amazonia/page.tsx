@@ -122,7 +122,7 @@ const FAQ_TXT = [
   },
   {
     q: "Como vejo os resultados?",
-    a: "Nesta página, com a situação de cada componente. A página de impacto, com a definição de cada indicador, está em construção. Informação institucional adicional, sob pedido.",
+    a: "Na página de impacto, com a definição de cada indicador e a situação do registro. Informação institucional adicional, sob pedido.",
   },
 ];
 
@@ -166,6 +166,9 @@ export default function CreatorsDaAmazoniaPage() {
           <a href="#estagio" className="btn btn-secondary whitespace-nowrap">
             O que está pronto e o que falta
           </a>
+          <Link href="/impacto" className="btn btn-secondary whitespace-nowrap">
+            Ver os indicadores
+          </Link>
         </div>
         <nav aria-label="Seções da página" className="mt-8">
           <ul className="flex flex-wrap gap-2">

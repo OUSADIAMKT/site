@@ -251,8 +251,8 @@ export default function HomePage() {
             <p className="mt-6 max-w-3xl font-mono text-[0.68rem] leading-relaxed text-cinza-ink">
               {FONTE_REGISTRO} Formação e atendimento são da agência-escola; os
               dois últimos números são da trilha de UGC. Não se somam.{" "}
-              <Link href="/creators-da-amazonia#estagio" className="text-amarelo underline-offset-4 hover:underline">
-                Como funciona
+              <Link href="/impacto" className="text-amarelo underline-offset-4 hover:underline">
+                Como medimos
               </Link>
             </p>
           </Reveal>
