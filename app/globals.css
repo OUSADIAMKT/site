@@ -583,6 +583,63 @@ body:has(main div[data-tema="flor"]) header {
   box-shadow: 0 0 36px -4px rgba(237, 69, 181, 0.85);
 }
 
+/* Laranja Urucum + Azul Rio Xingu: cor oficial de "Análise de portfólio",
+   conforme o Manual de Identidade Visual "Juliana Araújo — Amazônia
+   Tropical" (seção 06): "Análise de portfólio: laranja + azul Xingu —
+   clareza, ação e estratégia". `--roxo` = Azul Rio Xingu (#1769D2, oficial,
+   pras seções), `--amarelo` vira o Laranja Urucum (#FF590D, oficial —
+   botões e destaques de texto) e `--floresta` vira o Amarelo Tucumã
+   (#F2E600, oficial — selos e marcadores). */
+[data-tema="mapa"],
+body:has(main div[data-tema="mapa"]) header {
+  --ink-void: #06121f;
+  --ink-deep: #0a1d30;
+  --ink: #0f2840;
+  --roxo: #1769d2; /* Azul Rio Xingu, oficial */
+  --roxo-600: #2f82e8;
+  --roxo-700: #0f4a94;
+
+  --amarelo: #ff590d; /* Laranja Urucum, oficial */
+  --amarelo-soft: #ff8a52;
+  --floresta: #f2e600; /* Amarelo Tucumã, oficial */
+  --floresta-deep: #a89400;
+  --rio: #20c5c6;
+  --rio-soft: #7fe0e0;
+
+  --foreground: #eaf2fb;
+  --cinza-ink: #9db3c9;
+
+  --background: var(--ink-deep);
+  --card: #0f2840;
+  --card-foreground: #eaf2fb;
+  --muted: #123049;
+  --border: rgba(255, 89, 13, 0.22);
+  --ring: #ff590d;
+
+  --paper: #fff1d6; /* creme/marfim da marca */
+}
+[data-tema="mapa"] {
+  background:
+    radial-gradient(60rem 38rem at 8% 0%, rgba(23, 105, 210, 0.3), transparent 62%),
+    radial-gradient(52rem 36rem at 96% 55%, rgba(255, 89, 13, 0.14), transparent 62%),
+    var(--ink-deep);
+  color: var(--foreground);
+}
+[data-tema="mapa"] .card-surface {
+  border-color: rgba(255, 89, 13, 0.32);
+  box-shadow: 0 0 38px -16px rgba(23, 105, 210, 0.5);
+}
+[data-tema="mapa"] .eyebrow { color: var(--floresta); }
+[data-tema="mapa"] .btn-primary {
+  background: #ff590d;
+  color: #1a0d03;
+  font-weight: 700;
+  box-shadow: 0 0 26px -8px rgba(255, 89, 13, 0.6);
+}
+[data-tema="mapa"] .btn-primary:hover {
+  box-shadow: 0 0 36px -4px rgba(255, 89, 13, 0.85);
+}
+
 /* "Baixar meu mapa (PDF)" (ver /metodo-satoyiro) usa window.print() — sem
    biblioteca extra, a pessoa escolhe "Salvar como PDF" no diálogo do
    navegador. Isto some com navegação, CTAs flutuantes e botões de ação, que
