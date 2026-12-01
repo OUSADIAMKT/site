@@ -6,7 +6,7 @@ import { WaveDivider } from "@/components/ui/WaveDivider";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaFinal } from "@/components/sections/CtaFinal";
 import { FaqList, FaqJsonLd } from "@/components/sections/Faq";
-import { ContentSlot, MediaSlot } from "@/components/ui/MediaSlot";
+import { MediaSlot } from "@/components/ui/MediaSlot";
 import { GrafismoDiamonds, Paddle } from "@/components/ui/Motifs";
 import { SITE, TEMPLATE_PORTFOLIO_NO_GOOGLE, waTemplatePortfolioUgc } from "@/lib/site";
 
@@ -23,14 +23,36 @@ export const metadata: Metadata = {
  * Segue a identidade do site (amarelo/roxo/ink), igual às outras páginas de
  * produto (`/mapa-do-ugc`, `/mentoria-viver-do-digital`).
  *
- * Pendências reais, por isso os `ContentSlot`/`MediaSlot`:
- * - Preço e forma de venda (checkout ou só WhatsApp) ainda não definidos.
- * - De 13 templates, só o Template 3 foi liberado pra visualização pela Juh
- *   (os outros 12 estão como "visualizar" no Canva dela, não como cópia) —
- *   por isso os outros 12 ficam com preview pendente até ela compartilhar a
- *   imagem real ou liberar o acesso de edição.
- * Toda CTA cai no WhatsApp da Juh.
+ * CTA principal leva ao checkout da Hero Spark (`COMPRA_URL`); o WhatsApp da
+ * Juh fica como CTA secundária, pra dúvidas antes da compra.
+ *
+ * Pendência real, por isso o `MediaSlot`: de 13 templates, só o Template 3 foi
+ * liberado pra visualização pela Juh (os outros 12 estão como "visualizar" no
+ * Canva dela, não como cópia) — por isso os outros 12 ficam com preview
+ * pendente até ela compartilhar a imagem real ou liberar o acesso de edição.
+ * Os links dos 13 (card "Abrir no Canva") são reais e já funcionam.
  */
+
+/**
+ * Links reais dos 13 templates no Canva (confidenciais — mandados pela Juh).
+ * Quem clica precisa estar logada na própria conta Canva e fazer "Fazer uma
+ * cópia" antes de editar; o aviso aparece na seção do guia de uso.
+ */
+const TEMPLATES = [
+  { n: 1, url: "https://www.canva.com/design/DAGyzOlDHwM/9IrKRqALxAd7UALd9eyXfg/edit" },
+  { n: 2, url: "https://www.canva.com/design/DAG0AtYcXVA/zCEb53EqBzAma0cb7ONSNg/edit" },
+  { n: 3, url: "https://www.canva.com/design/DAG0Ah7iNtQ/VWxZkUZcgcABOtsgCQ9EPQ/edit" },
+  { n: 4, url: "https://www.canva.com/design/DAG0Ah9esUw/e2c_Ivlkus0Az4PEntY1eQ/edit" },
+  { n: 5, url: "https://www.canva.com/design/DAG0AmwvqI0/fttJq5tgwUyQCFAykErzFA/edit" },
+  { n: 6, url: "https://www.canva.com/design/DAG0AgAVySI/SWCjFR4yeoJ45qrTeAhmqw/edit" },
+  { n: 7, url: "https://www.canva.com/design/DAGyzD08qpw/3lD49Mb9YGAHEqLTiSSwSQ/edit" },
+  { n: 8, url: "https://www.canva.com/design/DAGyzLuANaQ/2N1_nM4lFhKu9r0tP93ebA/edit" },
+  { n: 9, url: "https://www.canva.com/design/DAGyzCdizgk/J2HkxVnc6HXPOyrXDhRBEg/edit" },
+  { n: 10, url: "https://www.canva.com/design/DAHcI5XyglE/VccTnDUHk_Zbyww0b5XUlA/edit" },
+  { n: 11, url: "https://www.canva.com/design/DAHcIzRizMM/h7f-Mvrlroj5oqizwUq8nw/edit" },
+  { n: 12, url: "https://www.canva.com/design/DAHcI2z1MYA/aAtCIflaO0t1fDwYIJKwXg/edit" },
+  { n: 13, url: "https://www.canva.com/design/DAHcI7-Z77Y/AgTiCS7KOAtoWjCyRyk0rA/edit" },
+];
 
 const GUIA_DE_USO = [
   "Troque a foto de capa pela sua",
@@ -72,6 +94,9 @@ const FAQ = [
   },
 ];
 
+/** Checkout do Template Portfólio UGC (Hero Spark). */
+const COMPRA_URL = "https://ousadiamkt.herospark.co/template-portfolio-ugc-canva";
+
 export default function TemplatePortfolioUgcPage() {
   const waHref = waTemplatePortfolioUgc();
 
@@ -105,8 +130,16 @@ export default function TemplatePortfolioUgcPage() {
         lead="13 templates prontos no Canva pra você montar seu portfólio de UGC Creator e apresentar seu trabalho às marcas — mesmo começando do zero, sem precisar contratar um designer."
       >
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-          <a href={waHref} className="btn btn-primary">
+          <a href={COMPRA_URL} className="btn btn-primary">
             Quero o Template Portfólio UGC <ArrowRight size={16} />
+          </a>
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-secondary"
+          >
+            Tirar dúvidas no WhatsApp
           </a>
         </div>
       </PageHero>
@@ -159,17 +192,25 @@ export default function TemplatePortfolioUgcPage() {
           </Reveal>
 
           <div className="mt-12 grid gap-5 sm:grid-cols-3 lg:grid-cols-5">
-            {Array.from({ length: 13 }, (_, i) => i + 1).map((n, i) => (
-              <Reveal key={n} delay={(i % 5) * 0.05}>
+            {TEMPLATES.map((t, i) => (
+              <Reveal key={t.n} delay={(i % 5) * 0.05}>
                 <div className="card-surface flex h-full flex-col gap-3 p-4">
                   <span className="font-display text-2xl text-amarelo">
-                    {String(n).padStart(2, "0")}
+                    {String(t.n).padStart(2, "0")}
                   </span>
                   <MediaSlot
                     kind="foto"
                     ratio="aspect-[16/10]"
-                    label={`Preview real do Template ${n} — pendente até a Juh liberar o acesso ou mandar a imagem.`}
+                    label={`Preview real do Template ${t.n} — pendente até a Juh liberar o acesso ou mandar a imagem.`}
                   />
+                  <a
+                    href={t.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-xs text-amarelo underline underline-offset-4"
+                  >
+                    Abrir no Canva →
+                  </a>
                 </div>
               </Reveal>
             ))}
@@ -287,9 +328,23 @@ export default function TemplatePortfolioUgcPage() {
           <div className="mx-auto mt-12 max-w-xl">
             <Reveal>
               <div className="card-surface flex flex-col items-center gap-5 p-8 text-center">
-                <ContentSlot label="Preço e forma de venda (checkout ou só WhatsApp) — ainda não definidos pela Juh." />
-                <a href={waHref} className="btn btn-primary w-full justify-center">
+                <p className="text-body text-sm">
+                  Valor e condições de pagamento aparecem no checkout, na
+                  próxima tela.
+                </p>
+                <a
+                  href={COMPRA_URL}
+                  className="btn btn-primary w-full justify-center"
+                >
                   Quero o Template Portfólio UGC <ArrowRight size={16} />
+                </a>
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono text-xs text-cinza-ink underline underline-offset-4"
+                >
+                  Prefere tirar dúvidas antes? Fale no WhatsApp
                 </a>
               </div>
             </Reveal>
@@ -317,9 +372,9 @@ export default function TemplatePortfolioUgcPage() {
         }
         lead="Escolha o template que mais combina com o seu jeito, faça a cópia e deixe com a sua cara."
         ctaLabel="Quero o Template Portfólio UGC"
-        href={waHref}
+        href={COMPRA_URL}
         waveColor="var(--ink)"
-        microcopy="O botão abre o WhatsApp da Juh."
+        microcopy="O botão abre o checkout seguro da Hero Spark."
       />
     </>
   );
