@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, ExternalLink } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { WaveDivider } from "@/components/ui/WaveDivider";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaFinal } from "@/components/sections/CtaFinal";
-import { FaqList, FaqJsonLd } from "@/components/sections/Faq";
-import { MediaSlot } from "@/components/ui/MediaSlot";
+import { FaqList } from "@/components/sections/Faq";
+import { YouTubeLite } from "@/components/ui/YouTubeLite";
 import { GrafismoDiamonds, Paddle } from "@/components/ui/Motifs";
 import { SITE, TEMPLATE_PORTFOLIO_NO_GOOGLE, waTemplatePortfolioUgc } from "@/lib/site";
 
@@ -23,74 +23,64 @@ export const metadata: Metadata = {
  * Segue a identidade do site (amarelo/roxo/ink), igual às outras páginas de
  * produto (`/mapa-do-ugc`, `/mentoria-viver-do-digital`).
  *
+ * Versão enxuta (pedido da Juh em 01/12): nada dos 13 links confidenciais
+ * aqui — esses ficam só na apostila que a Juh entrega depois da compra. Aqui
+ * mostra só 1 exemplo real (o site publicado da Amanda Pimentel, com
+ * autorização dela) e reaproveita os depoimentos já usados em `/mapa-do-ugc`.
+ *
  * CTA principal leva ao checkout da Hero Spark (`COMPRA_URL`); o WhatsApp da
  * Juh fica como CTA secundária, pra dúvidas antes da compra.
- *
- * Pendência real, por isso o `MediaSlot`: de 13 templates, só o Template 3 foi
- * liberado pra visualização pela Juh (os outros 12 estão como "visualizar" no
- * Canva dela, não como cópia) — por isso os outros 12 ficam com preview
- * pendente até ela compartilhar a imagem real ou liberar o acesso de edição.
- * Os links dos 13 (card "Abrir no Canva") são reais e já funcionam.
  */
 
-/**
- * Links reais dos 13 templates no Canva (confidenciais — mandados pela Juh).
- * Quem clica precisa estar logada na própria conta Canva e fazer "Fazer uma
- * cópia" antes de editar; o aviso aparece na seção do guia de uso.
- */
-const TEMPLATES = [
-  { n: 1, url: "https://www.canva.com/design/DAGyzOlDHwM/9IrKRqALxAd7UALd9eyXfg/edit" },
-  { n: 2, url: "https://www.canva.com/design/DAG0AtYcXVA/zCEb53EqBzAma0cb7ONSNg/edit" },
-  { n: 3, url: "https://www.canva.com/design/DAG0Ah7iNtQ/VWxZkUZcgcABOtsgCQ9EPQ/edit" },
-  { n: 4, url: "https://www.canva.com/design/DAG0Ah9esUw/e2c_Ivlkus0Az4PEntY1eQ/edit" },
-  { n: 5, url: "https://www.canva.com/design/DAG0AmwvqI0/fttJq5tgwUyQCFAykErzFA/edit" },
-  { n: 6, url: "https://www.canva.com/design/DAG0AgAVySI/SWCjFR4yeoJ45qrTeAhmqw/edit" },
-  { n: 7, url: "https://www.canva.com/design/DAGyzD08qpw/3lD49Mb9YGAHEqLTiSSwSQ/edit" },
-  { n: 8, url: "https://www.canva.com/design/DAGyzLuANaQ/2N1_nM4lFhKu9r0tP93ebA/edit" },
-  { n: 9, url: "https://www.canva.com/design/DAGyzCdizgk/J2HkxVnc6HXPOyrXDhRBEg/edit" },
-  { n: 10, url: "https://www.canva.com/design/DAHcI5XyglE/VccTnDUHk_Zbyww0b5XUlA/edit" },
-  { n: 11, url: "https://www.canva.com/design/DAHcIzRizMM/h7f-Mvrlroj5oqizwUq8nw/edit" },
-  { n: 12, url: "https://www.canva.com/design/DAHcI2z1MYA/aAtCIflaO0t1fDwYIJKwXg/edit" },
-  { n: 13, url: "https://www.canva.com/design/DAHcI7-Z77Y/AgTiCS7KOAtoWjCyRyk0rA/edit" },
-];
-
-const GUIA_DE_USO = [
-  "Troque a foto de capa pela sua",
-  "Troque “SEU NOME” pelo seu nome e pelo seu @ do Instagram",
-  "Atualize a bio / o posicionamento: quem você é e o que você faz",
-  "Adicione as marcas que você já atendeu",
-  "Adicione os links do seu portfólio e das suas redes sociais",
-  "Revise as cores e fontes antes de exportar",
-  "Exporte como PDF pra enviar às marcas",
-];
+/** Site publicado com um dos templates, com autorização da Amanda pra divulgar. */
+const EXEMPLO_URL = "https://amandapimentelucg.my.canva.site/";
 
 const PARA_QUEM = [
   "Você já grava conteúdo, mas nunca teve um portfólio pra mostrar às marcas",
   "Você tem prints de campanhas aprovadas espalhados no celular, sem organização",
   "Você quer parecer profissional sem precisar contratar um designer",
-  "Você não sabe desenhar no Canva do zero e prefere partir de um modelo pronto",
+];
+
+/** Mesmos prints do aulão, já usados em `/mapa-do-ugc` e `/mentoria-viver-do-digital`. */
+const PRINTS = [
+  {
+    src: "depoimento-diy.webp",
+    w: 1041,
+    alt: "Print de WhatsApp: terceira campanha de UGC aprovada com a marca de cosméticos DIY",
+  },
+  {
+    src: "depoimento-samsung.webp",
+    w: 1012,
+    alt: "Print de notificação: candidatura aprovada em campanha da Samsung Galaxy",
+  },
+  {
+    src: "depoimento-oralb.webp",
+    w: 1306,
+    alt: "Print de aluna aprovada na campanha Iconic da Oral-B no Instagram",
+  },
+];
+
+const DEPOIMENTOS = [
+  { id: "N-q6r4jSZNU", titulo: "Depoimento da Thalia" },
+  { id: "t57qogTvwPI", titulo: "Depoimento da Sara" },
 ];
 
 const FAQ = [
   {
     q: "Preciso saber usar o Canva?",
-    a: "O básico ajuda, mas não precisa ser avançada. É só abrir o template, fazer uma cópia e trocar os textos e fotos pelos seus — o guia de uso explica passo a passo.",
-  },
-  {
-    q: "O Canva precisa ser pago (Canva Pro)?",
-    a: "A maioria dos templates funciona na versão gratuita do Canva. Alguns elementos específicos (fontes, fotos de banco) podem pedir o Canva Pro — confirme isso ao abrir cada modelo.",
+    a: "O básico ajuda, mas não precisa ser avançada. É só abrir o template, fazer uma cópia e trocar os textos e fotos pelos seus.",
   },
   {
     q: "Posso escolher só um template ou levo os 13?",
-    a: "Você recebe acesso aos 13 de uma vez, pra escolher o que combina mais com o seu estilo. Pode usar mais de um, inclusive — um pro Instagram, outro em PDF pra mandar por e-mail, por exemplo.",
+    a: "Você recebe acesso aos 13 de uma vez, pra escolher o que combina mais com o seu estilo.",
   },
   {
     q: "Posso repassar o template pra outra pessoa?",
-    a: "Não. O material é de uso individual — é proibido repassar os links originais ou o arquivo para outras pessoas.",
+    a: "Não. O material é de uso individual — é proibido repassar os arquivos para outras pessoas.",
   },
   {
     q: "Como recebo o acesso?",
-    a: "Depois de confirmar com a Juh pelo WhatsApp, você recebe os links dos 13 templates e as instruções de como fazer a cópia de cada um.",
+    a: "Depois da compra, você recebe os 13 templates e o guia de como fazer a cópia e editar cada um.",
   },
 ];
 
@@ -116,7 +106,6 @@ export default function TemplatePortfolioUgcPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(produtoJsonLd) }}
       />
-      <FaqJsonLd items={FAQ} />
 
       <PageHero
         eyebrow="Template · Juliana Araújo"
@@ -155,25 +144,18 @@ export default function TemplatePortfolioUgcPage() {
             </h2>
           </Reveal>
           <Reveal delay={0.06}>
-            <div className="text-body mt-8 space-y-5 text-lg">
-              <p>
-                Você já grava, já testa produto, já manda mensagem pra marca —
-                mas na hora de mostrar o que já fez, são prints soltos no
-                celular, sem ordem e sem cara de profissional.
-              </p>
-              <p>
-                Um portfólio organizado muda essa primeira impressão.{" "}
-                <strong className="font-semibold text-foreground">
-                  Não é sobre ter muito conteúdo, é sobre apresentar bem o que
-                  você já tem.
-                </strong>
-              </p>
-            </div>
+            <p className="text-body mt-6 text-lg">
+              Um portfólio organizado muda essa primeira impressão.{" "}
+              <strong className="font-semibold text-foreground">
+                Não é sobre ter muito conteúdo, é sobre apresentar bem o que
+                você já tem.
+              </strong>
+            </p>
           </Reveal>
         </div>
       </section>
 
-      {/* O que vem no template */}
+      {/* Exemplo real */}
       <section className="fold-light relative overflow-hidden">
         <WaveDivider
           className="absolute inset-x-0 top-0 rotate-180"
@@ -181,84 +163,51 @@ export default function TemplatePortfolioUgcPage() {
         />
         <div className="container-site relative section-padding">
           <Reveal>
-            <p className="eyebrow mb-4">O que você recebe</p>
+            <p className="eyebrow mb-4">Exemplo real</p>
             <h2 className="headline-section max-w-2xl">
-              13 templates editáveis no Canva
+              Um dos 13 templates, no ar
             </h2>
             <p className="text-body mt-5 max-w-2xl">
-              Modelos prontos pra você fazer uma cópia, trocar pelas suas fotos
-              e textos, e exportar como PDF pra mandar às marcas.
+              O portfólio da Amanda Pimentel foi feito a partir de um dos
+              templates — ela toppou mostrar o site dela como exemplo.
             </p>
           </Reveal>
-
-          <div className="mt-12 grid gap-5 sm:grid-cols-3 lg:grid-cols-5">
-            {TEMPLATES.map((t, i) => (
-              <Reveal key={t.n} delay={(i % 5) * 0.05}>
-                <div className="card-surface flex h-full flex-col gap-3 p-4">
-                  <span className="font-display text-2xl text-amarelo">
-                    {String(t.n).padStart(2, "0")}
-                  </span>
-                  <MediaSlot
-                    kind="foto"
-                    ratio="aspect-[16/10]"
-                    label={`Preview real do Template ${t.n} — pendente até a Juh liberar o acesso ou mandar a imagem.`}
-                  />
-                  <a
-                    href={t.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-mono text-xs text-amarelo underline underline-offset-4"
-                  >
-                    Abrir no Canva →
-                  </a>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal delay={0.08}>
+            <a
+              href={EXEMPLO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card-surface mt-10 flex max-w-xl items-center justify-between gap-4 p-7 transition hover:border-amarelo"
+            >
+              <div>
+                <p className="font-display text-lg">
+                  Portfólio da Amanda Pimentel
+                </p>
+                <p className="text-body mt-1 text-sm">
+                  UGC Creator · Fortaleza, Ceará
+                </p>
+              </div>
+              <ExternalLink size={20} className="shrink-0 text-amarelo" />
+            </a>
+          </Reveal>
         </div>
       </section>
 
-      {/* Guia de uso */}
+      {/* Para quem é */}
       <section className="relative overflow-hidden bg-roxo section-padding">
         <GrafismoDiamonds
           color="#ffffff"
           className="absolute inset-0 opacity-[0.04]"
         />
-        <div className="container-site relative max-w-2xl">
-          <Reveal>
-            <p className="eyebrow mb-4">Guia rápido</p>
-            <h2 className="headline-section">Como usar seu template</h2>
-          </Reveal>
-          <ol className="mt-10 space-y-5">
-            {GUIA_DE_USO.map((passo, i) => (
-              <Reveal key={passo} delay={i * 0.04}>
-                <li className="flex gap-5 border-b border-white/10 pb-5">
-                  <span className="font-display w-10 shrink-0 text-2xl text-amarelo">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-body pt-1">{passo}</span>
-                </li>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Para quem é */}
-      <section className="fold-light relative overflow-hidden">
-        <WaveDivider
-          className="absolute inset-x-0 top-0 rotate-180"
-          color="var(--roxo)"
-        />
-        <div className="container-site relative section-padding">
+        <div className="container-site relative">
           <Reveal>
             <p className="eyebrow mb-4">Público</p>
             <h2 className="headline-section">Pra quem é este template</h2>
           </Reveal>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2">
+          <div className="mt-10 grid gap-5 sm:grid-cols-3">
             {PARA_QUEM.map((p, i) => (
               <Reveal key={p} delay={i * 0.06}>
-                <div className="card-surface flex h-full gap-3 p-7">
+                <div className="card-surface flex h-full gap-3 p-6">
                   <Check size={18} className="mt-0.5 shrink-0 text-floresta-deep" />
                   <p className="text-body text-sm">{p}</p>
                 </div>
@@ -268,98 +217,88 @@ export default function TemplatePortfolioUgcPage() {
         </div>
       </section>
 
-      {/* Quem conduz */}
-      <section className="relative overflow-hidden bg-ink-void section-padding">
-        <div className="container-site relative">
-          <div className="grid items-center gap-12 lg:grid-cols-[.85fr_1.15fr]">
-            <Reveal>
-              <Image
-                src="/mapa-do-ugc/juh-perfil.webp"
-                alt="Juliana Araújo, UGC Creator da Amazônia"
-                width={1498}
-                height={1000}
-                className="w-full rounded-2xl border-2 border-amarelo object-cover shadow-[0_24px_60px_rgba(0,0,0,.35)]"
-              />
-            </Reveal>
-            <Reveal delay={0.08}>
-              <div>
-                <p className="eyebrow mb-4">Quem criou</p>
-                <h2 className="headline-section max-w-xl">
-                  Prazer, eu sou a <span className="text-amarelo">Juh</span>.
-                </h2>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {["UGC Creator da Amazônia", "70+ marcas atendidas"].map(
-                    (t) => (
-                      <span
-                        key={t}
-                        className="rounded-full border border-amarelo/50 bg-amarelo/10 px-4 py-1.5 font-mono text-xs text-amarelo"
-                      >
-                        {t}
-                      </span>
-                    ),
-                  )}
-                </div>
-                <div className="text-body mt-6 space-y-4">
-                  <p>
-                    Esses são os mesmos templates que eu uso pra apresentar meu
-                    trabalho às marcas. Organizei e deixei prontos pra você não
-                    precisar começar do zero no Canva.
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Investimento */}
+      {/* Prova social */}
       <section className="fold-light relative overflow-hidden">
         <WaveDivider
           className="absolute inset-x-0 top-0 rotate-180"
-          color="var(--ink-void)"
+          color="var(--roxo)"
         />
         <div className="container-site relative section-padding">
           <Reveal>
-            <p className="eyebrow mb-4 text-center">Investimento</p>
-            <h2 className="headline-section mx-auto max-w-2xl text-center">
-              13 templates, prontos pra copiar e editar
+            <p className="eyebrow mb-4">Resultados reais</p>
+            <h2 className="headline-section max-w-2xl">
+              Quando existe preparo, a creator consegue se apresentar melhor
+              às marcas
             </h2>
           </Reveal>
-          <div className="mx-auto mt-12 max-w-xl">
-            <Reveal>
-              <div className="card-surface flex flex-col items-center gap-5 p-8 text-center">
-                <p className="text-body text-sm">
-                  Valor e condições de pagamento aparecem no checkout, na
-                  próxima tela.
-                </p>
-                <a
-                  href={COMPRA_URL}
-                  className="btn btn-primary w-full justify-center"
-                >
-                  Quero o Template Portfólio UGC <ArrowRight size={16} />
-                </a>
-                <a
-                  href={waHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono text-xs text-cinza-ink underline underline-offset-4"
-                >
-                  Prefere tirar dúvidas antes? Fale no WhatsApp
-                </a>
-              </div>
-            </Reveal>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {PRINTS.map((p, i) => (
+              <Reveal key={p.src} delay={i * 0.05}>
+                <figure className="overflow-hidden rounded-xl border-2 border-amarelo/55 bg-ink shadow-[0_14px_34px_rgba(0,0,0,.3)]">
+                  <Image
+                    src={`/mapa-do-ugc/${p.src}`}
+                    alt={p.alt}
+                    width={p.w}
+                    height={800}
+                    className="h-full w-full object-cover"
+                  />
+                </figure>
+              </Reveal>
+            ))}
           </div>
+          <div className="mx-auto mt-10 grid max-w-xl gap-6 sm:grid-cols-2">
+            {DEPOIMENTOS.map((d, i) => (
+              <Reveal key={d.id} delay={i * 0.08}>
+                <div className="overflow-hidden rounded-2xl border-2 border-amarelo shadow-[0_20px_50px_rgba(0,0,0,.35)]">
+                  <YouTubeLite id={d.id} titulo={d.titulo} formato="vertical" />
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal delay={0.12}>
+            <p className="mt-8 max-w-3xl font-mono text-xs leading-relaxed text-cinza-ink">
+              Os resultados apresentados são individuais e não representam
+              garantia de aprovação, contrato ou renda.
+            </p>
+          </Reveal>
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="relative overflow-hidden bg-ink">
-        <div className="container-site relative section-padding max-w-3xl">
+      {/* Investimento + FAQ */}
+      <section className="relative overflow-hidden bg-ink-void section-padding">
+        <div className="container-site relative grid gap-12 lg:grid-cols-[.9fr_1.1fr]">
           <Reveal>
-            <p className="eyebrow mb-4">Dúvidas</p>
-            <h2 className="headline-section mb-10">Perguntas frequentes</h2>
+            <div className="card-surface flex h-full flex-col items-center gap-5 p-8 text-center">
+              <p className="eyebrow">Investimento</p>
+              <h2 className="headline-section text-2xl">
+                13 templates, prontos pra copiar e editar
+              </h2>
+              <p className="text-body text-sm">
+                Valor e condições de pagamento aparecem no checkout, na
+                próxima tela.
+              </p>
+              <a
+                href={COMPRA_URL}
+                className="btn btn-primary w-full justify-center"
+              >
+                Quero o Template Portfólio UGC <ArrowRight size={16} />
+              </a>
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-xs text-cinza-ink underline underline-offset-4"
+              >
+                Prefere tirar dúvidas antes? Fale no WhatsApp
+              </a>
+            </div>
           </Reveal>
-          <FaqList items={FAQ} />
+          <Reveal delay={0.08}>
+            <div>
+              <p className="eyebrow mb-4">Dúvidas</p>
+              <FaqList items={FAQ} />
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -373,7 +312,7 @@ export default function TemplatePortfolioUgcPage() {
         lead="Escolha o template que mais combina com o seu jeito, faça a cópia e deixe com a sua cara."
         ctaLabel="Quero o Template Portfólio UGC"
         href={COMPRA_URL}
-        waveColor="var(--ink)"
+        waveColor="var(--ink-void)"
         microcopy="O botão abre o checkout seguro da Hero Spark."
       />
     </>
