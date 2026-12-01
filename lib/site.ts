@@ -226,6 +226,24 @@ export function waTemplatePortfolioUgc(
  */
 export const TEMPLATE_PORTFOLIO_NO_GOOGLE = false;
 
+/**
+ * Link de WhatsApp do Portfólio Profissional com IA — também cai na Juh.
+ * R$ 197 à vista, sem mensalidade (confirmado em 01/12/2026). Ainda não
+ * existe checkout: a venda fecha na conversa.
+ */
+export function waPortfolioProfissionalIa(
+  texto = "Oi, Juh! Quero o Portfólio Profissional com IA.",
+) {
+  return waAulaoUgc(texto);
+}
+
+/**
+ * A página `/portfolio-profissional-ia` está no ar para quem recebe o link,
+ * mas fica fora do Google (sem sitemap e com `noindex`) até a Juh confirmar
+ * o checkout e o prazo de entrega. No lançamento, troque para `true`.
+ */
+export const PORTFOLIO_IA_NO_GOOGLE = false;
+
 /** Mensagens pré-preenchidas por contexto (PRD 6.6). */
 const WA_MESSAGES = {
   home: "Oi! Vim pelo site e quero entrar pra Ousadia.",
