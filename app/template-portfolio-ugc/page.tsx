@@ -6,7 +6,6 @@ import { WaveDivider } from "@/components/ui/WaveDivider";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaFinal } from "@/components/sections/CtaFinal";
 import { FaqList } from "@/components/sections/Faq";
-import { YouTubeLite } from "@/components/ui/YouTubeLite";
 import { GrafismoDiamonds, Paddle } from "@/components/ui/Motifs";
 import { SITE, TEMPLATE_PORTFOLIO_NO_GOOGLE, waTemplatePortfolioUgc } from "@/lib/site";
 
@@ -24,9 +23,10 @@ export const metadata: Metadata = {
  * produto (`/mapa-do-ugc`, `/mentoria-viver-do-digital`).
  *
  * Versão enxuta (pedido da Juh em 01/12): nada dos 13 links confidenciais
- * aqui — esses ficam só na apostila que a Juh entrega depois da compra. Aqui
- * mostra só 1 exemplo real (o site publicado da Amanda Pimentel, com
- * autorização dela) e reaproveita os depoimentos já usados em `/mapa-do-ugc`.
+ * aqui — esses ficam só na apostila que a Juh entrega depois da compra. Em vez
+ * disso, mostra 3 prints reais do site publicado da Amanda Pimentel — aluna da
+ * Juh, que autorizou divulgar o portfólio dela como exemplo (prints tirados
+ * em 01/12/2026 de amandapimentelucg.my.canva.site).
  *
  * CTA principal leva ao checkout da Hero Spark (`COMPRA_URL`); o WhatsApp da
  * Juh fica como CTA secundária, pra dúvidas antes da compra.
@@ -35,34 +35,32 @@ export const metadata: Metadata = {
 /** Site publicado com um dos templates, com autorização da Amanda pra divulgar. */
 const EXEMPLO_URL = "https://amandapimentelucg.my.canva.site/";
 
+/** Prints do site da Amanda (aluna da Juh), em public/template-portfolio-ugc/. */
+const EXEMPLOS = [
+  {
+    src: "exemplo-hero.webp",
+    w: 2880,
+    h: 1800,
+    alt: "Capa do portfólio da Amanda Pimentel, UGC Creator, feito com um dos templates",
+  },
+  {
+    src: "exemplo-nicho.webp",
+    w: 2880,
+    h: 1670,
+    alt: "Seção \"Portfólio por nicho\" do site da Amanda, com vídeos organizados por categoria (beleza, moda, propaganda)",
+  },
+  {
+    src: "exemplo-servicos.webp",
+    w: 2880,
+    h: 1370,
+    alt: "Seção de serviços do site da Amanda: UGC para Ads, UGC para e-commerce e Publi Post",
+  },
+];
+
 const PARA_QUEM = [
   "Você já grava conteúdo, mas nunca teve um portfólio pra mostrar às marcas",
   "Você tem prints de campanhas aprovadas espalhados no celular, sem organização",
   "Você quer parecer profissional sem precisar contratar um designer",
-];
-
-/** Mesmos prints do aulão, já usados em `/mapa-do-ugc` e `/mentoria-viver-do-digital`. */
-const PRINTS = [
-  {
-    src: "depoimento-diy.webp",
-    w: 1041,
-    alt: "Print de WhatsApp: terceira campanha de UGC aprovada com a marca de cosméticos DIY",
-  },
-  {
-    src: "depoimento-samsung.webp",
-    w: 1012,
-    alt: "Print de notificação: candidatura aprovada em campanha da Samsung Galaxy",
-  },
-  {
-    src: "depoimento-oralb.webp",
-    w: 1306,
-    alt: "Print de aluna aprovada na campanha Iconic da Oral-B no Instagram",
-  },
-];
-
-const DEPOIMENTOS = [
-  { id: "N-q6r4jSZNU", titulo: "Depoimento da Thalia" },
-  { id: "t57qogTvwPI", titulo: "Depoimento da Sara" },
 ];
 
 const FAQ = [
@@ -168,20 +166,38 @@ export default function TemplatePortfolioUgcPage() {
               Um dos 13 templates, no ar
             </h2>
             <p className="text-body mt-5 max-w-2xl">
-              O portfólio da Amanda Pimentel foi feito a partir de um dos
-              templates — ela toppou mostrar o site dela como exemplo.
+              O portfólio da Amanda Pimentel — nossa aluna — foi feito a
+              partir de um dos templates. Ela toppou mostrar o site dela como
+              exemplo.
             </p>
           </Reveal>
-          <Reveal delay={0.08}>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-3">
+            {EXEMPLOS.map((e, i) => (
+              <Reveal key={e.src} delay={i * 0.06}>
+                <figure className="overflow-hidden rounded-xl border-2 border-amarelo/55 bg-ink shadow-[0_14px_34px_rgba(0,0,0,.3)]">
+                  <Image
+                    src={`/template-portfolio-ugc/${e.src}`}
+                    alt={e.alt}
+                    width={e.w}
+                    height={e.h}
+                    className="h-full w-full object-cover"
+                  />
+                </figure>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal delay={0.1}>
             <a
               href={EXEMPLO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="card-surface mt-10 flex max-w-xl items-center justify-between gap-4 p-7 transition hover:border-amarelo"
+              className="card-surface mt-8 flex max-w-xl items-center justify-between gap-4 p-6 transition hover:border-amarelo"
             >
               <div>
-                <p className="font-display text-lg">
-                  Portfólio da Amanda Pimentel
+                <p className="font-display text-base">
+                  Ver o portfólio completo da Amanda
                 </p>
                 <p className="text-body mt-1 text-sm">
                   UGC Creator · Fortaleza, Ceará
@@ -214,53 +230,6 @@ export default function TemplatePortfolioUgcPage() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Prova social */}
-      <section className="fold-light relative overflow-hidden">
-        <WaveDivider
-          className="absolute inset-x-0 top-0 rotate-180"
-          color="var(--roxo)"
-        />
-        <div className="container-site relative section-padding">
-          <Reveal>
-            <p className="eyebrow mb-4">Resultados reais</p>
-            <h2 className="headline-section max-w-2xl">
-              Quando existe preparo, a creator consegue se apresentar melhor
-              às marcas
-            </h2>
-          </Reveal>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {PRINTS.map((p, i) => (
-              <Reveal key={p.src} delay={i * 0.05}>
-                <figure className="overflow-hidden rounded-xl border-2 border-amarelo/55 bg-ink shadow-[0_14px_34px_rgba(0,0,0,.3)]">
-                  <Image
-                    src={`/mapa-do-ugc/${p.src}`}
-                    alt={p.alt}
-                    width={p.w}
-                    height={800}
-                    className="h-full w-full object-cover"
-                  />
-                </figure>
-              </Reveal>
-            ))}
-          </div>
-          <div className="mx-auto mt-10 grid max-w-xl gap-6 sm:grid-cols-2">
-            {DEPOIMENTOS.map((d, i) => (
-              <Reveal key={d.id} delay={i * 0.08}>
-                <div className="overflow-hidden rounded-2xl border-2 border-amarelo shadow-[0_20px_50px_rgba(0,0,0,.35)]">
-                  <YouTubeLite id={d.id} titulo={d.titulo} formato="vertical" />
-                </div>
-              </Reveal>
-            ))}
-          </div>
-          <Reveal delay={0.12}>
-            <p className="mt-8 max-w-3xl font-mono text-xs leading-relaxed text-cinza-ink">
-              Os resultados apresentados são individuais e não representam
-              garantia de aprovação, contrato ou renda.
-            </p>
-          </Reveal>
         </div>
       </section>
 
