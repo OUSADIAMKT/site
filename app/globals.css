@@ -867,6 +867,24 @@ body:has(main div[data-tema="flor"]) header {
     .rio-corrente { animation: none; }
   }
 
+  /* Prévia de site "rolando sozinha" (components/ui/AutoScrollPreview.tsx):
+     sobe devagar até o fim da captura, segura um instante e volta ao topo,
+     num ciclo contínuo. `--scroll-range` é a altura da imagem menos a altura
+     da janela visível, calculada no componente. */
+  [data-autoscroll] {
+    animation-name: autoscroll;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+  @keyframes autoscroll {
+    0%, 6% { transform: translateY(0); }
+    50% { transform: translateY(calc(-1 * var(--scroll-range))); }
+    94%, 100% { transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-autoscroll] { animation: none; }
+  }
+
   /* Texto longo das páginas legais (components/sections/LegalPage.tsx). */
   .texto-legal {
     color: color-mix(in oklab, var(--paper) 85%, transparent);
