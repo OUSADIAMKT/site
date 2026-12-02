@@ -32,18 +32,14 @@ export const metadata: Metadata = {
 const INFO = ["6 encontros ao vivo", "Turma 04 · 12 vagas", "Lista de espera aberta"];
 
 const DORES = [
-  "Trabalha de carteira assinada e sente que o dia não sobra tempo nem coragem pra começar algo novo.",
   "Grava vídeo no celular por hobby, mas não sabe como isso pode virar trabalho.",
   "Acha que precisa de milhares de seguidores pra uma marca sequer olhar pro perfil dela.",
-  "Nunca trabalhou com criação de conteúdo e não sabe por onde começar.",
   "Não tem portfólio — e, sem ele, não sabe o que mostrar pras marcas.",
   "Mora numa cidade pequena ou numa zona rural e sente que oportunidade é sempre em outro lugar.",
 ];
 
 const PARA_QUEM = [
-  "Você trabalha de carteira assinada e quer desenvolver uma nova habilidade",
-  "Você busca uma possibilidade de renda extra",
-  "Você quer aprender a trabalhar com marcas",
+  "Você quer aprender a trabalhar com marcas e ter uma renda extra",
   "Você gosta de gravar vídeos, mas não sabe como transformar isso em trabalho",
   "Você nunca teve experiência profissional com criação de conteúdo",
   "Você mora em cidade pequena, zona rural ou grande centro — o lugar onde você está não te limita",
@@ -51,7 +47,6 @@ const PARA_QUEM = [
 
 const NAO_E = [
   "Você procura dinheiro rápido sem colocar a mão na massa",
-  "Você não pretende gravar nenhum conteúdo durante a mentoria",
   "Você quer só assistir aulas, sem participar da turma e sem aplicar os exercícios",
 ];
 
@@ -147,25 +142,6 @@ const ENCONTROS = [
   },
 ];
 
-const DIFERENCIAIS = [
-  {
-    t: "Orientação de perto",
-    d: "a Juh acompanha sua evolução ao longo dos 6 encontros, não só assiste você de longe.",
-  },
-  {
-    t: "Prática em cada etapa",
-    d: "exercícios e atividades durante a jornada, pra sair do “vou fazer” pro “fiz”.",
-  },
-  {
-    t: "Experiência real de mercado",
-    d: "quem ensina é quem atende marcas de verdade, não só estuda o assunto.",
-  },
-  {
-    t: "Aprendizado em turma",
-    d: "trocar com outras mulheres no mesmo momento te tira da solidão de aprender sozinha.",
-  },
-];
-
 const PROVAS = [
   { n: "70+", l: "marcas atendidas" },
   { n: "21 mil", l: "seguidores no Instagram" },
@@ -224,14 +200,6 @@ const FAQ = [
     a: "Serve. No UGC, a marca contrata o seu vídeo, não o seu alcance. Por isso, perfis pequenos também conseguem desenvolver oportunidades reais.",
   },
   {
-    q: "E se eu não puder estar ao vivo em algum encontro?",
-    a: "Fale com a Juh pelo WhatsApp pra combinar como acompanhar o conteúdo daquele encontro.",
-  },
-  {
-    q: "Moro no interior, longe das marcas. Faz diferença?",
-    a: "Faz, e a favor. A Juh mora em Altamira e atende marcas nacionais. Seu território pode ser um diferencial, não uma desculpa.",
-  },
-  {
     q: "Preciso de equipamento profissional?",
     a: "Não. Celular, luz natural e o que você já tem em casa são suficientes para começar.",
   },
@@ -240,16 +208,8 @@ const FAQ = [
     a: "Ninguém pode garantir isso, e desconfie de quem garante. O que a mentoria oferece é método, orientação de perto e as ferramentas pra você desenvolver suas próprias oportunidades.",
   },
   {
-    q: "Quando abre a Turma 04?",
-    a: "Ainda não tem data definida. Entrando na lista de espera, você é avisada em primeira mão quando a Turma 04 abrir, com data, horário e forma de pagamento.",
-  },
-  {
-    q: "Como funciona a lista de espera?",
-    a: "É só preencher o formulário com nome, e-mail e WhatsApp. Como são só 12 vagas, quem está na lista de espera é chamada primeiro quando a turma abrir.",
-  },
-  {
-    q: "Como recebo o acesso?",
-    a: "Depois de entrar na lista de espera e confirmar sua vaga com a Juh, você recebe as instruções e a agenda dos encontros.",
+    q: "Como funciona a lista de espera e o acesso?",
+    a: "É só preencher o formulário com nome, e-mail e WhatsApp. Como são só 12 vagas, quem está na lista é chamada primeiro quando a Turma 04 abrir, com data, horário, forma de pagamento e a agenda dos encontros.",
   },
 ];
 
@@ -389,21 +349,9 @@ export default function MentoriaViverDoDigitalPage() {
             <blockquote className="mx-auto mt-16 max-w-3xl border-l-2 border-amarelo pl-6">
               <div className="text-body space-y-5 text-lg">
                 <p>
-                  Eu saí de casa aos 17 anos em busca dos meus sonhos.
-                  Trabalhei quatro anos no setor de telefonia, até ser
-                  desligada em 2023.
-                </p>
-                <p>
-                  Foi aí que encontrei no marketing digital uma nova
-                  possibilidade profissional. Trabalhei com social media,
-                  atendi diversos clientes, atuei no audiovisual e comecei a
-                  construir minha trajetória como criadora de conteúdo —
-                  sempre daqui, da Amazônia.
-                </p>
-                <p>
-                  Hoje trabalho com marcas nacionais, produzo vídeos e
-                  compartilho esse caminho com mulheres que querem começar no
-                  digital.{" "}
+                  Saí de casa aos 17 anos atrás dos meus sonhos e encontrei no
+                  digital um novo caminho. Hoje trabalho com marcas nacionais,
+                  sempre daqui da Amazônia.{" "}
                   <strong className="font-semibold text-foreground">
                     A Mentoria em Turma é esse caminho, com companhia.
                   </strong>
@@ -495,7 +443,7 @@ export default function MentoriaViverDoDigitalPage() {
                     {e.tema}
                   </h3>
                   <ul className="mt-4 space-y-1.5">
-                    {e.conteudos.slice(0, 4).map((c) => (
+                    {e.conteudos.slice(0, 3).map((c) => (
                       <li
                         key={c}
                         className="text-body flex gap-2 text-xs leading-relaxed"
@@ -524,39 +472,12 @@ export default function MentoriaViverDoDigitalPage() {
         </div>
       </section>
 
-      {/* 5. Diferenciais */}
-      <section className="fold-light relative overflow-hidden">
+      {/* 5. Prova social */}
+      <section className="relative overflow-hidden bg-ink section-padding">
         <WaveDivider
           className="absolute inset-x-0 top-0 rotate-180"
           color="var(--roxo)"
         />
-        <div className="container-site relative section-padding">
-          <Reveal>
-            <p className="eyebrow mb-4">Diferenciais</p>
-            <h2 className="headline-section max-w-2xl">
-              Por que fazer isso em turma, com a Juh
-            </h2>
-          </Reveal>
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {DIFERENCIAIS.map((item, i) => (
-              <Reveal key={item.t} delay={i * 0.05}>
-                <li className="card-surface flex h-full flex-col gap-3 p-6">
-                  <Check size={18} className="shrink-0 text-floresta-deep" />
-                  <p className="text-body text-sm">
-                    <strong className="font-semibold text-[#1a0b2e]">
-                      {item.t}
-                    </strong>
-                    , {item.d}
-                  </p>
-                </li>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 6. Prova social */}
-      <section className="relative overflow-hidden bg-ink section-padding">
         <div className="container-site relative">
           <Reveal>
             <p className="eyebrow mb-4">Depoimentos</p>
@@ -602,7 +523,7 @@ export default function MentoriaViverDoDigitalPage() {
         </div>
       </section>
 
-      {/* 7. Quem é a Juh */}
+      {/* 6. Quem é a Juh */}
       <section className="relative overflow-hidden bg-ink-void section-padding">
         <div className="container-site relative">
           <div className="grid items-center gap-12 lg:grid-cols-[.85fr_1.15fr]">
@@ -662,7 +583,7 @@ export default function MentoriaViverDoDigitalPage() {
         </div>
       </section>
 
-      {/* 8. Investimento */}
+      {/* 7. Investimento */}
       <section className="fold-light relative overflow-hidden">
         <WaveDivider
           className="absolute inset-x-0 top-0 rotate-180"
@@ -728,7 +649,7 @@ export default function MentoriaViverDoDigitalPage() {
         </div>
       </section>
 
-      {/* 9. Lista de espera (formulário) */}
+      {/* 8. Lista de espera (formulário) */}
       <section id="lista-de-espera" className="relative overflow-hidden bg-ink-void section-padding">
         <div className="container-site relative max-w-xl">
           <Reveal>
@@ -762,7 +683,7 @@ export default function MentoriaViverDoDigitalPage() {
         </div>
       </section>
 
-      {/* 10. FAQ */}
+      {/* 9. FAQ */}
       <section className="relative overflow-hidden bg-ink">
         <div className="container-site relative section-padding max-w-3xl">
           <Reveal>
@@ -773,7 +694,7 @@ export default function MentoriaViverDoDigitalPage() {
         </div>
       </section>
 
-      {/* 11. CTA final */}
+      {/* 10. CTA final */}
       <CtaFinal
         title={
           <>
