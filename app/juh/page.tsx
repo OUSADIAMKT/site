@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { SocialIcon } from "@/components/ui/SocialIcon";
-import { Leaf, Paddle, Canoe, RiverLines } from "@/components/ui/Motifs";
+import { Leaf, Paddle, Canoe, RiverLines, Tree, GrafismoDiamonds } from "@/components/ui/Motifs";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -88,13 +87,29 @@ const LINKS = [
     corClara: "#FFE1EE",
     Motivo: Canoe,
   },
+  {
+    href: "https://ousadiamkt.github.io/ugc/portfolio/",
+    externo: true,
+    eyebrow: "Meu Portfólio",
+    t: "Veja meu trabalho como influencer",
+    d: "Os vídeos, marcas e resultados que já entreguei — direto no portfólio.",
+    cor: "#0E7A7A", // turquesa amazônica escurecida — texto legível
+    corClara: "#DFF5F5",
+    Motivo: Tree,
+    full: true,
+  },
 ];
 
 function LinkCard({ l, i }: { l: (typeof LINKS)[number]; i: number }) {
+  const externo = "externo" in l && l.externo;
+  const full = "full" in l && l.full;
+
   return (
-    <Reveal delay={0.1 + i * 0.06}>
-      <Link
+    <Reveal delay={0.1 + i * 0.06} className={full ? "sm:col-span-2" : ""}>
+      <a
         href={l.href}
+        target={externo ? "_blank" : undefined}
+        rel={externo ? "noopener noreferrer" : undefined}
         className="group relative flex h-full flex-col gap-4 overflow-hidden rounded-3xl p-5 shadow-[0_18px_40px_rgba(0,0,0,.25)] transition hover:-translate-y-1"
         style={{ backgroundColor: l.corClara }}
       >
@@ -123,10 +138,11 @@ function LinkCard({ l, i }: { l: (typeof LINKS)[number]; i: number }) {
             className="relative mt-4 inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono text-xs font-semibold text-white transition group-hover:gap-2.5"
             style={{ backgroundColor: l.cor }}
           >
-            Ver mais <ArrowRight size={14} />
+            {externo ? "Ver portfólio" : "Ver mais"}{" "}
+            {externo ? <ExternalLink size={14} /> : <ArrowRight size={14} />}
           </span>
         </div>
-      </Link>
+      </a>
     </Reveal>
   );
 }
@@ -137,10 +153,30 @@ export default function JuhLinksPage() {
       className="relative min-h-screen overflow-hidden"
       style={{ backgroundColor: "#F0DDC7" }}
     >
+      {/* Grafismos de fundo na área creme — rio, barco, folha, remo, losangos
+          (os mesmos motivos amazônicos do resto do site), bem discretos
+          (pedido de 02/12/2026: a página estava "vazia demais"). Sem
+          tacacá — ainda não existe esse grafismo no site; posso desenhar um
+          se a Juh quiser. */}
+      <RiverLines className="motif absolute left-0 top-[28%] w-full text-[#063D20] opacity-[0.07]" />
+      <Canoe
+        className="motif absolute -left-10 bottom-16 w-72 -rotate-6 text-[#063D20] opacity-[0.08] sm:w-96"
+      />
+      <Paddle
+        className="motif absolute -right-4 top-10 w-24 rotate-[20deg] text-[#063D20] opacity-[0.1] sm:w-32"
+      />
+      <Leaf
+        className="motif absolute bottom-24 right-[8%] w-20 rotate-12 text-[#063D20] opacity-[0.1] sm:w-28"
+      />
+      <GrafismoDiamonds
+        color="#063D20"
+        className="motif absolute inset-x-0 bottom-0 h-40 opacity-[0.05]"
+      />
+
       <div className="container-site relative py-14 lg:py-20">
         <div className="lg:grid lg:grid-cols-[.85fr_1.3fr] lg:items-start lg:gap-16">
           {/* Perfil */}
-          <div className="flex flex-col items-center text-center lg:sticky lg:top-20 lg:items-start lg:text-left">
+          <div className="flex flex-col items-center text-center lg:sticky lg:top-20">
             <Reveal>
               <Image
                 src="/mapa-do-ugc/juh-avatar.webp"
@@ -158,8 +194,8 @@ export default function JuhLinksPage() {
             </Reveal>
             <Reveal delay={0.08}>
               <p className="mt-3 max-w-xs text-sm text-[#5a4a35]">
-                Atriz e Creator na Amazônia. Transformo histórias em
-                oportunidades.
+                Atriz, Creator e Mentora na Amazônia. Transformo histórias
+                em oportunidades.
               </p>
             </Reveal>
             <Reveal delay={0.12}>
