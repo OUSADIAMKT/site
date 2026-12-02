@@ -374,14 +374,14 @@ export const SHEET_ENDPOINT_DIAGNOSTICO_SOCIAL_MEDIA =
  * Lista de espera da Mentoria em Turma (`/mentoria-viver-do-digital`): grava
  * nome, e-mail e WhatsApp numa planilha própria e avisa a Juh por e-mail a
  * cada entrada — mesmo padrão (gratuito) da Newsletter e dos Diagnósticos.
- * Script pronto em `docs/apps-script/mentoria-lista-espera-google-sheets.gs`
- * — falta criar a planilha e implantar (Extensões > Apps Script > Implantar
- * > App da Web > "Qualquer pessoa") e colar aqui a URL terminada em `/exec`.
- * Testar com GET: deve responder "Lista de espera Mentoria online". Vazio =
- * o formulário avisa pra usar o WhatsApp, nenhum lead se perde em silêncio.
+ * Script pronto em `docs/apps-script/mentoria-lista-espera-google-sheets.gs`,
+ * implantado em 01/12/2026. Testar com GET: deve responder "Lista de espera
+ * Mentoria online". Vazio = o formulário avisa pra usar o WhatsApp, nenhum
+ * lead se perde em silêncio.
  */
 export const SHEET_ENDPOINT_MENTORIA_ESPERA =
-  process.env.NEXT_PUBLIC_SHEET_ENDPOINT_MENTORIA_ESPERA ?? "";
+  process.env.NEXT_PUBLIC_SHEET_ENDPOINT_MENTORIA_ESPERA ??
+  "https://script.google.com/macros/s/AKfycbxX-sLwu7ht12UW7iGfLA0OFP2aISZa4USEJiMpM6dVf5AgxUd14P_cD3v3ACtwmeS5/exec";
 
 export const SOCIAL = {
   instagram: "https://instagram.com/ousadiamkt",
