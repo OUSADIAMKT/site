@@ -564,7 +564,7 @@ export default function MentoriaViverDoDigitalPage() {
             </h2>
           </Reveal>
 
-          <div className="mx-auto mt-10 grid max-w-4xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
             {DEPOIMENTOS.map((d, i) => (
               <Reveal key={d.id} delay={i * 0.08}>
                 <div className="overflow-hidden rounded-2xl border-2 border-amarelo shadow-[0_20px_50px_rgba(0,0,0,.35)]">
@@ -574,7 +574,7 @@ export default function MentoriaViverDoDigitalPage() {
             ))}
           </div>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
             {PRINTS.map((p, i) => (
               <Reveal key={p.src} delay={i * 0.05}>
                 <figure className="overflow-hidden rounded-xl border-2 border-amarelo/55 bg-roxo shadow-[0_14px_34px_rgba(0,0,0,.3)]">
@@ -611,7 +611,7 @@ export default function MentoriaViverDoDigitalPage() {
                 alt="Juliana Araújo, UGC Creator da Amazônia, com o notebook"
                 width={1333}
                 height={2000}
-                className="w-full rounded-2xl border-2 border-amarelo object-cover shadow-[0_24px_60px_rgba(0,0,0,.35)]"
+                className="aspect-[4/5] w-full rounded-2xl border-2 border-amarelo object-cover object-top shadow-[0_24px_60px_rgba(0,0,0,.35)] lg:aspect-auto"
               />
             </Reveal>
             <Reveal delay={0.08}>
