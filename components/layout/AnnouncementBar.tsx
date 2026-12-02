@@ -1,11 +1,16 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { CAMPAIGN, wa } from "@/lib/site";
 
 /**
  * Barra de campanha (PRD 6.2). Fora da janela de lançamento não renderiza —
- * alterne em `CAMPAIGN.active` no `lib/site.ts`.
+ * alterne em `CAMPAIGN.active` no `lib/site.ts`. Some também em `/juh`
+ * (link na bio da Juh, sem nada da Ousadia).
  */
 export function AnnouncementBar() {
-  if (!CAMPAIGN.active) return null;
+  const pathname = usePathname();
+  if (!CAMPAIGN.active || pathname === "/juh" || pathname === "/juh/") return null;
 
   return (
     <div data-no-print className="bg-amarelo text-[#1a0b2e]">

@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
-import { SITE, waAulaoUgc } from "@/lib/site";
+import { SocialIcon } from "@/components/ui/SocialIcon";
+import { Leaf, Paddle, Canoe, RiverLines } from "@/components/ui/Motifs";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Juliana Araújo | Links",
@@ -15,126 +18,175 @@ export const metadata: Metadata = {
 /**
  * Página "link na bio" da Juh — junta os produtos num lugar só, pra quem
  * recebe o link não se perder navegando entre páginas separadas (pedido
- * dela em 01/12/2026). Fora do menu e fora do Google por enquanto.
+ * dela em 01/12/2026). Layout inspirado numa referência que ela mandou
+ * (perfil + bio à esquerda, cards dos produtos à direita no computador,
+ * empilhado no celular). Sem nada da Ousadia (header/footer/WhatsApp
+ * global somem aqui — ver `components/layout/{Header,Footer,WhatsAppFloat}`):
+ * só os links da própria Juh.
  *
- * Cada card usa a cor oficial do produto (Manual de Identidade Visual
- * "Juliana Araújo — Amazônia Tropical", seção 06), só como um friso lateral,
- * sem precisar trocar o tema da página inteira.
+ * Fundo creme (#F0DDC7, amostrado do próprio Manual de Identidade Visual
+ * "Juliana Araújo — Amazônia Tropical" — ajuste de 02/12/2026, a Juh não
+ * gostou do verde). Cada card usa a cor oficial do produto (seção 06 do
+ * manual) como pílula + botão, e um grafismo em traço único (os mesmos
+ * motivos amazônicos do resto do site — folha, remo, canoa, rio — não uma
+ * foto) bem discreto no canto, diferente por produto.
  */
+
+/** Redes da própria Juh (não as da Ousadia, em `lib/site.ts`). */
+const REDES_JUH = [
+  {
+    rede: "instagram" as const,
+    href: "https://instagram.com/juh.arauju",
+    label: "Instagram de Juliana Araújo",
+  },
+  {
+    rede: "tiktok" as const,
+    href: "https://www.tiktok.com/@juh.arauju",
+    label: "TikTok de Juliana Araújo",
+  },
+  {
+    rede: "youtube" as const,
+    href: "https://youtube.com/@juh.arauju",
+    label: "YouTube de Juliana Araújo",
+  },
+];
 
 const LINKS = [
   {
     href: "/mentoria-viver-do-digital",
-    t: "Mentoria em Turma",
+    eyebrow: "Mentoria em Turma",
+    t: "Transforme sua história em oportunidades",
     d: "6 encontros ao vivo: do zero ao primeiro contrato com marca.",
-    cor: "#F2E600", // amarelo tucumã
+    cor: "#B5551F", // laranja queimado — texto legível sobre o amarelo claro do card
+    corClara: "#FFF6D6", // amarelo tucumã, bem clareado
+    Motivo: Leaf,
   },
   {
     href: "/analise-de-portfolio-e-abordagem",
-    t: "Análise de Portfólio e Abordagem",
-    d: "O Método MAPA pra encontrar e abordar marcas, mais o que seu portfólio precisa ter.",
-    cor: "#FF590D", // laranja urucum
+    eyebrow: "Análise de Portfólio",
+    t: "O Método MAPA",
+    d: "Pra encontrar e abordar marcas, mais o que seu portfólio precisa ter.",
+    cor: "#B8480C", // laranja urucum escurecido — texto legível
+    corClara: "#FFE4D2",
+    Motivo: Paddle,
   },
   {
     href: "/template-portfolio-ugc",
-    t: "Template Portfólio UGC",
-    d: "13 templates prontos no Canva pra montar seu portfólio.",
-    cor: "#853BCB", // roxo flor
+    eyebrow: "Template Portfólio UGC",
+    t: "Seu portfólio pronto no Canva",
+    d: "13 templates prontos pra montar seu portfólio de UGC Creator.",
+    cor: "#6B2A9B", // roxo flor escurecido — texto legível
+    corClara: "#F0DFFA",
+    Motivo: RiverLines,
   },
   {
     href: "/portfolio-profissional-ia",
-    t: "Portfólio Profissional com IA",
-    d: "Um site de portfólio feito sob medida, não um template pra preencher.",
-    cor: "#ED45B5", // rosa vitória-régia
+    eyebrow: "Portfólio Profissional com IA",
+    t: "Um site feito pra você",
+    d: "Não é um template pra preencher: um site de portfólio sob medida.",
+    cor: "#B0225F", // rosa vitória-régia escurecido — texto legível
+    corClara: "#FFE1EE",
+    Motivo: Canoe,
   },
 ];
 
-export default function JuhLinksPage() {
-  const waHref = waAulaoUgc("Oi, Juh! Vim pela página de links e quero saber mais.");
-
+function LinkCard({ l, i }: { l: (typeof LINKS)[number]; i: number }) {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-ink-deep">
-      <div className="absolute inset-0 grid-lines opacity-40" aria-hidden />
-      <div
-        className="absolute -top-24 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-amarelo/15 blur-[120px]"
-        aria-hidden
-      />
-
-      <div className="container-site relative flex min-h-screen flex-col items-center py-16">
-        <Reveal>
-          <Image
-            src="/mapa-do-ugc/juh-perfil.webp"
-            alt="Juliana Araújo"
-            width={160}
-            height={160}
-            priority
-            className="size-28 rounded-full border-2 border-amarelo object-cover shadow-[0_18px_40px_rgba(0,0,0,.45)] sm:size-36"
-          />
-        </Reveal>
-        <Reveal delay={0.05}>
-          <h1 className="font-display mt-6 text-2xl text-foreground sm:text-3xl">
-            Juliana Araújo
-          </h1>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <p className="text-body mt-2 max-w-xs text-center text-sm">
-            Atriz e Creator na Amazônia. Transformo histórias em
-            oportunidades.
-          </p>
-        </Reveal>
-
-        <div className="mt-10 flex w-full max-w-md flex-col gap-4">
-          {LINKS.map((l, i) => (
-            <Reveal key={l.href} delay={0.1 + i * 0.05}>
-              <a
-                href={l.href}
-                className="card-surface group flex items-center gap-4 border-l-4 p-5 transition hover:-translate-y-0.5"
-                style={{ borderLeftColor: l.cor }}
-              >
-                <div className="flex-1">
-                  <p className="font-display text-base text-foreground">
-                    {l.t}
-                  </p>
-                  <p className="text-body mt-1 text-sm">{l.d}</p>
-                </div>
-                <ArrowRight
-                  size={18}
-                  className="shrink-0 text-amarelo transition group-hover:translate-x-1"
-                />
-              </a>
-            </Reveal>
-          ))}
-
-          <Reveal delay={0.1 + LINKS.length * 0.05}>
-            <a
-              href={waHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-4 rounded-2xl bg-floresta-deep/20 p-5 transition hover:bg-floresta-deep/30"
-            >
-              <div className="flex-1">
-                <p className="font-display text-base text-foreground">
-                  Falar com a Juh
-                </p>
-                <p className="text-body mt-1 text-sm">
-                  Dúvidas antes de comprar? Chama no WhatsApp.
-                </p>
-              </div>
-              <ArrowRight size={18} className="shrink-0 text-floresta-deep" />
-            </a>
-          </Reveal>
-        </div>
-
-        <Reveal delay={0.1 + (LINKS.length + 1) * 0.05}>
-          <a
-            href="https://instagram.com/juh.arauju"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-10 font-mono text-xs text-cinza-ink underline underline-offset-4"
+    <Reveal delay={0.1 + i * 0.06}>
+      <Link
+        href={l.href}
+        className="group relative flex h-full flex-col gap-4 overflow-hidden rounded-3xl p-5 shadow-[0_18px_40px_rgba(0,0,0,.25)] transition hover:-translate-y-1"
+        style={{ backgroundColor: l.corClara }}
+      >
+        {/* Grafismo amazônico em traço, discreto e inclinado no canto — um
+            diferente por produto (ajuste de 02/12/2026: a foto vibrante da
+            primeira versão ficou chamativa demais). */}
+        <l.Motivo
+          className="motif -right-6 -top-6 size-20 rotate-[18deg] opacity-[0.16]! sm:size-24"
+          style={{ color: l.cor }}
+        />
+        <div className="relative flex-1">
+          <span
+            className="inline-block rounded-full border bg-white/70 px-3 py-1 font-mono text-[0.65rem] font-semibold uppercase tracking-wide backdrop-blur-sm"
+            style={{ borderColor: l.cor, color: l.cor }}
           >
-            @juh.arauju no Instagram
-          </a>
-        </Reveal>
+            {l.eyebrow}
+          </span>
+          <p
+            className="font-display mt-3 max-w-[85%] text-base leading-snug"
+            style={{ color: l.cor }}
+          >
+            {l.t}
+          </p>
+          <p className="mt-1.5 max-w-[90%] text-sm text-[#3a2f1f]/80">{l.d}</p>
+          <span
+            className="relative mt-4 inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono text-xs font-semibold text-white transition group-hover:gap-2.5"
+            style={{ backgroundColor: l.cor }}
+          >
+            Ver mais <ArrowRight size={14} />
+          </span>
+        </div>
+      </Link>
+    </Reveal>
+  );
+}
+
+export default function JuhLinksPage() {
+  return (
+    <div
+      className="relative min-h-screen overflow-hidden"
+      style={{ backgroundColor: "#F0DDC7" }}
+    >
+      <div className="container-site relative py-14 lg:py-20">
+        <div className="lg:grid lg:grid-cols-[.85fr_1.3fr] lg:items-start lg:gap-16">
+          {/* Perfil */}
+          <div className="flex flex-col items-center text-center lg:sticky lg:top-20 lg:items-start lg:text-left">
+            <Reveal>
+              <Image
+                src="/mapa-do-ugc/juh-avatar.webp"
+                alt="Juliana Araújo"
+                width={900}
+                height={900}
+                priority
+                className="size-32 rounded-full border-2 border-[#063D20] object-cover shadow-[0_14px_34px_rgba(0,0,0,.25)] sm:size-40"
+              />
+            </Reveal>
+            <Reveal delay={0.05}>
+              <h1 className="font-display mt-6 text-3xl text-[#063D20] sm:text-4xl">
+                Juliana Araújo
+              </h1>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <p className="mt-3 max-w-xs text-sm text-[#5a4a35]">
+                Atriz e Creator na Amazônia. Transformo histórias em
+                oportunidades.
+              </p>
+            </Reveal>
+            <Reveal delay={0.12}>
+              <div className="mt-6 flex items-center gap-3">
+                {REDES_JUH.map((r) => (
+                  <a
+                    key={r.rede}
+                    href={r.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={r.label}
+                    className="flex size-10 items-center justify-center rounded-full bg-[#063D20]/8 text-[#063D20] transition hover:bg-[#063D20]/15"
+                  >
+                    <SocialIcon rede={r.rede} size={18} />
+                  </a>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+
+          {/* Produtos */}
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-0">
+            {LINKS.map((l, i) => (
+              <LinkCard key={l.href} l={l} i={i} />
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );
