@@ -7,6 +7,7 @@ import { CtaFinal } from "@/components/sections/CtaFinal";
 import { FaqList, FaqJsonLd } from "@/components/sections/Faq";
 import { ContentSlot } from "@/components/ui/MediaSlot";
 import { YouTubeLite } from "@/components/ui/YouTubeLite";
+import { ListaEsperaMentoriaForm } from "@/components/forms/ListaEsperaMentoriaForm";
 import { GrafismoDiamonds, Paddle, RiverLines } from "@/components/ui/Motifs";
 import { KeneStrip } from "@/components/ui/graphics/Kene";
 import { MENTORIA_UGC_NO_GOOGLE, SITE, waMentoriaUgc } from "@/lib/site";
@@ -240,11 +241,11 @@ const FAQ = [
   },
   {
     q: "Quando abre a Turma 04?",
-    a: "Ainda não tem data definida. Entrando na lista de espera pelo WhatsApp, você é avisada em primeira mão quando a Turma 04 abrir, com data, horário e forma de pagamento.",
+    a: "Ainda não tem data definida. Entrando na lista de espera, você é avisada em primeira mão quando a Turma 04 abrir, com data, horário e forma de pagamento.",
   },
   {
     q: "Como funciona a lista de espera?",
-    a: "Você manda uma mensagem pra Juh no WhatsApp e entra na fila. Como são só 12 vagas, quem está na lista de espera é chamada primeiro quando a turma abrir.",
+    a: "É só preencher o formulário com nome, e-mail e WhatsApp. Como são só 12 vagas, quem está na lista de espera é chamada primeiro quando a turma abrir.",
   },
   {
     q: "Como recebo o acesso?",
@@ -339,7 +340,7 @@ export default function MentoriaViverDoDigitalPage() {
               </Reveal>
               <Reveal delay={0.15}>
                 <div className="mt-9">
-                  <a href={waHref} className="btn btn-primary">
+                  <a href="#lista-de-espera" className="btn btn-primary">
                     Quero entrar na lista de espera <ArrowRight size={16} />
                   </a>
                   <p className="mt-4 font-mono text-xs text-cinza-ink">
@@ -517,7 +518,7 @@ export default function MentoriaViverDoDigitalPage() {
 
           <Reveal delay={0.1}>
             <div className="mt-10">
-              <BotaoVaga href={waHref} label="Quero entrar na lista de espera" />
+              <BotaoVaga href="#lista-de-espera" label="Quero entrar na lista de espera" />
             </div>
           </Reveal>
         </div>
@@ -604,14 +605,14 @@ export default function MentoriaViverDoDigitalPage() {
       {/* 7. Quem é a Juh */}
       <section className="relative overflow-hidden bg-ink-void section-padding">
         <div className="container-site relative">
-          <div className="grid items-center gap-12 lg:grid-cols-[.85fr_1.15fr]">
+          <div className="grid grid-cols-[96px_1fr] items-start gap-4 sm:grid-cols-[140px_1fr] sm:gap-6 lg:grid-cols-[.85fr_1.15fr] lg:items-center lg:gap-12">
             <Reveal>
               <Image
                 src="/mapa-do-ugc/juh-macbook.webp"
                 alt="Juliana Araújo, UGC Creator da Amazônia, com o notebook"
                 width={1333}
                 height={2000}
-                className="aspect-[4/5] w-full rounded-2xl border-2 border-amarelo object-cover object-top shadow-[0_24px_60px_rgba(0,0,0,.35)] lg:aspect-auto"
+                className="aspect-[2/3] w-full rounded-xl border-2 border-amarelo object-cover shadow-[0_24px_60px_rgba(0,0,0,.35)] lg:aspect-auto lg:rounded-2xl"
               />
             </Reveal>
             <Reveal delay={0.08}>
@@ -699,7 +700,7 @@ export default function MentoriaViverDoDigitalPage() {
                     label="Data, horário e condições de pagamento — ainda não definidos. Quem entrar na lista de espera é avisada primeiro."
                   />
                   <a
-                    href={waHref}
+                    href="#lista-de-espera"
                     className="btn btn-primary mt-7 w-full justify-center"
                   >
                     Quero entrar na lista de espera <ArrowRight size={16} />
@@ -727,7 +728,41 @@ export default function MentoriaViverDoDigitalPage() {
         </div>
       </section>
 
-      {/* 9. FAQ */}
+      {/* 9. Lista de espera (formulário) */}
+      <section id="lista-de-espera" className="relative overflow-hidden bg-ink-void section-padding">
+        <div className="container-site relative max-w-xl">
+          <Reveal>
+            <p className="eyebrow mb-4">Lista de espera</p>
+            <h2 className="headline-section">
+              Entre na lista de espera da Turma 04
+            </h2>
+            <p className="text-body mt-5">
+              Deixe seu nome, e-mail e WhatsApp. Você é avisada em primeira
+              mão quando a Turma 04 abrir, com data, horário e forma de
+              pagamento.
+            </p>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <ListaEsperaMentoriaForm className="mt-8" />
+          </Reveal>
+          <Reveal delay={0.12}>
+            <p className="mt-6 font-mono text-xs text-cinza-ink">
+              Prefere falar antes?{" "}
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-amarelo underline underline-offset-4"
+              >
+                Tira sua dúvida no WhatsApp
+              </a>
+              .
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 10. FAQ */}
       <section className="relative overflow-hidden bg-ink">
         <div className="container-site relative section-padding max-w-3xl">
           <Reveal>
@@ -738,7 +773,7 @@ export default function MentoriaViverDoDigitalPage() {
         </div>
       </section>
 
-      {/* 10. CTA final */}
+      {/* 11. CTA final */}
       <CtaFinal
         title={
           <>
@@ -759,9 +794,9 @@ export default function MentoriaViverDoDigitalPage() {
           </>
         }
         ctaLabel="Quero entrar na lista de espera"
-        href={waHref}
+        href="#lista-de-espera"
         waveColor="var(--ink)"
-        microcopy="Mentoria em Turma · Turma 04 · 12 vagas · lista de espera aberta no WhatsApp"
+        microcopy="Mentoria em Turma · Turma 04 · 12 vagas · é só preencher o formulário"
       />
     </>
   );
