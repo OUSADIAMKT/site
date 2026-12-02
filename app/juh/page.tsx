@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { SocialIcon } from "@/components/ui/SocialIcon";
-import { Leaf, Paddle, Canoe, RiverLines, GrafismoDiamonds } from "@/components/ui/Motifs";
+import { Leaf, Paddle, Canoe, RiverLines, Tree, GrafismoDiamonds } from "@/components/ui/Motifs";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -88,13 +87,29 @@ const LINKS = [
     corClara: "#FFE1EE",
     Motivo: Canoe,
   },
+  {
+    href: "https://ousadiamkt.github.io/ugc/portfolio/",
+    externo: true,
+    eyebrow: "Meu Portfólio",
+    t: "Veja meu trabalho como influencer",
+    d: "Os vídeos, marcas e resultados que já entreguei — direto no portfólio.",
+    cor: "#0E7A7A", // turquesa amazônica escurecida — texto legível
+    corClara: "#DFF5F5",
+    Motivo: Tree,
+    full: true,
+  },
 ];
 
 function LinkCard({ l, i }: { l: (typeof LINKS)[number]; i: number }) {
+  const externo = "externo" in l && l.externo;
+  const full = "full" in l && l.full;
+
   return (
-    <Reveal delay={0.1 + i * 0.06}>
-      <Link
+    <Reveal delay={0.1 + i * 0.06} className={full ? "sm:col-span-2" : ""}>
+      <a
         href={l.href}
+        target={externo ? "_blank" : undefined}
+        rel={externo ? "noopener noreferrer" : undefined}
         className="group relative flex h-full flex-col gap-4 overflow-hidden rounded-3xl p-5 shadow-[0_18px_40px_rgba(0,0,0,.25)] transition hover:-translate-y-1"
         style={{ backgroundColor: l.corClara }}
       >
@@ -123,10 +138,11 @@ function LinkCard({ l, i }: { l: (typeof LINKS)[number]; i: number }) {
             className="relative mt-4 inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono text-xs font-semibold text-white transition group-hover:gap-2.5"
             style={{ backgroundColor: l.cor }}
           >
-            Ver mais <ArrowRight size={14} />
+            {externo ? "Ver portfólio" : "Ver mais"}{" "}
+            {externo ? <ExternalLink size={14} /> : <ArrowRight size={14} />}
           </span>
         </div>
-      </Link>
+      </a>
     </Reveal>
   );
 }
