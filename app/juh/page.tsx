@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { SocialIcon } from "@/components/ui/SocialIcon";
-import { Leaf, Paddle, Canoe, RiverLines } from "@/components/ui/Motifs";
+import { Leaf, Paddle, Canoe, RiverLines, GrafismoDiamonds } from "@/components/ui/Motifs";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -137,10 +137,30 @@ export default function JuhLinksPage() {
       className="relative min-h-screen overflow-hidden"
       style={{ backgroundColor: "#F0DDC7" }}
     >
+      {/* Grafismos de fundo na área creme — rio, barco, folha, remo, losangos
+          (os mesmos motivos amazônicos do resto do site), bem discretos
+          (pedido de 02/12/2026: a página estava "vazia demais"). Sem
+          tacacá — ainda não existe esse grafismo no site; posso desenhar um
+          se a Juh quiser. */}
+      <RiverLines className="motif absolute left-0 top-[28%] w-full text-[#063D20] opacity-[0.07]" />
+      <Canoe
+        className="motif absolute -left-10 bottom-16 w-72 -rotate-6 text-[#063D20] opacity-[0.08] sm:w-96"
+      />
+      <Paddle
+        className="motif absolute -right-4 top-10 w-24 rotate-[20deg] text-[#063D20] opacity-[0.1] sm:w-32"
+      />
+      <Leaf
+        className="motif absolute bottom-24 right-[8%] w-20 rotate-12 text-[#063D20] opacity-[0.1] sm:w-28"
+      />
+      <GrafismoDiamonds
+        color="#063D20"
+        className="motif absolute inset-x-0 bottom-0 h-40 opacity-[0.05]"
+      />
+
       <div className="container-site relative py-14 lg:py-20">
         <div className="lg:grid lg:grid-cols-[.85fr_1.3fr] lg:items-start lg:gap-16">
           {/* Perfil */}
-          <div className="flex flex-col items-center text-center lg:sticky lg:top-20 lg:items-start lg:text-left">
+          <div className="flex flex-col items-center text-center lg:sticky lg:top-20">
             <Reveal>
               <Image
                 src="/mapa-do-ugc/juh-avatar.webp"
@@ -158,8 +178,8 @@ export default function JuhLinksPage() {
             </Reveal>
             <Reveal delay={0.08}>
               <p className="mt-3 max-w-xs text-sm text-[#5a4a35]">
-                Atriz e Creator na Amazônia. Transformo histórias em
-                oportunidades.
+                Atriz, Creator e Mentora na Amazônia. Transformo histórias
+                em oportunidades.
               </p>
             </Reveal>
             <Reveal delay={0.12}>
