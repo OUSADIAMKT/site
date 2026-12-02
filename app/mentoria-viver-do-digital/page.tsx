@@ -605,14 +605,14 @@ export default function MentoriaViverDoDigitalPage() {
       {/* 7. Quem é a Juh */}
       <section className="relative overflow-hidden bg-ink-void section-padding">
         <div className="container-site relative">
-          <div className="grid grid-cols-[96px_1fr] items-start gap-4 sm:grid-cols-[140px_1fr] sm:gap-6 lg:grid-cols-[.85fr_1.15fr] lg:items-center lg:gap-12">
+          <div className="grid items-center gap-12 lg:grid-cols-[.85fr_1.15fr]">
             <Reveal>
               <Image
                 src="/mapa-do-ugc/juh-macbook.webp"
                 alt="Juliana Araújo, UGC Creator da Amazônia, com o notebook"
                 width={1333}
                 height={2000}
-                className="aspect-[2/3] w-full rounded-xl border-2 border-amarelo object-cover shadow-[0_24px_60px_rgba(0,0,0,.35)] lg:aspect-auto lg:rounded-2xl"
+                className="aspect-[4/5] w-full rounded-2xl border-2 border-amarelo object-cover object-top shadow-[0_24px_60px_rgba(0,0,0,.35)] lg:aspect-auto"
               />
             </Reveal>
             <Reveal delay={0.08}>
