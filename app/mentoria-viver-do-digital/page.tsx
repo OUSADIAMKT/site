@@ -350,14 +350,12 @@ export default function MentoriaViverDoDigitalPage() {
               </Reveal>
             </div>
             <Reveal delay={0.1}>
-              <Image
-                src="/mapa-do-ugc/juh-perfil.webp"
-                alt="Juliana Araújo, a Juh, UGC Creator da Amazônia"
-                width={1498}
-                height={1000}
-                priority
-                className="w-full rounded-2xl border-2 border-amarelo object-cover shadow-[0_28px_70px_rgba(0,0,0,.45)]"
-              />
+              <div className="overflow-hidden rounded-2xl border-2 border-amarelo shadow-[0_28px_70px_rgba(0,0,0,.45)]">
+                <YouTubeLite
+                  id="GJTjTegw9Ns"
+                  titulo="Vídeo de apresentação de Juliana Araújo, a Juh"
+                />
+              </div>
             </Reveal>
           </div>
         </div>
@@ -609,10 +607,10 @@ export default function MentoriaViverDoDigitalPage() {
           <div className="grid items-center gap-12 lg:grid-cols-[.85fr_1.15fr]">
             <Reveal>
               <Image
-                src="/mapa-do-ugc/juh-perfil.webp"
-                alt="Juliana Araújo, UGC Creator da Amazônia"
-                width={1498}
-                height={1000}
+                src="/mapa-do-ugc/juh-macbook.webp"
+                alt="Juliana Araújo, UGC Creator da Amazônia, com o notebook"
+                width={1333}
+                height={2000}
                 className="w-full rounded-2xl border-2 border-amarelo object-cover shadow-[0_24px_60px_rgba(0,0,0,.35)]"
               />
             </Reveal>
