@@ -36,8 +36,8 @@ As três variáveis são gravadas **no build**. Qualquer mudança nelas exige no
    ou o `.env.local` do PC). **Não colar em chat.**
 
 ### 1. Preparar a VPS (como root)
-Node na mesma versão da Vercel (26.x). Confirmar o método de instalação antes:
-`node -v` precisa mostrar 26.x e `npm -v` precisa responder.
+A VPS já tem Node 22.22.1 (a Vercel usa 26.x). O Next 16 roda em Node 22; se o
+build ou o `next start` reclamar da versão, instalar a 26. Conferir `npm -v`.
 
 ```bash
 useradd --system --create-home --home-dir /var/www/creators --shell /usr/sbin/nologin creators
