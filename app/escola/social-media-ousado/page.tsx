@@ -5,15 +5,20 @@ import { Reveal } from "@/components/ui/Reveal";
 import { WaveDivider } from "@/components/ui/WaveDivider";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaFinal } from "@/components/sections/CtaFinal";
+import {
+  AvisoEncerrado,
+  ID_LISTA_ESPERA,
+  ListaEspera,
+} from "@/components/sections/ListaEspera";
 import { FaqList, FaqJsonLd, type FaqItem } from "@/components/sections/Faq";
-import { ContentSlot, MediaSlot } from "@/components/ui/MediaSlot";
+import { MediaSlot } from "@/components/ui/MediaSlot";
 import { GrafismoDiamonds, Paddle } from "@/components/ui/Motifs";
 import { SITE, waThascila } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Social Media Ousado | Seu primeiro trabalho pago em 4 semanas · com Tháscila Lawanda",
   description:
-    "Curso online de 4 semanas para jovens de 18 a 24 anos: escolha um serviço, ofereça ao comércio do seu bairro, feche, entregue e cobre. Tudo no celular, com 4 encontros de mentoria ao vivo e a Tháscila Lawanda como mentora. Turma de fim de ano: R$ 197 na condição Black, até 20/11.",
+    "Curso online de 4 semanas para jovens de 18 a 24 anos: escolha um serviço, ofereça ao comércio do seu bairro, feche, entregue e cobre. Tudo no celular, com 4 encontros de mentoria ao vivo e a Tháscila Lawanda como mentora. Turma de fim de ano encerrada: entre na lista de espera da próxima.",
   alternates: { canonical: `${SITE.url}/escola/social-media-ousado` },
 };
 
@@ -29,12 +34,10 @@ export const metadata: Metadata = {
  * Fora da página de propósito: meta de 40 alunos e receita prevista (internos),
  * "vagas limitadas" (sem limite definido) e números de autoridade da Tháscila
  * (a VSL marca como "confirmar antes de gravar").
- * Plataforma de pagamento ainda não escolhida: enquanto `INSCRICAO_LINK` ficar
- * vazio, as CTAs caem no WhatsApp de atendimento.
+ * A turma de fim de ano (inscrições de 1º a 20/11/2026) encerrou: as CTAs levam
+ * à lista de espera. Quando abrir nova turma, voltar a vender aqui (a
+ * plataforma de pagamento da turma ainda não foi escolhida).
  */
-
-/** Checkout da turma. Vazio = WhatsApp de atendimento. */
-const INSCRICAO_LINK: string | null = null;
 
 /** As 4 semanas e suas metas (PPC, módulos 1 a 4). */
 const SEMANAS = [
@@ -223,11 +226,11 @@ const FAQ_TEXTO = [
   },
   {
     q: "Quando começa e como funcionam os encontros?",
-    a: "As inscrições vão de 1º a 20 de novembro e as aulas começam no fim de novembro. São 4 encontros de mentoria online de 90 minutos, um por semana, com gravação disponível. O curso termina em 20 de dezembro.",
+    a: "As inscrições da turma de fim de ano (1º a 20 de novembro de 2026) encerraram, e essa turma termina em 20 de dezembro. A próxima ainda não tem data: entre na lista de espera e você é avisada(o) primeiro. O curso tem 4 encontros de mentoria online de 90 minutos, um por semana, com gravação disponível.",
   },
   {
     q: "Quanto custa?",
-    a: "O valor do curso é R$ 297. Pra turma de fim de ano tem a condição Black: R$ 197, só até 20 de novembro.",
+    a: "O valor do curso é R$ 297. A condição Black da turma de fim de ano (R$ 197) valeu só até 20 de novembro e encerrou. A condição da próxima turma é avisada primeiro pra lista de espera.",
   },
   {
     q: "O curso garante que eu vou ganhar dinheiro?",
@@ -249,8 +252,11 @@ const FAQ: FaqItem[] = [
     q: "Como pago? Dá pra parcelar?",
     a: (
       <>
-        <ContentSlot label="Plataforma de pagamento, parcelamento e tempo de acesso às aulas gravadas (pendências do PPC)." />
-        <p className="mt-3">Enquanto isso, chama a gente no WhatsApp.</p>
+        <p>
+          A forma de pagamento e o parcelamento da próxima turma são avisados
+          junto com a abertura das inscrições. Entre na lista de espera ou
+          chame a gente no WhatsApp.
+        </p>
       </>
     ),
   },
@@ -260,7 +266,6 @@ export default function SocialMediaOusadoPage() {
   const atendimento = waThascila(
     "Oi, Tháscila! Quero saber sobre o curso Social Media Ousado (turma de fim de ano).",
   );
-  const inscricaoHref = INSCRICAO_LINK ?? atendimento;
 
   const cursoJsonLd = {
     "@context": "https://schema.org",
@@ -286,6 +291,7 @@ export default function SocialMediaOusadoPage() {
       price: "197",
       priceCurrency: "BRL",
       category: "Paid",
+      availability: "https://schema.org/SoldOut",
       validFrom: "2026-11-01T00:00:00-03:00",
       validThrough: "2026-11-20T23:59:59-03:00",
     },
@@ -300,8 +306,10 @@ export default function SocialMediaOusadoPage() {
       />
       <FaqJsonLd items={FAQ_TEXTO} />
 
+      <AvisoEncerrado>Inscrições da turma de fim de ano encerradas · próxima turma em breve</AvisoEncerrado>
+
       <PageHero
-        eyebrow="Curso online · 4 semanas · Turma de fim de ano · com Tháscila Lawanda"
+        eyebrow="Curso online · 4 semanas · lista de espera da próxima turma · com Tháscila Lawanda"
         motif="river"
         title={
           <>
@@ -318,11 +326,11 @@ export default function SocialMediaOusadoPage() {
           label="VSL do Social Media Ousado com a Tháscila (cerca de 5 min, roteiro pronto no Claude Docs)."
         />
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-          <a href={inscricaoHref} className="btn btn-primary">
-            Quero garantir minha vaga <ArrowRight size={16} />
+          <a href={`#${ID_LISTA_ESPERA}`} className="btn btn-primary">
+            Entrar na lista de espera <ArrowRight size={16} />
           </a>
           <span className="font-mono text-xs text-cinza-ink">
-            R$ 197 na condição Black · inscrições de 1º a 20/nov
+            Turma de fim de ano encerrada · a próxima avisa a lista primeiro
           </span>
         </div>
       </PageHero>
@@ -655,14 +663,15 @@ export default function SocialMediaOusadoPage() {
         />
         <div className="container-site relative">
           <Reveal>
-            <p className="eyebrow mb-4 text-center">Turma de fim de ano</p>
+            <p className="eyebrow mb-4 text-center">Turma de fim de ano · encerrada</p>
             <h2 className="headline-section mx-auto max-w-2xl text-center">
-              Condição Black,{" "}
-              <span className="text-amarelo">só até 20/11</span>
+              A condição Black{" "}
+              <span className="text-amarelo">acabou em 20/11</span>
             </h2>
             <p className="text-body mx-auto mt-5 max-w-xl text-center">
-              Inscrições de 1º a 20 de novembro. As aulas começam no fim de
-              novembro e o curso termina em 20 de dezembro.
+              A turma de fim de ano está em andamento e termina em 20 de
+              dezembro. O valor e a condição da próxima são avisados primeiro
+              pra lista de espera.
             </p>
           </Reveal>
           <div className="mx-auto mt-12 grid max-w-3xl gap-6 sm:grid-cols-2">
@@ -682,19 +691,19 @@ export default function SocialMediaOusadoPage() {
             <Reveal delay={0.08}>
               <div className="card-surface h-full border-2 border-amarelo p-8 text-center">
                 <p className="font-mono text-xs uppercase tracking-wide text-amarelo">
-                  Condição Black · de 1º a 20/nov
+                  Condição Black · encerrada
                 </p>
                 <p className="font-display mt-4 text-5xl leading-none">R$ 197</p>
                 <p className="text-body mt-4 text-sm">
-                  R$ 100 a menos, só pra esta turma.
+                  R$ 100 a menos, só pra turma de fim de ano.
                 </p>
               </div>
             </Reveal>
           </div>
           <Reveal delay={0.12}>
             <div className="mt-10 flex flex-col items-center gap-3">
-              <a href={inscricaoHref} className="btn btn-primary">
-                Quero garantir minha vaga <ArrowRight size={16} />
+              <a href={`#${ID_LISTA_ESPERA}`} className="btn btn-primary">
+                Entrar na lista de espera <ArrowRight size={16} />
               </a>
               <span className="font-mono text-xs text-cinza-ink">
                 Garantia de 7 dias · sem burocracia
@@ -727,25 +736,35 @@ export default function SocialMediaOusadoPage() {
         </div>
       </section>
 
+      <ListaEspera
+        produto="Social Media Ousado"
+        waProduto="o curso Social Media Ousado"
+        titulo={
+          <>
+            A próxima turma do Social Media Ousado{" "}
+            <span className="text-amarelo">já tem lista</span>.
+          </>
+        }
+        texto="As inscrições da turma de fim de ano encerraram. Entre na lista e você recebe a data, o valor e a condição antes da abertura das vendas."
+      />
+
       <CtaFinal
         title={
           <>
             Seu primeiro Pix com social media,{" "}
-            <span className="text-amarelo">antes do Natal</span>
+            <span className="text-amarelo">na próxima turma</span>
           </>
         }
-        lead="O açaí da esquina, o salão, a loja da feira: eles vão precisar de alguém pra cuidar das redes neste fim de ano. Pode ser você."
-        ctaLabel="Quero garantir minha vaga"
-        href={inscricaoHref}
+        lead="O açaí da esquina, o salão, a loja da feira: sempre vão precisar de alguém pra cuidar das redes. Pode ser você."
+        ctaLabel="Entrar na lista de espera"
+        href={`#${ID_LISTA_ESPERA}`}
         waveColor="var(--paper)"
         secondary={
-          INSCRICAO_LINK ? (
-            <a href={atendimento} className="btn btn-secondary">
-              <MessageCircle size={16} /> Tirar dúvida no WhatsApp
-            </a>
-          ) : undefined
+          <a href={atendimento} className="btn btn-secondary">
+            <MessageCircle size={16} /> Tirar dúvida no WhatsApp
+          </a>
         }
-        microcopy="R$ 197 na condição Black, até 20/11 · garantia de 7 dias."
+        microcopy="Garantia de 7 dias na matrícula · a gente te avisa no WhatsApp."
       />
     </>
   );

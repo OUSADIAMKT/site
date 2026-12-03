@@ -406,6 +406,23 @@ export const SHEET_ENDPOINT_MENTORIA_ESPERA =
   process.env.NEXT_PUBLIC_SHEET_ENDPOINT_MENTORIA_ESPERA ??
   "https://script.google.com/macros/s/AKfycbxX-sLwu7ht12UW7iGfLA0OFP2aISZa4USEJiMpM6dVf5AgxUd14P_cD3v3ACtwmeS5/exec";
 
+/**
+ * Lista de espera dos produtos com data vencida (Oficina Destrave, Aulão de
+ * Social Media, Imersão Mapa do UGC, Social Media Ousado). Uma planilha só, com
+ * a coluna `produto`. Script em
+ * `docs/apps-script/lista-de-espera-escola-google-sheets.gs`: implantar e colar
+ * a URL /exec em NEXT_PUBLIC_SHEET_ENDPOINT_LISTA_ESPERA (ou aqui).
+ * Vazio = a seção mostra só o botão do WhatsApp; ninguém fica sem caminho.
+ */
+export const SHEET_ENDPOINT_LISTA_ESPERA =
+  process.env.NEXT_PUBLIC_SHEET_ENDPOINT_LISTA_ESPERA ?? "";
+
+/** WhatsApp de "quero entrar na lista de espera" de um produto já encerrado. */
+export function waListaEspera(produto: string) {
+  const texto = `Oi! Quero entrar na lista de espera da próxima turma: ${produto}.`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`;
+}
+
 export const SOCIAL = {
   instagram: "https://instagram.com/ousadiamkt",
   tiktok: "https://www.tiktok.com/@ousadiamkt",
@@ -550,9 +567,9 @@ export const NAV_LINKS: NavLink[] = [
     label: "Escola",
     children: [
       { label: "Todos os cursos", href: "/escola" },
-      { label: "Imersão Mapa do UGC", href: "/mapa-do-ugc" },
-      { label: "Aulão de Social Media", href: "/aulao-social-media" },
-      { label: "Oficina Destrave", href: "/escola/oficina-destrave" },
+      { label: "Imersão Mapa do UGC · lista de espera", href: "/mapa-do-ugc" },
+      { label: "Aulão de Social Media · lista de espera", href: "/aulao-social-media" },
+      { label: "Oficina Destrave · lista de espera", href: "/escola/oficina-destrave" },
     ],
   },
   { label: "Agência", href: "/agencia" },
