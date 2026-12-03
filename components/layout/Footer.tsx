@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Logo } from "@/components/ui/Logo";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { REDES, SITE, SOCIAL } from "@/lib/site";
@@ -26,7 +29,11 @@ const COLUMNS = [
   },
 ];
 
+/** Página "link na bio" da Juh (`/juh`) é limpa, sem o rodapé da Ousadia. */
 export function Footer() {
+  const pathname = usePathname();
+  if (pathname === "/juh" || pathname === "/juh/") return null;
+
   return (
     <footer className="border-t border-border bg-ink-void">
       <div className="container-site py-16">

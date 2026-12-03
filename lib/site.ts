@@ -191,21 +191,76 @@ export function waComunidade(
 }
 
 /**
- * Link de WhatsApp da Mentoria Viver do Digital — também cai na Juh.
- * Enquanto não houver checkout, a inscrição fecha na conversa (blueprint).
+ * Link de WhatsApp da Mentoria em Turma (Juliana Araújo) — também cai na Juh.
+ * Não há checkout definido ainda; a inscrição fecha na conversa.
  */
 export function waMentoriaUgc(
-  texto = "Oi, Juh! Quero minha vaga na Mentoria Viver do Digital (Turma 1).",
+  texto = "Oi, Juh! Quero entrar na lista de espera da Turma 04 da Mentoria em Turma.",
 ) {
   return waAulaoUgc(texto);
 }
 
 /**
  * A página `/mentoria-viver-do-digital` está no ar para quem recebe o link, mas
- * fica fora do Google (sem sitemap e com `noindex`) até o lançamento da Turma 1,
- * previsto para 10/nov. No lançamento, troque para `true`.
+ * fica fora do Google (sem sitemap e com `noindex`) até a Juh confirmar data,
+ * forma de pagamento e demais pendências (ver PENDENCIAS #21). No lançamento,
+ * troque para `true`.
  */
 export const MENTORIA_UGC_NO_GOOGLE = false;
+
+/**
+ * Link de WhatsApp do Template Portfólio UGC — também cai na Juh.
+ * Ainda não existe checkout: a venda fecha na conversa.
+ */
+export function waTemplatePortfolioUgc(
+  texto = "Oi, Juh! Quero o Template Portfólio UGC.",
+) {
+  return waAulaoUgc(texto);
+}
+
+/**
+ * A página `/template-portfolio-ugc` está no ar para quem recebe o link, mas
+ * fica fora do Google (sem sitemap e com `noindex`) até a Juh confirmar preço,
+ * forma de venda e os previews dos 13 templates (ver PENDENCIAS). No
+ * lançamento, troque para `true`.
+ */
+export const TEMPLATE_PORTFOLIO_NO_GOOGLE = false;
+
+/**
+ * Link de WhatsApp do Portfólio Profissional com IA — também cai na Juh.
+ * R$ 197 à vista, sem mensalidade (confirmado em 01/12/2026). Ainda não
+ * existe checkout: a venda fecha na conversa.
+ */
+export function waPortfolioProfissionalIa(
+  texto = "Oi, Juh! Quero o Portfólio Profissional com IA.",
+) {
+  return waAulaoUgc(texto);
+}
+
+/**
+ * A página `/portfolio-profissional-ia` está no ar para quem recebe o link,
+ * mas fica fora do Google (sem sitemap e com `noindex`) até a Juh confirmar
+ * o checkout e o prazo de entrega. No lançamento, troque para `true`.
+ */
+export const PORTFOLIO_IA_NO_GOOGLE = false;
+
+/**
+ * Link de WhatsApp da Análise de Portfólio e Abordagem — também cai na Juh.
+ * R$ 197, checkout próprio na Hero Spark.
+ */
+export function waAnaliseDePortfolioEAbordagem(
+  texto = "Oi, Juh! Quero a Análise de Portfólio e Abordagem.",
+) {
+  return waAulaoUgc(texto);
+}
+
+/**
+ * A página `/analise-de-portfolio-e-abordagem` está no ar para quem recebe o
+ * link, mas fica fora do Google (sem sitemap e com `noindex`) até a Juh
+ * confirmar que está tudo pronto para lançar. No lançamento, troque para
+ * `true`.
+ */
+export const ANALISE_PORTFOLIO_NO_GOOGLE = false;
 
 /** Mensagens pré-preenchidas por contexto (PRD 6.6). */
 const WA_MESSAGES = {
@@ -324,6 +379,19 @@ export const SHEET_ENDPOINT_DIAGNOSTICO_SOCIAL_MEDIA =
 export const CRM_LEAD_ENDPOINT =
   process.env.NEXT_PUBLIC_CRM_LEAD_ENDPOINT ??
   "https://crm.ousadiamarketing.com.br/api/lead";
+
+/**
+ * Lista de espera da Mentoria em Turma (`/mentoria-viver-do-digital`): grava
+ * nome, e-mail e WhatsApp numa planilha própria e avisa a Juh por e-mail a
+ * cada entrada — mesmo padrão (gratuito) da Newsletter e dos Diagnósticos.
+ * Script pronto em `docs/apps-script/mentoria-lista-espera-google-sheets.gs`,
+ * implantado em 01/12/2026. Testar com GET: deve responder "Lista de espera
+ * Mentoria online". Vazio = o formulário avisa pra usar o WhatsApp, nenhum
+ * lead se perde em silêncio.
+ */
+export const SHEET_ENDPOINT_MENTORIA_ESPERA =
+  process.env.NEXT_PUBLIC_SHEET_ENDPOINT_MENTORIA_ESPERA ??
+  "https://script.google.com/macros/s/AKfycbxX-sLwu7ht12UW7iGfLA0OFP2aISZa4USEJiMpM6dVf5AgxUd14P_cD3v3ACtwmeS5/exec";
 
 export const SOCIAL = {
   instagram: "https://instagram.com/ousadiamkt",

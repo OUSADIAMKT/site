@@ -1,8 +1,18 @@
+"use client";
+
 import { MessageCircle } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { wa } from "@/lib/site";
 
-/** Botão flutuante global (PRD 6.1) — presente em 100% das páginas. */
+/**
+ * Botão flutuante global (PRD 6.1) — presente em quase todas as páginas.
+ * Some em `/juh` (link na bio da Juh): a página já leva pro WhatsApp dela
+ * nos próprios cards, e o botão flutuante é da Ousadia.
+ */
 export function WhatsAppFloat() {
+  const pathname = usePathname();
+  if (pathname === "/juh" || pathname === "/juh/") return null;
+
   return (
     <a
       href={wa("home")}

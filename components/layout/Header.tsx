@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown, Menu, X } from "lucide-react";
@@ -93,9 +94,13 @@ function Dropdown({ label, children }: { label: string; children: NavItem[] }) {
   );
 }
 
+/** Página "link na bio" da Juh (`/juh`) é limpa, sem o menu da Ousadia. */
 export function Header() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
+
+  if (pathname === "/juh" || pathname === "/juh/") return null;
 
   function closeMobile() {
     setOpen(false);

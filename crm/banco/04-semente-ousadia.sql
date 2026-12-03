@@ -136,7 +136,7 @@ from public.clientes c
 cross join (values
   ('Escola Ousadia',            'escola de marketing digital', array['diagnostico-ia'],          null),
   ('Mentoria',                  'acompanhamento individual',   array['mentoria', 'diagnostico'],  null),
-  ('Mentoria Viver do Digital', 'mentoria',                    array[]::text[],                   null),
+  ('Mentoria Viver do Digital', 'mentoria',                    array['mentoria-viver-do-digital'], null),
   ('Método Satoyiro',           'curso',                       array['metodo-satoyiro'],          null),
   ('Aulão Social Media',        'aula ao vivo',                array['diagnostico-social-media'], null),
   ('Mapa do UGC',               'curso',                       array[]::text[],                   null),
