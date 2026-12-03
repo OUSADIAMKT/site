@@ -2,6 +2,7 @@
 // e devolve o texto final. Quem entrega no WhatsApp é o webhook.
 
 import Anthropic from "@anthropic-ai/sdk";
+import { blocosDosAnexos } from "./_anexoIA.js";
 import { definirFerramentas, executarFerramenta } from "./_ferramentas.js";
 import { registrarUso } from "./_db.js";
 
@@ -9,6 +10,11 @@ let ia;
 function anthropic() {
   if (!ia) ia = new Anthropic();
   return ia;
+}
+
+// Só para teste: troca o cliente da Anthropic por um dublê.
+export function usarAnthropic(cliente) {
+  ia = cliente;
 }
 
 // USD por milhão de tokens. Cache de leitura custa 10% da entrada;
@@ -497,7 +503,7 @@ export function semRaciocinio(texto) {
   return limpo;
 }
 
-export async function responder(ctx, historico, mensagemUsuario) {
+export async function responder(ctx, historico, mensagemUsuario, anexos = []) {
   // Zera aqui, não em quem chama: isto é estado DESTA resposta. O webhook monta
   // um ctx novo a cada mensagem, mas o script de teste reaproveita o mesmo, e
   // com a lista acumulando o reforço nunca disparava no teste. Teste que mente
@@ -523,7 +529,12 @@ export async function responder(ctx, historico, mensagemUsuario) {
   const historicoLimpo = semToolResultOrfao(historico);
   const forcarLink = Boolean(linkInicial) && !historicoLimpo.some((m) => m.role === "assistant");
 
-  const mensagens = [...historicoLimpo, { role: "user", content: mensagemUsuario }];
+  // Foto e PDF vão ao modelo só nesta vez. O que fica gravado no histórico
+  // (`novos`) é o texto: guardar o binário em toda volta pesaria e custaria.
+  const conteudoAtual = anexos.length
+    ? [...blocosDosAnexos(anexos), { type: "text", text: mensagemUsuario }]
+    : mensagemUsuario;
+  const mensagens = [...historicoLimpo, { role: "user", content: conteudoAtual }];
   const novos = [{ role: "user", content: mensagemUsuario }];
 
   let textoFinal = "";

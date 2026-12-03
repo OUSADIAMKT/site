@@ -406,6 +406,18 @@ O que o CRM faz com isso:
 - Limite da Meta: na coexistência a taxa de envio pela API é menor, e
   confirmação de leitura, "digitando" e alguns recursos do app não funcionam.
 
+### Fotos, PDFs e o cofre de arquivos
+
+- **A IA lê foto (jpeg, png, gif, webp até 5 MB) e PDF (até 10 MB).** Vídeo,
+  figurinha, outros documentos e arquivos maiores vão para a fila da equipe, com
+  o aviso "Recebi seu arquivo". Precisa de `ANTHROPIC_API_KEY` e da IA ligada.
+  O arquivo vai ao modelo só na mensagem em que chega; o histórico guarda o
+  texto "(enviou uma foto)".
+- **A Meta apaga a mídia em 30 dias.** Para a equipe abrir o arquivo depois
+  disso, crie um bucket no Cloudflare R2 e preencha `R2_ACCOUNT_ID`,
+  `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` e `R2_ENDPOINT` no
+  `/etc/ousadia-crm.env`. Sem isso, o painel perde o arquivo no 31º dia.
+
 `DISPARO_ENVIO_REAL` nasce `0`: a campanha roda inteira e não envia. Só mude
 para `1` quando quiser que saia de verdade. Fora da janela de 24 horas só sai
 mensagem por modelo aprovado na Meta.

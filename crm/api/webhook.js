@@ -21,6 +21,7 @@ import { transcricaoLigada, transcreverAudioWA } from "./_transcricao.js";
 import { arquivarDaMeta } from "./_arquivo.js";
 import { conferirAssinatura } from "./_assinatura.js";
 import { tratarEcos } from "./_coexistencia.js";
+import { anexoLegivel, baixarParaIA } from "./_anexoIA.js";
 import { tratarHistorico, tratarContatosDoCelular } from "./_historico.js";
 
 // Precisamos do corpo cru para conferir a assinatura da Meta.
@@ -215,7 +216,19 @@ async function tratarMensagemIG(tenant, evento) {
   };
 
   const historico = await lerHistorico(conversa.id);
-  const resultado = await responder(ctx, historico, texto);
+  // O arquivo é baixado agora, quando a IA vai mesmo responder. Se não der
+  // (grande demais, tipo estranho, Meta fora), vai para a equipe como antes.
+  let anexos = [];
+  if (mensagem.anexoIA) {
+    try {
+      anexos = [await baixarParaIA(tenant.cliente, mensagem.anexoIA)];
+    } catch (e) {
+      console.warn(`[anexo] a IA não vai ler: ${e.message}`);
+      return responderNaoSuportado(tenant, valor, mensagemOriginal);
+    }
+  }
+
+  const resultado = await responder(ctx, historico, texto, anexos);
 
   let linhaResposta = null;
   for (const [i, m] of resultado.historicoNovo.entries()) {
@@ -476,8 +489,26 @@ async function tratarMudanca(valor, corpoCru, assinatura) {
     }
   }
 
-  // Imagem, vídeo, documento e áudio sem transcrição ainda não são
-  // interpretados: avisamos e passamos para um humano em vez de fingir.
+  // Foto e PDF a IA lê. A mensagem segue como texto ("(enviou uma foto)") e o
+  // arquivo é baixado só na hora de responder, se a IA for mesmo responder.
+  const mensagemOriginal = mensagem;
+  const anexo = !tenant.cliente.ia_pausada && process.env.ANTHROPIC_API_KEY
+    ? anexoLegivel(mensagem) : null;
+  if (anexo) {
+    const dados = mensagem[mensagem.type];
+    const nome = mensagem.type === "document" && dados.filename ? `o documento ${dados.filename}` : NOME_DO_TIPO[mensagem.type];
+    mensagem = {
+      ...mensagem, type: "text", anexoIA: anexo,
+      text: { body: `(enviou ${nome}${dados.caption ? ` com a legenda: "${dados.caption}"` : ""})` },
+    };
+    waitUntil(arquivarDaMeta({
+      cliente: tenant.cliente, waMessageId: mensagem.id, clienteId: tenant.cliente.id,
+      mediaId: anexo.id, direcao: "entrada",
+    }));
+  }
+
+  // Imagem, vídeo, documento e áudio sem transcrição que a IA não lê:
+  // avisamos e passamos para um humano em vez de fingir.
   if (mensagem.type !== "text") {
     await responderNaoSuportado(tenant, valor, mensagem);
     return;
@@ -540,7 +571,9 @@ async function tratarMudanca(valor, corpoCru, assinatura) {
   // referência do áudio original para tocar no painel.
   const extrasEntrada = mensagem.audioId
     ? { direcao: "entrada", tipo: "audio", midiaId: mensagem.audioId }
-    : { direcao: "entrada" };
+    : mensagem.anexoIA
+      ? { direcao: "entrada", tipo: mensagem.anexoIA.tipo, midiaId: mensagem.anexoIA.id }
+      : { direcao: "entrada" };
 
   // Atendimento com a equipe: a IA fica calada, mas a mensagem TEM que ser
   // gravada. Antes saía daqui sem gravar, e quem atendia pelo painel não via
