@@ -11,13 +11,18 @@ import {
 } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { CtaFinal } from "@/components/sections/CtaFinal";
+import {
+  AvisoEncerrado,
+  ID_LISTA_ESPERA,
+  ListaEspera,
+} from "@/components/sections/ListaEspera";
 import { FaqList, FaqJsonLd, type FaqItem } from "@/components/sections/Faq";
 import { GrafismoDiamonds } from "@/components/ui/Motifs";
 import {
   CHECKOUT_OFICINA_DESTRAVE,
-  GRUPO_OFICINA_DESTRAVE,
   PRECO_OFICINA_DESTRAVE,
   SITE,
+  waListaEspera,
   waOficinaDestrave,
 } from "@/lib/site";
 import {
@@ -29,12 +34,12 @@ import {
 
 export const metadata: Metadata = {
   title:
-    "Oficina Destrave · Domingo, 29/11, das 9h às 19h · com Jackson Satoyiro",
+    "Oficina Destrave · lista de espera da próxima turma · com Jackson Satoyiro",
   description:
     "Um dia inteiro, online e ao vivo, com Jackson Satoyiro, da Ousadia Marketing. Pra empreendedora da Amazônia que trava na hora de postar: você sai sabendo o que falar, com os primeiros vídeos gravados e o primeiro post publicado. Domingo, 29 de novembro, das 9h às 19h (Brasília).",
   alternates: { canonical: `${SITE.url}/escola/oficina-destrave` },
   openGraph: {
-    title: "Oficina Destrave · 29/11, ao vivo, das 9h às 19h",
+    title: "Oficina Destrave · lista de espera da próxima turma",
     description:
       "Um dia pra sair do “eu travo” pro primeiro post publicado. Com Jackson Satoyiro, ao vivo.",
     url: "/escola/oficina-destrave",
@@ -43,7 +48,7 @@ export const metadata: Metadata = {
         url: "/escola/oficina-destrave/og.png",
         width: 1200,
         height: 630,
-        alt: "Oficina Destrave, domingo 29 de novembro, das 9h às 19h, com Jackson Satoyiro",
+        alt: "Oficina Destrave, lista de espera da próxima turma, com Jackson Satoyiro",
       },
     ],
   },
@@ -73,7 +78,8 @@ export const metadata: Metadata = {
  */
 
 const PRECO = `R$ ${PRECO_OFICINA_DESTRAVE}`;
-const CTA = "Garantir meu ingresso";
+/** A turma de 29/11/2026 encerrou: a página vende a lista de espera, não o ingresso. */
+const CTA = "Entrar na lista de espera";
 
 /** Espelho da dor, na voz da empreendedora (ICP STORYSELL + LP Master Class). */
 const DORES = [
@@ -160,8 +166,8 @@ const NAO_PRA_VOCE = [
 
 const COMO_PARTICIPAR = [
   {
-    t: "Garanta o seu ingresso",
-    d: `${PRECO}, no checkout seguro da HeroSpark, pelo botão desta página.`,
+    t: "Entre na lista de espera",
+    d: "Você é avisada(o) primeiro quando a próxima turma abrir, antes da venda pública.",
   },
   {
     t: "Entre no grupo do WhatsApp",
@@ -169,7 +175,7 @@ const COMO_PARTICIPAR = [
   },
   {
     t: "Separe o domingo",
-    d: "29/11, das 9h às 19h (Brasília), com pausas e almoço. Celular carregado e caderno do lado.",
+    d: "Um domingo, das 9h às 19h (Brasília), com pausas e almoço. Celular carregado e caderno do lado.",
   },
   {
     t: "Faça junto, ao vivo",
@@ -185,7 +191,7 @@ const COMO_PARTICIPAR = [
 const FAQ_TEXTO = [
   {
     q: "Quando é a Oficina Destrave?",
-    a: "Domingo, 29 de novembro de 2026, das 9h às 19h (horário de Brasília), online e ao vivo. São 5 etapas práticas, com pausas e uma hora de almoço.",
+    a: "A turma de 29 de novembro de 2026 já aconteceu. A próxima ainda não tem data: entre na lista de espera e você é avisada(o) primeiro. A oficina é um domingo inteiro, das 9h às 19h (horário de Brasília), online e ao vivo, em 5 etapas práticas, com pausas e uma hora de almoço.",
   },
   {
     q: "Tenho vergonha de aparecer. A oficina serve pra mim?",
@@ -220,7 +226,7 @@ const FAQ_TEXTO = [
 /** Preço em texto puro, pro JSON-LD de FAQ (a versão da página tem os links). */
 const FAQ_PRECO = {
   q: "Quanto custa e como pago?",
-  a: `O ingresso custa ${PRECO}, pago no checkout seguro da HeroSpark, onde aparecem as formas de pagamento. Depois da compra, entre no grupo do WhatsApp da oficina.`,
+  a: `A turma de 29/11 custou ${PRECO}. O valor da próxima turma é avisado primeiro pra lista de espera. O pagamento é no checkout seguro da HeroSpark, onde aparecem as formas de pagamento.`,
 };
 
 const FAQ: FaqItem[] = [
@@ -230,25 +236,17 @@ const FAQ: FaqItem[] = [
     a: (
       <>
         <p>
-          O ingresso custa{" "}
-          <strong className="font-semibold text-foreground">{PRECO}</strong>,
-          pago no{" "}
+          A turma de 29/11 custou{" "}
+          <strong className="font-semibold text-foreground">{PRECO}</strong>.
+          O valor da próxima turma é avisado primeiro pra{" "}
           <a
-            href={CHECKOUT_OFICINA_DESTRAVE}
+            href={`#${ID_LISTA_ESPERA}`}
             className="underline underline-offset-4"
           >
-            checkout seguro da HeroSpark
+            lista de espera
           </a>
-          , onde aparecem as formas de pagamento. Depois da compra, entre no{" "}
-          <a
-            href={GRUPO_OFICINA_DESTRAVE}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-4"
-          >
-            grupo do WhatsApp
-          </a>{" "}
-          da oficina.
+          . O pagamento é no checkout seguro da HeroSpark, onde aparecem as
+          formas de pagamento.
         </p>
       </>
     ),
@@ -258,17 +256,9 @@ const FAQ: FaqItem[] = [
     a: (
       <>
         <p>
-          Depois da compra, você entra no{" "}
-          <a
-            href={GRUPO_OFICINA_DESTRAVE}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-4"
-          >
-            grupo do WhatsApp
-          </a>{" "}
-          da oficina. É lá que você recebe o link pra assistir, pelo celular ou
-          pelo computador.
+          Depois da compra, você entra no grupo do WhatsApp da turma. É lá
+          que você recebe o link pra assistir, pelo celular ou pelo
+          computador.
         </p>
         <p className="mt-3">
           A oficina é ao vivo e feita pra ser vivida ao vivo: são dez horas de
@@ -320,13 +310,13 @@ const FAQ: FaqItem[] = [
 
 /** Mensagem própria pra quem já foi aluno (Playbook de Reativação). */
 const LINK_REENCONTRO = waOficinaDestrave(
-  "Oi! Já fui aluna(o) do Jackson (ABC do Marketing ou Destrave) e quero voltar na Oficina Destrave do dia 29/11.",
+  "Oi! Já fui aluna(o) do Jackson (ABC do Marketing ou Destrave) e quero voltar na próxima Oficina Destrave.",
 );
 
-/** Botão principal: sempre o ingresso na HeroSpark. */
+/** Botão principal: leva à lista de espera enquanto não há turma aberta. */
 function BotaoVaga({ label = CTA }: { label?: string }) {
   return (
-    <a href={CHECKOUT_OFICINA_DESTRAVE} className="btn btn-primary">
+    <a href={`#${ID_LISTA_ESPERA}`} className="btn btn-primary">
       {label} <ArrowRight size={16} />
     </a>
   );
@@ -373,7 +363,7 @@ export default function OficinaDestravePage() {
       url: CHECKOUT_OFICINA_DESTRAVE,
       price: String(PRECO_OFICINA_DESTRAVE),
       priceCurrency: "BRL",
-      availability: "https://schema.org/InStock",
+      availability: "https://schema.org/SoldOut",
     },
     inLanguage: "pt-BR",
   };
@@ -385,6 +375,8 @@ export default function OficinaDestravePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(eventoJsonLd) }}
       />
       <FaqJsonLd items={[...FAQ_TEXTO, FAQ_PRECO]} />
+
+      <AvisoEncerrado>Turma de 29/11 encerrada · próxima turma em breve</AvisoEncerrado>
 
       {/* 1. Hero: Jackson estendendo a mão (o convite da oficina) à direita no
           computador, em cima no celular; texto sobre um scrim na cor do fundo. */}
@@ -417,7 +409,7 @@ export default function OficinaDestravePage() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amarelo opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-amarelo" />
                 </span>
-                Oficina Destrave · ao vivo
+                Oficina Destrave · lista de espera
               </p>
             </Reveal>
             <Reveal delay={0.05}>
@@ -447,11 +439,12 @@ export default function OficinaDestravePage() {
                 </div>
                 <div className="text-base">
                   <p className="font-display text-lg text-foreground">
-                    Domingo, das 9h às 19h (Brasília)
+                    Turma de 29/11 encerrada
                   </p>
                   <p className="text-body">
-                    Online, pelo celular ou computador. Ingresso:{" "}
-                    <strong className="text-amarelo">{PRECO}</strong>.
+                    Um domingo inteiro, das 9h às 19h, online. A próxima turma
+                    é avisada primeiro pra{" "}
+                    <strong className="text-amarelo">lista de espera</strong>.
                   </p>
                 </div>
               </div>
@@ -461,12 +454,12 @@ export default function OficinaDestravePage() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <BotaoVaga />
                 <a
-                  href={GRUPO_OFICINA_DESTRAVE}
+                  href={waListaEspera("Oficina Destrave")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-secondary"
                 >
-                  Entrar no grupo do WhatsApp
+                  Entrar pela lista no WhatsApp
                 </a>
               </div>
               <div className="mt-4">
@@ -479,7 +472,7 @@ export default function OficinaDestravePage() {
                 {[
                   { n: "22", t: "turmas presenciais" },
                   { n: "04", t: "turmas online" },
-                  { n: "10h", t: "de prática ao vivo no dia 29" },
+                  { n: "10h", t: "de prática ao vivo no dia" },
                 ].map((s, i) => (
                   <div key={s.t} className={i === 0 ? "pr-4" : "px-4"}>
                     <dt className="font-display text-2xl text-amarelo lg:text-3xl">
@@ -628,7 +621,7 @@ export default function OficinaDestravePage() {
           <Reveal>
             <p className="eyebrow mb-4">O dia</p>
             <h2 className="headline-section max-w-3xl">
-              Domingo, 29/nov,{" "}
+              Um domingo inteiro,{" "}
               <span className="text-amarelo">das 9h às 19h</span>
             </h2>
             <p className="text-body mt-5 max-w-2xl text-lg">
@@ -891,12 +884,12 @@ export default function OficinaDestravePage() {
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <BotaoVaga />
                 <a
-                  href={GRUPO_OFICINA_DESTRAVE}
+                  href={waListaEspera("Oficina Destrave")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-secondary"
                 >
-                  Entrar no grupo
+                  Entrar pela lista no WhatsApp
                 </a>
               </div>
               <div className="mt-4">
@@ -950,8 +943,8 @@ export default function OficinaDestravePage() {
               </strong>{" "}
               é um dia de prática, online e ao vivo, com Jackson Satoyiro, da
               Ousadia Marketing, a primeira Agência Escola de Marketing do Norte
-              do Brasil. Acontece no domingo, 29 de novembro de 2026, das 9h às
-              19h (Brasília), e leva a empreendedora da Amazônia da trava ao
+              do Brasil. A última turma foi no domingo, 29 de novembro de 2026, das
+              9h às 19h (Brasília), e a próxima abre em breve. Ela leva a empreendedora da Amazônia da trava ao
               primeiro post publicado.
             </p>
           </Reveal>
@@ -959,30 +952,31 @@ export default function OficinaDestravePage() {
         </div>
       </section>
 
+      <ListaEspera
+        produto="Oficina Destrave"
+        titulo={
+          <>
+            A próxima Oficina Destrave{" "}
+            <span className="text-amarelo">abre em breve</span>.
+          </>
+        }
+        texto="A turma de 29/11 encerrou. Entre na lista de espera e você é avisada(o) primeiro, com a data, o valor e a condição de quem esperou."
+      />
+
       <CtaFinal
         title={
           <>
             Você pode continuar postando “quando der coragem”.{" "}
-            <span className="text-amarelo">Ou pode destravar no domingo.</span>
+            <span className="text-amarelo">Ou pode destravar na próxima turma.</span>
           </>
         }
-        lead={`Domingo, 29/11, das 9h às 19h, ao vivo, por ${PRECO}. Sua história já existe. No domingo, ela vai pro ar.`}
+        lead="Sua história já existe. Na próxima Oficina Destrave, ela vai pro ar. Entre na lista pra ser a primeira pessoa a saber."
         ctaLabel={CTA}
-        href={CHECKOUT_OFICINA_DESTRAVE}
+        href={`#${ID_LISTA_ESPERA}`}
         waveColor="var(--ink-deep)"
-        secondary={
-          <a
-            href={GRUPO_OFICINA_DESTRAVE}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-secondary"
-          >
-            Entrar no grupo do WhatsApp
-          </a>
-        }
         microcopy={
           <>
-            O botão abre o checkout seguro da HeroSpark. Dúvidas?{" "}
+            Dúvidas?{" "}
             <a
               href={waOficinaDestrave()}
               target="_blank"

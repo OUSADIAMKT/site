@@ -14,15 +14,20 @@ import { Reveal } from "@/components/ui/Reveal";
 import { WaveDivider } from "@/components/ui/WaveDivider";
 import { KeneStrip } from "@/components/ui/graphics/Kene";
 import { CtaFinal } from "@/components/sections/CtaFinal";
+import {
+  AvisoEncerrado,
+  ID_LISTA_ESPERA,
+  ListaEspera,
+} from "@/components/sections/ListaEspera";
 import { FaqList, FaqJsonLd } from "@/components/sections/Faq";
 import { YouTubeLite } from "@/components/ui/YouTubeLite";
 import { GrafismoDiamonds, RiverLines } from "@/components/ui/Motifs";
-import { GRUPO_AULAO_SOCIAL_MEDIA, SITE } from "@/lib/site";
+import { SITE } from "@/lib/site";
 import { DIAGNOSTICO_SOCIAL_MEDIA } from "@/lib/diagnostico-social-media";
 import { JornadaRio } from "./JornadaRio";
 
 export const metadata: Metadata = {
-  title: "Aulão gratuito de Social Media · 17/11, 20h · com Tháscila Lawanda",
+  title: "Aulão gratuito de Social Media · lista de espera do próximo · com Tháscila Lawanda",
   description:
     "Aula gratuita e ao vivo com Tháscila Lawanda, da Ousadia Marketing: como se posicionar a partir do seu território, conquistar os primeiros clientes e saber quanto cobrar como social media, só com celular e internet. Terça, 17 de novembro, às 20h (Brasília).",
   alternates: { canonical: `${SITE.url}/aulao-social-media` },
@@ -47,7 +52,8 @@ export const metadata: Metadata = {
  * texto puro (com JSON-LD) existem para serem citados.
  */
 
-const CTA = "Quero meu lugar no aulão grátis";
+/** O aulão de 17/11/2026 já aconteceu: a página captura a lista de espera do próximo. */
+const CTA = "Entrar na lista de espera do próximo aulão";
 
 /** Espelho da dor: as dores do público no PPC, na voz de quem sente. */
 const DORES = [
@@ -125,10 +131,10 @@ const ORIGENS: { src: string; w: number; h: number; pos?: string; alt: string }[
 ];
 
 const COMO_PARTICIPAR = [
-  { t: "Entre no grupo do WhatsApp", d: "A inscrição é gratuita e sem obrigação de compra." },
-  { t: "Receba o link", d: "O link da transmissão sai só no grupo, junto com os lembretes." },
-  { t: "Assista ao vivo", d: "Terça, 17/11, às 20h (Brasília), do celular, de onde você estiver." },
-  { t: "Fique até o final", d: "O bônus de quem está ao vivo e a condição de Black Friday da mentoria saem no fim." },
+  { t: "Entre na lista de espera", d: "É gratuito e sem obrigação de compra." },
+  { t: "Receba o aviso", d: "A data do próximo aulão e o link da transmissão saem primeiro pra lista, junto com os lembretes." },
+  { t: "Assista ao vivo", d: "Do celular, de onde você estiver, no dia e na hora avisados." },
+  { t: "Fique até o final", d: "O bônus de quem está ao vivo e a condição da mentoria saem no fim." },
 ];
 
 /** O que o Diagnóstico de Social Media entrega (ver lib/diagnostico-social-media.ts). */
@@ -144,7 +150,7 @@ const GANHOS_DIAGNOSTICO = [
 const FAQ = [
   {
     q: "O aulão de social media é gratuito?",
-    a: "Sim. É gratuito e online, na terça, 17 de novembro de 2026, às 20h (horário de Brasília). Basta entrar no grupo do WhatsApp para receber o link. A inscrição não obriga a nenhuma compra.",
+    a: "Sim. É gratuito e online. O aulão de 17 de novembro de 2026 já aconteceu; o próximo ainda não tem data. Entre na lista de espera para ser avisada(o) primeiro e receber o link. A inscrição não obriga a nenhuma compra.",
   },
   {
     q: "O aulão fica gravado?",
@@ -180,19 +186,14 @@ const FAQ = [
   },
   {
     q: "Quando vou saber o valor da mentoria?",
-    a: "No aulão do dia 17/11. Depois, a condição de Black Friday da Mentoria Social Media Ousado também é enviada no grupo do WhatsApp.",
+    a: "No aulão. A condição de Black Friday da turma de fim de ano já encerrou; o valor e a condição da próxima turma são avisados primeiro pra lista de espera.",
   },
 ];
 
-/** Botão principal: sempre o grupo do WhatsApp. */
+/** Botão principal: leva à lista de espera enquanto não há aulão marcado. */
 function BotaoGrupo({ label = CTA }: { label?: string }) {
   return (
-    <a
-      href={GRUPO_AULAO_SOCIAL_MEDIA}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="btn btn-primary"
-    >
+    <a href={`#${ID_LISTA_ESPERA}`} className="btn btn-primary">
       {label} <ArrowRight size={16} />
     </a>
   );
@@ -227,7 +228,7 @@ export default function AulaoSocialMediaPage() {
       "@type": "Offer",
       price: "0",
       priceCurrency: "BRL",
-      availability: "https://schema.org/InStock",
+      availability: "https://schema.org/SoldOut",
       url: `${SITE.url}/aulao-social-media`,
     },
     inLanguage: "pt-BR",
@@ -240,6 +241,8 @@ export default function AulaoSocialMediaPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(eventoJsonLd) }}
       />
       <FaqJsonLd items={FAQ} />
+
+      <AvisoEncerrado>Aulão de 17/11 encerrado · próximo em breve</AvisoEncerrado>
 
       {/* 1. Hero em tela cheia: a foto dela com o celular ocupa o fundo
           (à direita no desktop, em cima no celular) e o texto vem por cima,
@@ -274,7 +277,7 @@ export default function AulaoSocialMediaPage() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amarelo opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-amarelo" />
                 </span>
-                Aulão gratuito e ao vivo
+                Aulão gratuito · lista de espera
               </p>
             </Reveal>
             <Reveal delay={0.05}>
@@ -303,10 +306,11 @@ export default function AulaoSocialMediaPage() {
                 </div>
                 <div className="text-sm">
                   <p className="font-display text-base text-foreground">
-                    Terça-feira, às 20h (Brasília)
+                    Aulão de 17/11 encerrado
                   </p>
                   <p className="text-body">
-                    Online, pelo celular. O link sai no grupo do WhatsApp.
+                    O próximo ainda não tem data. A lista de espera é avisada
+                    primeiro.
                   </p>
                 </div>
               </div>
@@ -399,7 +403,7 @@ export default function AulaoSocialMediaPage() {
                 </p>
                 <p className="text-body mt-2 text-sm">
                   Direto ao ponto e com exemplo do comércio daqui. É assim no
-                  aulão do dia 17.
+                  aulão.
                 </p>
                 <div className="mt-6">
                   <BotaoGrupo />
@@ -418,7 +422,7 @@ export default function AulaoSocialMediaPage() {
         />
         <div className="container-site relative section-padding">
           <Reveal>
-            <p className="eyebrow mb-4">O que você vai ver no dia 17</p>
+            <p className="eyebrow mb-4">O que você vai ver no aulão</p>
             <h2 className="headline-section max-w-2xl">
               Três respostas que separam quem posta de quem vive disso
             </h2>
@@ -635,11 +639,11 @@ export default function AulaoSocialMediaPage() {
             <Reveal>
               <p className="eyebrow mb-4">Como participar</p>
               <h2 className="headline-section">
-                Terça, 17/nov, <span className="text-amarelo">às 20h</span>
+                Online, grátis, <span className="text-amarelo">ao vivo</span>
               </h2>
               <p className="text-body mt-5 max-w-md">
-                Online, gratuito e ao vivo, no horário de Brasília. Separe a
-                noite na agenda e assista do celular.
+                A data do próximo aulão sai primeiro pra lista de espera, no horário de
+                Brasília. Assista do celular.
               </p>
               <div className="mt-8 rounded-2xl border-2 border-amarelo bg-amarelo/[.08] p-6">
                 <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-wide text-amarelo">
@@ -691,7 +695,7 @@ export default function AulaoSocialMediaPage() {
         <div className="container-site relative section-padding">
           <div className="grid gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
             <Reveal>
-              <p className="eyebrow mb-4">Enquanto o dia 17 não chega</p>
+              <p className="eyebrow mb-4">Enquanto o próximo aulão não chega</p>
               <h2 className="headline-section max-w-xl">
                 Em que trecho do rio{" "}
                 <span className="text-floresta-deep">você está?</span>
@@ -759,7 +763,7 @@ export default function AulaoSocialMediaPage() {
         <div className="container-site relative">
           <Reveal>
             <p className="eyebrow mb-4 text-center">
-              No final do aulão: a Black Friday
+              No final do aulão: a condição da turma
             </p>
             <h2 className="headline-section mx-auto max-w-2xl text-center">
               Mentoria Social Media{" "}
@@ -777,7 +781,7 @@ export default function AulaoSocialMediaPage() {
               <p className="font-display text-xl text-amarelo">
                 Valor e condições revelados no aulão.
               </p>
-              <BotaoGrupo label="Quero receber o link do aulão" />
+              <BotaoGrupo label="Quero ser avisada(o) do próximo aulão" />
             </div>
           </Reveal>
         </div>
@@ -800,14 +804,26 @@ export default function AulaoSocialMediaPage() {
               </strong>{" "}
               é uma aula gratuita e ao vivo da Ousadia Marketing, a primeira
               Agência Escola de Marketing do Norte do Brasil, conduzida pela
-              Tháscila Lawanda. Acontece na terça, 17 de novembro de 2026, às
-              20h (Brasília), e mostra como começar a trabalhar como social
+              Tháscila Lawanda. O último foi na terça, 17 de novembro de 2026, às
+              20h (Brasília), e o próximo ainda não tem data. O aulão mostra como começar a trabalhar como social
               media de qualquer cidade, só com o celular.
             </p>
           </Reveal>
           <FaqList items={FAQ} />
         </div>
       </section>
+
+      <ListaEspera
+        produto="Aulão de Social Media"
+        waProduto="o próximo aulão de Social Media"
+        titulo={
+          <>
+            O próximo aulão{" "}
+            <span className="text-amarelo">já tem lista</span>.
+          </>
+        }
+        texto="O aulão de 17/11 já aconteceu. Entre na lista e você recebe a data, o link e o bônus de quem assiste ao vivo antes de todo mundo."
+      />
 
       <CtaFinal
         title={
@@ -816,9 +832,9 @@ export default function AulaoSocialMediaPage() {
             <span className="text-amarelo">Precisa de um cliente.</span>
           </>
         }
-        lead="Terça, 17/11, às 20h. Entre no grupo pra receber o link do aulão, o bônus de quem está ao vivo e a condição de Black Friday da mentoria."
+        lead="Entre na lista de espera pra receber a data do próximo aulão, o link e o bônus de quem está ao vivo."
         ctaLabel={CTA}
-        href={GRUPO_AULAO_SOCIAL_MEDIA}
+        href={`#${ID_LISTA_ESPERA}`}
         waveColor="var(--paper)"
         microcopy="Inscrição gratuita, sem obrigação de compra."
       />

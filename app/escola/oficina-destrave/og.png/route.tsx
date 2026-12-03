@@ -146,7 +146,7 @@ export async function GET() {
               whiteSpace: "nowrap",
             }}
           >
-            DOM · 29/11
+            LISTA DE ESPERA
           </div>
           <div
             style={{
@@ -156,7 +156,7 @@ export async function GET() {
               color: COR.prata,
             }}
           >
-            <span>das 9h às 19h · R$ 97</span>
+            <span>um domingo inteiro, das 9h às 19h</span>
             <span>com Jackson Satoyiro</span>
           </div>
         </div>

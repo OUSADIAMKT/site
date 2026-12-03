@@ -5,18 +5,25 @@ import { Reveal } from "@/components/ui/Reveal";
 import { WaveDivider } from "@/components/ui/WaveDivider";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaFinal } from "@/components/sections/CtaFinal";
+import {
+  AvisoEncerrado,
+  ID_LISTA_ESPERA,
+  ListaEspera,
+} from "@/components/sections/ListaEspera";
 import { FaqList, FaqJsonLd, type FaqItem } from "@/components/sections/Faq";
-import { ContentSlot } from "@/components/ui/MediaSlot";
 import { YouTubeLite } from "@/components/ui/YouTubeLite";
 import { GrafismoDiamonds, Paddle } from "@/components/ui/Motifs";
-import { GRUPO_MAPA_UGC, SITE } from "@/lib/site";
+import { SITE, waListaEspera } from "@/lib/site";
 
-/** Checkout da Imersão Mapa do UGC (HeroSpark). */
-const COMPRA_URL =
-  "https://pay.herospark.com/o-guia-pratico-para-alcancar-resultado-549116";
+/**
+ * A turma de 7/11/2026 encerrou: a página vende a lista de espera da próxima.
+ * Checkout antigo (HeroSpark), guardado pra quando abrir nova turma:
+ * https://pay.herospark.com/o-guia-pratico-para-alcancar-resultado-549116
+ */
+const LISTA = `#${ID_LISTA_ESPERA}`;
 
 export const metadata: Metadata = {
-  title: "Imersão Mapa do UGC | Sábado, 7/nov, ao vivo com a Juh Araújo",
+  title: "Imersão Mapa do UGC | Lista de espera da próxima turma, com a Juh Araújo",
   description:
     "Cinco horas de imersão ao vivo com Juliana Araújo, creator de Altamira com 70+ marcas atendidas: saia com perfil de UGC arrumado, portfólio no Canva e as primeiras mensagens enviadas para marcas. Sábado, 7/nov, das 14h às 19h. Lote 1 a R$37.",
   alternates: { canonical: `${SITE.url}/mapa-do-ugc` },
@@ -158,11 +165,11 @@ const DEPOIMENTOS = [
 const FAQ_TEXTO = [
   {
     q: "Quando é a imersão?",
-    a: "Sábado, 7 de novembro de 2026, das 14h às 19h (horário de Brasília), ao vivo e online. São cinco horas em ritmo de oficina, com pausa e uma entrega a cada bloco.",
+    a: "A turma de 7 de novembro de 2026 já aconteceu. A próxima ainda não tem data: entre na lista de espera e você é avisada(o) primeiro. A imersão é ao vivo e online, com cinco horas em ritmo de oficina, com pausa e uma entrega a cada bloco.",
   },
   {
     q: "Quanto custa?",
-    a: "Lote 1: R$37, de 26 a 30 de outubro. Lote 2: R$47, de 1º a 6 de novembro. As vendas fecham no dia 6 ou quando a sala lotar.",
+    a: "A turma de 7/11 teve ingresso de R$37 (lote 1) e R$47 (lote 2). O valor da próxima turma é avisado primeiro pra lista de espera.",
   },
   {
     q: "Preciso ser influenciadora pra participar?",
@@ -192,13 +199,9 @@ const FAQ: FaqItem[] = [
           É online. O link da sala chega pra quem garantir o ingresso, junto com
           os lembretes do dia.
         </p>
-        <ContentSlot
-          className="mt-3"
-          label="Plataforma da transmissão (Zoom, YouTube fechado ou própria) e se haverá gravação — decisões em aberto no blueprint."
-        />
         <p className="mt-3">
-          A imersão é feita pra você fazer junto, ao vivo: reserve a tarde de 7/11
-          na agenda.
+          A imersão é feita pra você fazer junto, ao vivo: quando a próxima
+          turma abrir, reserve a tarde na agenda.
         </p>
       </>
     ),
@@ -232,6 +235,7 @@ export default function MapaDoUgcPage() {
         priceCurrency: "BRL",
         validFrom: "2026-10-26T00:00:00-03:00",
         validThrough: "2026-10-30T23:59:59-03:00",
+        availability: "https://schema.org/SoldOut",
       },
       {
         "@type": "Offer",
@@ -240,6 +244,7 @@ export default function MapaDoUgcPage() {
         priceCurrency: "BRL",
         validFrom: "2026-11-01T00:00:00-03:00",
         validThrough: "2026-11-06T23:59:59-03:00",
+        availability: "https://schema.org/SoldOut",
       },
     ],
     inLanguage: "pt-BR",
@@ -253,8 +258,10 @@ export default function MapaDoUgcPage() {
       />
       <FaqJsonLd items={FAQ_TEXTO} />
 
+      <AvisoEncerrado>Turma de 7/11 encerrada · próxima turma em breve</AvisoEncerrado>
+
       <PageHero
-        eyebrow="Imersão ao vivo · Sábado, 7/nov · 14h às 19h"
+        eyebrow="Imersão ao vivo · lista de espera da próxima turma"
         motif="river"
         title={
           <>
@@ -274,16 +281,16 @@ export default function MapaDoUgcPage() {
           />
         </div>
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-          <a href={COMPRA_URL} className="btn btn-primary">
-            Garantir minha vaga na Imersão <ArrowRight size={16} />
+          <a href={LISTA} className="btn btn-primary">
+            Entrar na lista de espera <ArrowRight size={16} />
           </a>
           <a
-            href={GRUPO_MAPA_UGC}
+            href={waListaEspera("Imersão Mapa do UGC")}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-secondary"
           >
-            Entrar no grupo do WhatsApp
+            Entrar pela lista no WhatsApp
           </a>
         </div>
       </PageHero>
@@ -381,7 +388,7 @@ export default function MapaDoUgcPage() {
             <Reveal>
               <p className="eyebrow mb-4">O dia</p>
               <h2 className="headline-section">
-                Sábado, 7/nov,{" "}
+                Uma tarde inteira,{" "}
                 <span className="text-amarelo">das 14h às 19h</span>
               </h2>
               <p className="text-body mt-5 max-w-md">
@@ -552,14 +559,15 @@ export default function MapaDoUgcPage() {
         />
         <div className="container-site relative">
           <Reveal>
-            <p className="eyebrow mb-4 text-center">Ingressos</p>
+            <p className="eyebrow mb-4 text-center">Ingressos da turma de 7/nov</p>
             <h2 className="headline-section mx-auto max-w-2xl text-center">
-              Quanto antes, <span className="text-amarelo">mais barato</span>
+              Quem estava na lista,{" "}
+              <span className="text-amarelo">pagou menos</span>
             </h2>
             <p className="text-body mx-auto mt-5 max-w-xl text-center">
               Cinco horas com a Juh, com templates, prompts e a lista de
-              plataformas inclusos. As vendas fecham em 6/nov ou quando a sala
-              lotar.
+              plataformas inclusos. As vendas dessa turma encerraram. O valor
+              da próxima é avisado primeiro pra lista de espera.
             </p>
           </Reveal>
           <div className="mx-auto mt-12 grid max-w-3xl gap-6 sm:grid-cols-2">
@@ -569,7 +577,7 @@ export default function MapaDoUgcPage() {
                   className={`card-surface h-full p-8 text-center ${i === 0 ? "border-2 border-amarelo" : ""}`}
                 >
                   <p className="font-mono text-xs uppercase tracking-wide text-amarelo">
-                    {l.nome} · {l.quando}
+                    {l.nome} · {l.quando} · encerrado
                   </p>
                   <p className="font-display mt-4 text-5xl leading-none">
                     {l.preco}
@@ -581,16 +589,8 @@ export default function MapaDoUgcPage() {
           </div>
           <Reveal delay={0.12}>
             <div className="mt-10 flex flex-col items-center gap-3">
-              <a href={COMPRA_URL} className="btn btn-primary">
-                Garantir meu lugar na Imersão <ArrowRight size={16} />
-              </a>
-              <a
-                href={GRUPO_MAPA_UGC}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono text-xs text-cinza-ink underline underline-offset-4"
-              >
-                Prefere tirar dúvidas antes? Entre no grupo do WhatsApp
+              <a href={LISTA} className="btn btn-primary">
+                Entrar na lista de espera <ArrowRight size={16} />
               </a>
             </div>
           </Reveal>
@@ -612,18 +612,29 @@ export default function MapaDoUgcPage() {
         </div>
       </section>
 
+      <ListaEspera
+        produto="Imersão Mapa do UGC"
+        titulo={
+          <>
+            A próxima turma da Imersão{" "}
+            <span className="text-amarelo">já tem lista</span>.
+          </>
+        }
+        texto="A turma de 7/11 encerrou. Entre na lista de espera e você recebe a data, o valor e o link antes da abertura das vendas."
+      />
+
       <CtaFinal
         title={
           <>
-            Sábado, 7/nov, a gente{" "}
+            Na próxima turma, a gente{" "}
             <span className="text-amarelo">abre o mapa inteiro</span>
           </>
         }
-        lead="Garanta seu lugar na Imersão Mapa do UGC e entre no grupo do WhatsApp pra receber os avisos e tirar suas dúvidas."
-        ctaLabel="Garantir minha vaga"
-        href={COMPRA_URL}
+        lead="Entre na lista de espera da Imersão Mapa do UGC e seja a primeira pessoa a saber quando abrir."
+        ctaLabel="Entrar na lista de espera"
+        href={LISTA}
         waveColor="var(--paper)"
-        microcopy="O botão abre o checkout seguro da HeroSpark."
+        microcopy="A gente te avisa no WhatsApp. Sem robô, sem spam."
       />
     </>
   );
