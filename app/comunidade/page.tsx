@@ -433,7 +433,7 @@ export default function ComunidadePage() {
                 {[
                   { n: "4", t: "pilares: UGC, Social, Destrave e IA" },
                   { n: "15 em 15", t: "dias, encontro ao vivo" },
-                  { n: "500", t: "alunos formados desde 2020" },
+                  { n: "200+", t: "jovens formados nos últimos 2 anos" },
                 ].map((s, i) => (
                   <div key={s.t} className={i === 0 ? "pr-4" : "px-4"}>
                     <dt className="font-display text-2xl text-amarelo lg:text-3xl">
@@ -879,9 +879,9 @@ export default function ComunidadePage() {
               </p>
               <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-white/15 pt-6">
                 {[
-                  { n: "500", t: "alunos formados" },
-                  { n: "+1000", t: "pessoas impactadas" },
-                  { n: "70%", t: "mulheres" },
+                  { n: "2020", t: "primeira turma, em Brasil Novo" },
+                  { n: "200+", t: "jovens formados nos últimos 2 anos" },
+                  { n: "80+", t: "marcas e instituições atendidas" },
                 ].map((s) => (
                   <div key={s.t}>
                     <dt className="font-display text-3xl text-amarelo">{s.n}</dt>

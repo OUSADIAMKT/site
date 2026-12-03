@@ -26,9 +26,9 @@ export const metadata: Metadata = {
 
 const NUMEROS = [
   { n: "30+", l: "turmas presenciais" },
-  { n: "500", l: "alunos formados" },
-  { n: "+1000", l: "pessoas impactadas" },
-  { n: "80+", l: "marcas atendidas" },
+  { n: "200+", l: "jovens formados nos últimos 2 anos" },
+  { n: "80+", l: "marcas e instituições atendidas" },
+  { n: "2x", l: "Amazon Marketing Day" },
 ];
 
 /** A jornada do Jackson, da direção de ensino à Ousadia de hoje. */

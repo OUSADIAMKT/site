@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/ui/Logo";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
-import { REDES, SITE, SOCIAL } from "@/lib/site";
+import { PLATAFORMA_URL, REDES, SITE, SOCIAL } from "@/lib/site";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 
 const COLUMNS = [
@@ -14,7 +14,7 @@ const COLUMNS = [
       { label: "Escola", href: "/escola" as const },
       { label: "Mentoria", href: "/mentoria" as const },
       { label: "Agência", href: "/agencia" as const },
-      { label: "Comunidade", href: "https://comunidade.ousadiamarketing.com.br" as const },
+      { label: "Comunidade", href: PLATAFORMA_URL },
     ],
   },
   {

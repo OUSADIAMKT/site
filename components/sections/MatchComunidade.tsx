@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import {
   ArrowRight,
   Bell,
@@ -11,6 +12,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
+import { PLATAFORMA_URL } from "@/lib/site";
 
 /**
  * "Como funciona" da Plataforma de Creators da Amazônia, na home.
@@ -18,7 +20,7 @@ import { Reveal } from "@/components/ui/Reveal";
  * empresa e talento aceitam.
  */
 
-const URL_PLATAFORMA = "https://comunidade.ousadiamarketing.com.br";
+const URL_PLATAFORMA = PLATAFORMA_URL;
 
 const PASSOS = [
   {
@@ -48,7 +50,24 @@ const GARANTIAS = [
   { Icon: Wallet, t: "Pagamento direto", d: "A empresa paga o talento diretamente, sem atravessador." },
 ];
 
-export function MatchComunidade() {
+/**
+ * Textos do cabeçalho podem ser trocados por página (a home 5.0 usa os da
+ * copy 5.0, dobra 6). Sem props, fica como estava.
+ */
+export function MatchComunidade({
+  eyebrow = "Plataforma de Creators da Amazônia",
+  titulo,
+  intro = "Sem intermediário e sem mensagem perdida: o WhatsApp só é liberado quando os dois lados dizem sim.",
+  aviso,
+  cta = "Conhecer a plataforma",
+}: {
+  eyebrow?: ReactNode;
+  titulo?: ReactNode;
+  intro?: ReactNode;
+  /** Linha de estágio logo abaixo da introdução (ex.: pagamento fora da plataforma). */
+  aviso?: ReactNode;
+  cta?: string;
+} = {}) {
   return (
     <section
       id="match"
@@ -59,15 +78,21 @@ export function MatchComunidade() {
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_auto] lg:gap-20">
           <div>
             <Reveal>
-              <p className="eyebrow mb-4">Plataforma de Creators da Amazônia</p>
+              <p className="eyebrow mb-4">{eyebrow}</p>
               <h2 id="match-titulo" className="headline-section max-w-2xl">
-                Do primeiro contato à entrega,{" "}
-                <span className="text-floresta">em três passos</span>.
+                {titulo ?? (
+                  <>
+                    Do primeiro contato à entrega,{" "}
+                    <span className="text-floresta">em três passos</span>.
+                  </>
+                )}
               </h2>
-              <p className="text-body mt-5 max-w-xl">
-                Sem intermediário e sem mensagem perdida: o WhatsApp só é
-                liberado quando os dois lados dizem sim.
-              </p>
+              <div className="text-body mt-5 max-w-xl space-y-3">{intro}</div>
+              {aviso && (
+                <p className="mt-5 max-w-xl border-l-2 border-amarelo pl-4 text-sm text-foreground">
+                  {aviso}
+                </p>
+              )}
             </Reveal>
 
             <ol className="mt-10 space-y-4">
@@ -106,7 +131,7 @@ export function MatchComunidade() {
                 rel="noopener"
                 className="btn btn-primary mt-8"
               >
-                Conhecer a plataforma <ArrowRight size={16} />
+                {cta} <ArrowRight size={16} />
               </a>
             </Reveal>
           </div>
