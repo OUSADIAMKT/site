@@ -80,13 +80,13 @@ Se mexer direto na VPS, copie o resultado de volta para `docs/Caddyfile`.
 ## Hostinger: o que não renovar
 
 - **Premium Web Hosting**: não renovar. Expira em 10/12/2026; o site já saiu de lá.
-- **Starter Business Email** de `ousadiamarketing.com.br`: **renovar** (vence em 10/12/2026).
-- Antes de 10/12, guardar uma cópia local dos arquivos do Premium Web Hosting.
+- **Starter Business Email** de `ousadiamarketing.com.br`: vence em 10/12/2026.
+  **Decisão (03/12/2026): não renovar por enquanto.** Sem renovação, o e-mail
+  `contato@ousadiamarketing.com.br` deixa de funcionar após o vencimento.
 
 ## Pendências
 
-- [ ] Renovar o e-mail da Hostinger antes de 10/12.
-- [ ] Copiar os arquivos do Premium Web Hosting antes de ele expirar.
+- [ ] Definir o que fazer com o e-mail da Hostinger (vence em 10/12; por ora, não renovar).
 - [x] Remover `scripts/deploy.mjs`, o script `deploy` do `package.json`,
       `public/.htaccess` e a branch `deploy` (feito em 26/11/2026; a branch
       terminava no commit `f7ae523`, e o site antigo se reconstrói da `main`).
