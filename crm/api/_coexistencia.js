@@ -18,7 +18,7 @@ const MOTIVO = "Equipe respondeu pelo celular (WhatsApp Business).";
 
 // Texto da mensagem enviada do celular. Mídia ainda não é baixada: fica a
 // marca do tipo, que já diz à equipe que ali houve um arquivo.
-function textoDoEco(eco) {
+export function textoDoEco(eco) {
   if (eco.type === "text") return eco.text?.body || "";
   const legenda = eco[eco.type]?.caption;
   return legenda ? `[${eco.type}] ${legenda}` : `[${eco.type || "mensagem"} enviado pelo celular]`;

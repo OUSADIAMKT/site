@@ -388,16 +388,21 @@ Pré-requisitos (lado da Meta, não dá para fazer por código):
   coexistência.
 
 Depois de conectado, no app da Meta, em WhatsApp > Configuração do webhook,
-assine **`messages`** e **`smb_message_echoes`** (esta entrega o que a equipe
-escreve pelo celular). Marque o canal como coexistência: `OUSADIA_COEXISTENCIA=1`
+assine **`messages`**, **`smb_message_echoes`** (o que a equipe escreve pelo
+celular), **`history`** e **`smb_app_state_sync`**. Marque o canal como coexistência: `OUSADIA_COEXISTENCIA=1`
 no comando do passo 4, ou a caixa na tela **Canais**.
 
 O que o CRM faz com isso:
 - Mensagem enviada pelo celular aparece na conversa como saída.
 - A conversa vai para **modo humano** e a IA não responde por cima. Depois de
   12 horas sem mensagem ela volta para a IA sozinha, como no painel.
-- Ainda **não** importa: histórico antigo (`history`) e contatos do celular
-  (`smb_app_state_sync`). Mídia enviada pelo celular aparece só como marca do tipo.
+- **Histórico** (`history`): na conexão, a Meta entrega as conversas antigas do
+  celular uma única vez (até 180 dias). Entram com a data original, sem
+  disparar a IA e sem criar negócio no funil. Assine o campo `history` ANTES de
+  conectar o número, e aceite compartilhar o histórico na tela da Meta.
+- **Contatos do celular** (`smb_app_state_sync`): entram como contatos, sem
+  sobrescrever nome que o CRM já tenha.
+- Mídia enviada pelo celular aparece só como marca do tipo (`[image]`).
 - Limite da Meta: na coexistência a taxa de envio pela API é menor, e
   confirmação de leitura, "digitando" e alguns recursos do app não funcionam.
 
