@@ -46,8 +46,13 @@ export async function agendar(sb, { tipo, carga = {}, executarEm = null, chave =
   const q = chave
     ? sb.from("tarefas_sistema").upsert(linha, { onConflict: "chave", ignoreDuplicates: true })
     : sb.from("tarefas_sistema").insert(linha);
-  const { error } = await q;
-  if (error) throw new Error(`agendar ${tipo}: ${error.message}`);
+  const { error, status } = await q;
+  if (error) {
+    // Resposta sem corpo (502 do proxy, por exemplo) chega com `message` vazia:
+    // sem o status e o código, o log não diz o que aconteceu.
+    const detalhe = [error.message, error.code, error.details, error.hint].filter(Boolean).join(" | ") || "sem detalhe";
+    throw new Error(`agendar ${tipo}: ${detalhe} (HTTP ${status ?? "?"})`);
+  }
 }
 
 // ---------------------------------------------------------------------------
