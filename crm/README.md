@@ -373,6 +373,34 @@ Tudo pronto e desligado. Quando houver número:
    a pausa da IA na tela de Clientes. A IA nasce pausada de propósito.
 6. `systemctl restart ousadia-crm`.
 
+### Coexistência (número no celular e no CRM ao mesmo tempo)
+
+O número continua no aplicativo **WhatsApp Business** do celular e passa a
+falar também com o CRM. É o que a Meta chama de *coexistência*.
+
+Pré-requisitos (lado da Meta, não dá para fazer por código):
+- O número precisa estar no app **WhatsApp Business** (não no WhatsApp comum),
+  na versão atual, e já ter sido usado nos últimos 7 dias.
+- O número tem de ser conectado pelo **Cadastro Incorporado (Embedded Signup)**
+  do seu app, escolhendo a opção de manter o app do celular. Conectar por
+  token de teste ou por "adicionar número" comum **desliga** o app do celular.
+- Abra o app do celular pelo menos uma vez a cada 13 dias, ou a Meta desfaz a
+  coexistência.
+
+Depois de conectado, no app da Meta, em WhatsApp > Configuração do webhook,
+assine **`messages`** e **`smb_message_echoes`** (esta entrega o que a equipe
+escreve pelo celular). Marque o canal como coexistência: `OUSADIA_COEXISTENCIA=1`
+no comando do passo 4, ou a caixa na tela **Canais**.
+
+O que o CRM faz com isso:
+- Mensagem enviada pelo celular aparece na conversa como saída.
+- A conversa vai para **modo humano** e a IA não responde por cima. Depois de
+  12 horas sem mensagem ela volta para a IA sozinha, como no painel.
+- Ainda **não** importa: histórico antigo (`history`) e contatos do celular
+  (`smb_app_state_sync`). Mídia enviada pelo celular aparece só como marca do tipo.
+- Limite da Meta: na coexistência a taxa de envio pela API é menor, e
+  confirmação de leitura, "digitando" e alguns recursos do app não funcionam.
+
 `DISPARO_ENVIO_REAL` nasce `0`: a campanha roda inteira e não envia. Só mude
 para `1` quando quiser que saia de verdade. Fora da janela de 24 horas só sai
 mensagem por modelo aprovado na Meta.

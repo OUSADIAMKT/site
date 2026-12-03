@@ -20,6 +20,7 @@ import { aplicarRegrasPalavras, garantirNegocioDaConversa } from "./_negocios.js
 import { transcricaoLigada, transcreverAudioWA } from "./_transcricao.js";
 import { arquivarDaMeta } from "./_arquivo.js";
 import { conferirAssinatura } from "./_assinatura.js";
+import { tratarEcos } from "./_coexistencia.js";
 
 // Precisamos do corpo cru para conferir a assinatura da Meta.
 export const config = { api: { bodyParser: false } };
@@ -96,6 +97,12 @@ async function processar(evento, corpoCru, assinatura) {
     }
     for (const entrada of evento.entry || []) {
       for (const mudanca of entrada.changes || []) {
+        if (mudanca.field === "smb_message_echoes") {
+          await tratarCoexistencia(mudanca.value, corpoCru, assinatura);
+          continue;
+        }
+        // `history` (histórico antigo) e `smb_app_state_sync` (contatos do
+        // celular) também chegam em coexistência e ainda não são importados.
         if (mudanca.field !== "messages") continue;
         await tratarMudanca(mudanca.value, corpoCru, assinatura);
       }
@@ -396,6 +403,20 @@ async function tratarComentarioIG(tenant, valor) {
       [{ type: "text", text: `(comentou no Instagram) ${valor.text || ""}` }], null);
     await gravarMensagem(conversa.id, "assistant", [{ type: "text", text: privado }], null);
   }
+}
+
+// Mensagens que a equipe mandou pelo aplicativo do celular (coexistência).
+async function tratarCoexistencia(valor, corpoCru, assinatura) {
+  const phoneNumberId = valor?.metadata?.phone_number_id;
+  const tenant = await carregarTenant(phoneNumberId);
+  if (!tenant) {
+    console.warn(`[webhook] phone_number_id sem cliente ativo: ${phoneNumberId}`);
+    return;
+  }
+  const segredo = tenant.cliente.wa_app_secret || process.env.META_APP_SECRET;
+  const veredito = conferirAssinatura({ corpoCru, cabecalho: assinatura, segredo });
+  if (!registrarVeredito(veredito, `webhook ${tenant.cliente.slug}`)) return;
+  await tratarEcos(db(), tenant, valor?.message_echoes);
 }
 
 async function tratarMudanca(valor, corpoCru, assinatura) {
