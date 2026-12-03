@@ -217,6 +217,60 @@ export function waMentoriaUgc(
  */
 export const MENTORIA_UGC_NO_GOOGLE = false;
 
+/**
+ * Link de WhatsApp do Template Portfólio UGC — também cai na Juh.
+ * Ainda não existe checkout: a venda fecha na conversa.
+ */
+export function waTemplatePortfolioUgc(
+  texto = "Oi, Juh! Quero o Template Portfólio UGC.",
+) {
+  return waAulaoUgc(texto);
+}
+
+/**
+ * A página `/template-portfolio-ugc` está no ar para quem recebe o link, mas
+ * fica fora do Google (sem sitemap e com `noindex`) até a Juh confirmar preço,
+ * forma de venda e os previews dos 13 templates (ver PENDENCIAS). No
+ * lançamento, troque para `true`.
+ */
+export const TEMPLATE_PORTFOLIO_NO_GOOGLE = false;
+
+/**
+ * Link de WhatsApp do Portfólio Profissional com IA — também cai na Juh.
+ * R$ 197 à vista, sem mensalidade (confirmado em 01/12/2026). Ainda não
+ * existe checkout: a venda fecha na conversa.
+ */
+export function waPortfolioProfissionalIa(
+  texto = "Oi, Juh! Quero o Portfólio Profissional com IA.",
+) {
+  return waAulaoUgc(texto);
+}
+
+/**
+ * A página `/portfolio-profissional-ia` está no ar para quem recebe o link,
+ * mas fica fora do Google (sem sitemap e com `noindex`) até a Juh confirmar
+ * o checkout e o prazo de entrega. No lançamento, troque para `true`.
+ */
+export const PORTFOLIO_IA_NO_GOOGLE = false;
+
+/**
+ * Link de WhatsApp da Análise de Portfólio e Abordagem — também cai na Juh.
+ * R$ 197, checkout próprio na Hero Spark.
+ */
+export function waAnaliseDePortfolioEAbordagem(
+  texto = "Oi, Juh! Quero a Análise de Portfólio e Abordagem.",
+) {
+  return waAulaoUgc(texto);
+}
+
+/**
+ * A página `/analise-de-portfolio-e-abordagem` está no ar para quem recebe o
+ * link, mas fica fora do Google (sem sitemap e com `noindex`) até a Juh
+ * confirmar que está tudo pronto para lançar. No lançamento, troque para
+ * `true`.
+ */
+export const ANALISE_PORTFOLIO_NO_GOOGLE = false;
+
 /** Mensagens pré-preenchidas por contexto (PRD 6.6). */
 const WA_MESSAGES = {
   home: "Oi! Vim pelo site e quero entrar pra Ousadia.",
@@ -338,6 +392,19 @@ export const SHEET_ENDPOINT_DIAGNOSTICO_IA =
 export const SHEET_ENDPOINT_DIAGNOSTICO_SOCIAL_MEDIA =
   process.env.NEXT_PUBLIC_SHEET_ENDPOINT_DIAGNOSTICO_SOCIAL_MEDIA ??
   "https://script.google.com/macros/s/AKfycbxJH9I5FC4H1U4nvJpVwWnI5hif6U0BHjGcsdqL_yn5nuGUKluj4ad5Rdf2taxFNN0/exec";
+
+/**
+ * Lista de espera da Mentoria em Turma (`/mentoria-viver-do-digital`): grava
+ * nome, e-mail e WhatsApp numa planilha própria e avisa a Juh por e-mail a
+ * cada entrada — mesmo padrão (gratuito) da Newsletter e dos Diagnósticos.
+ * Script pronto em `docs/apps-script/mentoria-lista-espera-google-sheets.gs`,
+ * implantado em 01/12/2026. Testar com GET: deve responder "Lista de espera
+ * Mentoria online". Vazio = o formulário avisa pra usar o WhatsApp, nenhum
+ * lead se perde em silêncio.
+ */
+export const SHEET_ENDPOINT_MENTORIA_ESPERA =
+  process.env.NEXT_PUBLIC_SHEET_ENDPOINT_MENTORIA_ESPERA ??
+  "https://script.google.com/macros/s/AKfycbxX-sLwu7ht12UW7iGfLA0OFP2aISZa4USEJiMpM6dVf5AgxUd14P_cD3v3ACtwmeS5/exec";
 
 export const SOCIAL = {
   instagram: "https://instagram.com/ousadiamkt",

@@ -7,6 +7,7 @@ import { CtaFinal } from "@/components/sections/CtaFinal";
 import { FaqList, FaqJsonLd } from "@/components/sections/Faq";
 import { ContentSlot } from "@/components/ui/MediaSlot";
 import { YouTubeLite } from "@/components/ui/YouTubeLite";
+import { ListaEsperaMentoriaForm } from "@/components/forms/ListaEsperaMentoriaForm";
 import { GrafismoDiamonds, Paddle, RiverLines } from "@/components/ui/Motifs";
 import { KeneStrip } from "@/components/ui/graphics/Kene";
 import { MENTORIA_UGC_NO_GOOGLE, SITE, waMentoriaUgc } from "@/lib/site";
@@ -31,18 +32,14 @@ export const metadata: Metadata = {
 const INFO = ["6 encontros ao vivo", "Turma 04 · 12 vagas", "Lista de espera aberta"];
 
 const DORES = [
-  "Trabalha de carteira assinada e sente que o dia não sobra tempo nem coragem pra começar algo novo.",
   "Grava vídeo no celular por hobby, mas não sabe como isso pode virar trabalho.",
   "Acha que precisa de milhares de seguidores pra uma marca sequer olhar pro perfil dela.",
-  "Nunca trabalhou com criação de conteúdo e não sabe por onde começar.",
   "Não tem portfólio — e, sem ele, não sabe o que mostrar pras marcas.",
   "Mora numa cidade pequena ou numa zona rural e sente que oportunidade é sempre em outro lugar.",
 ];
 
 const PARA_QUEM = [
-  "Você trabalha de carteira assinada e quer desenvolver uma nova habilidade",
-  "Você busca uma possibilidade de renda extra",
-  "Você quer aprender a trabalhar com marcas",
+  "Você quer aprender a trabalhar com marcas e ter uma renda extra",
   "Você gosta de gravar vídeos, mas não sabe como transformar isso em trabalho",
   "Você nunca teve experiência profissional com criação de conteúdo",
   "Você mora em cidade pequena, zona rural ou grande centro — o lugar onde você está não te limita",
@@ -50,7 +47,6 @@ const PARA_QUEM = [
 
 const NAO_E = [
   "Você procura dinheiro rápido sem colocar a mão na massa",
-  "Você não pretende gravar nenhum conteúdo durante a mentoria",
   "Você quer só assistir aulas, sem participar da turma e sem aplicar os exercícios",
 ];
 
@@ -146,25 +142,6 @@ const ENCONTROS = [
   },
 ];
 
-const DIFERENCIAIS = [
-  {
-    t: "Orientação de perto",
-    d: "a Juh acompanha sua evolução ao longo dos 6 encontros, não só assiste você de longe.",
-  },
-  {
-    t: "Prática em cada etapa",
-    d: "exercícios e atividades durante a jornada, pra sair do “vou fazer” pro “fiz”.",
-  },
-  {
-    t: "Experiência real de mercado",
-    d: "quem ensina é quem atende marcas de verdade, não só estuda o assunto.",
-  },
-  {
-    t: "Aprendizado em turma",
-    d: "trocar com outras mulheres no mesmo momento te tira da solidão de aprender sozinha.",
-  },
-];
-
 const PROVAS = [
   { n: "70+", l: "marcas atendidas" },
   { n: "21 mil", l: "seguidores no Instagram" },
@@ -223,14 +200,6 @@ const FAQ = [
     a: "Serve. No UGC, a marca contrata o seu vídeo, não o seu alcance. Por isso, perfis pequenos também conseguem desenvolver oportunidades reais.",
   },
   {
-    q: "E se eu não puder estar ao vivo em algum encontro?",
-    a: "Fale com a Juh pelo WhatsApp pra combinar como acompanhar o conteúdo daquele encontro.",
-  },
-  {
-    q: "Moro no interior, longe das marcas. Faz diferença?",
-    a: "Faz, e a favor. A Juh mora em Altamira e atende marcas nacionais. Seu território pode ser um diferencial, não uma desculpa.",
-  },
-  {
     q: "Preciso de equipamento profissional?",
     a: "Não. Celular, luz natural e o que você já tem em casa são suficientes para começar.",
   },
@@ -239,16 +208,8 @@ const FAQ = [
     a: "Ninguém pode garantir isso, e desconfie de quem garante. O que a mentoria oferece é método, orientação de perto e as ferramentas pra você desenvolver suas próprias oportunidades.",
   },
   {
-    q: "Quando abre a Turma 04?",
-    a: "Ainda não tem data definida. Entrando na lista de espera pelo WhatsApp, você é avisada em primeira mão quando a Turma 04 abrir, com data, horário e forma de pagamento.",
-  },
-  {
-    q: "Como funciona a lista de espera?",
-    a: "Você manda uma mensagem pra Juh no WhatsApp e entra na fila. Como são só 12 vagas, quem está na lista de espera é chamada primeiro quando a turma abrir.",
-  },
-  {
-    q: "Como recebo o acesso?",
-    a: "Depois de entrar na lista de espera e confirmar sua vaga com a Juh, você recebe as instruções e a agenda dos encontros.",
+    q: "Como funciona a lista de espera e o acesso?",
+    a: "É só preencher o formulário com nome, e-mail e WhatsApp. Como são só 12 vagas, quem está na lista é chamada primeiro quando a Turma 04 abrir, com data, horário, forma de pagamento e a agenda dos encontros.",
   },
 ];
 
@@ -339,7 +300,7 @@ export default function MentoriaViverDoDigitalPage() {
               </Reveal>
               <Reveal delay={0.15}>
                 <div className="mt-9">
-                  <a href={waHref} className="btn btn-primary">
+                  <a href="#lista-de-espera" className="btn btn-primary">
                     Quero entrar na lista de espera <ArrowRight size={16} />
                   </a>
                   <p className="mt-4 font-mono text-xs text-cinza-ink">
@@ -350,14 +311,12 @@ export default function MentoriaViverDoDigitalPage() {
               </Reveal>
             </div>
             <Reveal delay={0.1}>
-              <Image
-                src="/mapa-do-ugc/juh-perfil.webp"
-                alt="Juliana Araújo, a Juh, UGC Creator da Amazônia"
-                width={1498}
-                height={1000}
-                priority
-                className="w-full rounded-2xl border-2 border-amarelo object-cover shadow-[0_28px_70px_rgba(0,0,0,.45)]"
-              />
+              <div className="overflow-hidden rounded-2xl border-2 border-amarelo shadow-[0_28px_70px_rgba(0,0,0,.45)]">
+                <YouTubeLite
+                  id="GJTjTegw9Ns"
+                  titulo="Vídeo de apresentação de Juliana Araújo, a Juh"
+                />
+              </div>
             </Reveal>
           </div>
         </div>
@@ -390,21 +349,9 @@ export default function MentoriaViverDoDigitalPage() {
             <blockquote className="mx-auto mt-16 max-w-3xl border-l-2 border-amarelo pl-6">
               <div className="text-body space-y-5 text-lg">
                 <p>
-                  Eu saí de casa aos 17 anos em busca dos meus sonhos.
-                  Trabalhei quatro anos no setor de telefonia, até ser
-                  desligada em 2023.
-                </p>
-                <p>
-                  Foi aí que encontrei no marketing digital uma nova
-                  possibilidade profissional. Trabalhei com social media,
-                  atendi diversos clientes, atuei no audiovisual e comecei a
-                  construir minha trajetória como criadora de conteúdo —
-                  sempre daqui, da Amazônia.
-                </p>
-                <p>
-                  Hoje trabalho com marcas nacionais, produzo vídeos e
-                  compartilho esse caminho com mulheres que querem começar no
-                  digital.{" "}
+                  Saí de casa aos 17 anos atrás dos meus sonhos e encontrei no
+                  digital um novo caminho. Hoje trabalho com marcas nacionais,
+                  sempre daqui da Amazônia.{" "}
                   <strong className="font-semibold text-foreground">
                     A Mentoria em Turma é esse caminho, com companhia.
                   </strong>
@@ -496,7 +443,7 @@ export default function MentoriaViverDoDigitalPage() {
                     {e.tema}
                   </h3>
                   <ul className="mt-4 space-y-1.5">
-                    {e.conteudos.slice(0, 4).map((c) => (
+                    {e.conteudos.slice(0, 3).map((c) => (
                       <li
                         key={c}
                         className="text-body flex gap-2 text-xs leading-relaxed"
@@ -519,45 +466,18 @@ export default function MentoriaViverDoDigitalPage() {
 
           <Reveal delay={0.1}>
             <div className="mt-10">
-              <BotaoVaga href={waHref} label="Quero entrar na lista de espera" />
+              <BotaoVaga href="#lista-de-espera" label="Quero entrar na lista de espera" />
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* 5. Diferenciais */}
-      <section className="fold-light relative overflow-hidden">
+      {/* 5. Prova social */}
+      <section className="relative overflow-hidden bg-ink section-padding">
         <WaveDivider
           className="absolute inset-x-0 top-0 rotate-180"
           color="var(--roxo)"
         />
-        <div className="container-site relative section-padding">
-          <Reveal>
-            <p className="eyebrow mb-4">Diferenciais</p>
-            <h2 className="headline-section max-w-2xl">
-              Por que fazer isso em turma, com a Juh
-            </h2>
-          </Reveal>
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {DIFERENCIAIS.map((item, i) => (
-              <Reveal key={item.t} delay={i * 0.05}>
-                <li className="card-surface flex h-full flex-col gap-3 p-6">
-                  <Check size={18} className="shrink-0 text-floresta-deep" />
-                  <p className="text-body text-sm">
-                    <strong className="font-semibold text-[#1a0b2e]">
-                      {item.t}
-                    </strong>
-                    , {item.d}
-                  </p>
-                </li>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 6. Prova social */}
-      <section className="relative overflow-hidden bg-ink section-padding">
         <div className="container-site relative">
           <Reveal>
             <p className="eyebrow mb-4">Depoimentos</p>
@@ -566,7 +486,7 @@ export default function MentoriaViverDoDigitalPage() {
             </h2>
           </Reveal>
 
-          <div className="mx-auto mt-10 grid max-w-4xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
             {DEPOIMENTOS.map((d, i) => (
               <Reveal key={d.id} delay={i * 0.08}>
                 <div className="overflow-hidden rounded-2xl border-2 border-amarelo shadow-[0_20px_50px_rgba(0,0,0,.35)]">
@@ -576,7 +496,7 @@ export default function MentoriaViverDoDigitalPage() {
             ))}
           </div>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
             {PRINTS.map((p, i) => (
               <Reveal key={p.src} delay={i * 0.05}>
                 <figure className="overflow-hidden rounded-xl border-2 border-amarelo/55 bg-roxo shadow-[0_14px_34px_rgba(0,0,0,.3)]">
@@ -603,17 +523,17 @@ export default function MentoriaViverDoDigitalPage() {
         </div>
       </section>
 
-      {/* 7. Quem é a Juh */}
+      {/* 6. Quem é a Juh */}
       <section className="relative overflow-hidden bg-ink-void section-padding">
         <div className="container-site relative">
           <div className="grid items-center gap-12 lg:grid-cols-[.85fr_1.15fr]">
             <Reveal>
               <Image
-                src="/mapa-do-ugc/juh-perfil.webp"
-                alt="Juliana Araújo, UGC Creator da Amazônia"
-                width={1498}
-                height={1000}
-                className="w-full rounded-2xl border-2 border-amarelo object-cover shadow-[0_24px_60px_rgba(0,0,0,.35)]"
+                src="/mapa-do-ugc/juh-macbook.webp"
+                alt="Juliana Araújo, UGC Creator da Amazônia, com o notebook"
+                width={1333}
+                height={2000}
+                className="aspect-[4/5] w-full rounded-2xl border-2 border-amarelo object-cover object-top shadow-[0_24px_60px_rgba(0,0,0,.35)] lg:aspect-auto"
               />
             </Reveal>
             <Reveal delay={0.08}>
@@ -663,7 +583,7 @@ export default function MentoriaViverDoDigitalPage() {
         </div>
       </section>
 
-      {/* 8. Investimento */}
+      {/* 7. Investimento */}
       <section className="fold-light relative overflow-hidden">
         <WaveDivider
           className="absolute inset-x-0 top-0 rotate-180"
@@ -701,7 +621,7 @@ export default function MentoriaViverDoDigitalPage() {
                     label="Data, horário e condições de pagamento — ainda não definidos. Quem entrar na lista de espera é avisada primeiro."
                   />
                   <a
-                    href={waHref}
+                    href="#lista-de-espera"
                     className="btn btn-primary mt-7 w-full justify-center"
                   >
                     Quero entrar na lista de espera <ArrowRight size={16} />
@@ -726,6 +646,40 @@ export default function MentoriaViverDoDigitalPage() {
               </div>
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      {/* 8. Lista de espera (formulário) */}
+      <section id="lista-de-espera" className="relative overflow-hidden bg-ink-void section-padding">
+        <div className="container-site relative max-w-xl">
+          <Reveal>
+            <p className="eyebrow mb-4">Lista de espera</p>
+            <h2 className="headline-section">
+              Entre na lista de espera da Turma 04
+            </h2>
+            <p className="text-body mt-5">
+              Deixe seu nome, e-mail e WhatsApp. Você é avisada em primeira
+              mão quando a Turma 04 abrir, com data, horário e forma de
+              pagamento.
+            </p>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <ListaEsperaMentoriaForm className="mt-8" />
+          </Reveal>
+          <Reveal delay={0.12}>
+            <p className="mt-6 font-mono text-xs text-cinza-ink">
+              Prefere falar antes?{" "}
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-amarelo underline underline-offset-4"
+              >
+                Tira sua dúvida no WhatsApp
+              </a>
+              .
+            </p>
+          </Reveal>
         </div>
       </section>
 
@@ -761,9 +715,9 @@ export default function MentoriaViverDoDigitalPage() {
           </>
         }
         ctaLabel="Quero entrar na lista de espera"
-        href={waHref}
+        href="#lista-de-espera"
         waveColor="var(--ink)"
-        microcopy="Mentoria em Turma · Turma 04 · 12 vagas · lista de espera aberta no WhatsApp"
+        microcopy="Mentoria em Turma · Turma 04 · 12 vagas · é só preencher o formulário"
       />
     </>
   );
