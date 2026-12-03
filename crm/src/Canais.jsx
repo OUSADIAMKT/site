@@ -3,6 +3,7 @@ import { MessageCircle, Instagram } from "lucide-react";
 import { chamar } from "./api.js";
 import { nomeDoCanal, numeroBonito as bonito } from "./canal.js";
 import CabecalhoPagina from "./CabecalhoPagina.jsx";
+import { iniciarCadastro } from "./embeddedSignup.js";
 
 // Os canais de atendimento do cliente: números de WhatsApp e perfis do
 // Instagram, na mesma lista.
@@ -61,6 +62,9 @@ function Copiar({ valor, children }) {
 export default function Canais({ cliente, aoMudar }) {
   const [lista, setLista] = useState(null);
   const [webhook, setWebhook] = useState(null);
+  const [meta, setMeta] = useState(null);
+  const [conectando, setConectando] = useState(false);
+  const [avisos, setAvisos] = useState([]);
   const [erro, setErro] = useState("");
   const [novo, setNovo] = useState(null); // o tipo que está sendo criado
   const [editando, setEditando] = useState(null);
@@ -72,6 +76,7 @@ export default function Canais({ cliente, aoMudar }) {
       const r = await chamar(`painel-clientes?rota=canais&cliente=${cliente.id}`);
       setLista(r.canais);
       setWebhook(r.webhook_url);
+      setMeta(r.meta || null);
       setErro("");
       // A lateral mostra a mesma lista. Sem isto, ligar um canal novo so
       // aparece no seletor depois de um F5.
@@ -98,6 +103,23 @@ export default function Canais({ cliente, aoMudar }) {
       setTestes((t) => ({ ...t, [canal.id]: { ok: false, erro: e.message } }));
     } finally {
       setTestando(null);
+    }
+  }
+
+  // Coexistência: o número continua no app WhatsApp Business do celular.
+  async function conectarCoexistencia() {
+    setErro(""); setAvisos([]); setConectando(true);
+    try {
+      const dados = await iniciarCadastro({ appId: meta.app_id, configId: meta.config_id });
+      const r = await chamar("painel-clientes?rota=canais", {
+        method: "POST", body: { acao: "cadastro_meta", cliente_id: cliente.id, ...dados },
+      });
+      setAvisos(r.avisos || []);
+      carregar();
+    } catch (e) {
+      setErro(e.message);
+    } finally {
+      setConectando(false);
     }
   }
 
@@ -139,6 +161,7 @@ export default function Canais({ cliente, aoMudar }) {
       </CabecalhoPagina>
 
       {erro && <div className="aviso erro" role="alert">{erro}</div>}
+      {avisos.map((a) => <div key={a} className="aviso" role="status">{a}</div>)}
 
       {lista === null ? (
         <div className="vazio">Carregando…</div>
@@ -184,8 +207,13 @@ export default function Canais({ cliente, aoMudar }) {
 
       {!formAberto && (
         <div className="acoes">
-          <button className="btn" onClick={() => setNovo("whatsapp")}>
-            Ligar um WhatsApp
+          {meta?.app_id && meta?.config_id && (
+            <button className="btn" onClick={conectarCoexistencia} disabled={conectando}>
+              {conectando ? "Conectando…" : "Conectar WhatsApp (coexistência)"}
+            </button>
+          )}
+          <button className={meta?.app_id ? "btn secundario" : "btn"} onClick={() => setNovo("whatsapp")}>
+            Ligar um WhatsApp com token
           </button>
           <button className="btn secundario" onClick={() => setNovo("instagram")}>
             Ligar um Instagram

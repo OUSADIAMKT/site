@@ -387,6 +387,16 @@ Pré-requisitos (lado da Meta, não dá para fazer por código):
 - Abra o app do celular pelo menos uma vez a cada 13 dias, ou a Meta desfaz a
   coexistência.
 
+**Conectar pelo CRM (o caminho certo):** na tela **Canais** aparece o botão
+**Conectar WhatsApp (coexistência)** quando o ambiente tem `META_APP_ID`,
+`META_APP_SECRET` e `META_ES_CONFIG_ID` (o ID da configuração do Login do
+Facebook para Empresas, tipo Cadastro Incorporado do WhatsApp). O botão abre a
+janela da Meta, você escaneia o QR no app do celular e aceita compartilhar o
+histórico. O servidor troca o código por token, assina o app na conta, pede a
+sincronização do histórico e dos contatos e grava o canal cifrado, já em modo
+coexistência. O botão "Ligar um WhatsApp com token" é o caminho manual e **não**
+mantém o app do celular.
+
 Depois de conectado, no app da Meta, em WhatsApp > Configuração do webhook,
 assine **`messages`**, **`smb_message_echoes`** (o que a equipe escreve pelo
 celular), **`history`** e **`smb_app_state_sync`**. Marque o canal como coexistência: `OUSADIA_COEXISTENCIA=1`

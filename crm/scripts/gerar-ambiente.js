@@ -97,7 +97,11 @@ IP_PUBLICO=
 ANTHROPIC_API_KEY=
 
 # --- WhatsApp / Meta (preencher quando houver número) ---
+# Do app "CRM Ousadia" em developers.facebook.com. META_ES_CONFIG_ID é o ID da
+# configuração do Login do Facebook para Empresas (Cadastro Incorporado).
+META_APP_ID=
 META_APP_SECRET=
+META_ES_CONFIG_ID=
 
 # --- relatórios de anúncios da Meta ---
 META_REPORT_APP_ID=

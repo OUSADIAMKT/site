@@ -18,6 +18,7 @@ import { barrou, sessao, clientePermitido } from "./_painel.js";
 import { cifrar, decifrar, mascarar } from "./_cifra.js";
 import { conferirNumero } from "./_wa.js";
 import { conferirPerfil } from "./_ig.js";
+import { concluirCadastro } from "./_embedded.js";
 
 const TIPOS = ["whatsapp", "instagram"];
 
@@ -158,6 +159,10 @@ export default async function canais(req, res) {
     return res.status(200).json({
       canais: (data || []).map(ehOperador ? paraTela : paraAtendente),
       ...(ehOperador && { webhook_url: urlDoWebhook(req) }),
+      // Não são segredos: vão para o navegador abrir a janela da Meta.
+      ...(ehOperador && {
+        meta: { app_id: process.env.META_APP_ID || null, config_id: process.env.META_ES_CONFIG_ID || null },
+      }),
     });
   }
 
@@ -226,6 +231,45 @@ export default async function canais(req, res) {
       } catch (e) {
         return res.status(200).json({ ok: false, tipo, erro: e.message });
       }
+    }
+
+    // Cadastro Incorporado: o navegador mandou o code da Meta; o servidor faz o
+    // resto e grava o canal já em modo coexistência.
+    if (corpo.acao === "cadastro_meta") {
+      if (!corpo.cliente_id) return res.status(400).json({ error: "Cliente não informado." });
+      let r;
+      try {
+        r = await concluirCadastro(corpo, {
+          appId: process.env.META_APP_ID, appSecret: process.env.META_APP_SECRET,
+        });
+      } catch (e) {
+        return res.status(400).json({ error: e.message });
+      }
+      let token_cifrado;
+      let app_secret_cifrado;
+      try {
+        token_cifrado = cifrar(r.token);
+        app_secret_cifrado = cifrar(process.env.META_APP_SECRET);
+      } catch (e) {
+        return res.status(500).json({ error: "Não foi possível cifrar o token", detalhe: e.message });
+      }
+      const linha = {
+        cliente_id: corpo.cliente_id, tipo: "whatsapp",
+        waba_id: sanear(corpo.waba_id), phone_number_id: sanear(corpo.phone_number_id),
+        numero_e164: r.numero, nome_exibicao: r.nome,
+        token_cifrado, app_secret_cifrado, coexistencia: true, ativo: true,
+      };
+      // Reconectar o mesmo número atualiza o canal (o ID do número é único).
+      const { data: existente } = await sb.from("canais").select("id")
+        .eq("phone_number_id", linha.phone_number_id).maybeSingle();
+      const gravar = existente
+        ? sb.from("canais").update(linha).eq("id", existente.id).select().single()
+        : sb.from("canais").insert({ ...linha, verify_token: sortearVerifyToken() }).select().single();
+      const { data, error } = await gravar;
+      if (error) {
+        return res.status(error.code === "23505" ? 409 : 500).json({ error: "Falha ao gravar o canal", detalhe: error.message });
+      }
+      return res.status(200).json({ canal: paraTela(data), avisos: r.avisos });
     }
 
     const invalido = erroDeValidacao(corpo);
