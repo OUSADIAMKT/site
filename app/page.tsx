@@ -7,6 +7,7 @@ import { WaveDivider } from "@/components/ui/WaveDivider";
 import { FaqList, FaqJsonLd } from "@/components/sections/Faq";
 import { Depoimentos } from "@/components/sections/Depoimentos";
 import { MatchComunidade } from "@/components/sections/MatchComunidade";
+import { PonteProblema } from "@/components/sections/PonteProblema";
 import { Estagio, type EstagioTipo } from "@/components/ui/Estagio";
 import { Leaf, Paddle, Canoe } from "@/components/ui/Motifs";
 import { KeneField, KeneRule, KeneStrip } from "@/components/ui/graphics/Kene";
@@ -283,40 +284,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ============ 3 · O PROBLEMA (claro) ============ */}
-      <section className="fold-light relative overflow-hidden">
-        <WaveDivider className="absolute inset-x-0 top-0 rotate-180" color="var(--roxo)" />
-        <div className="container-site relative section-padding">
-          <Reveal>
-            <p className="eyebrow mb-4">Por que a gente existe</p>
-            <h2 className="headline-section max-w-3xl">
-              A Amazônia tem produto, tem talento e tem história. O que falta é a{" "}
-              <span className="text-[var(--floresta-deep)]">ponte</span>.
-            </h2>
-          </Reveal>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {PROBLEMAS.map((p, i) => (
-              <Reveal key={p.t} delay={i * 0.06}>
-                <article className="card-surface h-full p-6">
-                  <h3 className="font-display text-xl">{p.t}</h3>
-                  <p className="text-body mt-3 text-sm">{p.d}</p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-          <Reveal delay={0.2}>
-            <p className="mt-10 max-w-3xl font-display text-xl">
-              Nosso foco é renda para quem cria. A valorização das cadeias da
-              floresta é o que a gente quer construir junto com os negócios que
-              atende.
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      {/* ============ 3 · O PROBLEMA (vídeo ao fundo) ============ */}
+      <PonteProblema problemas={PROBLEMAS} />
 
       {/* ============ 4 · O CICLO (escuro) ============ */}
       <section className="relative overflow-hidden">
-        <WaveDivider className="absolute inset-x-0 top-0 rotate-180" color="var(--paper)" />
+        <WaveDivider className="absolute inset-x-0 top-0 rotate-180" color="var(--ink-void)" />
         <div className="container-site relative section-padding">
           <Reveal>
             <p className="eyebrow mb-4">Como funciona</p>
