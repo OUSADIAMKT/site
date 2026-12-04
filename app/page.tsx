@@ -358,14 +358,41 @@ export default function HomePage() {
       <section className="fold-light relative overflow-hidden">
         <WaveDivider className="absolute inset-x-0 top-0 rotate-180" color="var(--ink)" />
         <div className="container-site relative section-padding">
-          <Reveal>
-            <p className="eyebrow mb-4">Para marcas, bionegócios e instituições</p>
-            <h2 className="headline-section max-w-3xl">
-              {ofertas.length
-                ? "Três formas de contratar. Uma delas é mensal."
-                : "Quem grava conhece o rio, a feira e o sotaque. Isso aparece no vídeo."}
-            </h2>
-          </Reveal>
+          <div className="grid gap-10 lg:grid-cols-[0.95fr_1.1fr] lg:items-center lg:gap-14">
+            <Reveal>
+              <p className="eyebrow mb-4">Para marcas, bionegócios e instituições</p>
+              <h2 className="headline-section max-w-3xl">
+                {ofertas.length
+                  ? "Três formas de contratar. Uma delas é mensal."
+                  : "Quem grava conhece o rio, a feira e o sotaque. Isso aparece no vídeo."}
+              </h2>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <figure className="relative isolate">
+                <div
+                  className="absolute -inset-3 -z-10 translate-x-4 translate-y-4 rounded-3xl border-2 border-amarelo"
+                  aria-hidden
+                />
+                <div className="relative overflow-hidden rounded-2xl shadow-[0_24px_60px_rgba(26,11,46,0.35)]">
+                  <Image
+                    src="/home/drone-volta-grande.webp"
+                    alt="Vista aérea, feita por drone, da floresta amazônica com um rio ao fundo, na região da Volta Grande do Xingu"
+                    width={1600}
+                    height={902}
+                    sizes="(min-width: 1024px) 55vw, 100vw"
+                    className="h-auto w-full"
+                  />
+                  <div
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent"
+                    aria-hidden
+                  />
+                  <figcaption className="absolute bottom-3 left-4 right-4 font-mono text-[0.7rem] uppercase tracking-widest text-white/90">
+                    Volta Grande do Xingu · registro de drone da Ousadia
+                  </figcaption>
+                </div>
+              </figure>
+            </Reveal>
+          </div>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {cardsContratar.map((c, i) => (
               <Reveal key={c.t} delay={i * 0.06}>
@@ -429,16 +456,14 @@ export default function HomePage() {
 
       {/* ============ 7 · PARA QUEM FINANCIA (roxo) ============ */}
       <section className="relative overflow-hidden bg-roxo-700">
-        <div className="container-site relative section-padding grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-center">
+        <div className="container-site relative section-padding grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14">
           <Reveal>
             <p className="eyebrow mb-4">Para institutos, fundações e marcas</p>
             <h2 className="headline-section">
               Patrocine uma turma. Receba a conta da{" "}
               <span className="text-amarelo">renda que ela gerou</span>.
             </h2>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <p className="text-body">
+            <p className="text-body mt-6 max-w-xl">
               Sua organização financia a formação de jovens de um município da
               Amazônia. A gente forma, coloca em campanha e registra: quantos
               concluíram, quantos fecharam job, quanto entrou no bolso de cada
@@ -447,6 +472,31 @@ export default function HomePage() {
             <a href={wa("patrocinio")} className="btn btn-primary mt-7">
               Conversar sobre uma turma <ArrowRight size={16} />
             </a>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <figure className="relative isolate">
+              <div
+                className="absolute -inset-3 -z-10 translate-x-4 translate-y-4 rounded-3xl border-2 border-amarelo/60"
+                aria-hidden
+              />
+              <div className="relative overflow-hidden rounded-2xl">
+                <Image
+                  src="/sobre/comunidade-lancamento-2026.webp"
+                  alt="Selfie do Jackson com dezenas de creators e empreendedores no lançamento da Comunidade Creators da Amazônia, em fevereiro de 2026"
+                  width={908}
+                  height={1191}
+                  sizes="(min-width: 1024px) 45vw, 100vw"
+                  className="aspect-[4/3] w-full object-cover object-bottom"
+                />
+                <div
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent"
+                  aria-hidden
+                />
+                <figcaption className="absolute bottom-3 left-4 right-4 font-mono text-[0.7rem] uppercase tracking-widest text-white/90">
+                  Lançamento da Comunidade · Altamira, fev/2026
+                </figcaption>
+              </div>
+            </figure>
           </Reveal>
         </div>
       </section>

@@ -37,11 +37,12 @@ export const DEPOIMENTOS: Depoimento[] = [
   { area: "Social Media", id: "c9tVQ1CsFLc", titulo: "Depoimento em vídeo de aluna do curso de Social Media", legenda: "Aluna do curso de Social Media" },
 ];
 
+/** Etiqueta escura com o nome da área na cor do curso: some se for da mesma cor da moldura. */
 function Tag({ area }: { area: Area }) {
   return (
     <span
-      className="inline-flex items-center rounded-full px-3 py-1 font-mono text-[0.68rem] font-bold uppercase tracking-wider text-[#1a0b2e]"
-      style={{ background: CORES[area] }}
+      className="inline-flex items-center rounded-full bg-[#1a0b2e] px-3 py-1 font-mono text-[0.68rem] font-bold uppercase tracking-wider"
+      style={{ color: CORES[area] }}
     >
       {area}
     </span>
@@ -50,20 +51,27 @@ function Tag({ area }: { area: Area }) {
 
 function Legenda({ d }: { d: Depoimento }) {
   return (
-    <figcaption className="flex flex-wrap items-center gap-2 px-4 py-3">
+    <figcaption className="flex flex-wrap items-center gap-2 px-2 pb-1 pt-3">
       <Tag area={d.area} />
-      <span className="text-sm font-medium text-[#241044]">{d.legenda}</span>
+      <span className="text-sm font-bold text-[#1a0b2e]">{d.legenda}</span>
     </figcaption>
   );
 }
 
+/**
+ * Moldura cheia na cor do curso (amarelo = UGC, verde = Social Media, etc.),
+ * com um brilho da mesma cor embaixo. O vídeo fica "emoldurado" dentro dela.
+ */
 function Cartao({ d }: { d: Depoimento }) {
+  const cor = CORES[d.area];
   return (
     <figure
-      className="flex h-full flex-col overflow-hidden rounded-2xl border-2 bg-white"
-      style={{ borderColor: CORES[d.area] }}
+      className="flex h-full flex-col overflow-hidden rounded-3xl p-2.5 transition-transform duration-300 hover:-translate-y-1"
+      style={{ background: cor, boxShadow: `0 16px 36px -12px ${cor}b3` }}
     >
-      <YouTubeLite id={d.id} titulo={d.titulo} formato="vertical" />
+      <div className="overflow-hidden rounded-2xl bg-black">
+        <YouTubeLite id={d.id} titulo={d.titulo} formato="vertical" />
+      </div>
       <Legenda d={d} />
     </figure>
   );
