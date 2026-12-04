@@ -6,6 +6,7 @@ import { Logo } from "@/components/ui/Logo";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { PLATAFORMA_URL, REDES, SITE, SOCIAL } from "@/lib/site";
 import { SocialIcon } from "@/components/ui/SocialIcon";
+import { reabrirPreferencias } from "@/lib/tracking/consent";
 
 const COLUMNS = [
   {
@@ -123,6 +124,13 @@ export function Footer() {
               <Link href="/termos" className="hover:text-foreground">
                 Termos
               </Link>
+              <button
+                type="button"
+                onClick={reabrirPreferencias}
+                className="hover:text-foreground"
+              >
+                Preferências de cookies
+              </button>
             </div>
           </div>
         </div>

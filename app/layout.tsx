@@ -5,6 +5,8 @@ import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { ConsentBanner } from "@/components/tracking/ConsentBanner";
+import { Tracking } from "@/components/tracking/Tracking";
 import { REVEAL_SCRIPT } from "@/components/ui/Reveal";
 import { FUNDADOR, OG_IMAGEM, SITE, SOCIAL, WHATSAPP_NUMBER } from "@/lib/site";
 
@@ -180,6 +182,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <WhatsAppFloat />
+        <ConsentBanner />
+        <Tracking />
       </body>
     </html>
   );

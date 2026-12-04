@@ -1,3 +1,5 @@
+import { comAtribuicao } from "@/lib/tracking/attribution";
+import { registrarLead } from "@/lib/tracking/events";
 import { SHEET_ENDPOINT_MENTORIA_ESPERA, POLITICA_VERSAO } from "@/lib/site";
 
 /**
@@ -14,13 +16,16 @@ export function inscreverListaEsperaMentoria(
   whatsapp: string,
 ): boolean {
   if (!SHEET_ENDPOINT_MENTORIA_ESPERA) return false;
-  const corpo = JSON.stringify({
-    nome,
-    email,
-    whatsapp,
-    // Enviar o formulário é o aceite: o texto do form remete à política.
-    consentimento: `sim (política de ${POLITICA_VERSAO})`,
-  });
+  registrarLead("lista-espera-mentoria", { produto: "Mentoria Viver do Digital" });
+  const corpo = JSON.stringify(
+    comAtribuicao({
+      nome,
+      email,
+      whatsapp,
+      // Enviar o formulário é o aceite: o texto do form remete à política.
+      consentimento: `sim (política de ${POLITICA_VERSAO})`,
+    }),
+  );
 
   try {
     if (typeof navigator !== "undefined" && navigator.sendBeacon) {

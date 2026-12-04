@@ -1,3 +1,5 @@
+import { comAtribuicao } from "@/lib/tracking/attribution";
+import { registrarLead } from "@/lib/tracking/events";
 import { SHEET_ENDPOINT_LISTA_ESPERA, POLITICA_VERSAO } from "@/lib/site";
 
 /**
@@ -12,13 +14,16 @@ export function inscreverListaEspera(
   whatsapp: string,
 ): boolean {
   if (!SHEET_ENDPOINT_LISTA_ESPERA) return false;
-  const corpo = JSON.stringify({
-    produto,
-    nome,
-    email,
-    whatsapp,
-    consentimento: `sim (política de ${POLITICA_VERSAO})`,
-  });
+  registrarLead("lista-espera", { produto });
+  const corpo = JSON.stringify(
+    comAtribuicao({
+      produto,
+      nome,
+      email,
+      whatsapp,
+      consentimento: `sim (política de ${POLITICA_VERSAO})`,
+    }),
+  );
 
   try {
     if (typeof navigator !== "undefined" && navigator.sendBeacon) {

@@ -1,4 +1,6 @@
 import { FORM_ENDPOINT, WHATSAPP_NUMBER } from "@/lib/site";
+import { atribuicaoTexto } from "@/lib/tracking/attribution";
+import { registrarLead } from "@/lib/tracking/events";
 
 export type FormPayload = Record<string, string>;
 
@@ -23,7 +25,8 @@ export async function submitForm(
   data: FormPayload,
   labels: Record<string, string>,
 ): Promise<{ whatsappUrl?: string }> {
-  const payload = { ...data, origem, utms: getUtms() };
+  registrarLead(`formulario-${origem}`);
+  const payload = { ...data, origem, utms: getUtms(), atribuicao: atribuicaoTexto() };
 
   if (FORM_ENDPOINT) {
     try {
