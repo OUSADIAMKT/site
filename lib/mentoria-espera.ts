@@ -1,4 +1,5 @@
 import { SHEET_ENDPOINT_MENTORIA_ESPERA, POLITICA_VERSAO } from "@/lib/site";
+import { enviarAoCrm } from "@/lib/crm";
 
 /**
  * Dispara a entrada na lista de espera da Mentoria em Turma pro Apps Script.
@@ -14,6 +15,9 @@ export function inscreverListaEsperaMentoria(
   whatsapp: string,
 ): boolean {
   if (!SHEET_ENDPOINT_MENTORIA_ESPERA) return false;
+  // Cópia para o CRM, em paralelo com a planilha (nome do formulário = o que
+  // `crm_produtos.formularios` usa para achar o produto e o dono).
+  enviarAoCrm("mentoria-viver-do-digital", { nome, email, whatsapp });
   const corpo = JSON.stringify({
     nome,
     email,
