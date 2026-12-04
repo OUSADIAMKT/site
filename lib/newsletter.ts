@@ -1,3 +1,5 @@
+import { comAtribuicao } from "@/lib/tracking/attribution";
+import { registrarLead } from "@/lib/tracking/events";
 import { NEWSLETTER_ENDPOINT, POLITICA_VERSAO } from "@/lib/site";
 
 /**
@@ -11,11 +13,14 @@ import { NEWSLETTER_ENDPOINT, POLITICA_VERSAO } from "@/lib/site";
  */
 export function inscreverNewsletter(email: string): boolean {
   if (!NEWSLETTER_ENDPOINT) return false;
-  const corpo = JSON.stringify({
-    email,
-    // Inscrever-se é o aceite: o texto do form remete à política.
-    consentimento: `sim (política de ${POLITICA_VERSAO})`,
-  });
+  registrarLead("newsletter");
+  const corpo = JSON.stringify(
+    comAtribuicao({
+      email,
+      // Inscrever-se é o aceite: o texto do form remete à política.
+      consentimento: `sim (política de ${POLITICA_VERSAO})`,
+    }),
+  );
 
   try {
     if (typeof navigator !== "undefined" && navigator.sendBeacon) {

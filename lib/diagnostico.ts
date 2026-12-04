@@ -1,3 +1,5 @@
+import { comAtribuicao } from "@/lib/tracking/attribution";
+import { registrarLead } from "@/lib/tracking/events";
 import { CURSOS, SHEET_ENDPOINT_DIAGNOSTICO } from "@/lib/site";
 
 /**
@@ -947,7 +949,8 @@ export function salvarNaPlanilha(
   payload: ReturnType<typeof payloadPlanilha>,
 ): boolean {
   if (!SHEET_ENDPOINT_DIAGNOSTICO) return false;
-  const corpo = JSON.stringify(payload);
+  registrarLead("diagnostico-posicionamento");
+  const corpo = JSON.stringify(comAtribuicao(payload));
 
   try {
     if (typeof navigator !== "undefined" && navigator.sendBeacon) {

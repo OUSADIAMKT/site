@@ -22,6 +22,8 @@
  * gravado (LGPD, art. 14).
  */
 
+import { comAtribuicao } from "@/lib/tracking/attribution";
+import { registrarLead } from "@/lib/tracking/events";
 import { POLITICA_VERSAO } from "@/lib/site";
 
 export type OpcaoArea = {
@@ -294,7 +296,8 @@ export function salvarNaPlanilhaArea(
   payload: Record<string, string>,
 ): boolean {
   if (!endpoint) return false;
-  const corpo = JSON.stringify(payload);
+  registrarLead("diagnostico-area", { teste: payload.teste ?? "" });
+  const corpo = JSON.stringify(comAtribuicao(payload));
   try {
     if (typeof navigator !== "undefined" && navigator.sendBeacon) {
       const blob = new Blob([corpo], { type: "text/plain;charset=utf-8" });

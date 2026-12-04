@@ -18,6 +18,8 @@
  * script para mandar e-mail com conteúdo próprio em nome da Juh.
  */
 
+import { comAtribuicao } from "@/lib/tracking/attribution";
+import { registrarLead } from "@/lib/tracking/events";
 import {
   GRUPO_MAPA_UGC,
   POLITICA_VERSAO,
@@ -841,7 +843,8 @@ export function payloadPlanilha(r: Respostas, res: Resultado, lead: Lead) {
  */
 export function salvarNaPlanilha(payload: ReturnType<typeof payloadPlanilha>): boolean {
   if (!SHEET_ENDPOINT_MOMENTO_UGC) return false;
-  const corpo = JSON.stringify(payload);
+  registrarLead("diagnostico-momento-ugc");
+  const corpo = JSON.stringify(comAtribuicao(payload));
 
   try {
     if (typeof navigator !== "undefined" && navigator.sendBeacon) {

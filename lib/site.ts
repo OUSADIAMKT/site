@@ -61,7 +61,7 @@ export const ENCARREGADO_DADOS = {
  * gravada junto com cada consentimento nas planilhas, pra saber qual texto a
  * pessoa aceitou. Mudou a política? Atualize a data aqui.
  */
-export const POLITICA_VERSAO = "2026-10-18";
+export const POLITICA_VERSAO = "2026-12-03";
 
 /**
  * Imagem padrão de compartilhamento (gerada por `app/og.png/route.tsx`).
@@ -164,7 +164,7 @@ export const GRUPO_OFICINA_DESTRAVE =
 
 /** Link de WhatsApp de dúvidas da Oficina Destrave, com a mensagem já preenchida. */
 export function waOficinaDestrave(
-  texto = "Oi! Tenho uma dúvida sobre a Oficina Destrave do dia 29/11.",
+  texto = "Oi! Tenho uma dúvida sobre a Oficina Destrave.",
 ) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`;
 }

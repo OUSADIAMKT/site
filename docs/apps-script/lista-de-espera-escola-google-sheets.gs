@@ -43,7 +43,7 @@ var EMAIL_AVISO = "ousadiamkt@gmail.com";
 var AVISOS_POR_HORA = 20;
 
 // Ordem das colunas na planilha (cabeçalho criado automaticamente).
-var COLUNAS = ["data", "produto", "nome", "email", "whatsapp", "consentimento"];
+var COLUNAS = ["data", "produto", "nome", "email", "whatsapp", "consentimento", "atribuicao"];
 
 // Tamanho máximo de cada campo (contra abuso).
 var LIMITE_CAMPO = 120;
@@ -60,6 +60,8 @@ function doPost(e) {
     var email = String((dados && dados.email) || "").trim().toLowerCase();
     var whatsapp = celula(dados && dados.whatsapp);
     var consentimento = celula(dados && dados.consentimento);
+    // De onde a pessoa veio (primeira e última origem + página de entrada).
+    var atribuicao = celula(dados && dados.atribuicao, 220);
 
     if (produto.length < 2) return json({ ok: false, erro: "produto inválido" });
     if (nome.length < 2) return json({ ok: false, erro: "nome inválido" });
@@ -70,7 +72,7 @@ function doPost(e) {
     lock.waitLock(30000);
     var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
     if (sheet.getLastRow() === 0) sheet.appendRow(COLUNAS);
-    sheet.appendRow([new Date().toISOString(), produto, nome, email, whatsapp, consentimento]);
+    sheet.appendRow([new Date().toISOString(), produto, nome, email, whatsapp, consentimento, atribuicao]);
     lock.releaseLock();
 
     if (EMAIL_AVISO && podeAvisar()) {
@@ -82,7 +84,9 @@ function doPost(e) {
           "Produto: " + produto + "\n" +
           "Nome: " + nome + "\n" +
           "E-mail: " + email + "\n" +
-          "WhatsApp: " + (whatsapp || "—"),
+          "WhatsApp: " + (whatsapp || "—") + "
+" +
+          "Origem: " + (atribuicao || "—"),
       });
     }
 
@@ -94,8 +98,8 @@ function doPost(e) {
 }
 
 /** Valor de uma célula: texto curto, cortado no limite e protegido contra fórmula. */
-function celula(v) {
-  var s = String(v == null ? "" : v).trim().slice(0, LIMITE_CAMPO);
+function celula(v, max) {
+  var s = String(v == null ? "" : v).trim().slice(0, max || LIMITE_CAMPO);
   return /^[=+\-@]/.test(s) ? "'" + s : s;
 }
 

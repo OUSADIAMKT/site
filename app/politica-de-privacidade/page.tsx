@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/sections/LegalPage";
 import { ENCARREGADO_DADOS, POLITICA_VERSAO, SITE } from "@/lib/site";
+import { GA4_ID } from "@/lib/tracking/config";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/politica-de-privacidade" },
@@ -154,14 +155,39 @@ export default function PrivacidadePage() {
         Lei nº 12.965/2014, art. 15).
       </p>
 
-      <h2>3. Cookies e ferramentas de terceiros</h2>
+      <h2 id="cookies">3. Cookies e ferramentas de terceiros</h2>
       <p>
-        Hoje o site <strong>não usa cookies próprios</strong> nem ferramentas de
-        análise de audiência ou de publicidade. Os vídeos do YouTube só carregam
-        quando você clica neles; a partir desse clique, o YouTube (Google) pode
-        usar cookies conforme a política dele. Se passarmos a usar ferramentas
-        de medição ou de anúncios, esta política será atualizada antes, e vamos
-        pedir a sua autorização no próprio site.
+        O site usa ferramentas de medição e de anúncios{" "}
+        <strong>somente depois do seu aceite</strong>, no aviso de cookies que
+        aparece na primeira visita. Se você recusar, nada disso carrega.
+      </p>
+      <ul>
+        <li>
+          <strong>Pixel da Meta</strong> (Facebook e Instagram): registra as
+          páginas que você visita, os cliques nos botões de WhatsApp e de
+          compra e os formulários que você envia. Serve para medir o resultado
+          dos nossos anúncios e para mostrar anúncios da Ousadia a pessoas com
+          interesse parecido. A Meta pode gravar cookies no seu navegador.
+        </li>
+        {GA4_ID && (
+          <li>
+            <strong>Google Analytics</strong>: mostra, de forma agregada, de
+            onde vêm as visitas e quais páginas funcionam melhor.
+          </li>
+        )}
+        <li>
+          <strong>Origem da visita</strong>: guardamos no seu navegador, por até
+          90 dias, de onde você chegou (por exemplo, o link do Instagram ou do
+          Google). Assim sabemos qual canal trouxe cada pessoa. Quando você nos
+          chama pelo WhatsApp, a mensagem leva a página em que você estava.
+        </li>
+      </ul>
+      <p>
+        Você pode mudar de ideia quando quiser, em &ldquo;Preferências de
+        cookies&rdquo;, no rodapé de qualquer página. Os vídeos do YouTube só
+        carregam quando você clica neles; a partir desse clique, o YouTube
+        (Google) pode usar cookies conforme a política dele. Fora isso, o site
+        não usa cookies próprios.
       </p>
 
       <h2>4. Com base em quê usamos os dados</h2>
@@ -201,8 +227,9 @@ export default function PrivacidadePage() {
           <strong>Hostinger</strong>: hospedagem do site.
         </li>
         <li>
-          <strong>Meta (WhatsApp)</strong>: quando você conversa com a gente
-          pelo WhatsApp.
+          <strong>Meta (WhatsApp, Facebook e Instagram)</strong>: quando você
+          conversa com a gente pelo WhatsApp e, com o seu aceite, pelo pixel de
+          medição e de anúncios.
         </li>
         <li>
           <strong>Juliana Araújo (Mapa do UGC)</strong>: apenas as respostas do
