@@ -2,15 +2,15 @@
 // GET  /api/painel-turmas?cliente=&turma=ID   quem está na turma
 // POST /api/painel-turmas?cliente=            { acao: "salvar" | "concluir", ... }
 //
-// Só o operador: turma, matrícula e NPS são a base de alunos da empresa
-// inteira, como contatos e disparos (api/_crm.js).
+// Operador e gestor: turma, matrícula e NPS são a base de alunos da empresa
+// inteira, como contatos (api/_crm.js). Atendente comum não entra.
 
 import { db } from "./_db.js";
-import { barrouOperador, clientePermitido, sessao } from "./_painel.js";
+import { barrouGestor, clientePermitido, sessao } from "./_painel.js";
 import { listarTurmas, alunosDaTurma, salvarTurma, concluirTurma } from "./_turmas.js";
 
 export default async function handler(req, res) {
-  if (await barrouOperador(req, res)) return;
+  if (await barrouGestor(req, res)) return;
 
   const q = req.query || {};
   const corpo = req.body || {};

@@ -62,9 +62,9 @@ const MENUS = {
   gestor: {
     topo: ["desempenho"],
     grupos: [
-      { titulo: "Gestão",      itens: ["agenda", "frentes"] },
+      { titulo: "Gestão",      itens: ["agenda", "frentes", "atendentes"] },
       { titulo: "Atendimento", itens: ["fila", "quadro", "hoje", "conversas"] },
-      { titulo: "CRM",         itens: ["crm", "comercial", "crm-ajustes"] },
+      { titulo: "CRM",         itens: ["crm", "comercial", "contatos", "turmas", "crm-ajustes"] },
       { titulo: "Marketing",   itens: ["receita"] },
     ],
   },

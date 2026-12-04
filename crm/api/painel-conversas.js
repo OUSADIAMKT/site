@@ -518,7 +518,10 @@ async function frentes(req, res) {
 }
 
 async function crm(req, res) {
-  if (await barrouOperador(req, res)) return;
+  // Contatos (ficha 360, linha do tempo, consentimento, matrícula, NPS) é tela
+  // da gestão também. Importar e disparos seguem só do operador.
+  const porteiro = req.query?.rota === "contatos" ? barrouGestor : barrouOperador;
+  if (await porteiro(req, res)) return;
 
   const sb = db();
   const s = await sessao(req);
