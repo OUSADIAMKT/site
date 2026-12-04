@@ -27,6 +27,12 @@ export function bancoDeMentira(tabelas = {}, { unicos = {}, rpc = {} } = {}) {
       neq(c, v) { filtros.push((l) => l[c] !== v); return q; },
       in(c, vs) { filtros.push((l) => vs.includes(l[c])); return q; },
       is(c, v) { filtros.push((l) => (l[c] ?? null) === v); return q; },
+      // Só o `%` do LIKE, que é o que o código usa.
+      like(c, padrao) {
+        const re = new RegExp(`^${String(padrao).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/%/g, ".*")}$`);
+        filtros.push((l) => typeof l[c] === "string" && re.test(l[c]));
+        return q;
+      },
       gte(c, v) { filtros.push((l) => l[c] != null && l[c] >= v); return q; },
       gt(c, v) { filtros.push((l) => l[c] != null && l[c] > v); return q; },
       lt(c, v) { filtros.push((l) => l[c] != null && l[c] < v); return q; },

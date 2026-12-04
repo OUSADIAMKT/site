@@ -13,6 +13,7 @@ import {
   etiquetasDoCliente, listarDisparos, verDisparo, criarDisparo, publicoDo,
   testarDisparo, enviarLote, possiveisDuplicados,
 } from "./_crm.js";
+import { fichaLtv, anexarLtv, acaoDaFicha, ACOES_DA_FICHA, linhaDoTempo } from "./_ficha360.js";
 import { soltarInativas } from "./_fila.js";
 import { lerSemResposta, comSemResposta, semRespostaDe } from "./_semResposta.js";
 import { lerNaoLidas, comNaoLidas, marcarLido, quemLe, NADA_NAO_LIDO } from "./_leitura.js";
@@ -534,6 +535,19 @@ async function crm(req, res) {
   try {
     if (q.rota === "contatos") {
       if (req.method === "GET") {
+        // A ficha 360 (LTV, papéis, consentimentos, matrículas, NPS). Vai em
+        // pedido à parte da ficha comercial: se uma falhar, a outra aparece.
+        // A linha do tempo (tudo o que aconteceu com a pessoa), em páginas.
+        if (q.contato && q.ver === "tempo") {
+          const t = await linhaDoTempo(sb, clienteId, q.contato, { antes: q.antes, limite: q.limite, tipos: q.tipos });
+          if (!t) return res.status(404).json({ error: "Contato não encontrado." });
+          return res.status(200).json(t);
+        }
+        if (q.contato && q.ver === "ltv") {
+          const f = await fichaLtv(sb, clienteId, q.contato);
+          if (!f) return res.status(404).json({ error: "Contato não encontrado." });
+          return res.status(200).json(f);
+        }
         if (q.contato) {
           const h = await historicoDoContato(sb, clienteId, q.contato);
           if (!h) return res.status(404).json({ error: "Contato não encontrado." });
@@ -544,9 +558,15 @@ async function crm(req, res) {
           return res.status(200).json({ grupos: await possiveisDuplicados(sb, clienteId) });
         }
         const lista = await listarContatos(sb, clienteId, q);
+        lista.contatos = await anexarLtv(sb, clienteId, lista.contatos);
         return res.status(200).json({ ...lista, etiquetas: await etiquetasDoCliente(sb, clienteId) });
       }
       if (req.method === "POST") {
+        // Consentimento, matrícula, NPS, mescla e anonimização: ações sobre a
+        // ficha, todas pelas funções do banco (api/_ficha360.js).
+        if (ACOES_DA_FICHA.has(corpo.acao)) {
+          return res.status(200).json(await acaoDaFicha(sb, clienteId, corpo, s?.nome || "Operador"));
+        }
         return res.status(200).json({ contato: await salvarContato(sb, clienteId, corpo) });
       }
       return res.status(405).json({ error: "Método não permitido" });

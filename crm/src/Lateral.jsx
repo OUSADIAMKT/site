@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   LayoutDashboard, ListChecks, Inbox, Building2, BookOpenText, Images,
   CalendarDays, Users, MessagesSquare, TrendingUp,
-  BarChart3, Megaphone, Plug, Smartphone, KanbanSquare, Contact, Send,
+  BarChart3, Megaphone, Plug, Smartphone, KanbanSquare, Contact, Send, GraduationCap,
   Workflow, SlidersHorizontal, Split, ChevronRight, X, Gauge, FileCode2, CircleDollarSign,
 } from "lucide-react";
 import { TIPOS_DE_CANAL, nomeDoCanal } from "./canal.js";
@@ -22,6 +22,7 @@ const ITENS = {
   atendentes: { Icone: Users,           cor: "#38d9c0", nome: "Atendentes",  resumo: "Quem recebe da fila" },
   conversas:  { Icone: MessagesSquare,  cor: "#38bdf8", nome: "Conversas",   resumo: "O que ela respondeu" },
   contatos:   { Icone: Contact,         cor: "#c084fc", nome: "Contatos",    resumo: "Quem já comprou ou falou" },
+  turmas:     { Icone: GraduationCap,   cor: "#c084fc", nome: "Turmas",      resumo: "Quem está em cada turma" },
   disparos:   { Icone: Send,            cor: "#fb923c", nome: "Disparos",    resumo: "Mandar para uma lista" },
   canais:     { Icone: Smartphone,      cor: "#25d366", nome: "Canais",      resumo: "WhatsApp e Instagram" },
   relatorios: { Icone: BarChart3,       cor: "#fbbf5c", nome: "Relatórios",  resumo: "Números dos clientes" },
@@ -49,7 +50,7 @@ const MENUS = {
     topo: ["visao"],
     grupos: [
       { titulo: "Operação",    itens: ["fila", "quadro", "hoje", "conversas", "disparos"] },
-      { titulo: "CRM",         itens: ["crm", "comercial", "contatos", "crm-ajustes"] },
+      { titulo: "CRM",         itens: ["crm", "comercial", "contatos", "turmas", "crm-ajustes"] },
       { titulo: "Implantação", itens: ["clientes", "canais", "agente", "midias", "agenda", "atendentes", "frentes"] },
       // Landing page não é implantação: implantação é o que se faz uma vez
       // para o cliente entrar no ar. Página de campanha nasce e morre junto

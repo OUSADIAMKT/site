@@ -3,6 +3,7 @@ import { chamar } from "./api.js";
 import Gaveta from "./Gaveta.jsx";
 import Filtros, { FILTRO_VAZIO, passaNoFiltro } from "./Filtros.jsx";
 import CabecalhoPagina from "./CabecalhoPagina.jsx";
+import FichaLtv, { Papeis, ConfirmarMescla } from "./Ficha360.jsx";
 
 // Contatos: a base de clientes do cliente.
 //
@@ -24,6 +25,7 @@ function dinheiro(v) {
 // confere de bater o olho, e conferir é exatamente o que se faz numa lista
 // importada antes de disparar.
 function telefoneLegivel(e164) {
+  if (/^anonimizado/.test(String(e164 || ""))) return "telefone apagado";
   const n = String(e164 || "").replace(/\D/g, "");
   if (n.length < 12) return e164;
   const ddd = n.slice(2, 4);
@@ -105,6 +107,7 @@ export default function Contatos({ cliente }) {
                 <th>Empresa</th>
                 <th>Etiquetas</th>
                 <th>Responsável</th>
+                <th className="num">Valor (LTV)</th>
                 <th className="num">Última interação</th>
               </tr>
             </thead>
@@ -121,6 +124,8 @@ export default function Contatos({ cliente }) {
                     {c.empresa || <span style={{ color: "var(--apagado)" }}>{c.origem}</span>}
                   </td>
                   <td>
+                    {/* Etiqueta "aluno" posta à mão e papel "aluno" são a mesma coisa para quem lê: uma só. */}
+                    <Papeis papeis={(c.papeis || []).filter((p) => !(c.etiquetas || []).some((e) => e.toLowerCase().replace(/[\s_]/g, "-") === p.replace("_", "-")))} />
                     {(c.etiquetas || []).slice(0, 4).map((e) => (
                       <span key={e} className="etiqueta">{e}</span>
                     ))}
@@ -129,6 +134,11 @@ export default function Contatos({ cliente }) {
                   </td>
                   <td style={{ color: "var(--texto-2)", fontSize: 13.5, fontWeight: 400 }}>
                     {c.atendentes?.nome || <span style={{ color: "var(--apagado)" }}>ninguém</span>}
+                  </td>
+                  <td className="num">
+                    {c.ltv_liquido > 0
+                      ? <>{dinheiro(c.ltv_liquido)}<div className="dica" style={{ margin: 0 }}>{c.pedidos_pagos} {c.pedidos_pagos === 1 ? "compra" : "compras"}</div></>
+                      : <span style={{ color: "var(--apagado)" }}>—</span>}
                   </td>
                   <td className="num" style={{ color: "var(--apagado)" }}>
                     {data(c.ultima_interacao_em) || "nunca"}
@@ -151,6 +161,7 @@ export default function Contatos({ cliente }) {
           <Duplicados
             cliente={cliente}
             aoAbrir={(c) => { setVendoDuplicados(false); setAberto(c); }}
+            aoJuntar={carregar}
           />
         </Gaveta>
       )}
@@ -160,6 +171,7 @@ export default function Contatos({ cliente }) {
                 aoFechar={() => setAberto(null)}>
           <Historico
             cliente={cliente} contatoId={aberto.id} aoMudar={carregar}
+            aoTrocar={setAberto}
             origens={d.origens} equipe={d.atendentes}
           />
         </Gaveta>
@@ -293,7 +305,7 @@ function Importar({ cliente, aoPronto }) {
 }
 
 /** Tudo que já aconteceu com uma pessoa: conversas, atendimentos e disparos. */
-function Historico({ cliente, contatoId, aoMudar, origens, equipe }) {
+function Historico({ cliente, contatoId, aoMudar, aoTrocar, origens, equipe }) {
   const [h, setH] = useState(null);
   const [erro, setErro] = useState("");
   const [ocupado, setOcupado] = useState(false);
@@ -329,6 +341,10 @@ function Historico({ cliente, contatoId, aoMudar, origens, equipe }) {
   if (!h) return <div className="vazio">Carregando…</div>;
 
   const c = h.contato;
+  // Ficha juntada a outra ou anonimizada não se edita: o que se grava aqui
+  // ressuscitaria um cadastro que a pessoa mandou apagar, ou duplicaria a ficha
+  // que ficou. Só a leitura e, na ficha de relacionamento, o link para a viva.
+  const encerrada = !!(c.mesclado_em_id || c.anonimizado_em);
 
   return (
     <div className="conversa-painel">
@@ -347,15 +363,25 @@ function Historico({ cliente, contatoId, aoMudar, origens, equipe }) {
         </div>
       )}
 
-      <div className="acoes">
-        <button className="btn secundario" disabled={ocupado} onClick={trocarOptOut}>
-          {c.opt_out ? "Voltar a incluir nos disparos" : "Tirar dos disparos"}
-        </button>
-      </div>
+      {!encerrada && (
+        <div className="acoes">
+          <button className="btn secundario" disabled={ocupado} onClick={trocarOptOut}>
+            {c.opt_out ? "Voltar a incluir nos disparos" : "Tirar dos disparos"}
+          </button>
+        </div>
+      )}
 
-      <FichaContato
-        cliente={cliente} contato={c} origens={origens} equipe={equipe}
-        aoSalvar={async () => { await carregar(); aoMudar?.(); }}
+      {!encerrada && (
+        <FichaContato
+          cliente={cliente} contato={c} origens={origens} equipe={equipe}
+          aoSalvar={async () => { await carregar(); aoMudar?.(); }}
+        />
+      )}
+
+      <FichaLtv
+        cliente={cliente} contatoId={contatoId}
+        aoMudar={async () => { await carregar(); aoMudar?.(); }}
+        aoTrocar={aoTrocar}
       />
 
       <Bloco titulo="Oportunidades" vazio="Nenhum negócio no funil." itens={h.negocios || []}
@@ -554,15 +580,36 @@ function FichaContato({ cliente, contato: c, origens, equipe, aoSalvar }) {
  * pessoa de verdade do cadastro, com as conversas dela: mesmo e-mail pode ser
  * mãe e filha com a conta de casa. Quem decide é gente, abrindo as duas.
  */
-function Duplicados({ cliente, aoAbrir }) {
+function Duplicados({ cliente, aoAbrir, aoJuntar }) {
   const [g, setG] = useState(null);
   const [erro, setErro] = useState("");
+  const [erroAcao, setErroAcao] = useState(""); // falha ao juntar não esconde a lista
+  const [juntando, setJuntando] = useState(null); // chave do grupo aberto para juntar
 
-  useEffect(() => {
-    chamar(`painel-contatos?cliente=${cliente.id}&ver=duplicados`)
+  function carregar() {
+    return chamar(`painel-contatos?cliente=${cliente.id}&ver=duplicados`)
       .then((d) => setG(d.grupos || []))
       .catch((e) => setErro(e.message));
-  }, [cliente.id]);
+  }
+
+  useEffect(() => { carregar(); }, [cliente.id]);
+
+  async function juntar(fichas, fica) {
+    try {
+      for (const outra of fichas.filter((x) => x.id !== fica)) {
+        await chamar(`painel-contatos?cliente=${cliente.id}`, {
+          method: "POST", body: { acao: "mesclar", origem: outra.id, destino: fica },
+        });
+      }
+      setErroAcao("");
+      await carregar();
+      aoJuntar?.();
+      return true;
+    } catch (e) {
+      setErroAcao(e.message);
+      return false;
+    }
+  }
 
   if (erro) return <div className="aviso erro" role="alert">{erro}</div>;
   if (!g) return <div className="vazio">Carregando…</div>;
@@ -577,6 +624,7 @@ function Duplicados({ cliente, aoAbrir }) {
         ser a mesma pessoa cadastrada duas vezes, ou duas pessoas de verdade que
         dividem o mesmo e-mail. Abra as duas antes de decidir.
       </div>
+      {erroAcao && <div className="aviso erro" role="alert">{erroAcao}</div>}
       {g.map((grupo) => (
         <div key={`${grupo.tipo}:${grupo.valor}`}>
           <h2 style={{ fontSize: 14, margin: "0 0 8px" }}>
@@ -595,6 +643,20 @@ function Duplicados({ cliente, aoAbrir }) {
               </tbody>
             </table>
           </div>
+          {juntando === `${grupo.tipo}:${grupo.valor}` ? (
+            <div style={{ marginTop: 8 }}>
+              <ConfirmarMescla
+                fichas={grupo.contatos} aoConfirmar={juntar}
+                aoCancelar={() => setJuntando(null)}
+              />
+            </div>
+          ) : (
+            <div className="acoes" style={{ marginTop: 8 }}>
+              <button className="btn secundario pequeno" onClick={() => setJuntando(`${grupo.tipo}:${grupo.valor}`)}>
+                São a mesma pessoa: juntar
+              </button>
+            </div>
+          )}
         </div>
       ))}
     </div>

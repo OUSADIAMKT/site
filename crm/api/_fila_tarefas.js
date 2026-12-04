@@ -16,6 +16,7 @@
 
 import { db } from "./_db.js";
 import { dispararGatilho } from "./_comercial.js";
+import { varrerCiclo } from "./_gatilhos_ciclo.js";
 import { soltarInativas } from "./_fila.js";
 import { processarVenda } from "./_vendas.js";
 import { processarComunidade } from "./_comunidade.js";
@@ -99,12 +100,16 @@ async function automacoesDo(sb, clienteId, gatilho) {
 }
 
 /**
- * Os três gatilhos de relógio. Cada disparo leva uma `marca` do fato (não do
- * relógio), e o índice único de `crm_automacao_execucoes` recusa a repetição:
- * varrer de novo a mesma janela não executa nada duas vezes.
+ * Os gatilhos de relógio: três do funil (aqui) e quatro do ciclo de vida do
+ * aluno e do cliente (`_gatilhos_ciclo.js`). Cada disparo leva uma `marca` do
+ * fato (não do relógio), e o índice único de `crm_automacao_execucoes` recusa
+ * a repetição: varrer de novo a mesma janela não executa nada duas vezes.
  */
 export async function varrerAutomacoes(sb, agora = new Date()) {
-  const feitos = { contato_novo: 0, sem_interacao: 0, tarefa_vencida: 0 };
+  const feitos = {
+    contato_novo: 0, sem_interacao: 0, tarefa_vencida: 0,
+    curso_concluido: 0, nps_registrado: 0, aluno_parado: 0, contrato_vencendo: 0,
+  };
 
   for (const clienteId of await clientesAtivos(sb)) {
     // contato_novo: contatos criados no último dia.
@@ -158,6 +163,15 @@ export async function varrerAutomacoes(sb, agora = new Date()) {
         });
         feitos.tarefa_vencida += 1;
       }
+    }
+
+    // Curso concluído, NPS, aluno parado, contrato perto do fim. Um cliente com
+    // problema nos dados dele não pode parar a varredura dos outros.
+    try {
+      const ciclo = await varrerCiclo(sb, clienteId, agora, automacoesDo);
+      for (const [k, n] of Object.entries(ciclo)) feitos[k] += n;
+    } catch (e) {
+      console.error(`[automacao] ciclo de vida (${clienteId}):`, e?.message || e);
     }
   }
   return feitos;

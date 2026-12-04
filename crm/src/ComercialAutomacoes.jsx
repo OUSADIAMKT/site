@@ -29,11 +29,21 @@ const NOME_GATILHO = {
   venda_ganha: "Venda ganha",
   venda_perdida: "Venda perdida",
   score_atingido: "Score atingiu o mínimo",
+  curso_concluido: "Curso concluído",
+  nps_registrado: "NPS respondido",
+  aluno_parado: "Aluno parado",
+  contrato_vencendo: "Contrato perto do fim",
 };
+
+// Falam de uma pessoa (matrícula, NPS, contrato), não de um negócio do funil:
+// não têm etapa nem prioridade, e só as ações que funcionam na ficha do contato.
+// O servidor confere de novo ao salvar (api/_comercial.js).
+const DE_CICLO = ["curso_concluido", "nps_registrado", "aluno_parado", "contrato_vencendo"];
+const ACOES_DE_CONTATO = ["criar_tarefa", "notificar", "adicionar_etiqueta", "remover_etiqueta", "enviar_mensagem"];
 
 const NOME_ACAO = {
   criar_tarefa: "Criar tarefa",
-  notificar: "Anotar aviso no negócio",
+  notificar: "Anotar aviso (no negócio ou na ficha)",
   adicionar_etiqueta: "Pôr etiqueta",
   remover_etiqueta: "Tirar etiqueta",
   atualizar_campo: "Mudar um campo",
@@ -57,6 +67,10 @@ const SEM_DISPARO = {
   contato_novo: "Roda a cada 5 minutos, para contatos criados nas últimas 24 horas.",
   sem_interacao: "Roda a cada 5 minutos, para negócios abertos parados há tantos dias quanto o campo abaixo (3, se vazio).",
   tarefa_vencida: "Roda a cada 5 minutos, para tarefas abertas que venceram nos últimos 7 dias.",
+  curso_concluido: "Roda a cada 5 minutos, para matrículas concluídas nos últimos 7 dias (concluir a matrícula, ou a turma inteira, em Turmas).",
+  nps_registrado: "Roda a cada 5 minutos, para notas de NPS dadas nos últimos 7 dias. Quem corrige a nota dispara de novo.",
+  aluno_parado: "Roda a cada 5 minutos, para matrículas ativas de turma EM ANDAMENTO (mude o estado da turma em Turmas). Conta desde a última presença ou progresso registrado; sem nenhum registro, conta desde a matrícula ou do início da turma.",
+  contrato_vencendo: "Roda a cada 5 minutos, para contratos ativos que têm data de fim, faltando até o número de dias abaixo (30, se vazio).",
 };
 
 /** As condições em português, não em chave de banco. */
@@ -68,6 +82,10 @@ function descreverCondicoes(condicoes, config) {
     if (chave === "prioridade") return `só prioridade ${valor}`;
     if (chave === "score_minimo") return `só score ${valor} ou mais`;
     if (chave === "dias_sem_interacao") return `parado há ${valor} dias ou mais`;
+    if (chave === "dias_parado") return `sem atividade há ${valor} dias ou mais`;
+    if (chave === "dias_para_fim") return `faltando ${valor} dias ou menos`;
+    if (chave === "nota_minima") return `só nota ${valor} ou mais`;
+    if (chave === "nota_maxima") return `só nota ${valor} ou menos`;
     if (chave === "responsavel_id") return `só de ${config.atendentes.find((a) => a.id === valor)?.nome || "pessoa removida"}`;
     return `${chave}=${valor}`;
   }).join(" · ");
@@ -149,7 +167,8 @@ export default function Automacoes({ cliente, config }) {
                   <td><strong>{a.nome}</strong></td>
                   <td>
                     {NOME_GATILHO[a.gatilho] || a.gatilho}
-                    {SEM_DISPARO[a.gatilho] && <small style={{ color: "var(--alerta)" }}>{SEM_DISPARO[a.gatilho]}</small>}
+                    {/* Na lista só a primeira frase; o aviso inteiro fica no editor. */}
+                    {SEM_DISPARO[a.gatilho] && <small style={{ color: "var(--alerta)" }}>{SEM_DISPARO[a.gatilho].split(/\.\s/)[0].replace(/\.$/, "")}.</small>}
                     {Object.keys(a.condicoes || {}).length > 0 && (
                       <small>{descreverCondicoes(a.condicoes, config)}</small>
                     )}
@@ -229,6 +248,18 @@ function EditorAutomacao({ cliente, config, automacao, gatilhos, acoesPossiveis,
   }));
   const [erro, setErro] = useState("");
   const [salvando, setSalvando] = useState(false);
+  const deCiclo = DE_CICLO.includes(f.gatilho);
+
+  // Condição de um tipo de gatilho não vale no outro: limpa ao trocar, para não
+  // salvar uma que nunca bate. Ação do negócio vira tarefa nos gatilhos de pessoa.
+  function trocarGatilho(g) {
+    const novoCiclo = DE_CICLO.includes(g);
+    const condicoes = novoCiclo || deCiclo ? {} : f.condicoes;
+    const acoes = novoCiclo
+      ? f.acoes.map((a) => (ACOES_DE_CONTATO.includes(a.tipo) ? a : { tipo: "criar_tarefa", titulo: "" }))
+      : f.acoes;
+    setF({ ...f, gatilho: g, condicoes, acoes });
+  }
 
   function mudarAcao(i, mudanca) {
     setF({ ...f, acoes: f.acoes.map((a, j) => (j === i ? { ...a, ...mudanca } : a)) });
@@ -277,7 +308,7 @@ function EditorAutomacao({ cliente, config, automacao, gatilhos, acoesPossiveis,
         </label>
         <label className="campo">
           <span>Quando acontecer</span>
-          <select value={f.gatilho} onChange={(e) => setF({ ...f, gatilho: e.target.value })}>
+          <select value={f.gatilho} onChange={(e) => trocarGatilho(e.target.value)}>
             {(gatilhos || Object.keys(NOME_GATILHO)).map((g) => (
               <option key={g} value={g}>{NOME_GATILHO[g] || g}</option>
             ))}
@@ -299,6 +330,7 @@ function EditorAutomacao({ cliente, config, automacao, gatilhos, acoesPossiveis,
       )}
 
       <div className="grade-campos">
+        {!deCiclo && (
         <label className="campo">
           <span>Só se a etapa for</span>
           <select value={f.condicoes.etapa_id || ""} onChange={(e) => mudarCondicao("etapa_id", e.target.value)}>
@@ -306,6 +338,7 @@ function EditorAutomacao({ cliente, config, automacao, gatilhos, acoesPossiveis,
             {etapas.map((e) => <option key={e.id} value={e.id}>{e.funil}: {e.nome}</option>)}
           </select>
         </label>
+        )}
         {/* Entrada e saída são o mesmo gatilho visto dos dois lados: a etapa
             acima é para onde o negócio foi, esta é de onde ele saiu. O motor já
             manda as duas no contexto do `etapa_mudou`; faltava a tela deixar
@@ -320,6 +353,7 @@ function EditorAutomacao({ cliente, config, automacao, gatilhos, acoesPossiveis,
             </select>
           </label>
         )}
+        {!deCiclo && (
         <label className="campo">
           <span>Só se a prioridade for</span>
           <select value={f.condicoes.prioridade || ""} onChange={(e) => mudarCondicao("prioridade", e.target.value)}>
@@ -330,11 +364,40 @@ function EditorAutomacao({ cliente, config, automacao, gatilhos, acoesPossiveis,
             <option value="urgente">Urgente</option>
           </select>
         </label>
+        )}
         {f.gatilho === "sem_interacao" && (
           <label className="campo">
             <span>Parado há pelo menos (dias)</span>
             <input type="number" min={1} max={365} value={f.condicoes.dias_sem_interacao || ""}
                    onChange={(e) => mudarCondicao("dias_sem_interacao", e.target.value)} placeholder="3" />
+          </label>
+        )}
+        {f.gatilho === "nps_registrado" && (
+          <>
+            <label className="campo">
+              <span>Só se a nota for pelo menos</span>
+              <input type="number" min={0} max={10} value={f.condicoes.nota_minima ?? ""}
+                     onChange={(e) => mudarCondicao("nota_minima", e.target.value)} placeholder="9 = promotores" />
+            </label>
+            <label className="campo">
+              <span>Só se a nota for no máximo</span>
+              <input type="number" min={0} max={10} value={f.condicoes.nota_maxima ?? ""}
+                     onChange={(e) => mudarCondicao("nota_maxima", e.target.value)} placeholder="6 = detratores" />
+            </label>
+          </>
+        )}
+        {f.gatilho === "aluno_parado" && (
+          <label className="campo">
+            <span>Sem atividade há pelo menos (dias)</span>
+            <input type="number" min={1} max={365} value={f.condicoes.dias_parado ?? ""}
+                   onChange={(e) => mudarCondicao("dias_parado", e.target.value)} placeholder="14" />
+          </label>
+        )}
+        {f.gatilho === "contrato_vencendo" && (
+          <label className="campo">
+            <span>Faltando no máximo (dias)</span>
+            <input type="number" min={0} max={365} value={f.condicoes.dias_para_fim ?? ""}
+                   onChange={(e) => mudarCondicao("dias_para_fim", e.target.value)} placeholder="30" />
           </label>
         )}
         <label className="campo">
@@ -350,7 +413,7 @@ function EditorAutomacao({ cliente, config, automacao, gatilhos, acoesPossiveis,
           {f.acoes.map((a, i) => (
             <div className="acao-linha" key={i}>
               <select aria-label="Tipo de ação" value={a.tipo} onChange={(e) => mudarAcao(i, { tipo: e.target.value })}>
-                {(acoesPossiveis || Object.keys(NOME_ACAO)).map((t) => (
+                {(acoesPossiveis || Object.keys(NOME_ACAO)).filter((t) => !deCiclo || ACOES_DE_CONTATO.includes(t)).map((t) => (
                   <option key={t} value={t}>{NOME_ACAO[t] || t}</option>
                 ))}
               </select>

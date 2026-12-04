@@ -18,6 +18,9 @@ async function bancoNovo() {
   await pg.exec(arquivo("02-ousadia.sql"));
   await pg.exec(arquivo("03-permissoes.sql"));
   await pg.exec(arquivo("04-semente-ousadia.sql"));
+  // O 05 cria tabelas novas: o 03 roda de novo para elas ganharem as permissões.
+  await pg.exec(arquivo("05-ltv.sql"));
+  await pg.exec(arquivo("03-permissoes.sql"));
   return pg;
 }
 
@@ -27,7 +30,8 @@ test("o banco sobe inteiro, do zero, e sem e-commerce", async () => {
   const pg = await bancoNovo();
   try {
     const { n } = await um(pg, `select count(*)::int as n from pg_tables where schemaname = 'public'`);
-    const novas = (arquivo("02-ousadia.sql").match(/create table if not exists/gi) || []).length;
+    const novas = ["02-ousadia.sql", "05-ltv.sql"]
+      .reduce((soma, f) => soma + (arquivo(f).match(/create table if not exists/gi) || []).length, 0);
     assert.equal(n, 54 + novas, "58 da origem menos pedidos, lojas e as duas de pesquisa, mais as da Ousadia");
 
     const sobra = await um(pg, `select count(*)::int as n from pg_tables

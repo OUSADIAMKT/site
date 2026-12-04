@@ -14,7 +14,7 @@ própria VPS.
 | `src/` | o painel (React). `npm run build` gera `dist/` |
 | `api/` | as rotas. Cada arquivo sem `_` é uma rota `/api/<nome>` |
 | `servidor.js` | o processo Node que serve `dist/` e as rotas na VPS |
-| `banco/` | o banco do zero, em cinco arquivos, na ordem do nome |
+| `banco/` | o banco do zero, em seis arquivos (a ordem está em "Banco"); `05-ltv-reversao.sql` só desfaz o 05 |
 | `sql/` | histórico de migrações da origem. **Não usar para instalar**; os testes usam |
 | `infra/` | Caddy, PostgREST, systemd, cron e backup para a VPS |
 | `scripts/` | utilitários: gerar ambiente, conectar WhatsApp, diagnósticos |
@@ -65,6 +65,7 @@ O próprio servidor dá uma volta por minuto na tabela `tarefas_sistema`
 | O quê | Quando |
 |---|---|
 | automações "Contato novo", "Ficou sem interação" e "Tarefa venceu" | a cada 5 min |
+| automações "Curso concluído", "NPS respondido", "Aluno parado" e "Contrato perto do fim" | a cada 5 min |
 | conversa esquecida na mão de alguém volta para a IA | a cada 15 min |
 | coleta dos anúncios da Meta | 1x por dia, a partir das 9h |
 | processar venda da HeroSpark e evento da comunidade | assim que chegam, com novas tentativas |
@@ -72,6 +73,15 @@ O próprio servidor dá uma volta por minuto na tabela `tarefas_sistema`
 O follow-up é uma automação: "Ficou sem interação há N dias" → "Criar tarefa"
 para o responsável. Mensagem automática no WhatsApp continua desligada de
 propósito (janela de 24h e modelo aprovado da Meta).
+
+Os quatro gatilhos do ciclo de vida (curso concluído, NPS, aluno parado,
+contrato perto do fim) falam de uma **pessoa**, não de um negócio: criam tarefa,
+anotação e etiqueta na **ficha do contato**, e a tela só oferece essas ações.
+"Curso concluído" e "NPS" olham os últimos 7 dias (ligar a automação não
+dispara o passado). "Aluno parado" só vale para turma **em andamento** (mude o
+estado em Turmas); sem presença nem progresso registrados, conta desde a
+matrícula ou do início da turma. Ficha anonimizada nunca dispara, e ficha
+juntada dispara na que vale.
 
 ## Receita por campanha
 
@@ -208,13 +218,13 @@ Ele imprime o **segredo do PostgREST**, a **senha do operador** e o
 
 ```bash
 sudo -u postgres createdb crm
-for f in 00-base 01-esquema 02-ousadia 03-permissoes 04-semente-ousadia; do
+for f in 00-base 01-esquema 02-ousadia 05-ltv 03-permissoes 04-semente-ousadia; do
   sudo -u postgres psql -v ON_ERROR_STOP=1 -d crm -f /opt/ousadia-crm/atual/banco/$f.sql || break
 done
 ```
 
-Os cinco arquivos foram testados em Postgres 16 limpo (`test/banco-vps.test.js`
-roda o mesmo no PGlite). O banco nasce com 59 tabelas, RLS em todas, e só a
+Os seis arquivos foram testados em Postgres 16 limpo (`test/banco-vps.test.js`
+roda o mesmo no PGlite). O banco nasce com RLS em todas as tabelas, e só a
 Ousadia como empresa: funis Alunos e Agência, origens, motivos, produtos
 (valor zero, preencher na tela), etiquetas e frentes. Nenhuma pessoa.
 
@@ -335,6 +345,30 @@ produto.
    cd /opt/ousadia-crm/atual
    node --env-file=/etc/ousadia-crm.env scripts/reprocessar-vendas.js --confirmar
    ```
+4. **LTV.** Venda aprovada, além de levar o negócio para "ganho", registra pedido,
+   pagamento e matrícula (`api/_ltv.js` → `crm_registrar_venda`); reembolso estorna
+   (`crm_registrar_estorno`). Matrícula automática só se o produto tem exatamente uma
+   turma `planejada`/`em_andamento`. Se o LTV falhar, o negócio anda igual e o evento
+   guarda `erro` começando com `LTV:`. Para ver e refazer só essa parte:
+   ```bash
+   node --env-file=/etc/ousadia-crm.env scripts/reprocessar-ltv.js              # mostra
+   node --env-file=/etc/ousadia-crm.env scripts/reprocessar-ltv.js --confirmar  # refaz
+   ```
+5. **Turmas e ficha 360 (painel, só operador).** Para a venda de curso virar matrícula
+   sozinha, o produto precisa de **uma** turma aberta: crie em CRM > Turmas. Na gaveta de
+   cada contato (CRM > Contatos) a seção "Relacionamento" mostra LTV, papéis, o que a
+   pessoa autorizou (por finalidade), compras, matrículas e NPS, e deixa registrar
+   autorização, matricular à mão, mudar o estado da matrícula e dar nota. "Cuidados"
+   junta duas fichas da mesma pessoa e anonimiza (LGPD, pede digitar ANONIMIZAR): **as
+   duas não têm botão de desfazer**. Tudo passa pelas funções do banco
+   (`crm_registrar_consentimento`, `crm_matricular`, `crm_mudar_matricula`,
+   `crm_registrar_nps`, `crm_concluir_turma`, `crm_mesclar_contatos`,
+   `crm_anonimizar_contato`) com o nome de quem fez, e fica em `crm_auditoria`.
+   Mais abaixo, "Linha do tempo" (abre sob demanda) junta num fluxo só, do mais novo para o
+   mais antigo, tudo o que aconteceu com a pessoa: conversa e atendimento do WhatsApp, notas,
+   negócio, tarefas, compras, matrículas, NPS, autorizações e disparos, com filtros e "Ver
+   mais antigos". Vem da função `contato_linha_do_tempo` (banco) e das mensagens (API, pelo
+   telefone, incluindo o de fichas juntadas). Ficha anonimizada mostra a estrutura sem o texto.
 
 ## Comunidade
 
@@ -445,4 +479,9 @@ certificado sozinho na primeira visita; ele só emite para domínio cadastrado
   lê e escreve. Política aberta expõe o banco.
 - **Não aplicar migração depois do código que a lê.** Primeiro o banco, depois
   o deploy. Depois de migração nova, rode `banco/03-permissoes.sql` de novo.
+- **Banco que já está no ar:** aplicar só o que falta, nesta ordem, numa transação:
+  `psql -v ON_ERROR_STOP=1 --single-transaction -d crm -f banco/05-ltv.sql`, depois
+  `banco/03-permissoes.sql`, depois recarregar o cache do PostgREST
+  (`sudo -u postgres psql -d crm -c "select pg_notify('pgrst', 'reload schema')"`).
+  Os dois podem rodar de novo. Para desfazer o 05: `banco/05-ltv-reversao.sql` (apaga as tabelas novas).
 - **Não perder a `CHAVE_CIFRA`.**

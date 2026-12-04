@@ -101,7 +101,10 @@ test("tarefa vencida e contato novo também disparam", async () => {
 test("sem automação do gatilho, a varredura nem consulta os dados", async () => {
   const sb = mundo({ crm_negocios: [{ id: "n", cliente_id: EMP, situacao: "aberto", atualizado_em: "2020-01-01T00:00:00Z" }] });
   const r = await varrerAutomacoes(sb, AGORA);
-  assert.deepEqual(r, { contato_novo: 0, sem_interacao: 0, tarefa_vencida: 0 });
+  assert.deepEqual(r, {
+    contato_novo: 0, sem_interacao: 0, tarefa_vencida: 0,
+    curso_concluido: 0, nps_registrado: 0, aluno_parado: 0, contrato_vencendo: 0,
+  });
 });
 
 test("a volta executa, marca feita, e uma falha é reagendada sem parar as outras", async () => {

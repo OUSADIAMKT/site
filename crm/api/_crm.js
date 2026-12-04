@@ -36,7 +36,8 @@ const PAUSA_MS = 350;
 // Contatos
 
 export async function etiquetasDoCliente(sb, clienteId) {
-  const { data } = await sb.from("contatos").select("etiquetas").eq("cliente_id", clienteId);
+  const { data } = await sb.from("contatos").select("etiquetas").eq("cliente_id", clienteId)
+    .is("mesclado_em_id", null).is("anonimizado_em", null);
   const conta = new Map();
   for (const linha of data || []) {
     for (const e of linha.etiquetas || []) conta.set(e, (conta.get(e) || 0) + 1);
@@ -51,7 +52,10 @@ export async function listarContatos(sb, clienteId, q = {}) {
     .select("id, telefone_e164, nome, email, etiquetas, origem, opt_out, ultima_interacao_em, criado_em,"
       + " empresa, documento, responsavel_id, score, canal, atendentes(nome)",
       { count: "exact" })
-    .eq("cliente_id", clienteId);
+    .eq("cliente_id", clienteId)
+    // Ficha mesclada em outra e ficha anonimizada não são pessoas da lista.
+    .is("mesclado_em_id", null)
+    .is("anonimizado_em", null);
 
   // Vírgula e parênteses são sintaxe do `or` do PostgREST: se entrarem no
   // termo, a consulta vira outra coisa. Saem aqui, igual em `painel-conversas`.
@@ -157,7 +161,11 @@ export async function historicoDoContato(sb, clienteId, contatoId) {
 export async function possiveisDuplicados(sb, clienteId) {
   const { data } = await sb.from("contatos")
     .select("id, nome, telefone_e164, email, documento, empresa, criado_em")
-    .eq("cliente_id", clienteId).limit(5000);
+    .eq("cliente_id", clienteId)
+    // Depois de mesclar, a ficha de origem guarda o mesmo e-mail e o mesmo
+    // documento: sem este filtro o par continuaria aparecendo como duplicado.
+    .is("mesclado_em_id", null).is("anonimizado_em", null)
+    .limit(5000);
 
   const grupos = new Map();
   for (const c of data || []) {
@@ -242,6 +250,7 @@ export async function importarContatos(sb, clienteId, linhas, etiquetasExtras = 
   const extras = limparEtiquetas(etiquetasExtras);
   const bons = new Map();
   const recusadas = [];
+  const linhaDe = new Map(); // telefone -> primeira linha da planilha em que apareceu
 
   for (const [i, bruta] of (linhas || []).entries()) {
     const telefone = paraE164(bruta.telefone);
@@ -250,6 +259,7 @@ export async function importarContatos(sb, clienteId, linhas, etiquetasExtras = 
       continue;
     }
     const anterior = bons.get(telefone);
+    if (!linhaDe.has(telefone)) linhaDe.set(telefone, i + 1);
     bons.set(telefone, {
       cliente_id: clienteId,
       telefone_e164: telefone,
@@ -270,11 +280,23 @@ export async function importarContatos(sb, clienteId, linhas, etiquetasExtras = 
   // ser sobrescrito. Importar a lista da turma não pode apagar o nome que veio
   // da lista de compradores.
   const { data: existentes } = await sb.from("contatos")
-    .select("telefone_e164, nome, email, etiquetas")
+    .select("telefone_e164, nome, email, etiquetas, mesclado_em_id")
     .eq("cliente_id", clienteId)
     .in("telefone_e164", novas.map((n) => n.telefone_e164));
 
-  const porTelefone = new Map((existentes || []).map((e) => [e.telefone_e164, e]));
+  // Telefone de ficha que foi juntada a outra não entra: gravaria nome e etiqueta
+  // numa ficha que ninguém mais abre. Quem importa vê o motivo na linha recusada.
+  const juntados = new Set((existentes || []).filter((e) => e.mesclado_em_id).map((e) => e.telefone_e164));
+  if (juntados.size) {
+    for (const n of novas.filter((x) => juntados.has(x.telefone_e164))) {
+      recusadas.push({ linha: linhaDe.get(n.telefone_e164) || 0, valor: n.telefone_e164,
+        motivo: "este telefone é de uma ficha que foi juntada a outra; use o telefone atual da pessoa" });
+    }
+    for (let i = novas.length - 1; i >= 0; i--) if (juntados.has(novas[i].telefone_e164)) novas.splice(i, 1);
+    if (!novas.length) return { gravados: 0, repetidos: 0, recusadas };
+  }
+
+  const porTelefone = new Map((existentes || []).filter((e) => !e.mesclado_em_id).map((e) => [e.telefone_e164, e]));
   for (const nova of novas) {
     const velha = porTelefone.get(nova.telefone_e164);
     if (!velha) continue;
@@ -336,12 +358,19 @@ export function lerCsv(texto) {
  * `opt_out` nunca entra. É regra daqui e não da tela, porque a tela erra e o
  * banco não: quem pediu para parar de receber tem que sumir de toda contagem,
  * inclusive da que a pessoa olha antes de apertar o botão.
+ *
+ * Ficha mesclada em outra (`mesclado_em_id`) e ficha anonimizada
+ * (`anonimizado_em`) também ficam de fora: a primeira é a mesma pessoa que a
+ * ficha de destino, que já está na lista (receberia duas vezes), e a segunda
+ * é uma pessoa que pediu para ser esquecida.
  */
 export async function publicoDo(sb, clienteId, publico = {}) {
   let consulta = sb.from("contatos")
     .select("id, telefone_e164, nome, ultima_interacao_em")
     .eq("cliente_id", clienteId)
-    .eq("opt_out", false);
+    .eq("opt_out", false)
+    .is("mesclado_em_id", null)
+    .is("anonimizado_em", null);
 
   const etiquetas = (publico.etiquetas || []).filter(Boolean);
   if (etiquetas.length) consulta = consulta.overlaps("etiquetas", etiquetas);

@@ -5,3 +5,7 @@ docs/Caddyfile text eol=lf
 # o `sh` falha com "$'\r': command not found".
 crm/infra/** text eol=lf
 *.sh text eol=lf
+
+# Vetores de teste da assinatura AWS (SigV4): o texto canonico exige LF. Com core.autocrlf=true
+# no Windows eles saem com CRLF e 20 testes falham sem motivo.
+crm/test/vetores-sigv4/** text eol=lf

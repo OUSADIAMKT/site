@@ -437,12 +437,30 @@ async function registrar(sb, clienteId, negocioId, tipo, detalhe, quem) {
   });
 }
 
+/**
+ * A ficha "viva" de um contato: se ele foi mesclado em outro (manualmente, em
+ * `crm_mesclar_contatos`), é o outro que vale; segue a cadeia até o fim. A
+ * ficha mesclada guarda o telefone e continua casando por ele, então sem isto
+ * um negócio novo nasceria preso a uma ficha que ninguém mais usa.
+ */
+export async function contatoVivo(sb, clienteId, contato) {
+  let atual = contato;
+  for (let passo = 0; atual?.mesclado_em_id && passo < 10; passo++) {
+    const { data } = await sb.from("contatos").select("id, nome, email, mesclado_em_id")
+      .eq("cliente_id", clienteId).eq("id", atual.mesclado_em_id).maybeSingle();
+    if (!data) break;
+    atual = data;
+  }
+  return atual;
+}
+
 /** O contato da pessoa, criado se ainda não existe. Casa pelo telefone. */
 async function garantirContato(sb, clienteId, { telefone, nome, email }) {
   const e164 = paraE164(telefone);
   if (!e164) return null;
-  const { data: existente } = await sb.from("contatos").select("id, nome, email")
+  const { data: achado } = await sb.from("contatos").select("id, nome, email, mesclado_em_id")
     .eq("cliente_id", clienteId).eq("telefone_e164", e164).maybeSingle();
+  const existente = achado ? await contatoVivo(sb, clienteId, achado) : null;
   if (existente) {
     const mudar = {};
     if (!existente.nome && nome) mudar.nome = nome;

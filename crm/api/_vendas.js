@@ -6,9 +6,11 @@
 //
 //   aprovada     o negócio aberto da pessoa vai para a etapa de ganho, com o
 //                valor pago; sem negócio aberto, nasce um já ganho. Etiqueta
-//                "aluno" e nota com o resumo.
+//                "aluno" e nota com o resumo. Depois, o pedido, o pagamento e
+//                a matrícula entram no LTV (api/_ltv.js).
 //   reembolsada  o negócio ganho por aquela venda vai para perdido, com o
-//                motivo "reembolso".
+//                motivo "reembolso"; o pagamento é estornado no LTV e a
+//                matrícula ativa, cancelada.
 //   pendente     boleto/Pix gerado e não pago: nota no negócio aberto e tarefa
 //                de recuperação para o dono.
 //
@@ -20,6 +22,7 @@
 import { paraE164 } from "./_telefone.js";
 import { salvarNegocio } from "./_negocios.js";
 import { salvarTarefa } from "./_comercial.js";
+import { registrarVendaNoLtv, registrarEstornoNoLtv, textoErro } from "./_ltv.js";
 
 export const QUEM = "HeroSpark";
 
@@ -234,10 +237,28 @@ export async function processarVenda(sb, eventoId) {
       } : {}),
     }, QUEM);
     await nota(sb, clienteId, negocio, resumo(v, produto));
-    return fechar("processado", { negocio_id: negocio.id, produto_id: produto?.id || null });
+
+    // O funil já está certo; agora o dinheiro e a matrícula entram no LTV. Se
+    // isto falhar, a venda continua processada e o motivo fica no evento
+    // (scripts/reprocessar-ltv.js refaz).
+    const ltv = await registrarVendaNoLtv(sb, clienteId, {
+      contato_id: negocio.contato_id, negocio_id: negocio.id, produto_id: produto?.id || null,
+      valor: v.valor, plataforma: ev.fonte, id_externo: v.id_externo, pago_em: ev.recebido_em, ator: QUEM,
+    });
+    return fechar("processado", {
+      negocio_id: negocio.id, produto_id: produto?.id || null,
+      ...(ltv.ok ? {} : { erro: textoErro(ltv.erro) }),
+    });
   }
 
   if (v.status_venda === "reembolsada") {
+    // O dinheiro volta primeiro: o estorno vale para o LTV mesmo quando o
+    // negócio não é achado no funil. Falha aqui não impede o resto.
+    const ltv = await registrarEstornoNoLtv(sb, clienteId, {
+      plataforma: ev.fonte, id_externo: v.id_externo, em: ev.recebido_em, ator: QUEM,
+    });
+    const erroLtv = ltv.ok ? {} : { erro: textoErro(ltv.erro) };
+
     // O negócio que esta transação ganhou; sem ele, o último ganho da pessoa.
     let alvo = null;
     if (v.id_externo) {
@@ -250,7 +271,12 @@ export async function processarVenda(sb, eventoId) {
       }
     }
     alvo ||= await negocioDaPessoa(sb, clienteId, v, "ganho");
-    if (!alvo) return fechar("ignorado", { erro: "reembolso sem venda correspondente no CRM" });
+    if (!alvo) {
+      // Sem negócio, mas o pedido existia no LTV e foi estornado: é um
+      // reembolso processado, só que sem nada para mexer no funil.
+      if (ltv.pedido_id) return fechar("processado", { produto_id: produto?.id || null, ...erroLtv });
+      return fechar("ignorado", { erro: ltv.ok ? "reembolso sem venda correspondente no CRM" : textoErro(ltv.erro) });
+    }
 
     const perdido = await etapaDoTipo(sb, clienteId, alvo.funil_id, "perdido");
     if (!perdido) throw new Error("O funil não tem etapa de perdido.");
@@ -258,7 +284,7 @@ export async function processarVenda(sb, eventoId) {
       id: alvo.id, etapa_id: perdido.id, motivo_texto: "Reembolso na HeroSpark",
     }, QUEM);
     await nota(sb, clienteId, negocio, resumo(v, produto));
-    return fechar("processado", { negocio_id: negocio.id, produto_id: produto?.id || null });
+    return fechar("processado", { negocio_id: negocio.id, produto_id: produto?.id || null, ...erroLtv });
   }
 
   // pendente: só faz sentido em quem já está no funil.

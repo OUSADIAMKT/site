@@ -5,6 +5,7 @@ import Agente from "./Agente.jsx";
 import Midias from "./Midias.jsx";
 import Conversas from "./Conversas.jsx";
 import Contatos from "./Contatos.jsx";
+import Turmas from "./Turmas.jsx";
 import Disparos from "./Disparos.jsx";
 import Clientes from "./Clientes.jsx";
 import Agenda from "./Agenda.jsx";
@@ -326,6 +327,7 @@ export default function App() {
               {abaAtual === "comercial"  && <Comercial cliente={cliente} podeConfigurar={podeConfigurar} />}
               {abaAtual === "receita"    && <Receita cliente={cliente} />}
               {abaAtual === "contatos"   && <Contatos cliente={cliente} />}
+              {abaAtual === "turmas"     && <Turmas cliente={cliente} />}
               {abaAtual === "disparos"   && <Disparos cliente={cliente} />}
               {abaAtual === "relatorios" && <Relatorios irPara={setAba} />}
               {abaAtual === "campanhas"  && <Campanhas irPara={setAba} />}

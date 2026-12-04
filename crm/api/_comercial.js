@@ -264,7 +264,62 @@ export const GATILHOS = [
   "contato_novo", "negocio_novo", "etapa_mudou", "etiqueta_mudou",
   "responsavel_mudou", "sem_interacao", "tarefa_vencida",
   "venda_ganha", "venda_perdida", "score_atingido",
+  "curso_concluido", "nps_registrado", "aluno_parado", "contrato_vencendo",
 ];
+
+// Gatilhos de ciclo de vida (Fase 4). Falam de uma PESSOA (matrícula, NPS,
+// contrato), não de um negócio do funil: o contexto leva `contato_id` e nunca
+// `negocio_id`. Por isso só valem as condições e as ações que fazem sentido
+// sem negócio, e o servidor recusa o resto ao salvar, em vez de deixar uma
+// automação que parece ligada e nunca bate.
+export const GATILHOS_CICLO = {
+  curso_concluido: { nome: "Curso concluído", condicoes: ["score_minimo", "turma_id", "produto_id"] },
+  nps_registrado: { nome: "NPS respondido", condicoes: ["score_minimo", "nota_minima", "nota_maxima", "turma_id"] },
+  aluno_parado: { nome: "Aluno parado", condicoes: ["score_minimo", "dias_parado", "turma_id", "produto_id"] },
+  contrato_vencendo: { nome: "Contrato perto do fim", condicoes: ["score_minimo", "dias_para_fim", "produto_id"] },
+};
+
+// O que roda sem negócio: tarefa e anotação ficam na ficha do contato, etiqueta
+// vai para o contato. Mover etapa e mudar campo são do negócio.
+export const ACOES_DE_CONTATO = ["criar_tarefa", "notificar", "adicionar_etiqueta", "remover_etiqueta", "enviar_mensagem"];
+
+// Quantos dias valem quando a automação não diz (gravados ao salvar, para a
+// tela mostrar o número que de fato vale).
+const PADRAO_CICLO = { aluno_parado: { dias_parado: 14 }, contrato_vencendo: { dias_para_fim: 30 } };
+
+const LIMITES_CICLO = {
+  nota_minima: [0, 10], nota_maxima: [0, 10], dias_parado: [1, 365], dias_para_fim: [0, 365],
+};
+
+/** Confere condições e ações de um gatilho de ciclo de vida; devolve as condições limpas. */
+function validarCiclo(gatilho, condicoes, acoes) {
+  const regra = GATILHOS_CICLO[gatilho];
+  const limpas = {};
+  for (const [chave, valor] of Object.entries(condicoes || {})) {
+    if (valor === "" || valor === null || valor === undefined) continue;
+    if (!regra.condicoes.includes(chave)) {
+      throw new Error(`A condição "${chave}" não vale para "${regra.nome}". Valem: ${regra.condicoes.join(", ")}.`);
+    }
+    if (LIMITES_CICLO[chave]) {
+      const n = Number(valor);
+      const [min, max] = LIMITES_CICLO[chave];
+      if (!Number.isInteger(n) || n < min || n > max) {
+        throw new Error(`"${chave}" precisa ser um número inteiro de ${min} a ${max}.`);
+      }
+      limpas[chave] = n;
+    } else {
+      limpas[chave] = valor;
+    }
+  }
+  const foraDoLugar = acoes.find((a) => !ACOES_DE_CONTATO.includes(a.tipo));
+  if (foraDoLugar) {
+    throw new Error(`A ação "${foraDoLugar.tipo}" é do negócio e não serve para "${regra.nome}", que fala de uma pessoa.`);
+  }
+  if (limpas.nota_minima !== undefined && limpas.nota_maxima !== undefined && limpas.nota_minima > limpas.nota_maxima) {
+    throw new Error("A nota mínima não pode passar da máxima.");
+  }
+  return { ...(PADRAO_CICLO[gatilho] || {}), ...limpas };
+}
 
 export const ACOES = [
   "criar_tarefa", "notificar", "adicionar_etiqueta", "remover_etiqueta",
@@ -291,10 +346,13 @@ export async function salvarAutomacao(sb, clienteId, corpo = {}) {
     .slice(0, 10);
   if (!acoes.length) throw new Error("A automação precisa de pelo menos uma ação válida.");
 
+  let condicoes = corpo.condicoes && typeof corpo.condicoes === "object" ? corpo.condicoes : {};
+  if (GATILHOS_CICLO[corpo.gatilho]) condicoes = validarCiclo(corpo.gatilho, condicoes, acoes);
+
   const linha = {
     nome,
     gatilho: corpo.gatilho,
-    condicoes: corpo.condicoes && typeof corpo.condicoes === "object" ? corpo.condicoes : {},
+    condicoes,
     acoes,
     ativo: corpo.ativo !== false,
     atualizado_em: new Date().toISOString(),
@@ -337,6 +395,16 @@ function condicaoBate(condicoes = {}, contexto = {}) {
     } else if (chave === "dias_sem_interacao") {
       // Mínimo, não igualdade: "parado há 3 dias ou mais".
       if (Number(contexto.dias_sem_interacao || 0) < Number(esperado)) return false;
+    } else if (chave === "dias_parado") {
+      if (!(Number(contexto.dias_parado) >= Number(esperado))) return false;
+    } else if (chave === "dias_para_fim") {
+      // Máximo: "faltando 30 dias ou menos".
+      if (!(Number(contexto.dias_para_fim) <= Number(esperado))) return false;
+    } else if (chave === "nota_minima") {
+      // Sem nota no contexto, a comparação com NaN dá falso: não bate.
+      if (!(Number(contexto.nota) >= Number(esperado))) return false;
+    } else if (chave === "nota_maxima") {
+      if (!(Number(contexto.nota) <= Number(esperado))) return false;
     } else if (String(atual) !== String(esperado)) {
       return false;
     }
@@ -425,7 +493,23 @@ async function rodarAcoes(sb, clienteId, automacao, contexto, profundidade) {
       }
       case "adicionar_etiqueta":
       case "remover_etiqueta": {
-        if (!contexto.negocio_id || !acao.etiqueta) break;
+        if (!acao.etiqueta) break;
+        if (!contexto.negocio_id) {
+          // Sem negócio (gatilho de uma pessoa): a etiqueta vai para o contato.
+          if (!contexto.contato_id) break;
+          const { data: c } = await sb.from("contatos").select("etiquetas")
+            .eq("id", contexto.contato_id).eq("cliente_id", clienteId).maybeSingle();
+          if (!c) break;
+          const doContato = (c.etiquetas || []).map((e) => String(e).toLowerCase());
+          const qual = String(acao.etiqueta).toLowerCase().trim();
+          const doContatoNovas = acao.tipo === "adicionar_etiqueta"
+            ? [...new Set([...doContato, qual])]
+            : doContato.filter((e) => e !== qual);
+          await sb.from("contatos").update({ etiquetas: doContatoNovas })
+            .eq("id", contexto.contato_id).eq("cliente_id", clienteId);
+          feitas.push(`${acao.tipo}:contato`);
+          break;
+        }
         const { data: n } = await sb.from("crm_negocios").select("etiquetas")
           .eq("id", contexto.negocio_id).eq("cliente_id", clienteId).maybeSingle();
         if (!n) break;
@@ -482,9 +566,10 @@ async function rodarAcoes(sb, clienteId, automacao, contexto, profundidade) {
         // Notificação é uma anotação no negócio, visível para a equipe. Não
         // existe canal de notificação próprio no CRM hoje, e inventar um
         // e-mail que ninguém lê seria pior do que isto.
-        if (!contexto.negocio_id) break;
+        // Gatilho de uma pessoa, sem negócio: a anotação vai para a ficha dela.
+        if (!contexto.negocio_id && !contexto.contato_id) break;
         await criarNota(sb, clienteId, {
-          negocio_id: contexto.negocio_id,
+          ...(contexto.negocio_id ? { negocio_id: contexto.negocio_id } : { contato_id: contexto.contato_id }),
           texto: acao.texto || `Automação "${automacao.nome}" foi acionada.`,
         }, `automação: ${automacao.nome}`);
         feitas.push("notificar");

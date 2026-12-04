@@ -53,6 +53,20 @@ test("membro novo vira contato com a etiqueta comunidade, e fica na memória", a
   assert.equal(sb.tabelas.comunidade_membros[0].email, "bia@empresa.com");
 });
 
+test("telefone de ficha juntada a outra: etiqueta e vínculo vão para a ficha que vale", async () => {
+  const sb = mundo();
+  sb.tabelas.contatos.push(
+    { id: "viva", cliente_id: EMP, telefone_e164: "+5593911110000", nome: "Bia Lima", etiquetas: ["aluno"], mesclado_em_id: null },
+    { id: "velha", cliente_id: EMP, telefone_e164: "+5593999991234", nome: "Bia", etiquetas: ["lead"], mesclado_em_id: "viva" },
+  );
+  await processarComunidade(sb, evento(sb, MEMBRO));
+  const viva = sb.tabelas.contatos.find((c) => c.id === "viva");
+  const velha = sb.tabelas.contatos.find((c) => c.id === "velha");
+  assert.deepEqual([...viva.etiquetas].sort(), ["aluno", "comunidade"], "a ficha viva ganha a etiqueta e não perde as que tinha");
+  assert.deepEqual(velha.etiquetas, ["lead"], "a juntada não é mexida");
+  assert.equal(sb.tabelas.comunidade_membros[0].contato_id, "viva");
+});
+
 test("empresa cadastrada vira lead no funil da agência, com o contato do membro", async () => {
   const sb = mundo();
   await processarComunidade(sb, evento(sb, MEMBRO));

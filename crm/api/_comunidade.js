@@ -15,7 +15,7 @@
 //   { type: "INSERT" | "UPDATE" | "DELETE", table, schema, record, old_record }
 
 import { paraE164 } from "./_telefone.js";
-import { salvarNegocio } from "./_negocios.js";
+import { salvarNegocio, contatoVivo } from "./_negocios.js";
 
 export const QUEM = "comunidade";
 
@@ -73,8 +73,17 @@ async function aoMembro(sb, clienteId, r) {
 
   let contatoId = null;
   if (pessoa.telefone) {
-    const { data: existente } = await sb.from("contatos").select("id, etiquetas, nome, email")
+    const { data: achado } = await sb.from("contatos").select("id, etiquetas, nome, email, mesclado_em_id")
       .eq("cliente_id", clienteId).eq("telefone_e164", pessoa.telefone).maybeSingle();
+    // Telefone de ficha que foi juntada a outra: a etiqueta e o vínculo do
+    // membro vão para a ficha que vale, não para a que ninguém mais abre.
+    let existente = achado;
+    if (achado?.mesclado_em_id) {
+      const vivo = await contatoVivo(sb, clienteId, achado);
+      const { data } = await sb.from("contatos").select("id, etiquetas, nome, email")
+        .eq("cliente_id", clienteId).eq("id", vivo.id).maybeSingle();
+      existente = data || achado;
+    }
     if (existente) {
       const etiquetas = [...new Set([...(existente.etiquetas || []), "comunidade"])];
       await sb.from("contatos").update({
