@@ -1,19 +1,21 @@
-// Cadastro de quem atende. Só o operador mexe aqui.
+// Cadastro de quem atende. Operador e gestor mexem aqui; atendente comum não.
+// O gestor só enxerga e altera a equipe da própria empresa (clientePermitido).
 
 import { db } from "./_db.js";
-import { barrouOperador, hashSenha } from "./_painel.js";
+import { barrouGestor, clientePermitido, hashSenha, sessao } from "./_painel.js";
 // Os assuntos que a fila sabe rotear vêm de lá, nunca copiados para cá: com
 // duas listas, um assunto novo nasce na fila e some da tela, e ninguém
 // descobre até a conversa cair na pessoa errada.
 import { ASSUNTOS } from "./_assunto.js";
 
 export default async function handler(req, res) {
-  if (await barrouOperador(req, res)) return;
+  if (await barrouGestor(req, res)) return;
   const sb = db();
 
   if (req.method === "GET") {
-    const clienteId = req.query?.cliente;
-    if (!clienteId) return res.status(400).json({ error: "Cliente não informado." });
+    if (!req.query?.cliente) return res.status(400).json({ error: "Cliente não informado." });
+    const clienteId = await clientePermitido(req, req.query.cliente);
+    if (!clienteId) return res.status(403).json({ error: "Cliente não permitido." });
 
     // A senha nunca sai do servidor, nem em hash.
     const { data, error } = await sb
@@ -61,6 +63,9 @@ export default async function handler(req, res) {
 
     if (!id) {
       if (!cliente_id) return res.status(400).json({ error: "Cliente não informado." });
+      if (!(await clientePermitido(req, cliente_id))) {
+        return res.status(403).json({ error: "Cliente não permitido." });
+      }
       if (!nome?.trim()) return res.status(400).json({ error: "Informe o nome." });
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email || "")) {
         return res.status(400).json({ error: "Informe um email válido." });
@@ -86,6 +91,21 @@ export default async function handler(req, res) {
         });
       }
       return res.status(200).json({ ok: true });
+    }
+
+    // Edição: só de quem é da empresa da sessão. Sem esta conferência um
+    // gestor poderia mexer em atendente de outra empresa só sabendo o id.
+    const { data: alvo } = await sb.from("atendentes").select("cliente_id").eq("id", id).maybeSingle();
+    if (!alvo) return res.status(404).json({ error: "Atendente não encontrado." });
+    if (!(await clientePermitido(req, alvo.cliente_id))) {
+      return res.status(403).json({ error: "Cliente não permitido." });
+    }
+
+    // O gestor não se tranca para fora: nem se desativa nem se rebaixa.
+    const eu = await sessao(req);
+    if (eu?.tipo === "atendente" && String(eu.atendente) === String(id)
+        && (ativo === false || (papel && papel !== "gestor"))) {
+      return res.status(400).json({ error: "Você não pode desativar nem rebaixar a própria conta." });
     }
 
     // Edição: nome, situação e, se vier senha nova, troca a senha.
