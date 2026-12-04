@@ -1,12 +1,27 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { WaveDivider } from "@/components/ui/WaveDivider";
 import { YouTubeFundo } from "@/components/ui/YouTubeFundo";
+import { VideoFundo } from "@/components/ui/VideoFundo";
 import { BotaoPitch } from "@/components/ui/PitchModal";
 
 /** Pitch da Ousadia Marketing, no canal oficial (youtu.be/CmS55MtoDlE). */
 const VIDEO_ID = "CmS55MtoDlE";
+
+/**
+ * Vídeo de fundo próprio (leve, toca pra todo mundo). Gerado por
+ * `node scripts/video-fundo.mjs` em `public/video/`. Conferido na hora do
+ * build: se os três arquivos existirem, a seção usa eles; senão, cai no
+ * player do YouTube (que só toca com cookies aceitos).
+ */
+const VIDEO_PROPRIO = [
+  "ponte-fundo.mp4",
+  "ponte-fundo-celular.mp4",
+  "ponte-fundo-poster.jpg",
+].every((f) => existsSync(path.join(process.cwd(), "public", "video", f)));
 
 /** Arco de ponte desenhado sob a palavra "ponte" (animação em `globals.css`). */
 function ArcoPonte() {
@@ -32,9 +47,9 @@ function ArcoPonte() {
 }
 
 /**
- * Dobra "Por que a gente existe" da home: o vídeo do pitch ao fundo (só toca
- * com o aceite de cookies, em tela grande; senão fica a capa), os três
- * problemas em cartões de vidro e a ponte como resposta.
+ * Dobra "Por que a gente existe" da home: o vídeo do pitch ao fundo, os três
+ * problemas em cartões de vidro e a ponte como resposta. O botão "Assistir ao
+ * pitch" abre o vídeo completo, com som, numa janela.
  */
 export function PonteProblema({
   problemas,
@@ -43,7 +58,15 @@ export function PonteProblema({
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-ink-void">
-      <YouTubeFundo id={VIDEO_ID} poster="/home/ponte-pitch-capa.webp" />
+      {VIDEO_PROPRIO ? (
+        <VideoFundo
+          src="/video/ponte-fundo.mp4"
+          srcCelular="/video/ponte-fundo-celular.mp4"
+          poster="/video/ponte-fundo-poster.jpg"
+        />
+      ) : (
+        <YouTubeFundo id={VIDEO_ID} poster="/home/ponte-pitch-capa.webp" />
+      )}
       {/* Escurece o vídeo: de cima pra baixo e, mais forte, do lado do texto. */}
       <div
         aria-hidden
@@ -58,7 +81,7 @@ export function PonteProblema({
         color="var(--roxo)"
       />
 
-      <div className="container-site relative section-padding">
+      <div className="container-site relative section-padding max-md:pb-28">
         <Reveal>
           <p className="eyebrow mb-4">Por que a gente existe</p>
           <h2 className="headline-section max-w-3xl text-white">

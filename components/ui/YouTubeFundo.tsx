@@ -2,28 +2,9 @@
 
 import Image from "next/image";
 import { Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useConsentimento } from "@/lib/tracking/useConsentimento";
-
-/** Consulta de mídia que acompanha mudanças (sem setState dentro de effect). */
-function useMidia(consulta: string, servidor = false): boolean {
-  return useSyncExternalStore(
-    (aviso) => {
-      const m = window.matchMedia(consulta);
-      m.addEventListener("change", aviso);
-      return () => m.removeEventListener("change", aviso);
-    },
-    () => window.matchMedia(consulta).matches,
-    () => servidor,
-  );
-}
-
-/** Economia de dados ligada no navegador? */
-function economizaDados(): boolean {
-  const c = (navigator as Navigator & { connection?: { saveData?: boolean } })
-    .connection;
-  return Boolean(c?.saveData);
-}
+import { conexaoFraca, useMidia } from "@/lib/useMidia";
 
 /**
  * Vídeo do YouTube como fundo de uma seção.
@@ -75,7 +56,7 @@ export function YouTubeFundo({
     !menosMovimento &&
     visivel &&
     !pausado &&
-    !economizaDados();
+    !conexaoFraca();
 
   // O iframe entra com fade. Não dá pra confiar só no `load` do iframe: o
   // player do YouTube segura esse evento por muito tempo (ou nunca dispara em
@@ -99,7 +80,7 @@ export function YouTubeFundo({
 
   // Botão de pausa só aparece quando o vídeo pode tocar (ou está pausado por escolha).
   const mostraControle =
-    consent === "granted" && telaGrande && !menosMovimento && !economizaDados();
+    consent === "granted" && telaGrande && !menosMovimento && !conexaoFraca();
 
   return (
     <>

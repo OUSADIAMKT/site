@@ -24,3 +24,28 @@ ffmpeg -i hero.mp4 -vframes 1 -q:v 3 hero-poster.jpg
 inteiro. Sem ele a hero fica preta nos primeiros segundos.
 
 Regra do PRD (7.3): imagem real da Ousadia. Nada de banco de imagens.
+
+## Vídeo de fundo da home ("Por que a gente existe")
+
+Essa seção usa três arquivos gerados a partir do vídeo original do pitch:
+
+- `ponte-fundo.mp4` — computador/tablet, 720p
+- `ponte-fundo-celular.mp4` — celular, 480p
+- `ponte-fundo-poster.jpg` — capa (aparece antes do vídeo e quando ele não toca)
+
+Para gerar (precisa do ffmpeg; só escolher o trecho do loop):
+
+```bash
+node scripts/video-fundo.mjs "C:/caminho/pitch-original.mp4" --inicio=0:45 --duracao=12 --corta-base=12
+```
+
+- `--inicio` / `--duracao`: o trecho de 8 a 15 s que vira o loop.
+- `--corta-base`: % cortada embaixo, para esconder legenda queimada no vídeo.
+- Saem sem áudio, com fade nas pontas (o loop não dá "pulo") e `+faststart`.
+- Meta de peso: ~2 MB o de computador e ~0,7 MB o de celular.
+
+O build confere se os três arquivos existem. Existindo, a seção usa o vídeo
+próprio, que toca para todo mundo, sem cookies (carrega só quando a seção chega
+perto da tela, pausa fora da tela e não toca com "reduzir movimento", economia
+de dados ou conexão 2G). Não existindo, cai no player do YouTube, que só toca
+com o aceite de cookies.
