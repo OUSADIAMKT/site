@@ -11,7 +11,7 @@ Estado em 26/11/2026. Sem senhas nem chaves: só endereços e procedimentos.
 | Servidor web | Caddy 2 (HTTPS automático), config em `/etc/caddy/Caddyfile` |
 | DNS | Registro.br (zona avançada). Domínio `ousadiamarketing.com.br` |
 | E-mail | Hostinger Email (`contato@ousadiamarketing.com.br`). Continua na Hostinger |
-| Comunidade | `comunidade.ousadiamarketing.com.br`, CNAME para a Vercel. Não mexer |
+| Comunidade | `comunidade.ousadiamarketing.com.br`, projeto separado, também na VPS (DNS aponta para `189.24.18.136`; nada mais roda na Vercel). Não mexer sem combinar |
 
 O site é **exportação estática** (`output: "export"` em `next.config.ts`): o
 `next build` gera `out/` e não há Node rodando no servidor.

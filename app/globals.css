@@ -912,6 +912,27 @@ body:has(main div[data-tema="mapa"]) header {
     .js .reveal { opacity: 1; transform: none; }
   }
 
+  /* Arco da "ponte" sob o título da home (components/sections/PonteProblema.tsx):
+     desenha-se quando o bloco entra na tela. Sem JavaScript ou com menos
+     movimento, já vem desenhado. */
+  .ponte-arco path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  .js .reveal:not(.is-visible) .ponte-arco path {
+    stroke-dashoffset: 1;
+  }
+  .js .reveal.is-visible .ponte-arco path {
+    animation: ponte-desenha 1.2s cubic-bezier(0.65, 0, 0.35, 1) 0.5s both;
+  }
+  @keyframes ponte-desenha {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ponte-arco path { animation: none !important; stroke-dashoffset: 0 !important; }
+  }
+
   /* Correnteza do rio da jornada (app/aulao-social-media/JornadaRio.tsx):
      o tracejado desce devagar, como água. */
   .rio-corrente {
