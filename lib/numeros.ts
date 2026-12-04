@@ -47,6 +47,13 @@ export const NUMEROS: Numero[] = [
     recorte: "Trilha de UGC da Creators da Amazônia, 2026.",
     situacao: "liberado",
   },
+  {
+    id: "impactados-desde-2020",
+    valor: "500+",
+    rotulo: "pessoas impactadas desde 2020",
+    recorte: "Pessoas impactadas pela OUSADIA desde 2020. Número informado pela direção em 03/12/2026.",
+    situacao: "liberado",
+  },
   // Suspensos até a reconciliação (plano de evidências). Não reativar sem registro.
   { id: "formados-desde-2020", valor: "500", rotulo: "alunos formados desde 2020", recorte: "", situacao: "suspenso" },
   { id: "mulheres", valor: "70%", rotulo: "mulheres entre os alunos", recorte: "", situacao: "suspenso" },

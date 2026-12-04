@@ -137,7 +137,7 @@ export default function HomePage() {
     "formados-2-anos",
     "marcas-atendidas",
     "trilha-ugc-ativos",
-    "trilha-ugc-renda",
+    "impactados-desde-2020",
   ]);
   const ofertas = ofertasAgencia();
   const trilhas = TRILHAS.map((s) => getCurso(s)).filter(
@@ -249,8 +249,9 @@ export default function HomePage() {
           </dl>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-3xl font-mono text-[0.68rem] leading-relaxed text-cinza-ink">
-              {FONTE_REGISTRO} Formação e atendimento são da agência-escola; os
-              dois últimos números são da trilha de UGC. Não se somam.{" "}
+              {FONTE_REGISTRO} Formação, atendimento e pessoas impactadas são da
+              agência-escola; o número de creators ativos é da trilha de UGC.
+              Não se somam.{" "}
               <Link href="/impacto" className="text-amarelo underline-offset-4 hover:underline">
                 Como medimos
               </Link>
