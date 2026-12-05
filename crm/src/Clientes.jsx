@@ -8,7 +8,7 @@ const PLANOS = {
   prime:     { nome: "Prime",     teto: 800 },
 };
 
-export default function Clientes({ clientes, aoMudar }) {
+export default function Clientes({ clientes, aoMudar, aoConectar }) {
   const [criando, setCriando] = useState(false);
 
   return (
@@ -51,6 +51,12 @@ export default function Clientes({ clientes, aoMudar }) {
                       {c.conectado
                         ? <span className="etiqueta humano">conectado</span>
                         : <span className="etiqueta frio">não conectado</span>}
+                      {aoConectar && (
+                        <button type="button" className="btn secundario pequeno" style={{ marginLeft: 8 }}
+                                onClick={() => aoConectar(c.id)}>
+                          {c.conectado ? "Canais" : "Conectar número"}
+                        </button>
+                      )}
                     </td>
                   </tr>
                 );

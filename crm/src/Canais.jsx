@@ -152,6 +152,8 @@ export default function Canais({ cliente, aoMudar }) {
   }
 
   const formAberto = novo || editando;
+  // `meta` só vem preenchido quando o servidor tem META_APP_ID e META_ES_CONFIG_ID.
+  const metaPronta = Boolean(meta?.app_id && meta?.config_id);
 
   return (
     <>
@@ -205,14 +207,21 @@ export default function Canais({ cliente, aoMudar }) {
         />
       )}
 
+      {!formAberto && !metaPronta && lista !== null && (
+        <div className="aviso" role="status">
+          O botão de coexistência está desativado porque o servidor ainda não tem
+          META_APP_ID, META_APP_SECRET e META_ES_CONFIG_ID. Enquanto isso, dá para
+          ligar o número com token, mas isso desliga o app do celular.
+        </div>
+      )}
+
       {!formAberto && (
         <div className="acoes">
-          {meta?.app_id && meta?.config_id && (
-            <button className="btn" onClick={conectarCoexistencia} disabled={conectando}>
-              {conectando ? "Conectando…" : "Conectar WhatsApp (coexistência)"}
-            </button>
-          )}
-          <button className={meta?.app_id ? "btn secundario" : "btn"} onClick={() => setNovo("whatsapp")}>
+          <button className="btn" onClick={conectarCoexistencia} disabled={conectando || !metaPronta}
+                  title={metaPronta ? undefined : "Faltam as chaves da Meta no servidor"}>
+            {conectando ? "Conectando…" : "Conectar WhatsApp (coexistência)"}
+          </button>
+          <button className="btn secundario" onClick={() => setNovo("whatsapp")}>
             Ligar um WhatsApp com token
           </button>
           <button className="btn secundario" onClick={() => setNovo("instagram")}>

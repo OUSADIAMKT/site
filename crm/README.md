@@ -407,6 +407,20 @@ Tudo pronto e desligado. Quando houver número:
    a pausa da IA na tela de Clientes. A IA nasce pausada de propósito.
 6. `systemctl restart ousadia-crm`.
 
+### Onde conectar um número (passo a passo)
+
+1. Entre como **operador** (a senha única). Gestor e atendente não veem Canais.
+2. Em **Clientes**, clique em **Conectar número** na linha do cliente, ou vá em
+   Implantação → **Canais** com o cliente escolhido no seletor.
+3. Se o botão **Conectar WhatsApp (coexistência)** estiver cinza, faltam
+   `META_APP_ID`, `META_APP_SECRET` e `META_ES_CONFIG_ID` em `/etc/ousadia-crm.env`
+   na VPS. Pegue-os no app da Meta (developers.facebook.com): App ID e App Secret
+   em Configurações do app; o Config ID em Login do Facebook para Empresas →
+   Configurações, na configuração do tipo Cadastro Incorporado do WhatsApp. Depois:
+   `systemctl restart ousadia-crm`. Nunca cole esses valores em chat nem no repo.
+4. Clique no botão, escaneie o QR no app WhatsApp Business e aceite compartilhar
+   o histórico.
+
 ### Coexistência (número no celular e no CRM ao mesmo tempo)
 
 O número continua no aplicativo **WhatsApp Business** do celular e passa a

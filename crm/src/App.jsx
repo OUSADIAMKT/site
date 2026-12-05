@@ -291,7 +291,7 @@ export default function App() {
             </div>
           ) : (
             <Cerca aba={abaAtual}>
-              {abaAtual === "clientes"   && <Clientes clientes={clientes} aoMudar={carregarClientes} />}
+              {abaAtual === "clientes"   && <Clientes clientes={clientes} aoMudar={carregarClientes} aoConectar={(id) => { setClienteId(id); setAba("canais"); }} />}
               {abaAtual === "agente"     && <Agente cliente={cliente} />}
               {abaAtual === "midias"     && <Midias cliente={cliente} />}
               {abaAtual === "agenda"     && <Agenda cliente={cliente} />}
