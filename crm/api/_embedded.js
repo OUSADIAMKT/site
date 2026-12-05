@@ -36,6 +36,19 @@ async function graph(caminho, { metodo = "GET", token, corpo, consulta, fetchFn 
 }
 
 /**
+ * Assina o app na conta do WhatsApp (sem isso o webhook não entrega nada).
+ * Não derruba o cadastro: devolve um aviso em texto, ou null se deu certo.
+ */
+export async function assinarAppNaConta(waba, token, fetchFn = fetch) {
+  try {
+    await graph(`${waba}/subscribed_apps`, { metodo: "POST", token, fetchFn });
+    return null;
+  } catch (e) {
+    return `Não deu para assinar o app na conta (${e.message}). Sem isso o CRM não recebe mensagens.`;
+  }
+}
+
+/**
  * @param entrada {code, waba_id, phone_number_id} vindos do navegador
  * @param cfg     {appId, appSecret, fetchFn?}
  * @returns       {token, numero, nome, plataforma, avisos[]}

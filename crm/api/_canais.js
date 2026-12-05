@@ -18,7 +18,7 @@ import { barrou, sessao, clientePermitido } from "./_painel.js";
 import { cifrar, decifrar, mascarar } from "./_cifra.js";
 import { conferirNumero } from "./_wa.js";
 import { conferirPerfil } from "./_ig.js";
-import { concluirCadastro } from "./_embedded.js";
+import { concluirCadastro, assinarAppNaConta } from "./_embedded.js";
 
 const TIPOS = ["whatsapp", "instagram"];
 
@@ -329,7 +329,14 @@ export default async function canais(req, res) {
       });
     }
 
-    return res.status(200).json({ canal: paraTela(data) });
+    // O cadastro pelo token não passa pelo Cadastro Incorporado, que é quem
+    // assina o app na conta. Faz aqui, e a falha vira aviso, não erro.
+    const avisos = [];
+    if (!ehIG) {
+      const aviso = await assinarAppNaConta(sanear(corpo.waba_id), sanear(corpo.token));
+      if (aviso) avisos.push(aviso);
+    }
+    return res.status(200).json({ canal: paraTela(data), avisos });
   }
 
   if (req.method === "PATCH") {

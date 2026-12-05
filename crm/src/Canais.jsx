@@ -202,7 +202,7 @@ export default function Canais({ cliente, aoMudar }) {
         <Formulario
           cliente={cliente}
           tipo={novo}
-          aoSalvar={() => { setNovo(null); carregar(); }}
+          aoSalvar={(a) => { setNovo(null); setAvisos(a || []); carregar(); }}
           aoCancelar={() => setNovo(null)}
         />
       )}
@@ -431,6 +431,7 @@ function Formulario({ cliente, canal, tipo, aoSalvar, aoCancelar }) {
   async function salvar() {
     setErro("");
     setSalvando(true);
+    let avisos = [];
     try {
       const comuns = {
         nome_exibicao: nome,
@@ -448,7 +449,7 @@ function Formulario({ cliente, canal, tipo, aoSalvar, aoCancelar }) {
           body: { id: canal.id, ...comuns, ...especificos },
         });
       } else {
-        await chamar("painel-clientes?rota=canais", {
+        const r = await chamar("painel-clientes?rota=canais", {
           method: "POST",
           body: {
             cliente_id: cliente.id, tipo,
@@ -456,8 +457,9 @@ function Formulario({ cliente, canal, tipo, aoSalvar, aoCancelar }) {
             ...comuns, ...especificos,
           },
         });
+        avisos = r.avisos || [];
       }
-      aoSalvar();
+      aoSalvar(avisos);
     } catch (e) {
       setErro(e.message);
       setSalvando(false);
