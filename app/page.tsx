@@ -7,6 +7,7 @@ import { WaveDivider } from "@/components/ui/WaveDivider";
 import { FaqList, FaqJsonLd } from "@/components/sections/Faq";
 import { Depoimentos } from "@/components/sections/Depoimentos";
 import { MatchComunidade } from "@/components/sections/MatchComunidade";
+import { BlogHome } from "@/components/sections/BlogHome";
 import { Estagio, type EstagioTipo } from "@/components/ui/Estagio";
 import { Leaf, Paddle, Canoe } from "@/components/ui/Motifs";
 import { KeneField, KeneRule, KeneStrip } from "@/components/ui/graphics/Kene";
@@ -314,9 +315,12 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ============ BLOG (vitrine, 3ª dobra) ============ */}
+      <BlogHome />
+
       {/* ============ 4 · O CICLO (escuro) ============ */}
       <section className="relative overflow-hidden">
-        <WaveDivider className="absolute inset-x-0 top-0 rotate-180" color="var(--paper)" />
+        <WaveDivider className="absolute inset-x-0 top-0 rotate-180" color="var(--ink)" />
         <div className="container-site relative section-padding">
           <Reveal>
             <p className="eyebrow mb-4">Como funciona</p>
