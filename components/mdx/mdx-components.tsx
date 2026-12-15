@@ -12,6 +12,8 @@ import {
   Kpis,
   Marcos,
 } from "@/components/mdx/graficos";
+import { Galeria } from "@/components/mdx/Galeria";
+import { CarrosselVideos } from "@/components/mdx/CarrosselVideos";
 
 /* ------------------------------------------------------------------ *
  * Elementos de markdown, no tema Ousadia Amazônia
@@ -192,6 +194,9 @@ export const mdxComponents = {
    * Post ou Reel do Instagram, pelo código da URL (instagram.com/p/<codigo>/).
    * Usa o iframe oficial `/embed`, sem o script do Instagram.
    */
+  Galeria,
+  CarrosselVideos,
+
   Instagram: ({ codigo, legenda }: { codigo: string; legenda?: string }) => (
     <figure className="my-9 flex flex-col items-center">
       <iframe
