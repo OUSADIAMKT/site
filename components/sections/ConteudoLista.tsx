@@ -7,7 +7,7 @@ import { Search } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import type { PostResumo, PostTipo } from "@/lib/posts";
 
-const FILTROS: ("Todos" | PostTipo)[] = ["Todos", "Artigo", "Podcast", "Case"];
+const TIPOS: PostTipo[] = ["Artigo", "Podcast", "Case"];
 
 const CORES: Record<PostTipo, string> = {
   Artigo: "text-rio",
@@ -16,7 +16,13 @@ const CORES: Record<PostTipo, string> = {
 };
 
 export function ConteudoLista({ posts }: { posts: PostResumo[] }) {
-  const [filtro, setFiltro] = useState<(typeof FILTROS)[number]>("Todos");
+  // Só mostra o filtro de um tipo que tenha post publicado (Podcast some
+  // enquanto não houver episódio no ar).
+  const FILTROS: ("Todos" | PostTipo)[] = [
+    "Todos",
+    ...TIPOS.filter((t) => posts.some((p) => p.tipo === t)),
+  ];
+  const [filtro, setFiltro] = useState<"Todos" | PostTipo>("Todos");
   const [termo, setTermo] = useState("");
 
   const visiveis = useMemo(() => {
