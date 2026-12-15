@@ -41,6 +41,8 @@ const posts = defineCollection({
       /** Capa real. Sem stock: enquanto não existir, a lista mostra o slot. */
       capa: s.image().optional(),
       capaAlt: s.string().optional(),
+      /** Crédito da capa, exibido no canto da imagem do post. */
+      capaCredito: s.string().optional(),
       /** Podcast do post: caminho do MP3. Aparece como player sob o banner. */
       audio: s.string().optional(),
       audioTitulo: s.string().optional(),

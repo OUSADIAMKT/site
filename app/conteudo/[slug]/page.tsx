@@ -191,6 +191,11 @@ export default async function PostPage({
                 className="absolute inset-0 bg-gradient-to-t from-ink-deep via-ink-deep/75 to-ink-deep/35"
                 aria-hidden
               />
+              {post.capaCredito && (
+                <p className="absolute bottom-3 right-4 z-10 font-mono text-[0.65rem] text-white/70 md:right-6">
+                  {post.capaCredito}
+                </p>
+              )}
             </>
           ) : (
             <div className="absolute inset-0 grid-lines opacity-50" aria-hidden />
@@ -309,7 +314,7 @@ export default async function PostPage({
             <div className="container-site relative max-w-3xl">
               <Reveal>
                 <h2 className="font-mono text-xs uppercase tracking-widest text-amarelo">
-                  Continue lendo
+                  Continue lendo · sugestões do tema
                 </h2>
               </Reveal>
               <ul className="mt-6 divide-y divide-border border-y border-border">
@@ -320,7 +325,16 @@ export default async function PostPage({
                         href={`/conteudo/${r.slug}`}
                         className="group flex items-center justify-between gap-6 py-5"
                       >
-                        <span>
+                        {r.capa && (
+                          <Image
+                            src={r.capa.src}
+                            alt=""
+                            width={r.capa.width}
+                            height={r.capa.height}
+                            className="hidden h-16 w-28 shrink-0 rounded-md object-cover sm:block"
+                          />
+                        )}
+                        <span className="flex-1">
                           <span className="font-mono text-[0.65rem] uppercase tracking-widest text-rio">
                             {r.tipo}
                           </span>
