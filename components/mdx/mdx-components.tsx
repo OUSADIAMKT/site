@@ -189,6 +189,27 @@ export const mdxComponents = {
   ),
 
   /**
+   * Post ou Reel do Instagram, pelo código da URL (instagram.com/p/<codigo>/).
+   * Usa o iframe oficial `/embed`, sem o script do Instagram.
+   */
+  Instagram: ({ codigo, legenda }: { codigo: string; legenda?: string }) => (
+    <figure className="my-9 flex flex-col items-center">
+      <iframe
+        src={`https://www.instagram.com/p/${codigo}/embed/`}
+        title={legenda ?? "Post do Instagram"}
+        loading="lazy"
+        allowFullScreen
+        className="h-[560px] w-full max-w-[460px] rounded-xl border border-border bg-white"
+      />
+      {legenda && (
+        <figcaption className="mt-3 text-center font-mono text-xs text-cinza-ink">
+          {legenda}
+        </figcaption>
+      )}
+    </figure>
+  ),
+
+  /**
    * Faixa de cor de ponta a ponta para um assunto do post, no ritmo da Home:
    * só a onda no topo (na cor da faixa anterior, em `de`), sem figuras. Só os
    * tons da identidade: roxo, verde escuro e marfim. O texto continua na coluna de leitura; só o fundo sai dela.
