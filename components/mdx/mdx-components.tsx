@@ -197,15 +197,38 @@ export const mdxComponents = {
   Galeria,
   CarrosselVideos,
 
-  Instagram: ({ codigo, legenda }: { codigo: string; legenda?: string }) => (
+  // horizontal: vídeo 16:9, quadro mais largo e altura justa ao conteúdo
+  // (cabeçalho + vídeo + rodapé), sem sobra branca embaixo.
+  Instagram: ({
+    codigo,
+    legenda,
+    horizontal = false,
+  }: {
+    codigo: string;
+    legenda?: string;
+    horizontal?: boolean;
+  }) => (
     <figure className="my-9 flex flex-col items-center">
-      <iframe
-        src={`https://www.instagram.com/p/${codigo}/embed/`}
-        title={legenda ?? "Post do Instagram"}
-        loading="lazy"
-        allowFullScreen
-        className="h-[560px] w-full max-w-[460px] rounded-xl border border-border bg-white"
-      />
+      {horizontal ? (
+        <div className="w-full max-w-[640px] [container-type:inline-size]">
+          <iframe
+            src={`https://www.instagram.com/p/${codigo}/embed/`}
+            title={legenda ?? "Post do Instagram"}
+            loading="lazy"
+            allowFullScreen
+            scrolling="no"
+            className="block h-[calc(56.25cqw+225px)] w-full rounded-xl border border-border bg-white"
+          />
+        </div>
+      ) : (
+        <iframe
+          src={`https://www.instagram.com/p/${codigo}/embed/`}
+          title={legenda ?? "Post do Instagram"}
+          loading="lazy"
+          allowFullScreen
+          className="h-[560px] w-full max-w-[460px] rounded-xl border border-border bg-white"
+        />
+      )}
       {legenda && (
         <figcaption className="mt-3 text-center font-mono text-xs text-cinza-ink">
           {legenda}
