@@ -28,7 +28,10 @@ export default function ConteudoPage() {
 
       <section className="relative overflow-hidden bg-ink section-padding">
         <div className="container-site relative">
-          <ConteudoLista posts={paraLista(POSTS)} />
+          {/* Post só com <Pendente> (sem texto) fica fora da listagem, como na home. */}
+          <ConteudoLista
+            posts={paraLista(POSTS.filter((p) => !p.pendente))}
+          />
         </div>
       </section>
 

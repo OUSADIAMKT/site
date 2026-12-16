@@ -31,7 +31,7 @@ export function getPost(slug: string) {
 
 /** Outros posts para o bloco "Continue lendo" — mesma tag na frente. */
 export function relacionados(post: Post, quantidade = 3) {
-  const outros = POSTS.filter((p) => p.slug !== post.slug);
+  const outros = POSTS.filter((p) => p.slug !== post.slug && !p.pendente);
   const pontua = (p: Post) =>
     (p.tipo === post.tipo ? 1 : 0) +
     p.tags.filter((t) => post.tags.includes(t)).length;
