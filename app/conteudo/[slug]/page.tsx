@@ -12,6 +12,7 @@ import { AudioPlayer } from "@/components/ui/AudioPlayer";
 import { MdxContent } from "@/components/mdx/MdxContent";
 import { OG_IMAGEM, SITE } from "@/lib/site";
 import { POSTS, getPost, relacionados, formatarData } from "@/lib/posts";
+import { COR_TIPO } from "@/lib/tipo-cor";
 
 /** Letra de caderno, usada só no `<Caderno>` dos posts. */
 const manuscrita = Caveat({
@@ -212,7 +213,7 @@ export default async function PostPage({
                   Conteúdo
                 </Link>
                 <span className="mx-2">/</span>
-                <span className="text-amarelo">{post.tipo}</span>
+                <span className={COR_TIPO[post.tipo]}>{post.tipo}</span>
               </nav>
               <h1 className="font-display text-[clamp(1.9rem,4.5vw,3.25rem)] leading-[1.06]">
                 {post.titulo}
@@ -315,7 +316,7 @@ export default async function PostPage({
                           />
                         )}
                         <span className="flex-1">
-                          <span className="font-mono text-[0.65rem] uppercase tracking-widest text-rio">
+                          <span className={`font-mono text-[0.65rem] uppercase tracking-widest ${COR_TIPO[r.tipo]}`}>
                             {r.tipo}
                           </span>
                           <span className="font-display text-lg mt-1 block leading-snug transition-colors group-hover:text-amarelo">

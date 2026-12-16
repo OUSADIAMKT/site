@@ -6,14 +6,9 @@ import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import type { PostResumo, PostTipo } from "@/lib/posts";
+import { COR_TIPO } from "@/lib/tipo-cor";
 
 const TIPOS: PostTipo[] = ["Artigo", "Podcast", "Case"];
-
-const CORES: Record<PostTipo, string> = {
-  Artigo: "text-rio",
-  Podcast: "text-amarelo",
-  Case: "text-floresta",
-};
 
 export function ConteudoLista({ posts }: { posts: PostResumo[] }) {
   // Só mostra o filtro de um tipo que tenha post publicado (Podcast some
@@ -109,7 +104,7 @@ export function ConteudoLista({ posts }: { posts: PostResumo[] }) {
                 )}
                 <div className="flex flex-1 flex-col p-5">
                   <span
-                    className={`font-mono text-[0.65rem] uppercase tracking-widest ${CORES[p.tipo]}`}
+                    className={`font-mono text-[0.65rem] uppercase tracking-widest ${COR_TIPO[p.tipo]}`}
                   >
                     {p.tipo}
                   </span>
