@@ -54,6 +54,11 @@ export default function AgenciaPage() {
       <PageHero
         eyebrow="Agência OUSADIA"
         motif="river"
+        video={{
+          src: "/video/agencia-hero.mp4",
+          poster: "/video/agencia-hero-poster.jpg",
+          opacity: 0.6,
+        }}
         title={
           <>
             Sua marca precisa de conteúdo. A Amazônia tem{" "}

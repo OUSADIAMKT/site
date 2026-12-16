@@ -538,11 +538,11 @@ export default function SobrePage() {
             <Reveal delay={0.08}>
               <div className="card-surface flex h-full flex-col justify-center gap-4 p-6">
                 <Image
-                  src="/sobre/time-ousadia.webp"
-                  alt="Jackson e dois integrantes do time, de camisa da Ousadia"
-                  width={801}
-                  height={1200}
-                  className="aspect-[16/10] w-full rounded-xl object-cover object-[center_35%]"
+                  src="/sobre/trio-ousadia.webp"
+                  alt="Jackson e duas integrantes do time, de camisa polo preta da Ousadia, sentados em banquetas"
+                  width={1600}
+                  height={1067}
+                  className="aspect-[16/10] w-full rounded-xl object-cover object-[center_30%]"
                 />
                 <p className="text-body text-[0.95rem] leading-relaxed">
                   Quem passou pela Ousadia tem algo em comum: jovens com vontade

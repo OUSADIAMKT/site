@@ -5,9 +5,17 @@ import { Reveal } from "@/components/ui/Reveal";
 import { WaveDivider } from "@/components/ui/WaveDivider";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaFinal } from "@/components/sections/CtaFinal";
-import { MediaSlot } from "@/components/ui/MediaSlot";
+import { YouTubeLite } from "@/components/ui/YouTubeLite";
 import { Tree } from "@/components/ui/Motifs";
 import { CURSOS, wa } from "@/lib/site";
+
+/** Shorts de alunos do curso de Social Media (os mesmos do /aulao-social-media). */
+const DEPOIMENTOS = [
+  { id: "mfOsmSyicGE", titulo: "Depoimento da Stefany, aluna do curso de Social Media", legenda: "Stefany · Social Media" },
+  { id: "9lTvGvyO8pI", titulo: "Depoimento do Vitor, aluno do curso de Social Media", legenda: "Vitor · Social Media" },
+  { id: "c9tVQ1CsFLc", titulo: "Depoimento da Athainara, aluna do curso de Social Media", legenda: "Athainara · Social Media" },
+  { id: "FgYMthEKfCk", titulo: "Depoimento do Gustavo, aluno do curso de Social Media", legenda: "Gustavo · Social Media" },
+];
 
 export const metadata: Metadata = {
   alternates: { canonical: "/escola" },
@@ -32,6 +40,11 @@ export default function EscolaPage() {
     <>
       <PageHero
         eyebrow="Escola Ousadia"
+        video={{
+          src: "/video/escola-hero.mp4",
+          poster: "/video/escola-hero-poster.jpg",
+          opacity: 0.45,
+        }}
         title={
           <>
             Aqui você aprende <span className="text-amarelo">executando</span>,
@@ -156,14 +169,17 @@ export default function EscolaPage() {
             <p className="eyebrow mb-4">Prova social</p>
             <h2 className="headline-section">Quem passou pela Escola, conta</h2>
           </Reveal>
-          <div className="mt-10 grid gap-5 sm:grid-cols-3">
-            {[1, 2, 3].map((i) => (
-              <Reveal key={i} delay={i * 0.05}>
-                <MediaSlot
-                  kind="vídeo"
-                  ratio="aspect-[9/16]"
-                  label={`Depoimento de aluno ${i}: nome, cidade e curso feito.`}
-                />
+          <div className="mt-10 grid grid-cols-2 gap-5 lg:grid-cols-4">
+            {DEPOIMENTOS.map((d, i) => (
+              <Reveal key={d.id} delay={i * 0.05}>
+                <figure>
+                  <div className="overflow-hidden rounded-2xl border-2 border-amarelo shadow-[0_20px_50px_rgba(0,0,0,.35)]">
+                    <YouTubeLite id={d.id} titulo={d.titulo} formato="vertical" />
+                  </div>
+                  <figcaption className="mt-3 font-mono text-xs uppercase tracking-wider text-amarelo">
+                    {d.legenda}
+                  </figcaption>
+                </figure>
               </Reveal>
             ))}
           </div>
