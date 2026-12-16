@@ -285,33 +285,14 @@ export default async function PostPage({
                 <MdxContent code={post.code} />
               </div>
             </Reveal>
-
-            {/* Captura de e-mail no meio da leitura (PRD 9.6) */}
-            <Reveal delay={0.12}>
-              <aside className="card-surface my-10 p-7">
-                <h2 className="font-display text-xl">
-                  Receba a Newsletter da Ousadia.
-                </h2>
-                <p className="text-body mt-2 text-sm">
-                  Sem spam. Sem motivacional vazio. Só estratégia, bastidor e
-                  provocação útil, toda terça.
-                </p>
-                <NewsletterForm className="mt-5 max-w-sm" />
-              </aside>
-            </Reveal>
-
-            <Reveal delay={0.14}>
-              <a href={wa("home")} className="btn btn-primary mt-4">
-                Quero entrar pra Ousadia <ArrowRight size={16} />
-              </a>
-            </Reveal>
           </div>
         </section>
 
-        {/* Relacionados */}
-        {outros.length > 0 ? (
-          <section className="relative overflow-hidden bg-ink-void section-padding">
-            <div className="container-site relative max-w-3xl">
+        {/* Relacionados e, embaixo deles, a newsletter */}
+        <section className="relative overflow-hidden bg-ink-void section-padding">
+          <div className="container-site relative max-w-3xl">
+            {outros.length > 0 ? (
+              <>
               <Reveal>
                 <h2 className="font-mono text-xs uppercase tracking-widest text-amarelo">
                   Continue lendo · sugestões do tema
@@ -351,9 +332,30 @@ export default async function PostPage({
                   </Reveal>
                 ))}
               </ul>
-            </div>
-          </section>
-        ) : null}
+              </>
+            ) : null}
+
+            {/* Captura de e-mail (PRD 9.6) */}
+            <Reveal delay={0.12}>
+              <aside className={`card-surface p-7 ${outros.length > 0 ? "mt-14" : ""}`}>
+                <h2 className="font-display text-xl">
+                  Receba a Newsletter da Ousadia.
+                </h2>
+                <p className="text-body mt-2 text-sm">
+                  Sem spam. Sem motivacional vazio. Só estratégia, bastidor e
+                  provocação útil, toda terça.
+                </p>
+                <NewsletterForm className="mt-5 max-w-sm" />
+              </aside>
+            </Reveal>
+
+            <Reveal delay={0.14}>
+              <a href={wa("home")} className="btn btn-primary mt-8">
+                Quero entrar pra Ousadia <ArrowRight size={16} />
+              </a>
+            </Reveal>
+          </div>
+        </section>
       </article>
 
       <CtaFinal
