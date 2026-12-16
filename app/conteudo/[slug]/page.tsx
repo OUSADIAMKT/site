@@ -10,7 +10,7 @@ import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { KeneStrip } from "@/components/ui/graphics/Kene";
 import { AudioPlayer } from "@/components/ui/AudioPlayer";
 import { MdxContent } from "@/components/mdx/MdxContent";
-import { wa, OG_IMAGEM, SITE } from "@/lib/site";
+import { OG_IMAGEM, SITE } from "@/lib/site";
 import { POSTS, getPost, relacionados, formatarData } from "@/lib/posts";
 
 /** Letra de caderno, usada só no `<Caderno>` dos posts. */
@@ -288,11 +288,10 @@ export default async function PostPage({
           </div>
         </section>
 
-        {/* Relacionados e, embaixo deles, a newsletter */}
-        <section className="relative overflow-hidden bg-ink-void section-padding">
-          <div className="container-site relative max-w-3xl">
-            {outros.length > 0 ? (
-              <>
+        {/* Relacionados (a newsletter vem embaixo, na dobra final) */}
+        {outros.length > 0 ? (
+          <section className="relative overflow-hidden bg-ink-void section-padding">
+            <div className="container-site relative max-w-3xl">
               <Reveal>
                 <h2 className="font-mono text-xs uppercase tracking-widest text-amarelo">
                   Continue lendo · sugestões do tema
@@ -332,19 +331,9 @@ export default async function PostPage({
                   </Reveal>
                 ))}
               </ul>
-              </>
-            ) : null}
-
-            <Reveal delay={0.14}>
-              <a
-                href={wa("home")}
-                className={`btn btn-primary ${outros.length > 0 ? "mt-12" : ""}`}
-              >
-                Quero entrar pra Ousadia <ArrowRight size={16} />
-              </a>
-            </Reveal>
-          </div>
-        </section>
+            </div>
+          </section>
+        ) : null}
       </article>
 
       {/* Captura de e-mail (PRD 9.6), na dobra final */}
