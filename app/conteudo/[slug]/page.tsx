@@ -335,22 +335,11 @@ export default async function PostPage({
               </>
             ) : null}
 
-            {/* Captura de e-mail (PRD 9.6) */}
-            <Reveal delay={0.12}>
-              <aside className={`card-surface p-7 ${outros.length > 0 ? "mt-14" : ""}`}>
-                <h2 className="font-display text-xl">
-                  Receba a Newsletter da Ousadia.
-                </h2>
-                <p className="text-body mt-2 text-sm">
-                  Sem spam. Sem motivacional vazio. Só estratégia, bastidor e
-                  provocação útil, toda terça.
-                </p>
-                <NewsletterForm className="mt-5 max-w-sm" />
-              </aside>
-            </Reveal>
-
             <Reveal delay={0.14}>
-              <a href={wa("home")} className="btn btn-primary mt-8">
+              <a
+                href={wa("home")}
+                className={`btn btn-primary ${outros.length > 0 ? "mt-12" : ""}`}
+              >
                 Quero entrar pra Ousadia <ArrowRight size={16} />
               </a>
             </Reveal>
@@ -358,17 +347,20 @@ export default async function PostPage({
         </section>
       </article>
 
+      {/* Captura de e-mail (PRD 9.6), na dobra final */}
       <CtaFinal
         waveColor="var(--ink-void)"
         title={
           <>
-            Chega de postar no escuro.{" "}
-            <span className="text-amarelo">Liga a luz.</span>
+            Receba a Newsletter da{" "}
+            <span className="text-amarelo">Ousadia.</span>
           </>
         }
-        ctaLabel="Falar com a Ousadia"
-        href={wa("home")}
-      />
+        lead="Sem spam. Sem motivacional vazio. Só estratégia, bastidor e provocação útil, toda terça."
+        microcopy={null}
+      >
+        <NewsletterForm className="mx-auto max-w-md text-left" />
+      </CtaFinal>
     </>
   );
 }
