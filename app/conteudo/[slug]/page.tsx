@@ -10,7 +10,7 @@ import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { KeneStrip } from "@/components/ui/graphics/Kene";
 import { AudioPlayer } from "@/components/ui/AudioPlayer";
 import { MdxContent } from "@/components/mdx/MdxContent";
-import { wa, OG_IMAGEM, SITE } from "@/lib/site";
+import { OG_IMAGEM, SITE } from "@/lib/site";
 import { POSTS, getPost, relacionados, formatarData } from "@/lib/posts";
 
 /** Letra de caderno, usada só no `<Caderno>` dos posts. */
@@ -285,30 +285,10 @@ export default async function PostPage({
                 <MdxContent code={post.code} />
               </div>
             </Reveal>
-
-            {/* Captura de e-mail no meio da leitura (PRD 9.6) */}
-            <Reveal delay={0.12}>
-              <aside className="card-surface my-10 p-7">
-                <h2 className="font-display text-xl">
-                  Receba a Newsletter da Ousadia.
-                </h2>
-                <p className="text-body mt-2 text-sm">
-                  Sem spam. Sem motivacional vazio. Só estratégia, bastidor e
-                  provocação útil, toda terça.
-                </p>
-                <NewsletterForm className="mt-5 max-w-sm" />
-              </aside>
-            </Reveal>
-
-            <Reveal delay={0.14}>
-              <a href={wa("home")} className="btn btn-primary mt-4">
-                Quero entrar pra Ousadia <ArrowRight size={16} />
-              </a>
-            </Reveal>
           </div>
         </section>
 
-        {/* Relacionados */}
+        {/* Relacionados (a newsletter vem embaixo, na dobra final) */}
         {outros.length > 0 ? (
           <section className="relative overflow-hidden bg-ink-void section-padding">
             <div className="container-site relative max-w-3xl">
@@ -356,17 +336,20 @@ export default async function PostPage({
         ) : null}
       </article>
 
+      {/* Captura de e-mail (PRD 9.6), na dobra final */}
       <CtaFinal
         waveColor="var(--ink-void)"
         title={
           <>
-            Chega de postar no escuro.{" "}
-            <span className="text-amarelo">Liga a luz.</span>
+            Receba a Newsletter da{" "}
+            <span className="text-amarelo">Ousadia.</span>
           </>
         }
-        ctaLabel="Falar com a Ousadia"
-        href={wa("home")}
-      />
+        lead="Sem spam. Sem motivacional vazio. Só estratégia, bastidor e provocação útil, toda terça."
+        microcopy={null}
+      >
+        <NewsletterForm className="mx-auto max-w-md text-left" />
+      </CtaFinal>
     </>
   );
 }

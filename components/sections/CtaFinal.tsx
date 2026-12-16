@@ -16,14 +16,17 @@ export function CtaFinal({
   microcopy = "Você é redirecionado(a) pro WhatsApp. Atendimento humano, sem robô.",
   waveColor = "var(--ink-deep)",
   secondary,
+  children,
 }: {
   title: ReactNode;
   lead?: ReactNode;
-  ctaLabel: string;
-  href: string;
+  ctaLabel?: string;
+  href?: string;
   microcopy?: ReactNode;
   waveColor?: string;
   secondary?: ReactNode;
+  /** No lugar dos botões (ex.: formulário da newsletter). */
+  children?: ReactNode;
 }) {
   return (
     <section className="relative overflow-hidden bg-roxo-700">
@@ -44,12 +47,16 @@ export function CtaFinal({
           {lead && (
             <p className="text-body relative mx-auto mt-5 max-w-xl">{lead}</p>
           )}
-          <div className="relative mt-9 flex flex-col justify-center gap-4 sm:flex-row">
-            <a href={href} className="btn btn-primary">
-              {ctaLabel} <ArrowRight size={16} />
-            </a>
-            {secondary}
-          </div>
+          {children ? (
+            <div className="relative mt-9">{children}</div>
+          ) : (
+            <div className="relative mt-9 flex flex-col justify-center gap-4 sm:flex-row">
+              <a href={href} className="btn btn-primary">
+                {ctaLabel} <ArrowRight size={16} />
+              </a>
+              {secondary}
+            </div>
+          )}
           {microcopy && (
             <p className="relative mt-5 font-mono text-xs text-cinza-ink">
               {microcopy}
