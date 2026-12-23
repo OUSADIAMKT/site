@@ -10,6 +10,28 @@ const PLANOS = {
 
 export default function Clientes({ clientes, aoMudar, aoConectar }) {
   const [criando, setCriando] = useState(false);
+  const [alterandoIA, setAlterandoIA] = useState(null);
+  const [erroIA, setErroIA] = useState("");
+
+  // Liga e desliga a IA do cliente inteiro. Desligada, toda mensagem nova vai
+  // para a fila da equipe; ligada, a IA volta a responder quem escrever.
+  async function alternarIA(c) {
+    const pausar = !c.ia_pausada;
+    const aviso = pausar
+      ? `Desligar a IA de ${c.nome}?\n\nA partir de agora ela para de responder no WhatsApp e no Instagram. Toda mensagem nova vai para a Fila, para a equipe responder à mão.`
+      : `Ligar a IA de ${c.nome}?\n\nEla volta a responder sozinha TODA mensagem nova que chegar, de qualquer pessoa. As conversas que já estão com a equipe continuam com a equipe.`;
+    if (!confirm(aviso)) return;
+    setErroIA("");
+    setAlterandoIA(c.id);
+    try {
+      await chamar("painel-clientes", { method: "PATCH", body: { id: c.id, ia_pausada: pausar } });
+      aoMudar();
+    } catch (e) {
+      setErroIA(e.message);
+    } finally {
+      setAlterandoIA(null);
+    }
+  }
 
   return (
     <>
@@ -29,6 +51,7 @@ export default function Clientes({ clientes, aoMudar, aoConectar }) {
                 <th>Plano</th>
                 <th className="num">Conversas no mês</th>
                 <th className="num">Custo de IA</th>
+                <th>IA</th>
                 <th>WhatsApp</th>
               </tr>
             </thead>
@@ -48,6 +71,17 @@ export default function Clientes({ clientes, aoMudar, aoConectar }) {
                     </td>
                     <td className="num">R$ {c.custo_brl_mes.toFixed(2)}</td>
                     <td>
+                      {c.ia_pausada
+                        ? <span className="etiqueta frio">desligada</span>
+                        : <span className="etiqueta humano">respondendo</span>}
+                      <button type="button" className="btn secundario pequeno" style={{ marginLeft: 8 }}
+                              disabled={alterandoIA === c.id}
+                              aria-label={c.ia_pausada ? `Ligar a IA de ${c.nome}` : `Desligar a IA de ${c.nome}`}
+                              onClick={() => alternarIA(c)}>
+                        {alterandoIA === c.id ? "Salvando…" : c.ia_pausada ? "Ligar IA" : "Desligar IA"}
+                      </button>
+                    </td>
+                    <td>
                       {c.conectado
                         ? <span className="etiqueta humano">conectado</span>
                         : <span className="etiqueta frio">não conectado</span>}
@@ -63,6 +97,7 @@ export default function Clientes({ clientes, aoMudar, aoConectar }) {
               })}
             </tbody>
           </table>
+          {erroIA && <div className="aviso erro" role="alert">{erroIA}</div>}
         </div>
       )}
 
