@@ -23,19 +23,27 @@ export default async function handler(req, res) {
     // quanto cada cliente consumiu sem uma segunda chamada.
     const { data: clientes, error } = await sb
       .from("clientes")
-      .select("id, nome, slug, plano, teto_conversas, ativo, wa_phone_number_id, wa_token, criado_em")
+      .select("id, nome, slug, plano, teto_conversas, ativo, ia_pausada, wa_phone_number_id, wa_token, criado_em")
       .order("nome");
     if (error) return res.status(500).json({ error: "Falha ao listar clientes", detalhe: error.message });
 
     const { data: uso } = await sb.from("uso_mes").select("*");
     const porCliente = Object.fromEntries((uso || []).map((u) => [u.cliente_id, u]));
 
+    // O número conectado pela tela de Canais (Cadastro Incorporado ou token)
+    // mora em `canais`, não nas colunas antigas `wa_*` do cliente. Sem olhar
+    // aqui, a lista dizia "não conectado" com as mensagens chegando.
+    const { data: canaisAtivos } = await sb.from("canais")
+      .select("cliente_id").eq("ativo", true).eq("tipo", "whatsapp");
+    const comCanal = new Set((canaisAtivos || []).map((c) => c.cliente_id));
+
     return res.status(200).json({
       clientes: (clientes || []).map(({ wa_token, wa_phone_number_id, ...c }) => ({
         ...c,
         // Conectado de verdade é ter número E credencial. O id do número
         // sozinho pode ser um valor de exemplo, e o token nunca vai pra tela.
-        conectado: Boolean(wa_token) && /^\d{6,}$/.test(String(wa_phone_number_id || "")),
+        conectado: comCanal.has(c.id)
+          || (Boolean(wa_token) && /^\d{6,}$/.test(String(wa_phone_number_id || ""))),
         conversas_mes: porCliente[c.id]?.conversas ?? 0,
         custo_brl_mes: Number(porCliente[c.id]?.custo_brl_estimado ?? 0),
       })),
@@ -76,7 +84,13 @@ export default async function handler(req, res) {
     const { id, ...campos } = req.body || {};
     if (!id) return res.status(400).json({ error: "Cliente não informado." });
 
-    const permitidos = ["nome", "plano", "teto_conversas", "ativo",
+    // `ia_pausada` é o interruptor da IA: com ele ligado, o webhook grava a
+    // mensagem e põe a conversa na fila humana, sem chamar o modelo.
+    if ("ia_pausada" in campos && typeof campos.ia_pausada !== "boolean") {
+      return res.status(400).json({ error: "ia_pausada precisa ser verdadeiro ou falso." });
+    }
+
+    const permitidos = ["nome", "plano", "teto_conversas", "ativo", "ia_pausada",
                         "wa_phone_number_id", "wa_token", "wa_verify_token", "wa_app_secret"];
     const atualizacao = {};
     for (const campo of permitidos) {
