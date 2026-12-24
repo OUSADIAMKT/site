@@ -4,8 +4,8 @@ import { useEffect } from "react";
 import { JOGOS, urlDoJogo } from "@/lib/jogos";
 
 /**
- * Usado na 404: o servidor diferencia maiúsculas, então `/jogos/calhambeck`
- * não acha a pasta `Calhambeck`. Aqui o visitante é levado ao endereço certo.
+ * Usado na 404: o servidor diferencia maiúsculas, então `/jogos/kalhambeque`
+ * não acha a pasta `Kalhambeque`. Aqui o visitante é levado ao endereço certo.
  */
 export function AcharJogo() {
   useEffect(() => {

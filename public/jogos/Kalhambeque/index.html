@@ -1,14 +1,14 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Calhambeck</title>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Kalhambeque</title>
 <meta name="description" content="Corrida arcade em pistas da Amazônia, com temporada, oficina, turbo e armas. Jogue solo, em dupla ou com até 8 pessoas, cada uma no próprio celular.">
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://ousadiamarketing.com.br/jogos/Calhambeck/">
+<link rel="canonical" href="https://ousadiamarketing.com.br/jogos/Kalhambeque/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Ousadia Marketing">
-<meta property="og:title" content="Calhambeck">
+<meta property="og:title" content="Kalhambeque">
 <meta property="og:description" content="Corrida arcade em pistas da Amazônia, com temporada, oficina, turbo e armas. Jogue solo, em dupla ou com até 8 pessoas, cada uma no próprio celular.">
-<meta property="og:url" content="https://ousadiamarketing.com.br/jogos/Calhambeck/">
-<meta property="og:image" content="https://ousadiamarketing.com.br/jogos/Calhambeck/og.jpg">
+<meta property="og:url" content="https://ousadiamarketing.com.br/jogos/Kalhambeque/">
+<meta property="og:image" content="https://ousadiamarketing.com.br/jogos/Kalhambeque/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -364,7 +364,7 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 @media (max-width: 640px) { .oito button { font-size: 9.6px; } }
 .ousadia { color: #fff7d6; font-size: 0.85em; text-align: center; padding: 0.35em; min-height: 30px; text-shadow: 0 2px 3px #0a1e29, 0 0 6px #0a1e29; }
 </style></head><body>
-<canvas id="scene"></canvas><button id="som" onclick="mudarSom()">Som ligado</button><main></main><div id="pads"></div><div id="toast"></div><div id="turn"><div><strong>↻</strong><h2>Vire o celular</h2><br>O Calhambeck se joga com o celular deitado. Desative o bloqueio de rotação.</div></div>
+<canvas id="scene"></canvas><button id="som" onclick="mudarSom()">Som ligado</button><main></main><div id="pads"></div><div id="toast"></div><div id="turn"><div><strong>↻</strong><h2>Vire o celular</h2><br>O Kalhambeque se joga com o celular deitado. Desative o bloqueio de rotação.</div></div>
 <script>/*Copyright (c) 2015 Michelle Bu and Eric Zhang, http://peerjs.com
 
 (The MIT License)
@@ -3084,7 +3084,7 @@ function cover(t) {
         );
   label("OUSADIA", 0, 62, 36, cream, 9);
   for (let [txt, y, n, f] of [
-    ["CALHAMBECK", 158, 74, gold],
+    ["KALHAMBEQUE", 158, 65, gold],
   ]) {
     label(txt, 0, y + 8, n, ink, 15);
     label(txt, 0, y, n, f, 11);
@@ -3772,7 +3772,7 @@ function telaCorrida(a, X, Y, w, h, dupla) {
     if (lado || lista[n].length || largada) {
       c.save(); c.beginPath(); c.rect(0, -30, w, Math.max(0, A.clip + 31)); c.clip();
       if (n > DIST * 0.8) c.globalAlpha = (DIST - n) / (DIST * 0.2);
-      if (largada && A.s * MEIA > 6) { let r = A.s * MEIA * 1.25, t = r * 0.17; rect(A.x - r - t / 3, A.y - r * 1.05, t / 1.5, r * 1.05, ink); rect(A.x + r - t / 3, A.y - r * 1.05, t / 1.5, r * 1.05, ink); rect(A.x - r - t, A.y - r * 1.32, r * 2 + t * 2, r * 0.32, ink); rect(A.x - r - t * 0.8, A.y - r * 1.29, r * 2 + t * 1.6, r * 0.26, "#d93d28"); if (r > 40) label("CALHAMBECK", A.x, A.y - r * 1.08, r * 0.2, cream); }
+      if (largada && A.s * MEIA > 6) { let r = A.s * MEIA * 1.25, t = r * 0.17; rect(A.x - r - t / 3, A.y - r * 1.05, t / 1.5, r * 1.05, ink); rect(A.x + r - t / 3, A.y - r * 1.05, t / 1.5, r * 1.05, ink); rect(A.x - r - t, A.y - r * 1.32, r * 2 + t * 2, r * 0.32, ink); rect(A.x - r - t * 0.8, A.y - r * 1.29, r * 2 + t * 1.6, r * 0.26, "#d93d28"); if (r > 40) label("KALHAMBEQUE", A.x, A.y - r * 1.08, r * 0.2, cream); }
       if (lado && n > 5) for (let [nome, ox] of lado) estampa(nome, A, ox);
       if (lista[n].length) {
         lista[n].sort((u, v) => v.z - u.z);
@@ -3911,7 +3911,7 @@ function desenharCorrida() {
 
 // Sala da família: até 8 celulares. O celular que cria a sala apita a corrida;
 // cada convidado dirige o próprio carro e manda a posição dele.
-const SITE = "https://ousadiamarketing.com.br/jogos/Calhambeck/",
+const SITE = "https://ousadiamarketing.com.br/jogos/Kalhambeque/",
   VERSAO = 4,
   PREFIXO = "ccm-ousadia-v4-",
   LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ",
@@ -4181,7 +4181,7 @@ function lobby() {
     "lobby",
     '<div class="sala"><div class="convite"><small>Código da sala</small><div class="codigo">' + room + "</div>" +
       (guest ? "" : qr(url)) +
-      '<a class="zap" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent("Bora correr no Calhambeck! Entra na sala " + room + ": " + url) + '">Chamar no WhatsApp</a>' +
+      '<a class="zap" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent("Bora correr no Kalhambeque! Entra na sala " + room + ": " + url) + '">Chamar no WhatsApp</a>' +
       (guest ? "<p>" + pistaTxt + "</p>" : B("Largar!", "largarSala()", "red", !robos && gente.length < 2)) + "</div><div class=\"col\">" +
       "<h3>" + (eu < 0 ? "Quem é você?" : gente.length + " na sala") + "</h3>" + pilotos + carros +
       (guest

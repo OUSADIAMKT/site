@@ -16,8 +16,8 @@ export type Jogo = {
 
 export const JOGOS: Jogo[] = [
   {
-    nome: "Calhambeck",
-    pasta: "Calhambeck",
+    nome: "Kalhambeque",
+    pasta: "Kalhambeque",
     descricao:
       "Corrida em pistas da Amazônia, com turbo, armas e oficina. Dispute uma temporada inteira contra os robôs ou chame até 8 pessoas.",
     etiquetas: ["Corrida", "1 a 8 pessoas", "Celular e computador"],

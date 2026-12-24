@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Jogos da Ousadia",
     description: "Para jogar no celular ou no computador, direto no navegador.",
-    images: [{ url: "/jogos/Calhambeck/og.jpg", width: 1200, height: 630, alt: "Calhambeck, jogo de corrida" }],
+    images: [{ url: "/jogos/Kalhambeque/og.jpg", width: 1200, height: 630, alt: "Kalhambeque, jogo de corrida" }],
   },
 };
 
