@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { Canoe, RiverLines } from "@/components/ui/Motifs";
 import { KeneStrip } from "@/components/ui/graphics/Kene";
+import { AcharJogo } from "@/components/jogos/AcharJogo";
 
 /**
  * Página 404. Na exportação estática vira `out/404.html`, que o Caddy da VPS
@@ -24,6 +25,7 @@ const ATALHOS = [
 export default function NotFound() {
   return (
     <section className="relative flex min-h-[70vh] items-center overflow-hidden">
+      <AcharJogo />
       <div className="absolute inset-0 grid-lines opacity-50" aria-hidden />
       <RiverLines className="motif motif-soft text-rio inset-x-0 top-1/2 h-40 w-full" />
       <Canoe className="motif motif-soft text-amarelo left-1/2 bottom-10 w-72 -translate-x-1/2" />
