@@ -397,6 +397,16 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .pontos button::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #4a6a78; } .pontos .on::after { background: #ffcf46; width: 14px; height: 14px; }
 .home .row button { font-size: 0.84em; white-space: normal; overflow-wrap: anywhere; }
 body:has(.pular) #som { display: none; }
+
+#pads.intro .pad { visibility: hidden; }
+.tintas { display: flex; align-items: center; justify-content: center; gap: 0.5em; font-size: 0.85em; }
+.tintas span { min-width: 11em; text-align: right; }
+.tintas button { width: 36px; height: 36px; min-height: 0; padding: 0; border-radius: 50%; background: var(--t); flex: none; position: relative; }
+.tintas button::before { content: ""; position: absolute; inset: -6px; }
+.tintas .on { outline: 3px solid #fff; outline-offset: 2px; }
+.sala .tintas span { min-width: 0; font-size: 0.85em; } .sala .tintas { gap: 0.42em; }
+.garage img { height: 9.5vh; } .box:has(.garage) { padding: 2vh 3vw; } .box:has(.garage).col { gap: 1.4vh; }
+.sala .tintas { flex-wrap: wrap; } .sala .tintas span { width: 100%; text-align: center; }
 .ousadia { color: #fff7d6; font-size: 0.85em; text-align: center; padding: 0.35em; min-height: 30px; text-shadow: 0 2px 3px #0a1e29, 0 0 6px #0a1e29; }
 </style></head><body>
 <canvas id="scene"></canvas><button id="som" onclick="mudarSom()">Som ligado</button><main></main><div id="pads"></div><div id="toast"></div><div id="turn"><div><strong>↻</strong><h2>Vire o celular</h2><br>O Kalhambeque se joga com o celular deitado. Desative o bloqueio de rotação.</div></div>
@@ -2805,7 +2815,7 @@ const names = ["Jackson", "Heitor", "Beatriz", "Daniel", "Juliana", "Diego", "Th
       "Ferro, coragem e três soldas.",
     ],
     [
-      "Buggy Amarelo",
+      "Buggy",
       8,
       6,
       6,
@@ -2817,7 +2827,7 @@ const names = ["Jackson", "Heitor", "Beatriz", "Daniel", "Juliana", "Diego", "Th
       "A praia é só um detalhe.",
     ],
     [
-      "Black",
+      "Fuscão",
       8,
       6,
       5,
@@ -2907,16 +2917,27 @@ function label(t, x, y, z, f = cream, b = 0, align = "center") {
   c.fillStyle = f;
   c.fillText(t, x, y);
 }
-const thumbs = cars.map((_, k) => {
-  let old = c,
-    t = document.createElement("canvas");
-  t.width = 560;
-  t.height = 270;
-  c = t.getContext("2d");
-  car(k, 280, 258, 3.25, 0, 1, k);
+// 7 tintas para o jogador escolher. -1 é a cor original do modelo.
+const TINTAS = [["Vermelho Urucum", "#e8391f"], ["Azul Xingu", "#1f7fe0"], ["Verde Mata", "#1f9f57"], ["Amarelo Tucupi", "#ffc21a"], ["Roxo Açaí", "#6d3fc0"], ["Laranja Pupunha", "#ff7d1f"], ["Rosa Boto", "#ff6aae"]],
+  pintura = [0, 1, 6, 2, -1, 4, 3, 5]; // por piloto
+try { JSON.parse(localStorage.getItem("ccmTintas") || "[]").forEach((v, i) => { if (i < 8 && Number.isInteger(v) && v >= -1 && v < 7) pintura[i] = v; }); } catch {}
+function corDoCarro(k, p) { return TINTAS[pintura[p]]?.[1] || cars[k][8]; }
+function pintar(p, t) { pintura[p] = t; try { localStorage.setItem("ccmTintas", JSON.stringify(pintura)); } catch {} }
+// Recebe as cores da sala sem mexer nas que estão salvas neste aparelho.
+function receberTintas(l) { if (Array.isArray(l)) l.forEach((v, i) => { if (i < 8 && Number.isInteger(v) && v >= -1 && v < 7) pintura[i] = v; }); }
+const retratos = {};
+function retrato(k, p) {
+  let id = k + "|" + p + "|" + pintura[p];
+  if (retratos[id]) return retratos[id];
+  let old = c, t = document.createElement("canvas");
+  t.width = 560; t.height = 270; c = t.getContext("2d");
+  car(k, 280, 258, 3.25, 0, 1, p);
   c = old;
-  return t.toDataURL();
-});
+  return (retratos[id] = t.toDataURL());
+}
+function paleta(p, acao) {
+  return '<div class="tintas"><span>Cor: <b>' + (TINTAS[pintura[p]]?.[0] || "Original") + "</b></span>" + [...TINTAS.keys(), -1].map((i) => '<button aria-label="' + (TINTAS[i]?.[0] || "Original") + '" class="' + (pintura[p] == i ? "on" : "") + '" style="--t:' + (TINTAS[i]?.[1] || "conic-gradient(#2c313c 50%,#e0eff0 0)") + '" onclick="' + acao(i) + '"></button>').join("") + "</div>";
+}
 function palm(x, y, s) {
   c.save();
   c.translate(x, y);
@@ -3066,12 +3087,12 @@ function roda(x, r, giro, f, tipo) {
 // Perfil olhando para a direita. Origem no centro, no chão. Largura aproximada de 150.
 function car(k, x, y, z = 1, rot = 0, dir = 1, p = 0, spin = 0) {
   c.save(); c.translate(x, y); c.rotate(rot); c.scale(z * dir, z);
-  let f = cars[k][8], t = tons(f), r = [17, 22, 19, 16, 17, 13, 15.5][k], a = k == 5 ? 33 : k == 3 ? 44 : 48, L = 2.6;
+  let f = corDoCarro(k, p), t = tons(f), r = [17, 22, 19, 16, 17, 13, 15.5][k], a = k == 5 ? 33 : k == 3 ? 44 : 48, L = 2.6;
   if (k == 0) {
     svg("M-60 -33 Q-40 -53 -16 -56 L6 -56 Q22 -52 36 -34Z", lata(f, -58, -30), ink, L);
     svg("M-46 -35 Q-34 -49 -18 -51 L-13 -51 L-11 -35Z", vidro(-52, -34), ink, 1.8); svg("M-7 -35 L-8 -51 L4 -51 Q17 -48 27 -35Z", vidro(-52, -34), ink, 1.8); cabeca(9, -42, 7, p); svg("M-1 -49 L-5 -37", null, "#ffffffaa", 2);
     svg("M-76 -13 Q-78 -31 -70 -36 L-50 -35 L36 -35 Q62 -34 74 -28 Q78 -20 75 -12 L64 -10 Q62 -31 48 -31 Q34 -31 32 -10 L-32 -10 Q-34 -31 -48 -31 Q-62 -31 -64 -10Z", lata(f, -37, -8), ink, L);
-    svg("M-73 -25 L75 -23 L75 -19 L-74 -20Z", dg(-25, -19, "#ffe78a", "#f0a51c"), null); svg("M-28 -32 L-28 -13 M18 -32 Q21 -20 18 -12", null, t.fundo, 1.6); svg("M-23 -28 L-15 -28", null, "#f1f5f7", 2.2);
+    svg("M-73 -25 L75 -23 L75 -19 L-74 -20Z", pintura[p] == 3 || pintura[p] == 5 ? "#1c2430" : dg(-25, -19, "#ffe78a", "#f0a51c"), null); svg("M-28 -32 L-28 -13 M18 -32 Q21 -20 18 -12", null, t.fundo, 1.6); svg("M-23 -28 L-15 -28", null, "#f1f5f7", 2.2);
     svg("M34 -35 L38 -44 L58 -43 L62 -33Z", cromo(-45, -33), ink, 2); for (let i = 0; i < 3; i++) svg(`M${41 + i * 6} -42 L${43 + i * 6} -36`, null, "#3a4550", 2);
     svg("M-76 -36 L-83 -46 L-60 -45 L-58 -37Z", lata(f, -47, -36), ink, 2); svg("M-30 -9 L32 -9", null, "#9fb0bb", 4); svg("M-30 -8 L32 -8", null, "#59656f", 1.5);
     dot(71, -26, 4, dg(-30, -22, "#fffbe0", "#ffd76a"), ink, 1.6); svg("M-77 -31 L-71 -31 L-71 -25 L-77 -25Z", "#ff3b30", ink, 1.4); svg("M-68 -34 Q-20 -37 34 -33", null, "#ffffff88", 1.6);
@@ -3131,7 +3152,7 @@ function placaTras(y) { svg(`M-23 ${y - 10} L23 ${y - 10} L23 ${y + 9} L-23 ${y 
 function ponteira(x, y, r = 7) { dot(x, y, r, cromo(y - r, y + r), ink, 2.2); dot(x, y, r * 0.55, "#0b0f15", null); }
 // Traseira. g: -1 virando à esquerda, 0 reto, 1 à direita. A cabine anda e o lado aparece.
 function desenharTraseira(k, p, g = 0) {
-  let f = cars[k][8], t = tons(f), s = g * 9, lateral = (d, cor = t.som) => { if (g) { c.save(); c.scale(-g, 1); svg(d, dg(-110, -10, cor, t.fundo), ink, 4); c.restore(); } };
+  let f = corDoCarro(k, p), clara = pintura[p] == 3 || pintura[p] == 5, t = tons(f), s = g * 9, lateral = (d, cor = t.som) => { if (g) { c.save(); c.scale(-g, 1); svg(d, dg(-110, -10, cor, t.fundo), ink, 4); c.restore(); } };
   if (k == 5) {
     pneuTras(0, 30, 70, 1); svg("M-22 -46 Q0 -64 22 -46 L18 -34 L-18 -34Z", t.fundo, ink, 3);
     svg("M22 -40 L46 -34 L46 -20 L24 -26Z", cromo(-42, -20), ink, 3); ponteira(42, -27, 6);
@@ -3153,7 +3174,7 @@ function desenharTraseira(k, p, g = 0) {
     for (let i = 0; i < 4; i++) svg(`M${-37 - i * 4} ${-112 + i * 9} L${37 + i * 4} ${-112 + i * 9}`, null, "#101a26cc", 4); svg("M-28 -118 L-40 -84 M-20 -118 L-30 -84", null, "#ffffff66", 3); c.restore();
     lateral("M88 -76 L112 -70 L112 -26 L92 -22Z");
     svg("M-98 -24 Q-106 -52 -98 -70 Q-90 -84 -74 -86 L74 -86 Q90 -84 98 -70 Q106 -52 98 -24Z", lata(f, -88, -18), ink, 5);
-    svg(`M-17 -86 L${-15} -28 L-4 -28 L-5 -86Z M5 -86 L4 -28 L15 -28 L17 -86Z`, dg(-86, -28, "#ffe78a", "#e8960f"), null);
+    svg(`M-17 -86 L${-15} -28 L-4 -28 L-5 -86Z M5 -86 L4 -28 L15 -28 L17 -86Z`, clara ? "#1c2430" : dg(-86, -28, "#ffe78a", "#e8960f"), null);
     svg("M-104 -100 Q0 -112 104 -100 L100 -88 Q0 -98 -100 -88Z", lata(f, -110, -86), ink, 4.5); svg("M-92 -99 Q0 -109 92 -99", null, "#ffffffa0", 2.6); svg("M-62 -91 L-60 -82 M62 -91 L60 -82", null, ink, 7);
     svg("M-92 -72 L-20 -72 L-20 -46 L-90 -46Z M20 -72 L92 -72 L90 -46 L20 -46Z", "#141b26", ink, 3.4);
     for (let l of [-1, 1]) for (let i = 0; i < 3; i++) luzTras(l * (34 + i * 21), -59, 17, 18);
@@ -3207,9 +3228,9 @@ const FICHAS = [
   ["Moto", "Fina e ágil, passa onde ninguém passa. Um tiro bem dado faz estrago.", "Agilidade"],
   ["Hatch", "Honesto e sem ponto fraco. O melhor para quem está começando.", "Equilíbrio"],
 ];
-function ficha(k) {
+function ficha(k, p) {
   let a = cars[k], barra = (n, v) => "<span>" + n + '</span><i class="barra"><u style="width:' + v * 10 + '%"></u></i>';
-  return '<div class="ficha"><img alt="" src="' + thumbs[k] + '"><div><b>' + a[0] + "</b> <em>" + FICHAS[k][0] + "</em><p>" + FICHAS[k][1] + "</p><small>Melhor em: " + FICHAS[k][2] + " • Arma: " + a[6] + '</small></div><div class="barras">' + barra("Velocidade", a[1]) + barra("Força", a[2]) + barra("Blindagem", a[3]) + barra("Agilidade", a[4]) + "</div></div>";
+  return '<div class="ficha"><img alt="" src="' + retrato(k, p) + '"><div><b>' + a[0] + "</b> <em>" + FICHAS[k][0] + "</em><p>" + FICHAS[k][1] + "</p><small>Melhor em: " + FICHAS[k][2] + " • Arma: " + a[6] + '</small></div><div class="barras">' + barra("Velocidade", a[1]) + barra("Força", a[2]) + barra("Blindagem", a[3]) + barra("Agilidade", a[4]) + "</div></div>";
 }
 
 // Os clipes são incorporados durante a montagem. O primeiro toque libera o áudio no celular.
@@ -3471,14 +3492,15 @@ function radio() {
 }
 function atualizarTrilha() {
   if (!contexto || contexto.state != "running") { if (!ativo) tocarMinha(false); return; }
-  let rodando = ativo && screen == "play" && S && !espera;
-  let noRadio = screen == "radio" && ativo && previa >= 0, daMinha = noRadio ? previa == 99 : rodando && musAtiva && usarMinha && !!minhas.length,
-    qual = noRadio ? (previa == 99 ? -1 : previa) : rodando && musAtiva && !daMinha ? S.map : -1;
+  let rodando = ativo && screen == "play" && S && !espera, calada = naTensao(); // silêncio da trilha durante o semáforo
+  let noRadio = screen == "radio" && ativo && previa >= 0, daMinha = noRadio ? previa == 99 : rodando && !calada && musAtiva && usarMinha && !!minhas.length,
+    qual = noRadio ? (previa == 99 ? -1 : previa) : rodando && !calada && musAtiva && !daMinha ? S.map : -1;
   tocarMinha(daMinha);
   // Trocou de pista ou de estação: solta a anterior e começa do início.
+  if (calada && mus) pararTrilha();
   if (mus && ((qual >= 0 && mus.qual != qual) || (screen != "play" && screen != "pause" && qual < 0))) pararTrilha();
   if (qual >= 0) {
-    if (!mus) mus = montarMusica(contexto, contexto.destination, qual);
+    if (!mus) { mus = montarMusica(contexto, contexto.destination, qual); if (S?.race && S.time >= 0) mus.passo = 64; } // no VAI entra direto no tema
     if (mus.prox < contexto.currentTime) mus.prox = contexto.currentTime + 0.05;
     while (mus.prox < contexto.currentTime + 0.16) { passoMusica(mus, mus.prox, mus.passo++); mus.prox += mus.L; }
   }
@@ -3492,7 +3514,7 @@ function atualizarTrilha() {
       m.o.connect(m.f); m.p.connect(m.f); m.f.connect(m.g); m.g.connect(contexto.destination); m.o.start(); m.p.start();
     }
     let v = a.v / VMAX, marcha = Math.min(4, Math.floor(v * 5)), giro = (v * 5 - marcha) * 0.5 + 0.5 + marcha * 0.13,
-      fq = (S.time < 0 ? 52 + 14 * Math.abs(sin(S.time * 5)) : 44 + giro * 78) * [0.8, 0.95, 1.05, 1.1, 0.88, 1.65, 1.15][a.k] * (a.boost ? 1.18 : 1), t = contexto.currentTime;
+      fq = (S.time < 0 ? (naTensao() ? 60 + 58 * Math.abs(sin(S.time * (5 + S.time * -0.6))) : 50 + 8 * Math.abs(sin(S.time * 3))) : 44 + giro * 78) * [0.8, 0.95, 1.05, 1.1, 0.88, 1.65, 1.15][a.k] * (a.boost ? 1.18 : 1), t = contexto.currentTime;
     m.o.frequency.setTargetAtTime(fq, t, 0.04); m.p.frequency.setTargetAtTime(fq * 0.503, t, 0.04);
     m.f.frequency.setTargetAtTime(420 + v * 900 + (a.boost ? 1500 : 0), t, 0.05); m.g.gain.setTargetAtTime(kind == 1 ? 0.035 : 0.055, t, 0.06);
   }
@@ -3775,14 +3797,14 @@ function halo() { return guardar("halo", 128, 128, () => { let g = c.createRadia
 // Carros em 2x para ficarem nítidos: desenho de 260 x 210, origem no centro da base.
 function traseira(k, p, g = 0) {
   let cl = S?.clima ?? 1;
-  return guardar("t" + k + p + g + "|" + cl, 520, 420, () => {
+  return guardar("t" + k + p + g + "c" + pintura[p] + "|" + cl, 520, 420, () => {
     c.scale(2, 2); desenharTraseira(k, p, g); tingir(cl, 260, 210, 0.42);
     if (CLIMAS[cl].farol) for (let [x, y] of LANTERNAS[k]) { let r = c.createRadialGradient(x, y, 2, x, y, 30); r.addColorStop(0, "#ff5a48dd"); r.addColorStop(1, "#ff2a1800"); rect(x - 30, y - 30, 60, 60, r); }
   });
 }
 function perfil(k, p) {
   let cl = S?.clima ?? 1;
-  return guardar("p" + k + p + "|" + cl, 520, 420, () => { c.scale(2, 2); car(k, 0, -4, 1.6, 0, 1, p); tingir(cl, 260, 210, 0.42); });
+  return guardar("p" + k + p + "c" + pintura[p] + "|" + cl, 520, 420, () => { c.scale(2, 2); car(k, 0, -4, 1.6, 0, 1, p); tingir(cl, 260, 210, 0.42); });
 }
 // Fundo: faixa que se repete na horizontal.
 const FW = 1600, FH = 420;
@@ -4198,7 +4220,7 @@ function telaCorrida(a, X, Y, w, h, dupla) {
     if (C.farol && nome == "poste") { let z = larg * 2.6; c.drawImage(halo(), px + larg * 0.27 - z / 2, p.y - alt * 0.93 - z / 2, z, z); }
   };
   let feito = false;
-  let eu = () => { feito = true; let z = PLANO, n = Math.floor(z / SEG + frac), t = z / SEG + frac - n, A = pj[n], B = pj[n + 1], s = (FOCO / z) * U; carroTras(a, { x: A.x + (B.x - A.x) * t, y: hy + s * (camY - altP), s }, true); };
+  let eu = () => { feito = true; if (a.cine) return; let z = PLANO, n = Math.floor(z / SEG + frac), t = z / SEG + frac - n, A = pj[n], B = pj[n + 1], s = (FOCO / z) * U; carroTras(a, { x: A.x + (B.x - A.x) * t, y: hy + s * (camY - altP), s }, true); };
   let chuvaExtra = a.choque ? 60 : 0;
   for (let n = DIST - 2; n >= 0; n--) {
     let i = si(base + n), A = pj[n], B = pj[n + 1], lado = T.lado[i], largada = i == 3;
@@ -4225,7 +4247,7 @@ function telaCorrida(a, X, Y, w, h, dupla) {
   if (S.raio?.em == a.id || a.choque) { c.globalAlpha = S.raio?.em == a.id ? 0.34 : 0.22; rect(0, 0, w, h, "#0a1030"); c.globalAlpha = 1; }
   if (C.chuva || chuvaExtra) { c.globalAlpha = 0.4; for (let i = 0; i < (C.chuva || 0) + chuvaExtra; i++) { let g = i + Math.floor(S.time * 22) * 7, rx = sorte(g) * w * 1.1, ry = sorte(g + 3) * h; line([rx, ry, rx - 7, ry + 26], "#dcecf2", 1.6); } c.globalAlpha = 1; }
   c.translate(0, -ty);
-  painel(a, w, h, dupla, T);
+  if (!a.cine) painel(a, w, h, dupla, T);
   c.restore();
 }
 function carroTras(a, p, eu) {
@@ -4357,6 +4379,7 @@ function minimapa(a, T, dir, y, t) {
   }
 }
 function desenharCorrida() {
+  if (naIntro()) return desenharIntro();
   rect(0, 0, W, H, ink);
   let a = S.ps[me] || S.ps[0];
   if (kind == 1) {
@@ -4364,13 +4387,8 @@ function desenharCorrida() {
     else { telaCorrida(S.ps[0], 0, 0, W, H / 2 - 2, 1); telaCorrida(S.ps[1], 0, H / 2 + 2, W, H / 2 - 2, 1); }
   } else telaCorrida(a, 0, 0, W, H, 0);
   let t = S.time;
-  if (t < 0) {
-    let n = Math.ceil(-t);
-    path([W / 2 - 104, 132, W / 2 + 104, 132, W / 2 + 104, 204, W / 2 - 104, 204], "#101b26", ink, 6);
-    for (let i = 0; i < 3; i++) dot(W / 2 - 64 + i * 64, 168, 24, 3 - n >= i ? "#ff3b30" : "#3a2328", "#05090d", 4);
-    label(maps[S.map] + " • " + clima().nome, W / 2, 112, 28, cream, 7);
-    label("Aperte TURBO quando a última luz acender", W / 2, 236, 19, gold, 5);
-  } else if (t < 1) label("VAI!", W / 2, 200, 96, "#83ee74", 13);
+  if (t < 0) desenharTensao();
+  else if (t < 1) label("VAI!", W / 2, 200, 96, "#83ee74", 13);
   else if (S.until > t && !(kind == 1 && tatil)) label(S.msg, W / 2, kind == 1 && !tatil ? H / 2 + 8 : 40, 21, gold, 6);
 }
 
@@ -4609,7 +4627,7 @@ function difundir(m, todos) {
   for (let q of usados) q.publicar(RAIZ + room + "/t", m);
 }
 function correndoAgora() { return !!S && (screen == "play" || screen == "podio" || screen == "result" || screen == "oficina"); }
-function dadosSala() { return { l: roster.filter((v) => !v.caiu).map(({ id, k }) => ({ id, k })), m: circuito, vt: voltas, c: correndoAgora() ? 1 : 0, tp: tempSala ? nTemp : 0, d: names[who] }; }
+function dadosSala() { return { pt: pintura, l: roster.filter((v) => !v.caiu).map(({ id, k }) => ({ id, k })), m: circuito, vt: voltas, c: correndoAgora() ? 1 : 0, tp: tempSala ? nTemp : 0, d: names[who] }; }
 function ouvirConvidado(l, d) {
   if (d.hb) return mandar(l, { eco: d.hb });
   if (d.falta) {
@@ -4641,12 +4659,12 @@ function ouvirConvidado(l, d) {
   if (d.b) return efetivar(l.pid, d.b);
   if (d.pr) { prontos.add(l.pid); cast({ te: temp, pr: [...prontos] }); if (screen == "oficina") oficina(); conferirProntos(); return; }
   if (d.q) {
-    let { id, k } = d.q;
+    let { id, k, t } = d.q;
     if (!names[id] || !cars[k]) return;
     if (roster.some((v) => v.id == id && !v.caiu && l.pid != id)) return mandar(l, { t: names[id] + " já foi escolhido", nao: 1, eu: l.pid, ...dadosSala() });
     if (roster.filter((v) => !v.caiu).length >= MAXSALA && l.pid < 0) return mandar(l, { t: "A sala está cheia", nao: 1, eu: l.pid, ...dadosSala() });
     roster = roster.filter((v) => v.id != l.pid && v.id != id);
-    l.pid = id;
+    l.pid = id; if (Number.isInteger(t) && t >= -1 && t < TINTAS.length) pintura[id] = t;
     roster.push({ id, k, rem: true });
     if (correndoAgora()) cast(dadosSala()); else lobby();
     return;
@@ -4802,7 +4820,7 @@ function ouvirAnfitriao(d) {
     let dentro = meuPid >= 0 && d.i.includes(meuPid);
     let falta = screen == "conectando" || (dentro && ((d.e && (!S || corrida != d.n) && !(emEspera && link.esperaN == d.n)) || (d.e == 2 && S && !S.done) || (!d.e && S)));
     if (falta) { link.esperaN = d.n; mandar(link, { falta: 1 }); }
-    else if (meuPid >= 0 && !dentro && screen == "lobby") mandar(link, { q: { id: meuPid, k: garage[meuPid] } });
+    else if (meuPid >= 0 && !dentro && screen == "lobby") mandar(link, { q: { id: meuPid, k: garage[meuPid], t: pintura[meuPid] } });
     return;
   }
   if (d.err) return fail(d.err);
@@ -4812,6 +4830,7 @@ function ouvirAnfitriao(d) {
   if (d.g) { if (S) msg(d.g); return; }
   if (d.v) { if (S) aviso(S.ps[me], d.v); return; }
   if (d.l) {
+    { let eu = pintura[meuPid]; receberTintas(d.pt); if (meuPid >= 0 && screen == "lobby") pintura[meuPid] = eu; }
     roster = d.l; circuito = d.m; voltas = d.vt; dono = d.d; tempSala = !!d.tp; if (d.tp) nTemp = d.tp; emEspera = !!d.c;
     if (d.fim) S = null;
     if (!roster.some((v) => v.id === meuPid)) meuPid = -1;
@@ -4820,6 +4839,7 @@ function ouvirAnfitriao(d) {
     return;
   }
   if (d.s) {
+    receberTintas(d.s.pt);
     let i = d.s.ps.findIndex((a) => a.id === (meuPid >= 0 ? meuPid : guardado()));
     if (i < 0) return;
     // Mesma corrida: o carro deste aparelho continua onde está, sem pulo.
@@ -4867,7 +4887,7 @@ function escolher(id, k) {
     if (id !== meuPid && roster.some((v) => v.id == id)) return say(names[id] + " já foi escolhido");
     garage[id] = k; meuPid = id;
     try { sessionStorage.setItem("ccmPid:" + room, id); } catch {}
-    mandar(link, { q: { id, k } });
+    mandar(link, { q: { id, k, t: pintura[id] } });
     roster = roster.filter((v) => v.id != id);
   } else {
     if (id !== who && roster.some((v) => v.id == id)) return say(names[id] + " já foi escolhido");
@@ -4882,7 +4902,7 @@ function lobby() {
       let r = gente.find((v) => v.id == i), meu = i === eu;
       return '<button style="--cor:' + colors[i] + '" class="' + (meu ? "sel" : r ? "ocupado" : "") + '" onclick="escolher(' + i + "," + (r ? r.k : garage[i]) + ')"' + (r && !meu ? " disabled" : "") + "><i></i>" + n + "<small>" + (meu ? "você" : r ? cars[r.k][0] : "livre") + "</small></button>";
     }).join("") + "</div>",
-    carros = eu >= 0 ? '<div class="carros">' + thumbs.map((t, i) => '<button class="' + (garage[eu] == i ? "sel" : "") + '" onclick="escolher(' + eu + "," + i + ')"><img alt="" src="' + t + '">' + cars[i][0] + "</button>").join("") + "</div>" + ficha(garage[eu]) : "",
+    carros = eu >= 0 ? '<div class="carros">' + cars.map((_, i) => '<button class="' + (garage[eu] == i ? "sel" : "") + '" onclick="escolher(' + eu + "," + i + ')"><img alt="" src="' + retrato(i, eu) + '">' + cars[i][0] + "</button>").join("") + "</div>" + paleta(eu, (t) => "pintar(" + eu + "," + t + ");escolher(" + eu + "," + garage[eu] + ")") + ficha(garage[eu], eu) : "",
     pistaTxt = tempSala ? "Temporada de " + nTemp + " corridas" : maps[circuito] + " · " + voltas + " voltas",
     antes = $(".box")?.scrollTop || 0;
   page(
@@ -4960,7 +4980,11 @@ function largarEtapa() {
   }
   prontos.clear(); temp.feita = false; mode = 3;
   let [, v] = temp.lista[temp.i];
-  S = { mode, voltas: v, round: -1, temp, nivel: temp.i + (level == 2 ? 1 : 0), ps: temp.p.map((q) => ({ id: q.id, k: q.k, bot: q.bot, rem: !!roster.find((r) => r.id == q.id)?.rem, score: 0, up: { ...temp.up[q.id] } })) };
+  // Evolução desde a última corrida: peças novas e posições ganhas.
+  let camp = classTemp().map((q) => q.id), ant = temp.antes, evo = {};
+  for (let q of temp.p) { let u = temp.up[q.id], w = ant?.up[q.id] || { p: 0, t: 0, m: 0, a: 0 }; evo[q.id] = { up: { ...u }, novo: Object.fromEntries(Object.keys(u).map((x) => [x, u[x] - w[x]])), pts: temp.pts[q.id], sobe: ant && temp.i > 1 ? ant.pos.indexOf(q.id) - camp.indexOf(q.id) : 0 }; }
+  temp.antes = { pos: camp, up: JSON.parse(JSON.stringify(temp.up)) };
+  S = { evo, mode, voltas: v, round: -1, temp, nivel: temp.i + (level == 2 ? 1 : 0), ps: temp.p.map((q) => ({ id: q.id, k: q.k, bot: q.bot, rem: !!roster.find((r) => r.id == q.id)?.rem, score: 0, up: { ...temp.up[q.id] } })) };
   guardarTemp();
   next();
 }
@@ -5018,7 +5042,7 @@ function resultadoTemporada() {
   let ordemP = S.order.map((id) => S.ps.find((a) => a.id == id));
   page("result",
     "<h2>" + names[S.order[0]] + " venceu!</h2><small>Corrida " + (temp.i + 1) + " de " + temp.lista.length + " • " + maps[S.map] + " • Quem vence larga em último na próxima</small>" +
-      '<div class="tabela">' + ordemP.map((a, i) => '<p class="lin' + (a.id == eu ? " eu" : "") + '"><b>' + (i + 1) + 'º</b><span style="color:' + colors[a.id] + '">' + names[a.id] + "</span><span>" + (a.tfim ? tempo(a.tfim) : "–") + "</span><span>" + "<b>" + reais(a.premio + a.extra + (a.din || 0)) + "</b> • " + (a.moe || 0) + " moedas" + (a.ab ? " • " + a.ab + " 💥" : "") + "</span></p>").join("") + "</div>" +
+      '<div class="tabela">' + ordemP.map((a, i) => '<p class="lin' + (a.id == eu ? " eu" : "") + '"><b>' + (i + 1) + 'º</b><span style="color:' + colors[a.id] + '">' + names[a.id] + "</span><span>" + (a.tfim ? tempo(a.tfim) : "–") + "</span><span>" + "<b>+" + pontos(8)[i] + " pts</b> • " + reais(a.premio + a.extra + (a.din || 0)) + " • " + (a.moe || 0) + " moedas" + (a.ab ? " • " + a.ab + " 💥" : "") + "</span></p>").join("") + "</div>" +
       B('Ir para a oficina <span id="tempo"></span>', "oficina()", "gold"),
     null);
   // O resultado também não espera para sempre.
@@ -5068,7 +5092,7 @@ function abrirPodio() {
   podioDe = S; podioT = performance.now();
   let fim = mode == 3 && S.final && S.temp;
   if (mode == 3) temp = S.temp;
-  podioLista = (fim ? classTemp().map((q) => ({ id: q.id, k: q.k, txt: temp.pts[q.id] + " pts" })) : S.order.map((id) => { let a = S.ps.find((v) => v.id == id); return { id, k: a.k, txt: a.tfim ? tempo(a.tfim) : "não completou" }; })).slice(0, 3);
+  podioLista = (fim ? classTemp().map((q) => ({ id: q.id, k: q.k, txt: temp.pts[q.id] + " pts" })) : S.order.map((id) => { let a = S.ps.find((v) => v.id == id); return { id, k: a.k, txt: (a.tfim ? tempo(a.tfim) : "não completou") + " • +" + (a.ganho || 0) + " pts" }; })).slice(0, 3);
   podioTitulo = fim ? "CAMPEÕES DA TEMPORADA" : "PÓDIO • " + maps[S.map].toUpperCase();
   tocar("chegada");
   page("podio", "", null);
@@ -5109,6 +5133,89 @@ function desenharPodio(agora) {
   if (t > 7) fecharPodio();
 }
 
+// Abertura da corrida: 10 segundos. Voo pela pista, cartões do grid e semáforo.
+const ABERTURA = 10, SEMAFORO = 3.2;
+let sonsFeitos = new Set(), introDe = null;
+const naIntro = () => S && S.race && S.time < -SEMAFORO, naTensao = () => S && S.race && S.time >= -SEMAFORO && S.time < 0;
+function pularIntro() { if (!net && naIntro()) S.time = -SEMAFORO; botaoPular(); }
+function botaoPular() { let tem = ui.querySelector(".pular"); if (naIntro() && !net && screen == "play") { if (!tem) ui.innerHTML = '<div class="pular">' + B("Pular ›", "pularIntro()") + "</div>"; } else if (tem && screen == "play") ui.innerHTML = ""; }
+// Câmera solta: segue um carro que não existe.
+function camera(d, x, z) { let a = S.ps[0]; return Object.assign(Object.create(a), { d, x, z, v: 0, st: 0, bate: 0, boost: 0, fora: false, choque: 0, cine: true }); }
+function gridIntro() { return S.ps.slice().sort((a, b) => b.d - a.d); }
+function desenharIntro() {
+  let t = S.time + ABERTURA, T = pista(S.map), tour = 2.4;
+  if (t < tour) {
+    let m = t < tour / 2 ? 0 : 1, u = (t % (tour / 2)) / (tour / 2), z = T.zonas[m % T.zonas.length];
+    telaCorrida(camera((z.i0 - 34 + 44 * u) * SEG, (m ? -0.5 : 0.5) * (1 - u), 2600 - 1500 * u), 0, 0, W, H, 0);
+    let f = Math.min(1, u * 7, (1 - u) * 7); rect(0, 0, W, H, "rgba(7,16,28," + (0.85 * (1 - f)).toFixed(2) + ")");
+    let e = 1 - (1 - clamp(t / 0.5, 0, 1)) ** 3, x = -W * 0.7 * (1 - e);
+    path([x - 20, 300, x + W * 0.66, 300, x + W * 0.6, 420, x - 20, 420], "#0b1a26e6", null); path([x - 20, 420, x + W * 0.6, 420, x + W * 0.597, 428, x - 20, 428], gold, null);
+    let sub = mode == 3 ? "CORRIDA " + (S.temp.i + 1) + " DE " + S.temp.lista.length : mode == 2 ? "COPA • ETAPA " + (S.round + 1) + " DE 6" : "CORRIDA";
+    label(sub, x + 46, 330, 20, "#8ff0ff", 0, "left"); label(maps[S.map], x + 46, 376, 46, cream, 0, "left"); label(clima().nome + " • " + S.voltas + " voltas", x + 46, 406, 20, gold, 0, "left");
+  } else {
+    let u = clamp((t - tour) / (ABERTURA - SEMAFORO - tour), 0, 1);
+    telaCorrida(camera(-9000 + 5200 * u, 0.9 * (1 - u) - 0.3, 5200 - 2600 * u), 0, 0, W, H, 0);
+    rect(0, 0, W, H, "#071220a6"); cartoes(t - tour);
+  }
+  rect(0, 0, W, 24, "#05090d"); rect(0, H - 24, W, 24, "#05090d");
+}
+function cartoes(t) {
+  let G = gridIntro(), n = G.length, col = n > 4 ? 4 : n, lin = Math.ceil(n / col), esp = 12, mx = Math.max(16, margem), lw = Math.min(262, (W - mx * 2 - esp * (col - 1)) / col), lh = lin > 1 ? 180 : 210, x0 = (W - col * lw - (col - 1) * esp) / 2, y0 = lin > 1 ? 88 : 150;
+  label(mode == 3 ? "GRID DE LARGADA • EVOLUÇÃO DOS CARROS" : "GRID DE LARGADA", W / 2, 66, 27, gold, 7);
+  G.forEach((a, i) => {
+    let e = clamp((t - 0.1 - i * 0.24) / 0.32, 0, 1); if (e <= 0) return;
+    let s = 1 - (1 - e) ** 3, x = x0 + (i % col) * (lw + esp), y = y0 + Math.floor(i / col) * (lh + 12) + 46 * (1 - s), eu = !a.bot && (net ? a.id == S.ps[me]?.id : true), cor = corDoCarro(a.k, a.id), ev = S.evo?.[a.id];
+    c.save(); c.globalAlpha = s;
+    caixaPainel(x, y, lw, lh, eu ? "#24485af7" : "#0e2431f2"); if (eu) { c.strokeStyle = gold; c.lineWidth = 4; c.stroke(); }
+    path([x + 12, y + 8, x + lw - 12, y + 8, x + lw - 12, y + 13, x + 12, y + 13], cor, null);
+    label(i + 1 + "º", x + 12, y + 45, 31, i == 0 ? gold : cream, 0, "left"); label(names[a.id], x + 60, y + 34, 21, colors[a.id], 0, "left"); label(cars[a.k][0], x + 60, y + 51, 13, "#a9c4c9", 0, "left");
+    c.save(); c.beginPath(); c.rect(x, y, lw, lh); c.clip(); car(a.k, x + lw - 64 + 130 * (1 - s), y + lh - 14, 0.73, 0, 1, a.id, t * 6 * (1 - s)); c.restore();
+    let itens = ev ? [["PNEU", "p"], ["TURBO", "t"], ["MOTOR", "m"], ["ARMA", "a"]].map(([nome, q]) => [nome, ev.up[q], ev.novo[q]]) : [["VELOC.", cars[a.k][1] / 2], ["FORÇA", cars[a.k][2] / 2], ["BLIND.", cars[a.k][3] / 2], ["AGIL.", cars[a.k][4] / 2]];
+    itens.forEach(([nome, v, novo], j) => {
+      let yy = y + lh - 82 + j * 19; label(nome, x + 13, yy + 11, 12.5, "#cfe3e2", 0, "left");
+      for (let q = 0; q < 5; q++) { let cheio = clamp(v - q, 0, 1), fresco = novo && q >= v - novo && q < v, xx = x + 60 + q * 11; rect(xx, yy, 8.5, 12, "#05131a"); if (cheio) rect(xx, yy, 8.5 * cheio, 12, fresco ? (sin(t * 9) > 0 ? "#b6ffc4" : "#4ade80") : "#ff9a2e"); }
+      if (novo) label("+" + novo, x + 119, yy + 11, 13, "#4ade80", 0, "left");
+    });
+    if (ev) { label(ev.pts + " pts", x + lw - 12, y + 72, 18, gold, 0, "right"); if (ev.sobe) label((ev.sobe > 0 ? "▲ " : "▼ ") + Math.abs(ev.sobe), x + lw - 12, y + 91, 14, ev.sobe > 0 ? "#4ade80" : "#ff8a78", 0, "right"); }
+    else if (placar[a.id]) label(placar[a.id] + " pts", x + lw - 12, y + 72, 18, gold, 0, "right");
+    c.restore();
+  });
+}
+// Semáforo, coração acelerando e tela se fechando até o VAI.
+function desenharTensao() {
+  let t = S.time, n = Math.max(0, Math.min(3, 4 - Math.ceil(-t))), p = 1 + t / SEMAFORO, bate = Math.max(0, 1 - ((-t * (1 + p)) % 1) * 3);
+  let g = c.createRadialGradient(W / 2, H * 0.55, H * (0.62 - 0.2 * p), W / 2, H * 0.55, W * 0.62); g.addColorStop(0, "#00000000"); g.addColorStop(1, "rgba(" + Math.round(60 * p) + ",4,8," + (0.45 + 0.3 * p + 0.08 * bate).toFixed(2) + ")"); rect(0, 0, W, H, g);
+  let b = 24 * (1 - clamp((t + SEMAFORO) / 0.5, 0, 1)); if (b) { rect(0, 0, W, b, "#05090d"); rect(0, H - b, W, b, "#05090d"); }
+  let e = 1 - (1 - clamp((t + SEMAFORO) / 0.35, 0, 1)) ** 3, y = 96 - 170 * (1 - e);
+  path([W / 2 - 128, y - 50, W / 2 + 128, y - 50, W / 2 + 128, y + 50, W / 2 - 128, y + 50], "#0c141d", "#2c3a47", 5); line([W / 2 - 80, y - 50, W / 2 - 80, 0, W / 2 + 80, 0, W / 2 + 80, y - 50], "#2c3a47", 6);
+  for (let i = 0; i < 3; i++) { let x = W / 2 - 78 + i * 78, on = i < n; if (on) { let h = c.createRadialGradient(x, y, 10, x, y, 62); h.addColorStop(0, "#ff3b30aa"); h.addColorStop(1, "#ff3b3000"); rect(x - 62, y - 62, 124, 124, h); } dot(x, y, 30, on ? "#ff3b30" : "#2a1519", "#05090d", 5); if (on) dot(x - 9, y - 10, 8, "#ffc9c2", null); }
+  let falta = Math.ceil(-t), u = 1 - (-t - Math.floor(-t)); if (falta <= 3 && falta > 0) { c.save(); c.globalAlpha = clamp(1.6 * (1 - u), 0, 1); c.translate(W / 2, 262); c.scale(1.5 - 0.5 * Math.min(1, u * 3), 1.5 - 0.5 * Math.min(1, u * 3)); label(String(falta), 0, 34, 104, cream, 12); c.restore(); }
+  if (t > -1.2) label("TURBO!", W / 2, 322, 24 + 3 * bate, gold, 6);
+}
+// ---- Som ----
+function tocarUma(id, f) { if (sonsFeitos.has(id)) return; sonsFeitos.add(id); f(); }
+function sonsIntro() {
+  if (!S || !S.race || screen != "play" || S.time > 0.5) return;
+  if (introDe !== S.round + "|" + S.map + "|" + corrida) { introDe = S.round + "|" + S.map + "|" + corrida; sonsFeitos = new Set(); }
+  if (S.time < -ABERTURA + 1) sonsFeitos.clear();
+  let t = S.time, faz = (em, id, f) => { if (t >= em && t < em + 0.3) tocarUma(id, f); };
+  faz(-ABERTURA + 1, "t0", () => bip(95, 38, 0.8, 0.9, "sine"));
+  for (let i = 0; i < S.ps.length; i++) faz(-ABERTURA + 2.5 + i * 0.24, "c" + i, () => bip(170 + i * 35, 420 + i * 45, 0.11, 0.14, "triangle"));
+  faz(-SEMAFORO, "sobe", subida);
+  for (let q of [-3, -2.78, -2.2, -1.98, -1.5, -1.3, -0.9, -0.72, -0.42, -0.24]) faz(q, "b" + q, () => { bip(82, 36, 0.17, 1.3, "sine"); if (q > -1) vibrar(12); });
+  for (let q of [-3, -2, -1]) faz(q, "l" + q, () => bip(440, 440, 0.2, 0.24));
+  faz(0, "vai", () => bip(880, 880, 0.55, 0.28));
+}
+// Ruído e nota que crescem até a largada.
+function subida() {
+  if (!ativo || !contexto || contexto.state != "running") return;
+  let t = contexto.currentTime, d = SEMAFORO, o = contexto.createOscillator(), g = contexto.createGain(), f = contexto.createBiquadFilter(), s = contexto.createBufferSource(), h = contexto.createGain(), q = contexto.createBiquadFilter();
+  o.type = "sawtooth"; o.frequency.setValueAtTime(55, t); o.frequency.exponentialRampToValueAtTime(330, t + d); f.type = "lowpass"; f.frequency.setValueAtTime(200, t); f.frequency.exponentialRampToValueAtTime(2600, t + d);
+  g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(0.11, t + d - 0.05); g.gain.linearRampToValueAtTime(0, t + d);
+  s.buffer = ruido(contexto); s.loop = true; q.type = "bandpass"; q.frequency.setValueAtTime(400, t); q.frequency.exponentialRampToValueAtTime(5000, t + d); h.gain.setValueAtTime(0.001, t); h.gain.exponentialRampToValueAtTime(0.13, t + d - 0.05); h.gain.linearRampToValueAtTime(0, t + d);
+  o.connect(f); f.connect(g); g.connect(contexto.destination); s.connect(q); q.connect(h); h.connect(contexto.destination); o.start(t); s.start(t); o.stop(t + d); s.stop(t + d);
+}
+
 // Como jogar: cartões com cenas desenhadas pelo próprio jogo.
 let folha = 0;
 const LICOES = [
@@ -5126,7 +5233,7 @@ const LICOES = [
     () => tres([() => cena(6, 5, (a, T) => { let z = T.zonas.find((q) => q.tipo == LAMA_FUNDA); por_(a, z.i0 + 5, -z.livre); fila(a, [[1500, z.livre]]); }), () => cena(7, 0, (a, T) => { por_(a, T.zonas.find((q) => q.tipo == PONTE).i0 + 5, 0); }), () => cena(3, 1, (a, T) => { por_(a, T.zonas.find((q) => q.tipo == LAGO).i0 + 6, 0); })], ["Atoleiro", "Ponte", "Água"])],
   ["O raio do último", "Ficou em <b>último</b>? A barra do raio enche. Cheia, o botão <b>RAIO</b> aparece: aperte e ele cai em quem está em <b>primeiro</b>.", "Quem está na frente é avisado 1,8 segundo antes. Um <b>escudo</b> bloqueia o raio.",
     () => cena(9, 6, (a) => { por_(a, 150, 0); let b = S.ps[1]; b.d = a.d + 1500; b.x = 0.35; b.choque = 3; clarao = { t: S.time - 0.08, em: b.id }; a.raio = 1; }, () => { bola(W - 95, 330, 50, "#8fe6ff", "⚡ RAIO", "#06202e"); balao("Caiu no 1º lugar", W / 2 + 230, 225); })],
-  ["Temporada", "De 6 a 10 corridas, cada vez mais difíceis. Você ganha pela <b>posição</b>, por carro <b>destruído</b> e por <b>moeda</b>.", "Entre as corridas há <b>15 segundos de oficina</b> para melhorar pneu, turbo, motor e arma. Quem vence larga em último na próxima.",
+  ["Temporada", "De 6 a 10 corridas, cada vez mais difíceis. Todos pontuam, do 1º ao último: <b>15, 12, 10, 8, 6, 4, 2 e 1</b>. O dinheiro vem da posição, de carro <b>destruído</b> e de <b>moeda</b>.", "Entre as corridas há <b>15 segundos de oficina</b> para melhorar pneu, turbo, motor e arma. Quem vence larga em último na próxima.",
     () => cena(4, 4, () => {}, () => { let g = [podioLista, podioT, podioTitulo]; podioLista = [0, 1, 2].map((i) => ({ id: i, k: garage[i], txt: ["1:12.4", "1:13.1", "1:13.9"][i] })); podioT = performance.now() - 3000; podioTitulo = "OS 3 PRIMEIROS SOBEM NO PÓDIO"; desenharPodio(performance.now()); [podioLista, podioT, podioTitulo] = g; })],
   ["Sala da família", "Cada um no próprio celular, até <b>8 pilotos</b>. Uma pessoa cria a sala e manda o código, o link ou o QR code.", "Quem criou a sala precisa ficar com o jogo aberto na tela.",
     () => cena(3, 2, (a) => { por_(a, 200, 0); }, () => { rect(0, 0, W, H, "#0b1f2ccc"); for (let i = 0; i < 3; i++) { let x = W / 2 + (i - 1) * 250, y = 235 + (i == 1 ? -20 : 20); c.save(); c.translate(x, y); c.rotate((i - 1) * 0.06); path([-108, -66, 108, -66, 108, 66, -108, 66], "#0a1017", "#dfe7ec", 5); rect(-98, -56, 196, 112, ["#ffb27a", "#5a3a8a", "#1088d0"][i]); rect(-98, 14, 196, 42, ["#2f8f5b", "#3a3f60", "#e6c077"][i]); c.drawImage(traseira(garage[i], i), -62, -48, 124, 100); c.restore(); label(names[i], x, y + 106, 24, colors[i], 5); } label("CÓDIGO  KBQE", W / 2, 90, 42, gold, 7); })],
@@ -5242,6 +5349,7 @@ function page(s, body, back = "home()") {
 function home() {
   stopNet();
   S = null;
+  if (!net) placar = {};
   temp = null;
   ultimaOrdem = null;
   guest = false;
@@ -5272,17 +5380,17 @@ function gar(p, from = 0) {
     "<h3>Garagem do Frank Matador • " +
       names[p] +
       '</h3><div class="garage">' +
-      thumbs
-        .map((t, i) =>
+      cars
+        .map((_, i) =>
           B(
-            "<img src=" + t + ">" + cars[i][0],
+            "<img src=" + retrato(i, p) + ">" + cars[i][0],
             "garage[" + p + "]=" + i + ";gar(" + p + "," + from + ")",
             i == k ? "sel" : "",
           ),
         )
         .join("") +
             B("08 • Em breve", "", "", true) +
-      "</div>" + ficha(k) +
+      "</div>" + ficha(k, p) + paleta(p, (t) => "pintar(" + p + "," + t + ");gar(" + p + "," + from + ")") +
       row(
         B("Trocar piloto", "gar(" + ((p + 1) % 8) + ")", "", !!from) +
           B("Confirmar", from ? "setup(" + kind + ")" : "home()", "gold"),
@@ -5294,7 +5402,7 @@ function setup(k) {
   kind = k;
   if (other == who) other = (who + 1) % 8;
   let pick = (i, j) =>
-    B('<img alt="" class="mini" src="' + thumbs[garage[i]] + '">' + names[i] + " · " + cars[garage[i]][0] + " • " + FICHAS[garage[i]][2] + " ✎", "gar(" + i + ",1)", "aqua");
+    B('<img alt="" class="mini" src="' + retrato(garage[i], i) + '">' + names[i] + " · " + cars[garage[i]][0] + " • " + FICHAS[garage[i]][2] + " ✎", "gar(" + i + ",1)", "aqua");
   page(
     "setup",
     "<h3>" +
@@ -5376,7 +5484,7 @@ function next() {
   Object.assign(S, {
     race,
     map: mode == 3 ? temp.lista[temp.i][0] : mode == 2 ? r : race ? circuito : (circuito + r) % 6,
-    time: -3,
+    time: race ? -ABERTURA : -3,
     limit: race ? 420 : 60,
     done: false,
     final: false,
@@ -5411,6 +5519,7 @@ function next() {
       tilt: 0,
     }),
   );
+  S.pt = pintura.slice();
   S.clima = race ? (mode == 1 && climaEsc >= 0 ? climaEsc : climaDe(S.map)) : 1;
   if (race) prepararCorrida();
   play();
@@ -5427,6 +5536,7 @@ function play() {
   touches.clear();
   controls();
   if (S.race) aquecer();
+  botaoPular();
 }
 // Prepara os desenhos antes da contagem: nada trava na hora do VAI.
 function aquecer() {
@@ -5885,7 +5995,8 @@ function encerrar(ordemFinal) {
     (mode == 2 && S.round >= 5) ||
     (mode == 0 && S.ps.some((a) => a.score >= 3));
   if (mode == 3) fecharEtapa();
-  if (net) for (let a of S.ps) placar[a.id] = (placar[a.id] || 0) + pontos(8)[S.order.indexOf(a.id)];
+  if (S.race) for (let a of S.ps) a.ganho = pontos(S.ps.length)[S.order.indexOf(a.id)];
+  if (net || mode == 1) for (let a of S.ps) placar[a.id] = (placar[a.id] || 0) + (a.ganho || 0);
   result();
   if (net) cast({ s: S, n: corrida, pl: placar });
 }
@@ -5931,7 +6042,7 @@ function result() {
             " · " +
             cars[a.k][0] +
             " · " +
-            (mode == 1 ? (a.tfim ? tempo(a.tfim) + " · melhor volta " + tempo(a.melhor) : "não completou") + (net ? " · <b>" + (placar[a.id] || 0) + " pts</b>" : "") : a.score + (mode == 2 ? " pts" : " vit.")) +
+            (mode == 1 ? (a.tfim ? tempo(a.tfim) + " · melhor volta " + tempo(a.melhor) : "não completou") + " · <b>+" + (a.ganho || 0) + " pts</b> (total " + (placar[a.id] || 0) + ")" : a.score + (mode == 2 ? " pts" : " vit.")) +
             "</p>",
         )
         .join("") +
@@ -6195,6 +6306,8 @@ function frame(t) {
     cover(t);
     if (screen != "home") rect(0, 0, W, H, "#10233499");
   }
+  if (screen == "play") { pads.classList.toggle("intro", naIntro()); if (S.race && !naIntro() && ui.querySelector(".pular")) botaoPular(); }
+  sonsIntro();
   atualizarSom();
   atualizarTrilha();
   requestAnimationFrame(frame);
