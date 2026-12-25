@@ -450,6 +450,13 @@ body:has(main:not(:empty) .box) #cheia, body:has(#pads:not(:empty)) #cheia { dis
 @keyframes arma { to { box-shadow: 0 3px 0 #0b1a26, 0 0 0 6px #fff, 0 0 26px 6px #fff8; } }
 @media (prefers-reduced-motion: reduce) { .pad.losango .carregado { animation: none; box-shadow: 0 0 0 5px #fff; } }
 .versao { position: fixed; left: max(1.2vw, env(safe-area-inset-left)); bottom: 0.6vh; font-size: 0.7em; color: #fff7d6; opacity: 0.75; text-shadow: 0 1px 2px #0a1e29; }
+
+/* iPhone: sem zoom com dois toques, e campo de texto com letra que não dispara o zoom. */
+html { touch-action: none; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+button, a, img, canvas { touch-action: manipulation; }
+#scene, #pads, .pad, .pad button { touch-action: none; }
+.box button, .box a, .box img { touch-action: pan-y; }
+input { font-size: max(16px, 1em); }
 .ousadia { color: #fff7d6; font-size: 0.85em; text-align: center; padding: 0.35em; min-height: 30px; text-shadow: 0 2px 3px #0a1e29, 0 0 6px #0a1e29; }
 </style></head><body>
 <canvas id="scene"></canvas><button id="som" onclick="mudarSom()">Som ligado</button><button id="cheia" onclick="alternarCheia()"></button><main></main><div id="pads"></div><div id="toast"></div><div id="turn"><div><strong>↻</strong><h2>Vire o celular</h2><br>O Kalhambeque se joga com o celular deitado. Desative o bloqueio de rotação.</div></div>
@@ -5629,7 +5636,7 @@ function home() {
     B("Rádio", "radio()") +
     B("Como jogar", "help(0)") +
     '</div><a class="ousadia" href="/jogos/">Jogos da Ousadia ↗</a></div>';
-  ui.insertAdjacentHTML?.("beforeend", '<small class="versao">versão ' + VERSAO + "</small>");
+  ui.insertAdjacentHTML?.("beforeend", '<small class="versao">versão ' + VERSAO + ".1</small>");
 }
 function row(s) {
   return '<div class="row">' + s + "</div>";
@@ -5996,6 +6003,28 @@ function conferirGiro() {
   if (matchMedia("(orientation: portrait)").matches && screen == "play" && !net) pauseGame();
 }
 document.oncontextmenu = (e) => e.preventDefault();
+// ---- Zoom do iPhone ----
+// O Safari ignora user-scalable=no e dá zoom com dois toques. Aqui o jogo segura
+// os toques; se a tela já estiver com zoom, deixa a pinça livre para desfazer.
+const comZoom = () => (globalThis.visualViewport?.scale || 1) > 1.02, livre = { passive: false };
+document.addEventListener("touchstart", (e) => {
+  // Na corrida, só os botões de menu (pausa, tela cheia, pular) recebem o toque comum.
+  let b = e.target.closest?.("button");
+  if (screen == "play" && !comZoom() && e.cancelable && !(b && !b.dataset.b) && !e.target.closest?.(".box")) e.preventDefault();
+}, livre);
+let toqueAnt = -1e9, toqueIni = [0, 0];
+document.addEventListener("touchstart", (e) => { let t = e.changedTouches[0]; toqueIni = [t.clientX, t.clientY]; }, { passive: true });
+document.addEventListener("touchend", (e) => {
+  let agora = performance.now(), rapido = agora - toqueAnt < 400, t = e.changedTouches[0];
+  toqueAnt = agora;
+  if (!rapido || !e.cancelable || e.defaultPrevented || comZoom() || e.target.closest?.("input")) return;
+  e.preventDefault();
+  // Segurar o segundo toque também seguraria o clique: o botão é acionado aqui.
+  let b = e.target.closest?.("button, a");
+  if (b && !b.disabled && !b.dataset.b && Math.hypot(t.clientX - toqueIni[0], t.clientY - toqueIni[1]) < 12) b.click();
+}, livre);
+for (let ev of ["gesturestart", "gesturechange"]) document.addEventListener(ev, (e) => { if (!comZoom()) e.preventDefault(); }, livre);
+document.addEventListener("dblclick", (e) => e.preventDefault(), livre);
 function pauseGame() {
   if (net) {
     // Na sala a corrida não para: o aviso aparece por cima.
