@@ -378,9 +378,6 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .barras { display: grid; grid-template-columns: auto 1fr; gap: 0.25em 0.6em; font-size: 0.75em; align-items: center; }
 .barra { height: 0.75em; background: #05131a; border-radius: 1em; overflow: hidden; } .barra u { display: block; height: 100%; border-radius: 1em; background: linear-gradient(90deg, #ff8a1f, #ffcf46); }
 .sala .ficha { grid-template-columns: 1.4fr 1fr; } .sala .ficha img { display: none; }
-.cara { height: 2.7em; width: 2.7em; object-fit: contain; vertical-align: middle; margin: -0.8em 0.2em -0.45em -0.35em; }
-.oito button { white-space: nowrap; padding-inline: 0.15em; } .oito .cara { height: 2.3em; width: 2em; margin-inline: -0.1em 0.1em; }
-.pilotos button { white-space: nowrap; } .pilotos .cara { float: left; margin: -0.15em 0 -0.4em 0; height: 2.5em; width: 2.3em; }
 .mini { height: 1.9em; vertical-align: middle; margin: -0.5em 0.5em -0.5em 0; }
 .garage img { height: 8.5vh; }
 .pad { position: relative; }
@@ -3125,170 +3122,12 @@ function tons(f) { return { luz: misturar(f, "#ffffff", 0.42), claro: misturar(f
 function lata(f, y0, y1) { let t = tons(f); return dg(y0, y1, t.luz, t.claro, t.base, t.som, t.fundo); }
 function vidro(y0, y1) { return dg(y0, y1, "#d8f6ff", "#7fc6dc", "#2f6a86", "#173f57"); }
 function cromo(y0, y1) { return dg(y0, y1, "#ffffff", "#c4d0d8", "#75848f", "#dfe7ec", "#8996a0"); }
-// ---------- Turma da Ousadia: o mesmo desenho do Bora Faturar!. Gerado; mude lá e gere de novo. ----------
-const TURMA = (() => {
-const { abs, sin, cos, PI, round } = Math, TINTA = "#1b1730"; let c;
-const PESSOAS = [
-  { n: "Jackson", pele: "#b87246", cab: "#17110f", tipo: "aba", festa: "Bora faturar!", chora: "Isso é lag!" },
-  { n: "Juliana", pele: "#dca67c", cab: "#271b1b", tipo: "preso", festa: "Mana, arrasei!", chora: "Mana do céu…" },
-  { n: "Heitor", pele: "#f2c8a6", cab: "#3b2a22", tipo: "guri", festa: "Tá na mão!", chora: "Não valeu!" },
-  { n: "Beatriz", pele: "#e8b184", cab: "#5a3220", tipo: "rabo", festa: "Te mete comigo!", chora: "Ah, não!" },
-  { n: "Daniel", pele: "#f0c49e", cab: "#ecc35c", tipo: "liso", festa: "Olha o pai!", chora: "Logo eu?" },
-  { n: "Diego", pele: "#e6b68e", cab: "#4b464c", tipo: "grisalho", festa: "Fechou negócio!", chora: "Me quebrou…" },
-  { n: "Thayane", pele: "#f3cbae", cab: "#33211c", tipo: "diva", festa: "Égua, é meu!", chora: "Que facada!" },
-  { n: "Jakellyne", pele: "#8f5836", cab: "#1c1417", tipo: "longo", festa: "Paga, mana!", chora: "Vou chorar…" },
-];
-function forma(cor, lw = 3) { if (cor) { c.fillStyle = cor; c.fill(); } if (lw) { c.lineWidth = lw; c.strokeStyle = TINTA; c.lineJoin = c.lineCap = "round"; c.stroke(); } }
-function bola(x, y, rx, ry, cor, lw = 3, g = 0) { c.beginPath(); c.ellipse(x, y, rx, ry ?? rx, g, 0, 7); forma(cor, lw); }
-function rr(x, y, w, h, r, cor, lw = 3) { c.beginPath(); c.roundRect(x, y, w, h, r); forma(cor, lw); }
-function poli(ps, cor, lw = 3) { c.beginPath(); ps.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.closePath(); forma(cor, lw); }
-function linha(ps, cor, lw) { c.beginPath(); ps.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.lineWidth = lw; c.strokeStyle = cor; c.lineJoin = c.lineCap = "round"; c.stroke(); }
-function membro(x0, y0, x1, y1, lw, cor) { linha([[x0, y0], [x1, y1]], TINTA, lw + 5); linha([[x0, y0], [x1, y1]], cor, lw); }
-function curva(d, cor, lw = 3) { const p = new Path2D(d); if (cor) { c.fillStyle = cor; c.fill(p); } if (lw) { c.lineWidth = lw; c.strokeStyle = TINTA; c.lineJoin = c.lineCap = "round"; c.stroke(p); } }
-function tom(h, f) { const n = parseInt(h.slice(1), 16), g = (s) => { const v = (n >> s) & 255; return round(f < 0 ? v * (1 + f) : v + (255 - v) * f); }; return `rgb(${g(16)},${g(8)},${g(0)})`; }
-function pessoa(q, cor, h = "ok", t = 0, so = "") { // so: "tras" (cabelo de trás), "cabeca" ou tudo
-  const p = PESSOAS[q], T = p.tipo, s = p.pele, b = p.cab, pulo = h == "festa" ? -abs(sin(t * 9)) * 8 : 0, dy = h == "triste" ? 5 : sin(t * 2.4) * 0.8;
-  c.save(); if (!so) c.translate(0, pulo);
-  if (so != "cabeca") {
-  if (T == "ondas") curva("M-32-66C-52-40-40-10-34 2H34C42-10 52-40 32-66Z", b);
-  if (T == "rabo") { // xuxinha pequena, de cabelo ralo e meio crespo
-    c.save(); c.translate(24, -80); c.rotate(sin(t * 3) * 0.12); curva("M0 2C3-7 11-10 15-6C20-7 23-2 21 3C24 7 20 12 15 11C11 14 5 11 2 7Z", b, 2.6); for (const [x, y] of [[9, 0], [16, 3]]) { c.beginPath(); c.arc(x, y, 3, PI * 0.8, PI * 2); c.lineWidth = 1.7; c.strokeStyle = "#8a5a3c"; c.stroke(); } c.restore();
-  }
-  if (T == "preso") { // rabo de cavalo baixo, caindo de lado, com as pontas mais claras
-    c.save(); c.translate(24, -42); c.rotate(sin(t * 2.4) * 0.05); curva("M-6-14C14-18 26-4 24 12C23 24 30 28 22 38C8 40-2 30 0 16C1 6-6 0-6-14Z", b); linha([[16, 14], [16, 24], [21, 33]], "#8f5c36", 3.5); linha([[8, 12], [8, 24], [13, 33]], "#8f5c36", 3); c.restore();
-  }
-  if (T == "longo") { // cabelo preto, liso e comprido
-    curva("M-33-70C-48-46-46-14-42 8C-34 14-26 12-20 8H20C26 12 34 14 42 8C46-14 48-46 33-70Z", b);
-    for (const l of [[[-39, -40], [-39, -20], [-36, 2]], [[39, -40], [39, -20], [36, 2]]]) linha(l, "#4a3a44", 2.5);
-  }
-  if (T == "diva") { // cabelo solto até o ombro, com mechas claras nas pontas
-    curva("M-33-68C-46-46-46-22-38-8C-30-4-24-8-20-14H22C26-6 34-4 40-8C48-24 46-46 33-68Z", b);
-    for (const l of [[[-39, -40], [-38, -26], [-34, -13]], [[-33, -36], [-31, -22], [-28, -13]], [[40, -42], [40, -27], [36, -13]], [[34, -36], [33, -22], [30, -12]]]) linha(l, "#b27a45", 3);
-  }
-  if (T == "franja") curva("M-35-66C-42-40-40-26-34-16H34C40-26 42-40 35-66Z", b);
-  }
-  if (so == "tras") return c.restore();
-  if (!so) {
-  if (h == "festa") { const l = T == "diva" || T == "longo" ? 52 : 42; membro(-26, -10, -l, -48, 10, s); membro(26, -10, l, -50, 10, s); }
-  curva("M-34 12C-36-14-20-24 0-24S36-14 34 12Z", cor); curva("M-11-25C-8-12 8-12 11-25Z", s);
-  if (T == "guri") { // camiseta listrada
-    c.save(); c.clip(new Path2D("M-34 12C-36-14-20-24 0-24S36-14 34 12Z")); for (const y of [-9, -1, 7]) linha([[-36, y + 1.5], [0, y], [36, y + 1.5]], "rgba(255,255,255,.75)", 2.6); c.restore();
-    curva("M-34 12C-36-14-20-24 0-24S36-14 34 12Z", 0); curva("M-11-25C-8-12 8-12 11-25Z", s);
-  }
-  if (T == "longo") { c.beginPath(); c.moveTo(-12, -23); c.quadraticCurveTo(0, -4, 12, -23); c.lineWidth = 2; c.strokeStyle = "#eef2f7"; c.stroke(); bola(0, -12, 2.4, 2.4, "#fff", 1.5); }
-  if (T == "preso") { bola(-17, -7, 4.5, 4.5, "#2b2735", 2); bola(-17, -7, 1.6, 1.6, "#fff", 0); }
-  if (T == "diva") { c.beginPath(); c.moveTo(-13, -23); c.quadraticCurveTo(0, -5, 13, -23); c.lineWidth = 4.5; c.strokeStyle = TINTA; c.stroke(); c.lineWidth = 2; c.strokeStyle = "#eef2f7"; c.stroke(); bola(0, -11, 3.2, 3.8, "#ffb3c4", 2); }
-  }
-  c.translate(0, -54 + dy); c.rotate(h == "triste" ? 0.1 : sin(t * 1.7 + q) * 0.03);
-  bola(-32, 3, 6, 8, s); bola(32, 3, 6, 8, s);
-  if (T == "coque") { bola(0, -40, 15, 13, b); bola(-33, 14, 4, 5, "#ffcf33", 2.5); bola(33, 14, 4, 5, "#ffcf33", 2.5); }
-  if (T == "cachos") for (const [x, y] of [[-30, -10], [-26, -26], [-12, -35], [6, -36], [22, -28], [30, -12]]) bola(x, y, 12, 12, b);
-  curva("M-32-2C-32-26-18-34 0-34S32-26 32-2C32 20 18 30 0 30S-32 20-32-2Z", s);
-  // rosto
-  const pisca = sin(t * 1.3 + q * 2) > 0.985, tr = h == "triste";
-  if (T == "barba") curva("M-32 0C-32 24-16 32 0 32S32 24 32 0C24 10 12 8 0 8S-24 10-32 0Z", b);
-  if (T == "grisalho") { // barba rala: sombra, pelinhos e bigode fino
-    c.save(); c.globalAlpha = 0.62; curva("M-31 3C-31 22-16 30 0 30S31 22 31 3C28 11 25 15 19 16C13 9 7 8.5 0 10C-7 8.5-13 9-19 16C-25 15-28 11-31 3Z", b, 0); c.restore();
-    for (const [x, y] of [[-27, 11], [-24, 17], [-19, 21], [-14, 25], [-8, 27], [-2, 25], [4, 27], [9, 26], [15, 24], [20, 20], [24, 16], [27, 10], [-12, 20], [12, 20], [0, 28], [-21, 14], [21, 14], [-29, 6], [29, 6], [-16, 17], [16, 17], [-10, 23], [10, 22], [-5, 29], [7, 29], [-22, 22], [22, 22]]) linha([[x, y], [x + 0.6, y - 2.8]], (x * 7 + y) % 3 ? b : "#a9a4aa", 1.7);
-    curva("M-15 16C-10 7.5-3 7.5 0 9.5C3 7.5 10 7.5 15 16C8 13 3 13 0 13.5C-3 13-8 13-15 16Z", b, 0);
-  }
-  if (pisca) { linha([[-17, -2], [-7, -2]], TINTA, 3); linha([[7, -2], [17, -2]], TINTA, 3); }
-  else if (T == "rabo") for (const l of [-1, 1]) { // olhos amendoados
-    const d = new Path2D(l < 0 ? "M-22-2.5C-18-10-8-9.5-3.5 1C-7.5 6.5-17 6.5-22-2.5Z" : "M22-2.5C18-10 8-9.5 3.5 1C7.5 6.5 17 6.5 22-2.5Z"), y = tr ? 0 : -1.4;
-    c.fillStyle = "#fff"; c.fill(d); c.save(); c.clip(d); bola(l * 12 + 0.6, y, 5.6, 6.4, "#2a1a16", 0); bola(l * 12 + 2.6, y - 2.2, 2, 2, "#fff", 0); bola(l * 12 - 1.4, y + 2.4, 1, 1, "#fff", 0); c.restore(); c.lineWidth = 2.6; c.lineJoin = "round"; c.strokeStyle = TINTA; c.stroke(d);
-  }
-  else { bola(-12, -2, 7, 8, "#fff", 2.5); bola(12, -2, 7, 8, "#fff", 2.5); bola(-10, tr ? 1 : -1, 3.4, 4.2, TINTA, 0); bola(14 - 4, tr ? 1 : -1, 3.4, 4.2, TINTA, 0); }
-  const gs = T == "preso" || T == "aba" ? 6 : T == "rabo" ? 2.8 : 4;
-  if (T == "preso") { const f = h == "festa" ? 1 : 0; for (const l of [-1, 1]) linha([[l * 21, -17 - f], [l * 6, -9 - f]], b, 6.5); if (tr) for (const l of [-1, 1]) { const u = (t * 1.4 + (l > 0 ? 0.5 : 0)) % 1; c.globalAlpha = 1 - u; bola(l * (38 + u * 12), -18 - u * 16, 5 + u * 4, 4 + u * 3, "#fff", 2); c.globalAlpha = 1; } }
-  else if (tr) { linha([[-20, -12], [-8, -16]], TINTA, 3.5); linha([[20, -12], [8, -16]], TINTA, 3.5); bola(-20, 10 + ((t * 14) % 12), 3.4, 5, "#6fdcff", 2); }
-  else { linha([[-19, -15], [-8, -15 - (h == "festa") * 3]], T == "liso" ? tom(b, -0.35) : b, gs); linha([[19, -15], [8, -15 - (h == "festa") * 3]], T == "liso" ? tom(b, -0.35) : b, gs); }
-  if (T == "grisalho" && h == "ok" && !pisca) for (const x of [-12, 12]) { // olhar desconfiado, de canto
-    bola(x, -2, 7, 8, "#fff", 2.5); bola(x + 3.4, -0.5, 3.4, 4.2, TINTA, 0); c.beginPath(); c.ellipse(x, -2, 8, 9, 0, PI * 1.02, PI * 1.98); c.closePath(); c.fillStyle = s; c.fill(); linha([[x - 8, -3], [x + 8, -3]], TINTA, 3); }
-  if (T != "barba" && T != "grisalho") { if (T == "rabo") for (const x of [-21, 21]) bola(x, 11, 7, 4.5, "rgba(255,95,95,.3)", 0); bola(-21, 9, 5, 3, "rgba(255,90,90,.28)", 0); bola(21, 9, 5, 3, "rgba(255,90,90,.28)", 0); }
-  if (T == "preso") { // aparelho nos dentes
-    const d = new Path2D(h == "festa" ? "M-12 10C-5 12.5 5 12.5 12 10C11 20 6 23 0 23S-11 20-12 10Z" : tr ? "M-13 23C-12 12-6 9.5 0 9.5S12 12 13 23C6 20.5-6 20.5-13 23Z" : "M-11 21C-10 13-5 11 0 11S10 13 11 21C5 19-5 19-11 21Z"), y = h == "festa" ? 15.5 : tr ? 15.5 : 15.6;
-    c.fillStyle = "#fff"; c.fill(d); c.save(); c.clip(d); linha([[-14, y], [14, y]], "#8d99ad", 1.6); for (const x of [-8, -3, 3, 8]) { c.fillStyle = "#6f7c92"; c.fillRect(x - 1.5, y - 1.7, 3, 3.4); } c.restore(); c.lineWidth = 3; c.strokeStyle = "#b5525c"; c.lineJoin = "round"; c.stroke(d);
-  } else if (h == "festa") { c.beginPath(); c.arc(0, 11, 10, 0, PI); c.closePath(); forma("#8f1f33"); if (T == "diva") { c.lineWidth = 2.5; c.strokeStyle = "#c2414f"; c.stroke(); } } else if (T == "grisalho") { if (tr) { c.beginPath(); c.arc(0, 23, 6, PI, 0); c.lineWidth = 3.5; c.strokeStyle = TINTA; c.stroke(); } else curva("M-9 16C-5 13.5 5 13.5 10 15.5C6 20.5-5 20.5-9 16Z", "#d98079", 2.5); } else if (T == "longo" && !tr) { curva("M-14 10C-7 12.5 7 12.5 14 10C12 21 6 24 0 24S-12 21-14 10Z", "#fff", 2.5); c.lineWidth = 3; c.strokeStyle = "#d02840"; c.stroke(new Path2D("M-14 10C-7 12.5 7 12.5 14 10C12 21 6 24 0 24S-12 21-14 10Z")); } else if (T == "guri" && !tr) { curva("M-11 11C-5 13 5 13 11 11C9 19 5 21.5 0 21.5S-9 19-11 11Z", "#fff", 2.5); linha([[0, 13], [0, 16]], "#c9c3cf", 1.3); } else if (T == "aba" && !tr) { curva("M-15 9C-8 12 8 12 15 9C14 22 7 26 0 26S-14 22-15 9Z", "#fff", 3); linha([[-12, 16.5], [0, 18.5], [12, 16.5]], "#c9c3cf", 1.5); } else if (T == "diva") { curva(tr ? "M-9 22C-6 17-2 16 0 18C2 16 6 17 9 22C4 21-4 21-9 22Z" : "M-10 14C-6 11-3 11 0 13C3 11 7 10 11 12C7 21-5 22-10 14Z", "#c2414f", 2.5); if (!tr) linha([[-6, 15], [0, 16], [7, 14]], "#7d2230", 1.8); } else if (tr) { c.beginPath(); c.arc(0, 20, 7, PI, 0); forma(0, 3.5); } else { c.beginPath(); c.arc(0, 10, 8, 0.15, PI - 0.15); forma(T == "barba" ? "#fff" : 0, 3.5); }
-  // cabelo e acessórios
-  if (T == "fone") { curva("M-33-6C-34-32-18-40 0-40S34-32 33-6C22-12 24-20 8-20S-22-20-33-6Z", b); c.beginPath(); c.arc(0, -4, 37, PI * 1.03, PI * 1.97); c.lineWidth = 10; c.strokeStyle = TINTA; c.stroke(); c.lineWidth = 5; c.strokeStyle = "#ffcf33"; c.stroke(); rr(-43, -10, 13, 24, 6, "#ffcf33"); rr(30, -10, 13, 24, 6, "#ffcf33"); linha([[-36, 14], [-24, 22], [-14, 21]], TINTA, 4); }
-  if (T == "ondas") { curva("M-34 4C-40-32-16-42 2-40S40-30 34 4C30-12 16-18 4-24C-6-14-26-12-34 4Z", b); for (let i = 0; i < 5; i++) bola(24 + cos(i * 1.257) * 7, -26 + sin(i * 1.257) * 7, 5, 5, "#ff6fa5", 2); bola(24, -26, 4, 4, "#ffcf33", 2); }
-  if (T == "bone") { curva("M-33-8C-34-34-16-42 0-42S34-34 33-8Z", "#2f9bf0"); curva("M-34-9C-46-10-52-4-50 0C-40-2-30-6-20-9Z", "#1f6fc4"); bola(0, -41, 4, 3, "#fff"); curva("M8-9C12-2 24-2 32-8Z", b, 0); }
-  if (T == "rabo") { // cabelo baixinho, puxado para a xuxinha, com uns fiozinhos crespos soltos
-    curva("M-33-6C-35-26-20-37 0-37S35-26 33-6C31-15 27-22 18-26C8-29-8-29-18-26C-27-22-31-15-33-6Z", b, 2.8);
-    for (const [x, y] of [[-20, -29], [-10, -32], [1, -33], [12, -31]]) { c.beginPath(); c.arc(x, y, 2.6, PI * 0.9, PI * 2.05); c.lineWidth = 1.6; c.lineCap = "round"; c.strokeStyle = "#8a5a3c"; c.stroke(); }
-    for (const d of ["M-32-9C-37-8-36-3-32-4", "M32-9C37-8 36-3 32-4", "M-9-28C-10-24-5-23-6-26", "M-2-36C-4-41 2-43 2-39"]) { c.lineWidth = 2; c.lineCap = "round"; c.strokeStyle = b; c.stroke(new Path2D(d)); }
-    bola(25, -28, 5.5, 5.5, "#a95cf2", 2.5); bola(23.5, -29.5, 1.5, 1.5, "#dcbcff", 0);
-  }
-  if (T == "cachos") { bola(0, -29, 27, 7, b, 0); for (const x of [-12, 8]) { c.beginPath(); c.arc(x, -30, 5, PI * 1.1, PI * 1.9); c.lineWidth = 2; c.lineCap = "round"; c.strokeStyle = tom(p.cab, -0.22); c.stroke(); } }
-  if (T == "cachos") for (const [x, y] of [[-22, -24], [-8, -29], [8, -29], [22, -23]]) bola(x, y, 9, 8, b, 0);
-  if (T == "barba") { curva("M-33-6C-32-36-12-42 6-40C24-40 36-26 33-6C24-18 12-18-2-20C-14-20-26-16-33-6Z", b); rr(-24, -11, 21, 15, 6, "rgba(20,20,40,.9)"); rr(3, -11, 21, 15, 6, "rgba(20,20,40,.9)"); linha([[-3, -6], [3, -6]], TINTA, 3); linha([[-19, -7], [-14, -7]], "#fff", 2.5); linha([[8, -7], [13, -7]], "#fff", 2.5); }
-  if (T == "coque") { curva("M-33-4C-34-32-16-40 0-40S34-32 33-4C24-22 10-28 0-28S-24-22-33-4Z", b); linha([[-26, -25], [0, -33], [26, -25]], "#ff5a3d", 5); }
-  if (T == "aba") { // boné bege, com a aba para a frente
-    curva("M-33 2C-36-10-34-18-30-22L-25-20C-28-14-28-6-29 2Z", b, 2.5); curva("M33 2C36-10 34-18 30-22L25-20C28-14 28-6 29 2Z", b, 2.5);
-    curva("M-34-17C-36-40-18-49 0-49S36-40 34-17C24-27-24-27-34-17Z", "#cdb393"); linha([[0, -48], [0, -30]], "#a58c6e", 2); bola(0, -49, 4, 2.6, "#cdb393", 2.5); curva("M-38-13C-32-33 32-33 38-13C26-22-26-22-38-13Z", "#b89d7c");
-  }
-  if (T == "grisalho") { // cabelo baixinho e grisalho, com a careca no coco da cabeça
-    curva("M-33 0C-36-14-34-27-25-33C-17-38-9-38 0-38S17-38 25-33C34-27 36-14 33 0C31-8 30-14 27-19C16-24-16-24-27-19C-30-14-31-8-33 0Z", b);
-    curva("M-12.5-36C-9-42 9-42 12.5-36C8-31.5-8-31.5-12.5-36Z", s, 2.6); linha([[-4, -37.3], [1, -37.8]], "rgba(255,255,255,.85)", 2); bola(5, -37, 1.1, 0.9, "rgba(255,255,255,.85)", 0);
-    for (const [x, y] of [[-26, -25], [-19, -25], [-11, -25], [-3, -25.5], [5, -25], [13, -25.5], [20, -25], [26, -24], [-30, -15], [30, -15], [-20, -31], [20, -31], [-8, -29], [8, -29], [0, -29]]) linha([[x, y], [x + 1.5, y - 2.5]], "#a9a4aa", 1.8);
-  }
-  if (T == "preso") { // cabelo puxado para trás e sardas
-    curva("M-34-1C-38-30-18-42 1-42S38-30 34-1C32-14 24-27 3-30C-20-27-31-14-34-1Z", b); linha([[-22, -28], [-8, -36]], "#4d3833", 2.5); linha([[10, -36], [24, -27]], "#4d3833", 2.5);
-    for (const [x, y] of [[-19, 7], [-14, 10], [-23, 11], [15, 8], [20, 11], [24, 7]]) bola(x, y, 1.1, 1.1, "#a8683f", 0); bola(34, 13, 2.4, 2.4, "#eef2f7", 1.5);
-  }
-  if (T == "longo") { // risca no meio, óculos dourados grandes e brincos compridos
-    curva("M-36 14C-43-22-26-43 0-43S43-22 36 14C31 4 31-10 25-20C17-24 6-29 0-36C-6-29-17-24-25-20C-31-10-31 4-36 14Z", b); linha([[-31, -14], [-25, -27], [-13, -36]], "#4a3a44", 2.5); linha([[31, -14], [25, -27], [13, -36]], "#4a3a44", 2.5);
-    for (const l of [-1, 1]) { const d = new Path2D(l < 0 ? "M-28-12.5L-5-11.5C-3-7-3 4-7 8C-13 11-21 9-24 5C-27 0-29-7-28-12.5Z" : "M28-12.5L5-11.5C3-7 3 4 7 8C13 11 21 9 24 5C27 0 29-7 28-12.5Z"); c.fillStyle = "rgba(255,255,255,.04)"; c.fill(d); c.lineJoin = "round"; c.lineWidth = 4.2; c.strokeStyle = TINTA; c.stroke(d); c.lineWidth = 2; c.strokeStyle = "#f4c95a"; c.stroke(d); linha([[l * 33, 12], [l * 33, 24]], TINTA, 3.5); linha([[l * 33, 12], [l * 33, 24]], "#f4c95a", 1.6); bola(l * 33, 25, 2, 2.6, "#f4c95a", 1.5); }
-    linha([[-4, -7], [4, -7]], TINTA, 4.2); linha([[-4, -7], [4, -7]], "#f4c95a", 2);
-  }
-  if (T == "liso") { // cabelo liso repartido ao meio-lado, com as mechas caindo no rosto
-    curva("M-7-36C-13-45-28-42-34-28C-38-18-38-4-33 5C-29 3-28-5-27-10C-22-14-12-20-7-36Z", b);
-    curva("M-9-35C-5-47 20-48 31-34C40-22 39-4 33 6C29 3 29-6 27-12C16-15-2-22-9-35Z", b);
-    const m = tom(b, -0.24), cl = tom(b, 0.45); for (const l of [[[-15, -35], [-25, -24], [-31, -8]], [[2, -36], [16, -26], [30, -14]]]) linha(l, m, 2.2); linha([[-21, -35], [-30, -23]], cl, 2.6); linha([[10, -40], [22, -34], [31, -22]], cl, 2.8);
-  }
-  if (T == "guri") { // cabelo curto, óculos pretos com friso dourado
-    curva("M-33 0C-37-20-32-42-4-43C24-46 38-24 33 0C31-7 30-13 27-19C18-22 6-20-6-25C-12-21-20-19-27-18C-30-13-31-7-33 0Z", b); linha([[-20, -29], [-8, -36], [6, -37]], "#6b5145", 2.5); linha([[12, -31], [22, -28]], "#6b5145", 2.5);
-    for (const l of [-1, 1]) { c.beginPath(); c.roundRect(l < 0 ? -26 : 3, -11, 23, 19, [4, 4, 8, 8]); c.fillStyle = "rgba(160,190,255,.05)"; c.fill(); c.lineWidth = 3.8; c.strokeStyle = TINTA; c.stroke(); linha([[l * 5, -13], [l * 24, -13]], "#f0b95a", 2); linha([[l * 26, -7], [l * 32, -8]], TINTA, 3.5); } linha([[-3, -5], [3, -5]], TINTA, 3.5);
-  }
-  if (T == "diva") { // risca de lado e óculos escuros grandes; na tristeza, eles escorregam
-    curva("M-36 10C-42-24-24-43 2-42C30-42 42-22 36 10C32 2 30-10 24-18C14-20 2-26-6-35C-10-24-24-14-29-6C-31 0-33 6-36 10Z", b); linha([[-31, -14], [-25, -26], [-13, -35]], "#b27a45", 2.5); linha([[33, -8], [28, -22], [14, -33]], "#b27a45", 2.5);
-    const g = tr ? 9 : 0; for (const l of [-1, 1]) { linha([[l * 25, -7 + g], [l * 33, -5 + g]], TINTA, 4.5); c.beginPath(); c.roundRect(l < 0 ? -28 : 3, -13 + g, 25, 20, [5, 5, 9, 9]); forma("#2b2430", 4); linha([[l < 0 ? -23 : 8, -4 + g], [l < 0 ? -17 : 14, -9 + g]], "rgba(255,255,255,.75)", 2.5); } linha([[-4, -7 + g], [4, -7 + g]], TINTA, 4.5);
-  }
-  if (T == "franja") { curva("M-35 0C-38-32-18-42 0-42S38-32 35 0L28-13H-28Z", b); c.beginPath(); c.arc(-12, -2, 11, 0, 7); forma(0, 3); c.beginPath(); c.arc(12, -2, 11, 0, 7); forma(0, 3); }
-  c.restore();
-}
-const prontos = new Map();
-function cabeca(ctx, q, x, y, r, h = "ok") { // só a cabeça, já guardada, no tamanho pedido
-  const ch = "c" + q + h; let k = prontos.get(ch);
-  if (!k) { k = document.createElement("canvas"); k.width = k.height = 260; const g = k.getContext("2d"); desenhar(g, q, "#fff", h, 0.35, "tras", 130, 130 + 108, 2); desenhar(g, q, "#fff", h, 0.35, "cabeca", 130, 130 + 108, 2); prontos.set(ch, k); }
-  const e = r / 64; ctx.drawImage(k, x - 130 * e, y - 130 * e, 260 * e, 260 * e);
-}
-function busto(q, cor, h = "ok") { // figura para menus, como endereço de imagem
-  const ch = "b" + q + cor + h; let u = prontos.get(ch); if (u) return u; const k = document.createElement("canvas"); k.width = k.height = 180; desenhar(k.getContext("2d"), q, cor, h, 0.35, "", 90, 164, 1.45); u = k.toDataURL(); prontos.set(ch, u); return u;
-}
-function costas(ctx, q, x, y, r) { // vista de trás, guardada
-  const ch = "v" + q; let k = prontos.get(ch);
-  if (!k) {
-    k = document.createElement("canvas"); k.width = k.height = 260; const v = c; c = k.getContext("2d"); c.translate(130, 130); c.scale(2, 2);
-    const p = PESSOAS[q], T = p.tipo, s = p.pele, b = p.cab, cl = tom(b, 0.3);
-    if (T == "rabo") { curva("M22-30C27-40 40-40 42-31C48-27 45-16 37-17C31-13 23-18 22-24Z", b); }
-    bola(-32, 3, 6, 8, s); bola(32, 3, 6, 8, s); curva("M-32-2C-32-26-18-34 0-34S32-26 32-2C32 20 18 30 0 30S-32 20-32-2Z", s);
-    if (T == "aba") { curva("M-32 4C-30 16-22 20 0 20S30 16 32 4Z", b); curva("M-34 8C-37-36-18-49 0-49S37-36 34 8C20 14-20 14-34 8Z", "#cdb393"); curva("M-12 11C-10-1 10-1 12 11Z", b, 2.5); linha([[-13, 9], [13, 9]], "#a58c6e", 4); linha([[0, -48], [0, -2]], "#a58c6e", 2); bola(0, -49, 4, 2.6, "#cdb393", 2.5); }
-    else if (T == "longo" || T == "diva") { curva("M-36-4C-40-30-20-44 0-44S40-30 36-4C42 14 42 32 34 42C20 48-20 48-34 42C-42 32-42 14-36-4Z", b); for (const l of [-22, -8, 8, 22]) linha([[l * 0.8, -26], [l, 8], [l * 1.1, 34]], T == "diva" ? "#b27a45" : "#4a3a44", 3); }
-    else if (T == "preso") { curva("M-34 6C-38-30-18-42 0-42S38-30 34 6C26 20-26 20-34 6Z", b); bola(0, 2, 7, 6, "#ff6fa5", 2.5); curva("M-7 6C-14 18-13 34-4 46C4 48 13 38 11 24C11 16 9 10 7 6Z", b); linha([[-2, 12], [-3, 26], [2, 40]], "#8f5c36", 3); }
-    else if (T == "grisalho") { curva("M-33 6C-36-26-18-38 0-38S36-26 33 6C24 18-24 18-33 6Z", b); bola(0, -20, 14, 12, s, 2.6); linha([[-5, -25], [1, -27]], "rgba(255,255,255,.85)", 2.4); for (const [a, d] of [[-24, -8], [-20, 4], [-10, 8], [0, 6], [10, 9], [20, 4], [24, -9], [-18, -22], [18, -22]]) linha([[a, d], [a + 1.5, d - 3]], "#a9a4aa", 2); }
-    else { curva("M-34 6C-38-30-18-43 0-43S38-30 34 6C27 20-27 20-34 6Z", b); for (const l of [-16, 0, 16]) linha([[l * 0.6, -32], [l, -8], [l, 8]], T == "liso" ? tom(b, -0.22) : cl, 2.6); if (T == "rabo") bola(24, -26, 6, 6, "#a95cf2", 2.5); }
-    c = v; prontos.set(ch, k);
-  }
-  const e = r / 64; ctx.drawImage(k, x - 130 * e, y - 130 * e, 260 * e, 260 * e);
-}
-function desenhar(ctx, q, cor, h, t, so = "", x = 0, y = 0, e = 1) { const v = c; c = ctx; c.save(); c.translate(x, y); c.scale(e, e); pessoa(q, cor, h, t, so); c.restore(); c = v; }
-return { PESSOAS, desenhar, cabeca, costas, busto };
-})();
-// Ordem dos pilotos daqui para a ordem da turma.
-const QUEM = [0, 2, 3, 4, 1, 5, 6, 7], cara = (p, h) => '<img alt="" class="cara" src="' + TURMA.busto(QUEM[p], colors[p], h) + '">';
-function cabeca(x, y, r, p, costas, h) {
-  costas ? TURMA.costas(c, QUEM[p], x, y, r * 1.14) : TURMA.cabeca(c, QUEM[p], x, y, r * 1.12, h);
+function cabeca(x, y, r, p, costas) {
+  let g = c.createRadialGradient(x - r * 0.35, y - r * 0.45, r * 0.1, x, y, r * 1.1), t = tons(colors[p]);
+  g.addColorStop(0, t.luz); g.addColorStop(0.45, t.base); g.addColorStop(1, t.fundo);
+  dot(x, y, r, g, ink, r * 0.17);
+  if (costas) { svg(`M${x - r * 0.16} ${y - r * 0.95} L${x + r * 0.16} ${y - r * 0.95} L${x + r * 0.2} ${y + r * 0.9} L${x - r * 0.2} ${y + r * 0.9}Z`, "#fff8e2", null); svg(`M${x - r * 0.86} ${y + r * 0.42} Q${x} ${y + r * 0.78} ${x + r * 0.86} ${y + r * 0.42}`, null, ink, r * 0.2); }
+  else { svg(`M${x + r * 0.05} ${y - r * 0.42} Q${x + r * 0.95} ${y - r * 0.4} ${x + r * 0.98} ${y + r * 0.08} Q${x + r * 0.8} ${y + r * 0.4} ${x + r * 0.05} ${y + r * 0.34}Z`, dg(y - r * 0.4, y + r * 0.4, "#4a6a86", "#0c1622"), ink, r * 0.12); svg(`M${x + r * 0.3} ${y - r * 0.22} L${x + r * 0.72} ${y - r * 0.18}`, null, "#cfeaf6", r * 0.13); svg(`M${x - r * 0.75} ${y - r * 0.2} Q${x - r * 0.4} ${y - r * 0.75} ${x + r * 0.1} ${y - r * 0.78}`, null, "#fff8e2", r * 0.15); }
 }
 function roda(x, r, giro, f, tipo) {
   c.save(); c.translate(x, -r);
@@ -3911,6 +3750,20 @@ function pista(m) {
     for (let j = 0; j < 5; j++) T.moedas.push({ d: mod((i + j * 4) * SEG, T.L), x: clamp(x0 + dx * j, -0.85, 0.85), z: 0 });
   }
   T.moedas = T.moedas.filter((o) => o.z || !T.caixas.some((q) => Math.abs(q - o.d) < 700));
+  // Lista de curvas da volta, para as placas: começo, meio, fim, lado e nível.
+  T.curvas = [];
+  for (let i = 0; i < N; i++) {
+    if (Math.abs(curva[i]) < 1.2) continue;
+    let i0 = i, s = Math.sign(curva[i]), pico = 0;
+    while (i < N && curva[i] * s >= 1.2) pico = Math.max(pico, Math.abs(curva[i++]));
+    let nivel = pico > 8.2 ? 3 : pico > 5 ? 2 : pico > 2.8 ? 1 : 0;
+    if (nivel) T.curvas.push({ i0, i1: i, meio: (i0 + i) >> 1, s, nivel });
+  }
+  // Placas de estrada nos dois lados, bem antes da curva.
+  for (let q of T.curvas) if (q.nivel > 1) for (let antes of [78, 40]) {
+    let i = q.i0 - antes; if (i < 6 || T.zona[i]?.tipo > LAMA_FUNDA || T.curvas.some((o) => o != q && i >= o.i0 && i < o.meio)) continue;
+    for (let l of [-1.42, 1.42]) (T.lado[i] ||= []).push(["avisoC" + q.nivel + (q.s > 0 ? "D" : "E"), l]);
+  }
   for (let z of T.zonas) T.solos += ", " + SOLOS[z.tipo].nome.toLowerCase();
   T.solos = [...new Set(T.solos.split(", "))].join(", ");
   T.altura = Math.max(...T.mapa.map((p) => p[1]));
@@ -3963,7 +3816,22 @@ function guardar(nome, w, h, f) {
   return (guardados[nome] = t);
 }
 // nome: [largura no mundo, largura px, altura px, desenho com origem no centro da base]
+// Placa de curva: amarela com seta em ângulo (média), vermelha com seta em U (fechada), verde (leve).
+const COR_CURVA = [null, "#43d17c", "#ffca32", "#ff4a36"];
+function setaCurva(nivel, s, t, cor, borda) {
+  c.save(); c.scale((s * t) / 50, t / 50); c.lineCap = c.lineJoin = "round";
+  let traco = nivel == 3 ? "M-20 34 L-20 -8 A19 19 0 0 1 18 -8 L18 6" : nivel == 2 ? "M-20 34 L-20 -2 Q-20 -14 -8 -14 L10 -14" : "M-12 34 Q-12 0 10 -16", ponta = nivel == 3 ? "M2 4 L34 4 L18 30 Z" : nivel == 2 ? "M8 -31 L8 3 L34 -14 Z" : "M-2 -26 L28 -34 L20 -4 Z";
+  for (let [k, l] of borda ? [[borda, 21], [cor, 12]] : [[cor, 12]]) { let p = new Path2D(traco); c.lineWidth = l; c.strokeStyle = k; c.stroke(p); let q = new Path2D(ponta); if (k == borda) { c.lineWidth = 9; c.stroke(q); } c.fillStyle = k; c.fill(q); }
+  c.restore();
+}
+function placaCurva(x, y, r, nivel, s) {
+  c.save(); c.translate(x, y);
+  path([0, -r, r, 0, 0, r, -r, 0], COR_CURVA[nivel], ink, r * 0.16); path([0, -r * 0.82, r * 0.82, 0, 0, r * 0.82, -r * 0.82, 0], null, nivel == 3 ? "#ffffff" : ink, r * 0.06);
+  setaCurva(nivel, s, r * 0.58, nivel == 3 ? "#ffffff" : ink); c.restore();
+}
+const placaObj = (nivel, s) => [760, 150, 215, () => { line([0, 0, 0, -90], ink, 13); line([0, 0, 0, -90], "#c9d3d8", 6); placaCurva(0, -138, 70, nivel, s); }];
 const objetos = {
+  avisoC2D: placaObj(2, 1), avisoC2E: placaObj(2, -1), avisoC3D: placaObj(3, 1), avisoC3E: placaObj(3, -1),
   palmeira: [2300, 230, 250, () => { c.translate(-26, 0); palm(0, 0, 1.85); }],
   mata: [2700, 260, 270, () => {
     rect(-10, -90, 20, 90, "#5b3d27");
@@ -4700,18 +4568,46 @@ function painel(a, w, h, dupla, T) {
   classificacao(a, baixa ? (esq + 215) * z : esq * z, y0 + (baixa ? 4 : 142) * z, dupla ? 0.86 * z : 1);
   minimapa(a, T, w - (dupla == 1 && tatil ? 34 : 14 + margem), y0 + 84 * z, dupla ? 104 : 148);
   if (!dupla) label(Math.round((a.v / VMAX) * 165) + " km/h • " + (a.z > 0 ? "No ar!" : a.fora ? "Fora da pista" : SOLOS[a.solo || 0].nome), w / 2, h - 16, 21, cream, 6);
-  if (a.aviK && !a.drift && !(a.txtT > 0)) { let s = Math.sign(a.aviK), y = h * 0.33, u = (S.time * 2.4) % 1, z2 = dupla ? 0.7 : 1; c.save(); c.translate(w / 2, y); c.scale(s * z2, z2); for (let j = 0; j < 3; j++) { c.globalAlpha = 0.35 + 0.65 * (Math.floor(u * 3) == j); path([-52 + j * 34, -20, -34 + j * 34, -20, -14 + j * 34, 0, -34 + j * 34, 20, -52 + j * 34, 20, -32 + j * 34, 0], gold, ink, 4); } c.restore(); label("DRIFT", w / 2, y + 46 * z2, 19 * z2, "#7fe3a0", 5); }
+  desenharPlaca(a, T, w, h, dupla);
   // Escolha chegando: mostra o nome do que está na faixa do carro.
   if (!a.out && S.time > 0 && !S.semDica) { let j = T.caixas.findIndex((d, i) => { let g = mod(d - a.d, T.L); return g < 6500 && !(a.portao?.[i] > S.time && g > T.L / 2); }); if (j >= 0) { let t = tipoOrbe(j, faixaDe(a.x)), z3 = dupla ? 0.62 : 1, b3 = dupla ? h * 0.25 + 60 : h; caixaPainel(w / 2 - 175 * z3, b3 - 92 * z3, 350 * z3, 46 * z3, "#0b1a26d8"); esfera(t, w / 2 - 145 * z3, b3 - 69 * z3, 17 * z3, 0.6); label(PODERES[t].nome, w / 2 - 118 * z3, b3 - 73 * z3, 18 * z3, PODERES[t].cor, 0, "left"); label(PODERES[t].diz, w / 2 - 118 * z3, b3 - 55 * z3, 13.5 * z3, cream, 0, "left"); } }
   if (a.txtT > 0) label(a.txt, w / 2, h * 0.36, dupla ? 24 : 34, gold, 7);
 }
-// Curva fechada chegando: o botão DRIFT pisca, com o lado da curva na tela.
+// ---- Placa da próxima curva ----
+// Avisa com ANTECEDENCIA segundos: lado, nível e o que fazer. Na hora, manda derrapar.
+const ANTECEDENCIA = 2.7, DICA_CURVA = [null, ["CURVA LEVE", "SÓ VIRAR"], ["CURVA MÉDIA", "DRIFT CURTO"], ["CURVA FECHADA", "SEGURE O DRIFT"]];
+function proximaCurva(a, T) {
+  let n = T.N, i = mod(a.d, T.L) / SEG, melhor = null;
+  T.curvas.forEach((q, j) => { let falta = q.i0 - i, passou = i >= q.i0 && i < q.meio; if (!passou) falta = mod(falta, n); if (!melhor || falta < melhor.falta) melhor = { q, j, falta: passou ? i0neg(i, q) : falta }; });
+  return melhor;
+}
+const i0neg = (i, q) => q.i0 - i;
 function botaoDrift(a, T) {
-  let i = Math.floor(mod(a.d, T.L) / SEG), k = 0; for (let j = 2; j < 34; j += 4) { let v = T.curva[(i + j) % T.N]; if (Math.abs(v) > Math.abs(k)) k = v; }
-  let forte = Math.abs(k) > 5.5 && S.time > 0 && !a.out, p = '[data-i="' + S.ps.indexOf(a) + '"]', b = pads.querySelector('.losango [data-b="4"]' + p), t = pads.querySelector('.losango [data-b="32"]' + p);
-  if (b) b.classList.toggle("agora", forte && !a.drift);
+  let p = '[data-i="' + S.ps.indexOf(a) + '"]', b = pads.querySelector('.losango [data-b="4"]' + p), t = pads.querySelector('.losango [data-b="32"]' + p);
   if (t) t.classList.toggle("vazio", (a.pod?.length || 0) < 2);
-  a.aviK = forte ? k : 0;
+  let m = S.time > 0 && !a.out && T.curvas.length ? proximaCurva(a, T) : null, seg = m ? (m.falta * SEG) / Math.max(a.v, VMAX * 0.45) : 99;
+  a.placa = m && seg < ANTECEDENCIA ? { ...m, seg } : null;
+  let agora = !!a.placa && m.q.nivel > 1 && seg < 0.3;
+  if (b) b.classList.toggle("agora", agora && !a.drift);
+  // Um toque de som quando a placa aparece; dois na curva fechada.
+  let chave = a.placa ? a.volta * 100 + m.j : -1;
+  if (a.placa && a.placaDe != chave && m.q.nivel > 1 && !a.bot && meu(a, S.ps.indexOf(a))) { bip(740, 740, 0.07, 0.12); if (m.q.nivel == 3) setTimeout(() => bip(740, 740, 0.07, 0.12), 130); }
+  if (a.placa) a.placaDe = chave;
+}
+function desenharPlaca(a, T, w, h, dupla) {
+  let m = a.placa; if (!m) return;
+  let { q, seg } = m, z = dupla ? 0.6 : 1, agora = seg < 0.3, x = w / 2 + q.s * (dupla ? 66 : 168), y = h * (dupla ? 0.35 : 0.3), entra = clamp((ANTECEDENCIA - seg) * 6, 0, 1), bate = agora && q.nivel > 1 ? 1 + 0.1 * Math.abs(sin(S.time * 14)) : 1;
+  c.save(); c.globalAlpha = entra * (a.drift ? 0.45 : 1); c.translate(x + q.s * 50 * (1 - entra), y); c.scale(z * bate, z * bate);
+  caixaPainel(-86, 47, 172, 64, "#0b1a26dd");
+  placaCurva(0, 0, 46, q.nivel, q.s);
+  // Barra que esvazia até a entrada da curva.
+  rect(-50, 52, 100, 11, ink); rect(-47, 55, 94 * clamp(seg / ANTECEDENCIA, 0, 1), 5, COR_CURVA[q.nivel]);
+  label(agora && q.nivel > 1 ? "AGORA!" : DICA_CURVA[q.nivel][0], 0, 83, agora ? 21 : 16, agora ? "#ffffff" : cream, 5);
+  label(DICA_CURVA[q.nivel][1], 0, 103, 17, q.nivel == 3 ? "#ff9384" : COR_CURVA[q.nivel], 0);
+  // Curva colada na seguinte: mostra também para que lado vem a próxima.
+  let r = T.curvas[(m.j + 1) % T.curvas.length];
+  if (r != q && mod(r.i0 - q.i1, T.N) < 22) { placaCurva(q.s * 74, -8, 22, r.nivel, r.s); label("DEPOIS", q.s * 74, 28, 11, cream, 4); }
+  c.restore();
 }
 // O botão FOGO mostra o poder que vai sair.
 function botaoFogo(a) {
@@ -4736,7 +4632,7 @@ function classificacao(a, x, y, z) {
     if (b == a) caixaPainel(0, ly + 1, 198, alt - 2, gold);
     let cor = b == a ? ink : cream;
     label(i + 1 + "º", 9, ly + 20 * fz, 18 * fz, cor, 0, "left");
-    dot(48, ly + 13.5 * fz, 10.5 * fz, colors[b.id], ink, 1.5); TURMA.cabeca(c, QUEM[b.id], 48, ly + 14.5 * fz, 7.6 * fz);
+    dot(48, ly + 13.5 * fz, 7.5 * fz, colors[b.id], ink, 2.5);
     label(names[b.id], 62, ly + 20 * fz, 17 * fz, cor, 0, "left");
     // Diferença em segundos para o líder, estimada pela velocidade média.
     let dif = b.out ? tempo(b.tfim) : S.time <= 0 ? "" : b == lider ? "líder" : lider.out ? "" : "+" + ((lider.d - b.d) / (VMAX * 0.93)).toFixed(1) + "s";
@@ -5309,7 +5205,7 @@ function lobby() {
   let url = SITE + "#sala-" + room, gente = roster.filter((v) => !v.caiu), eu = meuPid,
     pilotos = '<div class="pilotos">' + names.map((n, i) => {
       let r = gente.find((v) => v.id == i), meu = i === eu;
-      return '<button style="--cor:' + colors[i] + '" class="' + (meu ? "sel" : r ? "ocupado" : "") + '" onclick="escolher(' + i + "," + (r ? r.k : garage[i]) + ')"' + (r && !meu ? " disabled" : "") + ">" + cara(i) + n + "<small>" + (meu ? "você" : r ? cars[r.k][0] : "livre") + "</small></button>";
+      return '<button style="--cor:' + colors[i] + '" class="' + (meu ? "sel" : r ? "ocupado" : "") + '" onclick="escolher(' + i + "," + (r ? r.k : garage[i]) + ')"' + (r && !meu ? " disabled" : "") + "><i></i>" + n + "<small>" + (meu ? "você" : r ? cars[r.k][0] : "livre") + "</small></button>";
     }).join("") + "</div>",
     carros = eu >= 0 ? '<div class="carros">' + cars.map((_, i) => '<button class="' + (garage[eu] == i ? "sel" : "") + '" onclick="escolher(' + eu + "," + i + ')"><img alt="" src="' + retrato(i, eu) + '">' + cars[i][0] + "</button>").join("") + "</div>" + paleta(eu, (t) => "pintar(" + eu + "," + t + ");escolher(" + eu + "," + garage[eu] + ")") + ficha(garage[eu], eu) : "",
     pistaTxt = tempSala ? "Temporada de " + nTemp + " corridas" : maps[circuito] + " · " + voltas + " voltas",
@@ -5442,16 +5338,16 @@ function resultadoTemporada() {
   if (ult) {
     if (!S.contou) { S.contou = true; stats[camp[0].id] = (stats[camp[0].id] || 0) + 1; try { localStorage.ccm = JSON.stringify(stats); } catch {} if (!net) { try { localStorage.removeItem("ccmTemporada"); } catch {} } }
     page("result",
-      "<h2>" + cara(camp[0].id, "festa") + names[camp[0].id] + " venceu a temporada!</h2><small>Frank Matador entrega a chave da garagem.</small>" +
-        '<div class="tabela">' + camp.map((q, i) => '<p class="lin' + (q.id == eu ? " eu" : "") + '"><b>' + (i + 1) + 'º</b><span style="color:' + colors[q.id] + '">' + cara(q.id) + names[q.id] + "</span><span>" + temp.pts[q.id] + " pts</span><span>" + temp.ab[q.id] + " destruídos</span></p>").join("") + "</div>" +
+      "<h2>🏆 " + names[camp[0].id] + " venceu a temporada!</h2><small>Frank Matador entrega a chave da garagem.</small>" +
+        '<div class="tabela">' + camp.map((q, i) => '<p class="lin' + (q.id == eu ? " eu" : "") + '"><b>' + (i + 1) + 'º</b><span style="color:' + colors[q.id] + '">' + names[q.id] + "</span><span>" + temp.pts[q.id] + " pts</span><span>" + temp.ab[q.id] + " destruídos</span></p>").join("") + "</div>" +
         (guest ? "<p>Esperando " + (dono || "o anfitrião") + "…</p>" : row(B(net ? "Voltar à sala" : "Sair", net ? "voltarSala()" : "home()") + B("Nova temporada", "novaTemporada()", "gold"))),
       null);
     return;
   }
   let ordemP = S.order.map((id) => S.ps.find((a) => a.id == id));
   page("result",
-    "<h2>" + cara(S.order[0], "festa") + names[S.order[0]] + " venceu!</h2><small>Corrida " + (temp.i + 1) + " de " + temp.lista.length + " • " + maps[S.map] + " • " + (S.recorde ? "<b>Novo recorde da pista: " + recTxt(S.map) + "</b>" : "Quem vence larga em último na próxima") + "</small>" +
-      '<div class="tabela">' + ordemP.map((a, i) => '<p class="lin' + (a.id == eu ? " eu" : "") + '"><b>' + (i + 1) + 'º</b><span style="color:' + colors[a.id] + '">' + cara(a.id) + names[a.id] + "</span><span>" + (a.tfim ? tempo(a.tfim) : "–") + "</span><span>" + "<b>+" + pontos(8)[i] + " pts</b> • " + reais(a.premio + a.extra + (a.din || 0)) + " • " + (a.moe || 0) + " moedas" + (a.ab ? " • " + a.ab + " 💥" : "") + "</span></p>").join("") + "</div>" +
+    "<h2>" + names[S.order[0]] + " venceu!</h2><small>Corrida " + (temp.i + 1) + " de " + temp.lista.length + " • " + maps[S.map] + " • " + (S.recorde ? "<b>Novo recorde da pista: " + recTxt(S.map) + "</b>" : "Quem vence larga em último na próxima") + "</small>" +
+      '<div class="tabela">' + ordemP.map((a, i) => '<p class="lin' + (a.id == eu ? " eu" : "") + '"><b>' + (i + 1) + 'º</b><span style="color:' + colors[a.id] + '">' + names[a.id] + "</span><span>" + (a.tfim ? tempo(a.tfim) : "–") + "</span><span>" + "<b>+" + pontos(8)[i] + " pts</b> • " + reais(a.premio + a.extra + (a.din || 0)) + " • " + (a.moe || 0) + " moedas" + (a.ab ? " • " + a.ab + " 💥" : "") + "</span></p>").join("") + "</div>" +
       B('Ir para a oficina <span id="tempo"></span>', "oficina()", "gold"),
     null);
   // O resultado também não espera para sempre.
@@ -5480,7 +5376,7 @@ function oficina() {
   }
   let humanos = temp.p.filter((q) => !q.bot), topo = $(".box")?.scrollTop || 0, T = pista(prox[0]), larg = ultimaOrdem ? ultimaOrdem.length - ultimaOrdem.indexOf(id) : 0;
   page("oficina",
-    '<div class="oficina"><div class="col"><h3>Oficina do Frank Matador</h3><div class="caixa"><div class="grana">' + reais(din) + "<small>" + cara(id) + names[id] + '</small></div><div class="relogio" id="tempo"></div></div>' +
+    '<div class="oficina"><div class="col"><h3>Oficina do Frank Matador</h3><div class="caixa"><div class="grana">' + reais(din) + "<small>" + names[id] + '</small></div><div class="relogio" id="tempo"></div></div>' +
       '<div class="pecas">' + Object.entries(PECAS).map(([t, [n, d]]) => { let v = u[t], cheio = v >= 5, da = !cheio && din >= PRECOS[v]; return '<button class="' + (da ? "aqua" : "") + '" onclick="comprar(\'' + t + "')\"" + (da ? "" : " disabled") + "><b>" + n + '</b><i class="nv">' + [0, 1, 2, 3, 4].map((x) => "<u" + (x < v ? ' class="on"' : "") + "></u>").join("") + "</i><small>" + d + "</small><em>" + (cheio ? "No máximo" : reais(PRECOS[v])) + "</em></button>"; }).join("") + "</div>" +
       (() => { let l = []; if (u.m > u.p) l.push("<b>Motor " + (u.m - u.p) + " acima do pneu:</b> perde curva e retomada."); if (u.t > u.a) l.push("<b>Turbo " + (u.t - u.a) + " acima da blindagem:</b> sofre mais dano e roda mais."); return '<p class="aviso' + (l.length ? " ruim" : "") + '">' + (l.join("<br>") || "Carro equilibrado: nenhuma peça cobrando preço.") + "</p>"; })() +
       (!net && kind == 1 ? B("Oficina de " + names[lojaDe == who ? other : who] + " ›", "lojaDe=" + (lojaDe == who ? other : who) + ";oficina()") : "") + "</div>" +
@@ -5517,7 +5413,7 @@ function piloto(x, y, z, p, taca, t) {
   svg("M-18 -72 Q0 -80 18 -72 L15 -32 Q0 -27 -15 -32Z", dg(-76, -30, q.luz, q.base, q.som), ink, 3.4); svg("M0 -76 L0 -31", null, "#fff8e2", 5); svg("M-15 -38 L15 -38", null, ink, 5);
   let mao = taca ? [[-20, -112], [20, -112]] : [[-33, -98 + bra], [33, -98 - bra]];
   for (let [i, l] of [-1, 1].entries()) { let [mx, my] = mao[i]; svg(`M${l * 16} -68 Q${l * 34} -78 ${mx} ${my}`, null, ink, 13); svg(`M${l * 16} -68 Q${l * 34} -78 ${mx} ${my}`, null, q.base, 8); dot(mx, my, 5.5, "#eef2f4", ink, 2.4); }
-  cabeca(0, -92, 19, p, false, taca ? "festa" : "ok");
+  cabeca(0, -88, 16, p);
   if (taca) { c.translate(0, -112); svg("M-20 -34 Q-36 -32 -28 -16 Q-22 -8 -14 -10 M20 -34 Q36 -32 28 -16 Q22 -8 14 -10", null, ink, 8); svg("M-20 -34 Q-36 -32 -28 -16 Q-22 -8 -14 -10 M20 -34 Q36 -32 28 -16 Q22 -8 14 -10", null, "#ffca32", 4); svg("M-22 -40 L22 -40 Q22 -8 4 -4 L4 4 L14 8 L14 14 L-14 14 L-14 8 L-4 4 L-4 -4 Q-22 -8 -22 -40Z", dg(-40, 14, "#fff6c0", "#ffca32", "#c47f08"), ink, 3.4); svg("M-13 -34 Q-13 -18 -7 -12", null, "#ffffff", 3); }
   c.restore();
 }
@@ -5590,7 +5486,6 @@ function cartoes(t) {
     caixaPainel(x, y, lw, lh, eu ? "#24485af7" : "#0e2431f2"); if (eu) { c.strokeStyle = gold; c.lineWidth = 4; c.stroke(); }
     path([x + 12, y + 8, x + lw - 12, y + 8, x + lw - 12, y + 13, x + 12, y + 13], cor, null);
     label(i + 1 + "º", x + 12, y + 45, 31, i == 0 ? gold : cream, 0, "left"); label(names[a.id], x + 60, y + 34, 21, colors[a.id], 0, "left"); label(cars[a.k][0], x + 60, y + 51, 13, "#a9c4c9", 0, "left");
-    TURMA.cabeca(c, QUEM[a.id], x + lw - 30, y + 38, 17, eu ? "festa" : "ok");
     c.save(); c.beginPath(); c.rect(x, y, lw, lh); c.clip(); car(a.k, x + lw - 56 + 130 * (1 - s), y + lh - 14, 0.6, 0, 1, a.id, t * 6 * (1 - s)); c.restore();
     let itens = ev ? [["PNEU", "p"], ["TURBO", "t"], ["MOTOR", "m"], ["ARMA", "a"]].map(([nome, q]) => [nome, ev.up[q], ev.novo[q]]) : [["VELOC.", cars[a.k][1] / 2], ["FORÇA", cars[a.k][2] / 2], ["BLIND.", cars[a.k][3] / 2], ["AGIL.", cars[a.k][4] / 2]];
     itens.forEach(([nome, v, novo], j) => {
@@ -5654,7 +5549,7 @@ const LICOES = [
     () => cena(0, 0, (a, T) => { por_(a, 200, 0); fila(a, [[1600, -0.45], [3200, 0.4], [5200, -0.1]]); }, () => { botoes(); balao("Curva", 112, 372); balao("4 botões, estilo Super Nintendo", W - 215, 205); balao("Sua posição", 330, 40); })],
   ["Arrancadão e nitro", "Na contagem, segure e solte <b>NITRO</b> para deixar o ponteiro no <b>verde</b> na hora do VAI. No vermelho, queima pneu.", "<b>NITRO</b> gasta enquanto você segura. A barra enche com drift, orbes, moedas, voltas, vácuo e passando raspando.",
     () => cena(3, 1, (a) => { por_(a, 180, 0); a.boost = 1.5; a.nitro = 0.7; fila(a, [[1300, -0.5], [2100, 0.5]]); }, () => { path([W / 2 - 104, 70, W / 2 + 104, 70, W / 2 + 104, 142, W / 2 - 104, 142], "#101b26", ink, 6); for (let i = 0; i < 3; i++) dot(W / 2 - 64 + i * 64, 106, 24, "#ff3b30", "#05090d", 4); bola(W - 80, 420, 44, "#3aa0ee", "NITRO", "#04182a"); S.time = -0.4; let q = { giros: 0.7 }; contaGiros(q, W / 2, 372, 74); })],
-  ["Drift", "Setas na tela e o botão piscando avisam a <b>curva fechada</b>. Vire e segure <b>DRIFT</b>: o carro contorna e <b>enche o nitro</b>.", "Sem drift, o carro abre a curva, perde embalo e vai parar no mato. Na reta, o mesmo botão freia.",
+  ["Drift", "A <b>placa</b> avisa antes: <b>verde</b> é só virar, <b>amarela</b> pede drift curto, <b>vermelha</b> pede segurar. No <b>AGORA!</b>, vire e segure <b>DRIFT</b>.", "Sem drift, o carro abre a curva, perde embalo e vai parar no mato. Na reta, o mesmo botão freia.",
     () => cena(5, 3, (a, T) => { let i = T.curva.findIndex((v, j) => v > 4 && j > 80 && !T.zona[j]); por_(a, i, 0.25); a.st = 1; a.drift = 0.9; for (let q = 0; q < 14; q++) marcarPneu(Object.assign({}, a, { x: a.x - q * 0.012 }), i + 5 + q); }, () => { bola(W - 190, 430, 38, "#4fc27c", "DRIFT", ink); balao("Segure na curva", W - 330, 430); })],
   ["Poderes", "No pórtico <b>ESCOLHA SEU PODER</b> há 4 ícones: passe em cima do que você quer. Cabem 3, e o <b>FOGO</b> lança o primeiro.", "<b>Míssil</b> persegue • <b>Onda</b> derruba em volta • <b>Mina</b> fica para trás • <b>Escudo</b> segura uma pancada • <b>Raio</b> cai no líder • <b>Nitro</b> enche a barra.",
     () => cena(1, 2, (a, T) => { a.d = T.caixas[1] - 2300; a.x = 0.23; S.semDica = true; a.pod = [1, 4, 5]; let b = S.ps[1]; b.d = a.d + 5000; b.x = -0.62; b.flash = 0; }, () => { [1, 2, 3, 4, 5, 6].forEach((t, i) => { let x = W / 2 + (i - 2.5) * 118; esfera(t, x, 420, 30, 0.5); label(PODERES[t].nome, x, 474, 17, PODERES[t].cor, 5); }); })],
@@ -5848,7 +5743,7 @@ function setup(k) {
       '<div class="row oito">' + (
         names
           .map((n, i) =>
-            B(cara(i) + n, "who=" + i + ";setup(" + k + ")", i === who ? "sel" : ""),
+            B(n, "who=" + i + ";setup(" + k + ")", i === who ? "sel" : ""),
           )
           .join("")
       ) + "</div>" +
