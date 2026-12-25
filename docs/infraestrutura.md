@@ -70,6 +70,10 @@ VPS, passo a passo: `crm/README.md`, seção "Instalar na VPS".
 - Formulários do site mandam cópia do lead para
   `https://crm.ousadiamarketing.com.br/api/lead` (`lib/crm.ts`), em paralelo
   com as planilhas.
+- Salas dos jogos do site (`/jogos`): WebSocket em
+  `wss://crm.ousadiamarketing.com.br/api/jogo-sala` (`crm/sala-jogo.js`). Só
+  repassa mensagens entre os celulares de uma sala; não usa banco nem guarda
+  nada. Tem teto de conexões e de tráfego e só aceita o site como origem.
 - WhatsApp: ainda sem número. Tudo pronto e desligado (ver `crm/README.md`).
 
 ## Acesso à VPS
