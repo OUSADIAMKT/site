@@ -3437,6 +3437,8 @@ const RITMOS = {
   pesado: ["x..x......x.....", "........x.......", "x...x...x...x...", ""],
   carimbo: ["x.....x...x.....", "............x...", "x.xxx.xxx.xxx.xx", "x..xx.x.x..xx.x."],
   surf: ["x...x...x...x...", "..x..xx...x..x..", "x.x.x.x.x.x.x.x.", ""],
+  piseiro: ["x...x..xx...x..x", "...x..x....x..x.", "x.x.x.x.x.x.x.x.", "x..x..x...x.x..."],
+  toada: ["x...x.x.x...x.x.", "......x.......x.", "x.xxx.xxx.xxx.xx", "x.x..x.xx.x..x.x"],
   metal: ["x.xxx.xxx.xxx.xx", "....x.......x...", "x...x...x...x...", ""],
 };
 const TRILHAS = [
@@ -3460,10 +3462,14 @@ const TRILHAS = [
     A: ["4.4.5.4.2.4.2.1.", "0.0.1.2.4.......", "5.5.7.5.3.5.3.2.", "3.3.5.3.1......."], B: ["7...8.7.4.2.....", "7...9.8.7.9.....", "a...9.a.7.5.....", "8...7.5.3.1....."] },
   { nome: "Matador", estilo: "Metal de final", bpm: 176, raiz: 26, esc: HARM, prog: [0, 5, 3, 4], baixo: "rrr.rrr.rrr.r.o.", bat: "metal", base: "guitarra", solo: "guitarra",
     A: ["7.6.7.9.7.6.7.4.", "7.5.7.9.c.9.7.5.", "a.9.a.7.5.7.a.c.", "b.a.8.6.4.6.8.b."], B: ["e...b...9..b..e.", "c...9...7..9..c.", "c...a...7..a..c.", "d...b...8..6..4."] },
+  { nome: "Levanta Poeira", estilo: "Piseiro", bpm: 160, raiz: 33, esc: MENOR, prog: [0, 6, 5, 4], baixo: "r..r..o.r..f..r.", bat: "piseiro", base: "corte", solo: "synth",
+    A: ["4.4.7..4.2.4....", "3.3.6..3.1.3....", "2.2.5..7.5.2....", "1.4.6..4.3.1...."], B: ["7..9..7.b..9.7..", "6..8..6.a..8.6..", "5..7..9.c..9.7..", "8..6..4.6..8...."] },
+  { nome: "Rio Cheio", estilo: "Toada elétrica", bpm: 136, raiz: 31, esc: MENOR, prog: [0, 3, 6, 0], baixo: "r...r.f.r...o.f.", bat: "toada", base: "guitarra", solo: "flauta",
+    A: ["7...9.7.4...2...", "a...9.7.5...7...", "8...a.8.6...4...", "7.4.2.4.7......."], B: ["b..b.c.b.9..7...", "a..a.b.a.7..5...", "d..b.a.8.6..8...", "9.7.b.9.7......."] },
 ];
 // Forma de 32 compassos: entrada, A A, B B, respiro, A em terças, B em terças.
 const FORMA = ["", "A", "A", "B", "B", "-", "A2", "B2"];
-const VOLUME = [1.1, 1.02, 0.98, 1.11, 0.94, 0.99, 1.08, 0.92, 1.04, 0.86]; // nivela as músicas entre si
+const VOLUME = [1.1, 1.02, 0.98, 1.11, 0.94, 0.99, 1.08, 0.92, 1.04, 0.86, 1.15, 0.84]; // nivela as músicas entre si
 function distorcer(q) { let a = new Float32Array(513); for (let i = 0; i < 513; i++) { let x = i / 256 - 1; a[i] = Math.tanh(x * q); } return a; }
 function ruido(ctx) { let b = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; }
 function montarMusica(ctx, saida, qual) {
@@ -3606,7 +3612,7 @@ function atualizarTrilha() {
   if (!contexto || contexto.state != "running") { if (!ativo) tocarMinha(false); return; }
   let rodando = ativo && screen == "play" && S && !espera, calada = naTensao(); // silêncio da trilha durante o semáforo
   let noRadio = screen == "radio" && ativo && previa >= 0, daMinha = noRadio ? previa == 99 : rodando && !calada && musAtiva && usarMinha && !!minhas.length,
-    qual = noRadio ? (previa == 99 ? -1 : previa) : rodando && !calada && musAtiva && !daMinha ? S.map : -1;
+    qual = noRadio ? (previa == 99 ? -1 : previa) : rodando && !calada && musAtiva && !daMinha ? baseDe(S.map) : -1;
   tocarMinha(daMinha);
   // Trocou de pista ou de estação: solta a anterior e começa do início.
   if (calada && mus) pararTrilha();
@@ -3649,6 +3655,10 @@ const layouts = [
   [[110,0,30],[74,-9.5,-20],[120,0,30],[76,10,-40],[120,0,20],[58,-7.5,0],[58,7.5,-20],[130,0,30],[80,-10.5,-30],[120,0,0],[110,4,0],[90,0,0],[72,9.5,0],[130,0,0]],
   [[120,0,45],[76,9.5,-45],[130,0,50],[80,-10,-50],[120,0,40],[110,3.5,-40],[130,0,45],[62,7,0],[62,-7,-45],[130,0,0],[80,10.5,0],[130,0,0],[74,-9.5,0],[130,0,0]],
   [[120,0,0],[68,11,0],[90,0,0],[56,-8.5,10],[52,8.5,0],[56,-8.5,0],[130,0,15],[78,-11.5,-25],[120,0,0],[68,10.5,0],[120,0,20],[120,4,-20],[100,0,0],[72,-11,0],[130,0,0],[70,11,0],[130,0,0]],
+  // Travessão: retas longas de barro, lombas de areia e cotovelos nas porteiras.
+  [[140,0,25],[74,9.5,-25],[130,0,35],[110,-4,-35],[110,0,30],[76,-10,-30],[150,0,0],[60,6.5,15],[60,-6.5,-15],[140,0,40],[78,10,-40],[120,0,0],[110,3.5,0],[100,0,20],[74,-9.5,-20],[130,0,0]],
+  // Ramal do Igarapé: curvas de beira de rio entre os vaus.
+  [[120,0,0],[72,-9,0],[130,0,-15],[110,4.5,0],[120,0,15],[74,9.5,0],[140,0,-10],[62,-6.5,0],[62,6.5,10],[140,0,0],[76,-10,0],[130,0,20],[110,-3.5,-20],[120,0,0],[72,9,0],[130,0,0]],
 ];
 // Solos: aderência, velocidade e cores. O pneu da oficina recupera a diferença.
 const SOLOS = [
@@ -3673,15 +3683,19 @@ const SOLOS = [
     [[5, 0.31, 80], [4, 0.46, 44, 1], [6, 0.67, 48]],
     [[6, 0.44, 52], [5, 0.67, 80]],
     [[4, 0.22, 44, -1], [6, 0.44, 45], [5, 0.66, 80], [4, 0.89, 40, 1]],
+    [[5, 0.27, 70], [5, 0.7, 80]],
+    [[6, 0.17, 48], [4, 0.33, 42, -1], [6, 0.5, 56], [4, 0.68, 42, 1], [6, 0.86, 46]],
   ],
   // Trechos que se repetem ao longo da volta: [solo, segmentos]
   terreno = [
     [[0, 330], [1, 70]], [[1, 190], [0, 150]], [[1, 330], [3, 90]], [[0, 150], [2, 210]], [[0, 1]],
     [[1, 150], [0, 160], [3, 60]], [[3, 260], [1, 110]], [[1, 170], [3, 120]], [[2, 330], [1, 80]], [[0, 170], [1, 90], [2, 80], [3, 80]],
+    [[1, 210], [2, 170]], [[3, 190], [1, 150]],
   ];
 // ceu, horizonte, chao claro/escuro, pista clara/escura, zebra, morros, objetos na beira
 const temas = [
-  { ceu: ["#1f9fc4", "#ffe9ad"], chao: ["#2f8f5b", "#287f50"], via: ["#46566b", "#3f4e62"], zebra: ["#f4f1de", "#e0452b"], morro: ["#4d9f8f", "#17705f"], sol: "#fff4bc", lado: ["palmeira", "poste", "barco", "palmeira"], agua: -1, faixa: "#ffdf7b" },
+  // Orla de Altamira: bloquete avermelhado, calçadão, praia de um lado e casario do outro.
+  { ceu: ["#1f9fc4", "#ffe9ad"], chao: ["#6f8f4c", "#678645"], via: ["#80594b", "#775245"], zebra: ["#f4f1de", "#d8c9a2"], morro: ["#4a7f86", "#1f5a52"], sol: "#fff4bc", lado: ["palmeira", "poste", "barco", "palmeira"], agua: -1, orla: true, rio: ["#2c6d93", "#33779c"], faixa: "#ffe08a" },
   { ceu: ["#d9783a", "#ffd795"], chao: ["#8b6a48", "#7d5e3f"], via: ["#4a4a52", "#42424a"], zebra: ["#ffc83a", "#22252c"], morro: ["#a5694a", "#6d4538"], sol: "#fff0c0", lado: ["pneus", "sucata", "conteiner", "pneus"], faixa: "#ffc83a" },
   { ceu: ["#3e9fb8", "#f6e3b0"], chao: ["#1f6b41", "#1a5d38"], via: ["#c0673a", "#b35d33"], zebra: ["#8c4524", "#d98b56"], morro: ["#3a8068", "#134c3b"], sol: "#fff4c8", lado: ["mata", "mata", "placa", "mata"], faixa: null },
   { ceu: ["#22b1d8", "#fff0bd"], chao: ["#f0cd83", "#e6c077"], via: ["#5b6b78", "#53626f"], zebra: ["#ffffff", "#ff7a3c"], morro: ["#62b6a6", "#2c8b7c"], sol: "#ffffff", lado: ["guardasol", "palmeira", "barco", "palmeira"], agua: 1, faixa: "#ffffff" },
@@ -3691,18 +3705,76 @@ const temas = [
   { ceu: ["#58a8b8", "#ffe2a0"], chao: ["#4a7a35", "#42702f"], via: ["#5a5a60", "#515157"], zebra: ["#a8552c", "#e2a35a"], morro: ["#6f9a5c", "#3c6b3a"], sol: "#fff0b8", lado: ["cacau", "cacau", "cerca", "mata"], faixa: null },
   { ceu: ["#e58a4a", "#ffe6a8"], chao: ["#e3bd74", "#d9b168"], via: ["#6b6560", "#625c57"], zebra: ["#fff3d0", "#c9622f"], morro: ["#d9a25a", "#b87b3e"], sol: "#fff7d2", lado: ["palmeira", "guardasol", "sucata", "palmeira"], faixa: "#fff" },
   { ceu: ["#0a0a1c", "#7a1f2e"], chao: ["#26202c", "#201b26"], via: ["#3a3642", "#33303b"], zebra: ["#ffca32", "#ef3b2c"], morro: ["#33222f", "#1a121c"], sol: "#ff8a5c", lado: ["conteiner", "pneus", "faixa", "poste"], noite: true, faixa: "#ffca32" },
+  { ceu: ["#3e9fd0", "#f8e6bc"], chao: ["#6f8a3a", "#668134"], via: ["#c0673a", "#b35d33"], zebra: ["#a34f28", "#d58a55"], morro: ["#4f8a63", "#235c3c"], sol: "#fff4c8", lado: ["cerca", "castanheira", "cerca", "casaTabua", "porteira", "mata", "babacu"], faixa: null, mataLonge: true },
+  { ceu: ["#4d8aa8", "#f3dcae"], chao: ["#2d6b3c", "#286236"], via: ["#6d4b31", "#62432b"], zebra: ["#5a3d28", "#8d6a48"], morro: ["#3d7a62", "#154a38"], sol: "#fff4c8", lado: ["mata", "acai", "castanheira", "mata", "babacu", "acai", "palafita"], agua: 1, faixa: null, mataLonge: true },
 ];
+// ---- 30 pistas: 0 a 11 de ida, 12 a 23 as mesmas no sentido anti-horário, 24 a 29 emendadas ----
+const BASES = 12, EMENDAS = [[0, 10], [3, 8], [7, 5], [2, 11], [6, 1], [4, 9]];
+for (let m = 0; m < BASES; m++) {
+  layouts.push(layouts[m].map(([n, k, h]) => [n, -k, -h]).reverse());
+  terreno.push(terreno[m].slice().reverse());
+  temas.push({ ...temas[m], agua: temas[m].agua && -temas[m].agua, volta: true });
+}
+const emendada = (m) => m >= BASES * 2, baseDe = (m) => (emendada(m) ? EMENDAS[m - BASES * 2][0] : m % BASES), partesDe = (m) => (emendada(m) ? EMENDAS[m - BASES * 2] : [m]);
+// Uma volta da emendada vale por duas: menos voltas para a corrida durar o mesmo.
+const voltasDe = (m, v) => (emendada(m) ? { 2: 1, 3: 2, 5: 3 }[v] || 1 : v), txtVoltas = (n) => n + (n == 1 ? " volta" : " voltas");
+// Escolha da pista em dois botões: o nome e o sentido.
+const SENTIDOS = ["Sentido horário", "Anti-horário", "Emendadas"], sentidoDe = (m) => Math.min(2, Math.floor(m / BASES));
+const proximaPista = (m) => { let g = sentidoDe(m); return g == 2 ? 24 + ((m - 23) % 6) : g * BASES + ((m + 1) % BASES); }, trocaSentido = (m) => [m + BASES, 24 + (m % 6), m - 24][sentidoDe(m)];
 const suave = (t) => (1 - cos(clamp(t, 0, 1) * Math.PI)) / 2,
   feitas = [];
 function sorte(n) {
   let v = Math.sin(n * 127.1 + 11.7) * 43758.5453;
   return v - Math.floor(v);
 }
+// ---- Orla de Altamira ----
+// Rio à esquerda, cidade à direita. A praia ocupa dois trechos; no resto há barranco verde e cais.
+const temPraia = (i, N) => { let f = i / N; return (f > 0.03 && f < 0.36) || (f > 0.72 && f < 0.95); };
+function montarOrla(T) {
+  let N = T.N, e = T.volta ? -1 : 1, por = (i, nome, x) => (T.lado[mod(Math.round(e < 0 ? N - i : i), N)] ||= []).push([nome, x * e]), casas = ["casaA", "casaB", "sobrado", "casaC", "casaA2", "comercio", "casaB2"];
+  for (let i = 6, j = 0; i < N; i += 9, j++) {
+    let r = sorte(i + 5), f = i / N;
+    // Lado da cidade: casa colada em casa, com árvore e poste na calçada.
+    if (Math.abs(f - 0.018) > 0.006 && Math.abs(f - 0.97) > 0.006) por(i, r > 0.86 ? "mangueira" : casas[(j * 3 + Math.floor(r * 5)) % casas.length], 2.35 + 0.18 * sorte(i));
+    if (j % 2) por(i + 4, "poste", 1.3); else if (j % 4 == 0) por(i + 3, r > 0.5 ? "flamboyant" : "palmeira", 1.62);
+    // Lado do rio.
+    let praia = temPraia(i, N), vista = [0.385, 0.41, 0.66, 0.7].some((g) => f > g - 0.022 && f < g + 0.006);
+    if (vista) continue; // deixa o rio aberto para ver o trapiche e o flutuante
+    if (praia) { por(i + 1, "imperial", -1.42); if (r > 0.55) por(i + 4, "guardasol", -2 - r * 0.5); if (r < 0.3) por(i + 6, "boia", -3.7); }
+    else { por(i + 1, j % 2 ? "mangueira" : "imperial", j % 2 ? -1.95 : -1.42); if (r > 0.62) por(i + 5, "voadeira", -3.2 - r); }
+    if (j % 5 == 2) por(i + 6, r > 0.5 ? "barco" : "caiaque", -4.1 - r * 1.6);
+  }
+  for (let i = 4; i < N; i += 7) por(i, "mureta", -1.24);
+  // Marcos da orla, uma vez por volta.
+  for (let [f, nome, x] of [[0.055, "igreja", 3.3], [0.16, "gol", -2.35], [0.21, "hotel", 3.1], [0.3, "gol", -2.35], [0.385, "flutuante", -2.95], [0.41, "trapiche", -2.75], [0.6, "chamine", 3], [0.66, "trapiche", -2.75], [0.7, "flutuante", -2.95], [0.78, "igreja", 3.3], [0.86, "hotel", 3.1], [0.018, "placaOrla", 1.85 * e], [0.97, "placaOrla", 1.85 * e]]) por(N * f, nome, x);
+}
+// Minimapa: integra as curvas e fecha o circuito, no sentido da pista.
+function tracarMapa(T, giro) {
+  let N = T.N, soma = T.curva.reduce((a, b) => a + b, 0), g = 0.0032, ang = 0, px = 0, py = 0, pts = [], extra = (Math.PI * 2 * giro - soma * g) / N;
+  for (let i = 0; i < N; i++) { ang += T.curva[i] * g + extra; px += cos(ang); py += sin(ang); pts.push([px, py]); }
+  pts = pts.map(([a, b], i) => [a - (px * i) / N, b - (py * i) / N]);
+  let xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), z = Math.max(Math.max(...xs) - x0, Math.max(...ys) - y0);
+  T.mapa = pts.map(([a, b]) => [(a - x0) / z, (b - y0) / z]); T.altura = Math.max(...T.mapa.map((p) => p[1]));
+}
+// Emenda duas pistas numa volta só: a chegada de uma é a largada da outra.
+function emendar(m) {
+  let [A, B] = EMENDAS[m - BASES * 2].map(pista), n = A.N, mais = (l) => l.map((o) => ({ ...o, d: o.d + A.L })), J = (k) => [...A[k], ...B[k]];
+  let T = { N: n + B.N, L: A.L + B.L, corte: n, curva: J("curva"), alt: J("alt"), solo: J("solo"), lado: { ...A.lado }, caixas: [...A.caixas, ...B.caixas.map((d) => d + A.L)], turbos: [...A.turbos, ...mais(B.turbos)], rampas: [...A.rampas, ...mais(B.rampas)], moedas: [...A.moedas, ...mais(B.moedas)] };
+  for (let i in B.lado) if (B.lado[i]) T.lado[+i + n] = B.lado[i];
+  T.zonas = [...A.zonas, ...B.zonas.map((z) => ({ ...z, i0: z.i0 + n, i1: z.i1 + n }))]; T.zona = Array(T.N).fill(null);
+  for (let z of T.zonas) for (let i = z.i0; i < z.i1; i++) T.zona[i] = z;
+  T.curvas = [...A.curvas, ...B.curvas.map((q) => ({ ...q, i0: q.i0 + n, i1: q.i1 + n, meio: q.meio + n }))];
+  T.solos = [...new Set((A.solos + ", " + B.solos).split(", "))].join(", ");
+  tracarMapa(T, 1);
+  return (feitas[m] = T);
+}
 function pista(m) {
   if (feitas[m]) return feitas[m];
+  if (emendada(m)) return emendar(m);
+  let b = baseDe(m);
   let curva = [], alt = [], y = 0;
   for (let [n0, k, h] of layouts[m]) {
-    let n = Math.round(n0 * (m == 1 ? 1.4 : 1.25));
+    let n = Math.round(n0 * (b == 1 ? 1.4 : 1.25));
     for (let i = 0; i < n; i++) {
       let t = i / n;
       curva.push(k * suave(Math.min(t, 1 - t) * 3.2));
@@ -3712,15 +3784,19 @@ function pista(m) {
   }
   let N = curva.length, T = { N, L: N * SEG, curva, alt, lado: {}, turbos: [], caixas: [] };
   let tema = temas[m];
-  for (let i = 8; i < N; i += m == 2 ? 4 : 6)
+  T.volta = !!tema.volta;
+  if (tema.orla) montarOrla(T);
+  else for (let i = 8; i < N; i += b == 2 || b == 11 ? 4 : 6)
     for (let s of [-1, 1]) {
       let r = sorte(i * s + m * 99);
       if (r < 0.24) continue;
-      let nome = tema.lado[Math.floor(r * 97) % 4], fora = tema.agua == s;
-      if (fora) nome = r > 0.8 ? "barco" : r > 0.5 ? "palmeira" : null;
+      let nome = tema.lado[Math.floor(r * 97) % tema.lado.length], fora = tema.agua == s;
+      if (fora && b == 11) nome = r > 0.86 ? "caiaque" : r > 0.76 ? "palafita" : r > 0.4 ? "acai" : null;
+      else if (fora) nome = r > 0.8 ? "barco" : r > 0.5 ? "palmeira" : null;
       else if (nome == "barco") nome = "palmeira";
-      if (nome) (T.lado[i] ||= []).push([nome, s * (nome == "barco" ? 3.4 + r * 3 : nome == "poste" ? 1.35 : 1.75 + r * 1.7)]);
+      if (nome) (T.lado[i] ||= []).push([nome, s * (nome == "barco" || nome == "caiaque" || nome == "palafita" && fora ? 3.4 + r * 3 : nome == "poste" ? 1.35 : 1.75 + r * 1.7)]);
     }
+  if (b > 9) for (let f of [0.02, 0.6]) (T.lado[Math.round(N * f)] ||= []).push([b == 10 ? "placaTravessao" : "placaRamal", f < 0.1 ? 1.75 : -1.75]);
   // Setas avisam as curvas fortes.
   for (let i = 4; i < N; i++)
     if (Math.abs(curva[i]) > 2.6 && i % (Math.abs(curva[i]) > 6 ? 6 : 14) == 0) (T.lado[i] ||= []).push([curva[i] > 0 ? "setaD" : "setaE", curva[i] > 0 ? -1.3 : 1.3]);
@@ -3735,23 +3811,16 @@ function pista(m) {
     T.caixas.push(i0 * SEG);
   }
   for (let i = 0; i < 4; i++) T.turbos.push({ d: Math.round(N * (0.05 + i * 0.245)) * SEG, x: (sorte(i * 5 + m + 2) - 0.5) * 1.2 });
-  // Traçado do minimapa: integra as curvas e fecha o circuito.
-  let soma = curva.reduce((a, b) => a + b, 0), g = 0.0032, ang = 0, px = 0, py = 0, pts = [], extra = (Math.PI * 2 - soma * g) / N;
-  for (let i = 0; i < N; i++) {
-    ang += curva[i] * g + extra;
-    px += cos(ang); py += sin(ang);
-    pts.push([px, py]);
-  }
-  pts = pts.map(([a, b], i) => [a - (px * i) / N, b - (py * i) / N]);
-  let xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), z = Math.max(Math.max(...xs) - x0, Math.max(...ys) - y0);
-  T.mapa = pts.map(([a, b]) => [(a - x0) / z, (b - y0) / z]);
+  tracarMapa(T, tema.volta ? -1 : 1);
   // Solo de cada segmento.
   let ciclo = terreno[m], soma2 = ciclo.reduce((a, b) => a + b[1], 0);
   T.solo = curva.map((_, i) => { let q = i % soma2; for (let [t, n] of ciclo) { if (q < n) return t; q -= n; } return 0; });
   T.solos = [...new Set(ciclo.map((v) => SOLOS[v[0]].nome))].join(", ").toLowerCase();
   // Trechos especiais: procura por perto um lugar plano, sem caixas nem setas.
   T.zonas = []; T.zona = Array(N).fill(null);
-  for (let [tipo, f, n, l] of especiais[m]) {
+  // De volta, os trechos especiais ficam no mesmo lugar da pista de ida.
+  let zs = tema.volta ? pista(b).zonas.map((z) => [z.tipo, 1 - z.i1 / N, z.i1 - z.i0, z.livre]).reverse() : especiais[m];
+  for (let [tipo, f, n, l] of zs) {
     let melhor = 1e9, i0 = 0;
     for (let i = Math.round(N * (f - 0.09)); i < N * (f + 0.09); i += 4) {
       if (i < 90 || i + n > N - 60) continue;
@@ -3818,7 +3887,6 @@ function pista(m) {
   }
   for (let z of T.zonas) T.solos += ", " + SOLOS[z.tipo].nome.toLowerCase();
   T.solos = [...new Set(T.solos.split(", "))].join(", ");
-  T.altura = Math.max(...T.mapa.map((p) => p[1]));
   return (feitas[m] = T);
 }
 // Solo sob o carro: o trecho especial vale mais que o chão comum.
@@ -3834,16 +3902,16 @@ const TIPOS = {
   // O que aparece em cada pista além dos cones.
   daPista = [
     ["caixote", "buraco", "pedra"], ["caixote", "barreira", "rolo", "pedra"], ["boi", "tronco", "buraco", "pedra"], ["caixote", "pedra", "tronco"], ["buraco", "barreira", "caixote", "rolo"],
-    ["boi", "caixote", "rolo", "tronco"], ["tronco", "boi", "pedra", "buraco"], ["boi", "caixote", "tronco", "pedra"], ["pedra", "caixote", "tronco"], ["barreira", "rolo", "caixote", "pedra"],
+    ["boi", "caixote", "rolo", "tronco"], ["tronco", "boi", "pedra", "buraco"], ["boi", "caixote", "tronco", "pedra"], ["pedra", "caixote", "tronco"], ["barreira", "rolo", "caixote", "pedra"], ["boi", "buraco", "pedra", "tronco"], ["tronco", "pedra", "tronco", "boi"],
   ],
   LENTO = { boi: 0.28, jacare: 0.42 };
 function obstaculos(T) {
   let nv = clamp(S.nivel || 0, 0, 10);
   if (T.obs && T.obsN == nv) return T.obs;
-  let n = Math.round((9 + nv * 1.7) * 0.75), lista = [];
+  let n = Math.round((9 + nv * 1.7) * 0.75) * (T.corte ? 2 : 1), lista = [];
   for (let i = 0; i < n; i++) {
     let r = sorte(i * 5.3 + nv * 17 + T.N), f = 0.05 + (0.93 * (i + 0.35 * sorte(i * 2 + nv))) / n, d = Math.round(T.N * f) * SEG,
-      pool = daPista[S.map], tipo = r > 0.22 + nv * 0.07 ? "cone" : pool[Math.floor(sorte(i * 9 + nv * 3) * pool.length)];
+      pool = daPista[T.corte && d >= T.corte * SEG ? partesDe(S.map)[1] : baseDe(S.map)], tipo = r > 0.22 + nv * 0.07 ? "cone" : pool[Math.floor(sorte(i * 9 + nv * 3) * pool.length)];
     // Nada em cima das caixas de item.
     if (T.caixas.some((q) => Math.abs(q - d) < 1800)) d += 3000;
     // Trecho especial já é desafio suficiente: o obstáculo vai para depois dele.
@@ -3882,7 +3950,52 @@ function placaCurva(x, y, r, nivel, s) {
   setaCurva(nivel, s, r * 0.58, nivel == 3 ? "#ffffff" : ink); c.restore();
 }
 const placaObj = (nivel, s) => [760, 150, 215, () => { line([0, 0, 0, -90], ink, 13); line([0, 0, 0, -90], "#c9d3d8", 6); placaCurva(0, -138, 70, nivel, s); }];
+// Casas do casario: parede, telha, porta e janelas.
+function casa(w, h, parede, telha, o = {}) {
+  let t = o.telhado ?? 46;
+  rect(-w / 2, -h, w, h, parede); rect(-w / 2, -h, w * 0.16, h, "#00000018"); rect(-w / 2, -12, w, 12, o.barra || "#00000030");
+  if (o.plat) { rect(-w / 2 - 4, -h - 16, w + 8, 18, telha); c.strokeStyle = ink; c.lineWidth = 5; c.strokeRect(-w / 2 - 4, -h - 16, w + 8, 18); }
+  else { path([-w / 2 - 14, -h + 4, -w / 2 + 14, -h - t, w / 2 - 14, -h - t, w / 2 + 14, -h + 4], telha, ink, 6); for (let x = -w / 2 + 6; x < w / 2; x += 15) line([x * 0.93, -h - t + 5, x, -h - 1], "#00000030", 3); line([-w / 2 + 12, -h - t + 3, w / 2 - 12, -h - t + 3], "#ffffff44", 4); }
+  for (let [x, y, a, b, k] of o.v || []) { rect(x - a / 2, y - b, a, b, k == "p" ? "#6a3f28" : k == "l" ? "#ffd98a" : "#31586b"); c.strokeStyle = k == "p" ? ink : "#f8f3e6"; c.lineWidth = 4; c.strokeRect(x - a / 2, y - b, a, b); if (!k) line([x, y - b, x, y], "#f8f3e6", 3); }
+  path([-w / 2, 0, -w / 2, -h, w / 2, -h, w / 2, 0], null, ink, 5);
+  if (o.caixa) { rect(o.caixa - 15, -h - t - 26, 30, 28, "#2f7fc4"); c.strokeStyle = ink; c.lineWidth = 4; c.strokeRect(o.caixa - 15, -h - t - 26, 30, 28); }
+}
+const telhaB = "#c9552f", telhaV = "#a8432a";
 const objetos = {
+  castanheira: [3000, 260, 390, () => { path([-17, 0, -10, -60, -8, -262, 8, -262, 11, -60, 19, 0], dg(-262, 0, "#a08a70", "#6b5744"), ink, 5); line([0, -250, -46, -296], "#7b6651", 9); line([0, -250, 48, -300], "#7b6651", 9); for (let [x, y, a, h, k] of [[-62, -304, 58, 30, "#1f5c34"], [62, -306, 58, 30, "#1f5c34"], [0, -326, 78, 38, "#2a7442"], [-24, -346, 48, 24, "#3a8d50"], [36, -340, 40, 20, "#3a8d50"]]) dot(x, y, a, k, "#123a22", 5, h); }],
+  babacu: [2300, 260, 290, () => { path([-12, 0, -9, -150, 9, -150, 12, 0], "#7d6a52", ink, 5); for (let y = -20; y > -146; y -= 16) line([-10, y, 10, y - 5], "#54452f", 3); for (let [x, y, d] of [[-112, -150, -60], [-104, -216, -62], [-56, -274, -34], [0, -284, -6], [56, -274, 34], [104, -216, 62], [112, -150, 60]]) { svg(`M0 -150 Q${d} ${y - 34} ${x} ${y}`, null, "#1b4726", 20); svg(`M0 -150 Q${d} ${y - 34} ${x} ${y}`, null, "#4c8f3a", 13); svg(`M0 -152 Q${d} ${y - 38} ${x * 0.9} ${y - 4}`, null, "#8fc45a", 3); } }],
+  acai: [2100, 230, 340, () => { for (let [b, t, h] of [[-26, -52, -236], [22, 48, -262], [0, -4, -296]]) { svg(`M${b} 0 Q${b} ${h * 0.6} ${t} ${h}`, null, ink, 13); svg(`M${b} 0 Q${b} ${h * 0.6} ${t} ${h}`, null, "#a59a80", 7); for (let [x, y] of [[-56, 14], [-46, -26], [-16, -42], [18, -42], [46, -26], [56, 14]]) { svg(`M${t} ${h} Q${t + x * 0.5} ${h + y - 24} ${t + x} ${h + y}`, null, "#143f22", 12); svg(`M${t} ${h} Q${t + x * 0.5} ${h + y - 24} ${t + x} ${h + y}`, null, "#3f9448", 7); } dot(t + 10, h + 20, 9, "#3a1550", ink, 3, 14); } }],
+  casaTabua: [2300, 260, 180, () => { casa(200, 86, "#a9764a", "#a9b4ba", { telhado: 40, v: [[-54, 0, 36, 60, "p"], [34, -26, 60, 34]], barra: "#6b4022" }); for (let x = -92; x < 96; x += 16) line([x, -84, x, -13], "#00000022", 3); line([-112, 0, -112, -66], "#6b4022", 7); path([-122, -62, -98, -88, -60, -88, -60, -74], "#8f9ba2", ink, 4); }],
+  porteira: [1900, 260, 150, () => { for (let x of [-112, 112]) { rect(x - 9, -138, 18, 138, "#6b4022"); c.strokeStyle = ink; c.lineWidth = 4; c.strokeRect(x - 9, -138, 18, 138); } for (let y of [-104, -78, -52, -26]) line([-102, y, 102, y], "#f1e8d6", 10); line([-102, -22, 102, -106], "#d8cbb0", 9); }],
+  placaTravessao: [1500, 250, 200, () => { rect(-76, -92, 10, 92, ink); rect(66, -92, 10, 92, ink); path([-112, -186, 112, -186, 112, -88, -112, -88], "#176148", cream, 6); label("TRAVESSÃO", 0, -134, 34, cream); label("SÓ BARRO E AREIA", 0, -104, 18, gold); }],
+  placaRamal: [1500, 250, 200, () => { rect(-76, -92, 10, 92, "#4a2f1c"); rect(66, -92, 10, 92, "#4a2f1c"); path([-114, -184, 108, -190, 114, -90, -110, -86], "#8f5c31", ink, 6); label("RAMAL DO", 0, -146, 26, cream); label("IGARAPÉ", 0, -108, 36, gold); }],
+  palafita: [2500, 260, 220, () => { for (let x of [-88, -44, 0, 44, 88]) line([x, 0, x, -62], "#4a2f1c", 9); c.save(); c.translate(0, -58); casa(190, 78, "#5f9fb8", "#b9562f", { telhado: 40, v: [[-50, 0, 34, 56, "p"], [34, -24, 56, 32]], barra: "#3b6f86" }); c.restore(); path([-122, -62, 122, -62, 122, -50, -122, -50], "#8f5c31", ink, 4); line([108, -50, 122, 0], "#4a2f1c", 6); line([-110, -3, 112, -3], "#c8f0fa", 5); }],
+  casaA: [2300, 260, 180, () => casa(214, 88, "#f3e3b8", telhaB, { v: [[-58, 0, 34, 62, "p"], [10, -26, 44, 36], [70, -26, 44, 36]], barra: "#c9a25a" })],
+  casaA2: [2300, 260, 200, () => casa(214, 88, "#8fc9b4", telhaV, { v: [[62, 0, 34, 62, "p"], [-62, -26, 44, 36], [0, -26, 44, 36]], barra: "#4f8f7a", caixa: -40 })],
+  casaB: [2200, 250, 180, () => casa(200, 92, "#f2f0e8", telhaB, { v: [[0, 0, 36, 64, "p"], [-60, -26, 40, 36], [60, -26, 40, 36]], barra: "#3f78b0" })],
+  casaB2: [2200, 250, 190, () => casa(200, 90, "#f0a57f", telhaV, { v: [[-50, 0, 36, 62, "p"], [30, -26, 70, 36]], barra: "#b8603c", caixa: 50 })],
+  casaC: [2400, 270, 150, () => { casa(230, 92, "#d9e7ef", "#9fb2bd", { telhado: 26, v: [[-70, 0, 60, 62, "p"], [20, -28, 40, 34], [74, -28, 40, 34]], barra: "#6f8996" }); }],
+  sobrado: [2300, 250, 270, () => { casa(196, 176, "#fbf7ea", telhaB, { telhado: 40, v: [[-56, 0, 36, 60, "p"], [12, -24, 44, 38], [66, -24, 36, 38], [-56, -112, 36, 42], [6, -112, 36, 42], [62, -112, 36, 42]], barra: "#d6b45e" }); rect(-98, -98, 196, 8, "#d6b45e"); for (let x = -90; x < 95; x += 14) line([x, -98, x, -112], "#3b4650", 3); line([-94, -112, 94, -112], "#3b4650", 4); }],
+  comercio: [2300, 260, 170, () => { casa(220, 112, "#ffd45e", "#e8e2d2", { plat: true, v: [[-64, 0, 70, 58, "l"], [18, 0, 70, 58, "l"], [84, 0, 28, 58, "p"]] }); path([-112, -62, 112, -62, 120, -44, -120, -44], "#d8402c", ink, 4); for (let x = -100; x < 110; x += 40) path([x, -61, x + 20, -61, x + 21, -45, x - 1, -45], "#fbf7ea", null); label("AÇAÍ DO XINGU", 0, -76, 25, "#6a1f6f"); }],
+  hotel: [3300, 270, 300, () => { casa(230, 250, "#f7f4ec", "#d9d2c0", { plat: true, v: [0, 1, 2, 3].flatMap((l) => [-84, -42, 0, 42, 84].map((x) => [x, -62 - l * 50, 28, 28])).concat([[0, 0, 60, 48, "l"], [-74, 0, 50, 40, "l"], [74, 0, 50, 40, "l"]]) }); rect(-115, -58, 230, 8, "#c0473c"); }],
+  igreja: [3000, 270, 340, () => {
+    casa(170, 130, "#f6b39c", telhaB, { telhado: 60, v: [[46, -40, 24, 50], [6, -40, 24, 50]], barra: "#e8e2d2" });
+    rect(-112, -230, 64, 230, "#f6a78f"); rect(-112, -230, 12, 230, "#00000018"); for (let y of [-230, -164, -98]) rect(-116, y, 72, 9, "#fff6e6"); path([-112, 0, -112, -230, -48, -230, -48, 0], null, ink, 5);
+    path([-118, -230, -80, -300, -42, -230], "#fff6e6", ink, 5); line([-80, -300, -80, -332], ink, 6); line([-91, -320, -69, -320], ink, 6);
+    dot(-80, -196, 13, "#5b2f2a", "#fff6e6", 4, 19); dot(-80, -132, 14, "#fffdf2", ink, 4); line([-80, -132, -80, -142], ink, 3); line([-80, -132, -73, -130], ink, 3); rect(-96, -56, 32, 56, "#6a3f28"); path([-96, 0, -96, -56, -64, -56, -64, 0], null, "#fff6e6", 4);
+  }],
+  chamine: [1500, 150, 360, () => { path([-32, 0, -23, -320, 23, -320, 32, 0], dg(-320, 0, "#e9b04e", "#c98434"), ink, 6); for (let y = -300; y < -8; y += 16) line([-24 - (y + 300) * 0.02, y, 24 + (y + 300) * 0.02, y], "#8f571f66", 3); rect(-28, -334, 56, 16, "#7d4a22"); rect(-27, -270, 54, 8, "#8f571f"); path([-28, -318, -28, -334, 28, -334, 28, -318], null, ink, 5); path([-66, 0, -66, -44, -38, -62, 40, -62, 66, -44, 66, 0], "#b9c4cc", ink, 5); rect(-16, -36, 32, 36, "#3b4650"); }],
+  mangueira: [2700, 270, 260, () => { path([-16, 0, -11, -90, 11, -90, 18, 0], "#5b4030", ink, 5); line([0, -80, -40, -120], "#5b4030", 12); line([2, -80, 44, -122], "#5b4030", 12); for (let [x, y, r, f] of [[-68, -122, 52, "#1d4a2a"], [66, -124, 54, "#1d4a2a"], [0, -136, 62, "#22562f"], [-36, -178, 50, "#2c6a38"], [40, -180, 48, "#2c6a38"], [0, -206, 40, "#3a7d42"]]) dot(x, y, r, f, "#10301c", 5); for (let [x, y] of [[-70, -100], [-30, -110], [34, -104], [72, -112], [6, -128]]) dot(x, y, 6, "#f2a436", "#7a4b12", 2, 8); }],
+  flamboyant: [2300, 270, 210, () => { path([-12, 0, -7, -80, 9, -80, 14, 0], "#6b5444", ink, 5); for (let [x, y] of [[-70, -124], [-30, -140], [34, -142], [74, -124]]) line([0, -72, x, y], "#6b5444", 8); for (let [x, y, r, h] of [[-72, -132, 52, 24], [70, -132, 52, 24], [0, -150, 72, 32], [-30, -170, 44, 20], [36, -170, 42, 20]]) dot(x, y, r, "#3f7f3c", "#1d4a22", 4, h); for (let i = 0; i < 46; i++) dot(-112 + sorte(i) * 224, -186 + sorte(i + 60) * 66, 5 + sorte(i + 9) * 4, i % 4 ? "#f0402c" : "#ff7a3c", null); }],
+  imperial: [1500, 200, 330, () => { path([-9, 0, -12, -60, -7, -226, 7, -226, 12, -60, 9, 0], dg(-226, 0, "#d9d3c2", "#a49a86"), ink, 5); for (let y = -30; y > -210; y -= 22) line([-10, y, 10, y], "#7d745f88", 3); path([-8, -222, -6, -252, 6, -252, 8, -222], "#6fae4a", ink, 4); for (let [a, b, d] of [[-92, -206, -40], [-86, -262, -50], [-44, -304, -26], [44, -304, 26], [86, -262, 50], [92, -206, 40]]) { svg(`M0 -250 Q${d} ${b - 46} ${a} ${b}`, null, "#1d4a22", 19); svg(`M0 -250 Q${d} ${b - 46} ${a} ${b}`, null, "#3d8f43", 12); svg(`M0 -252 Q${d} ${b - 50} ${a * 0.9} ${b - 6}`, null, "#7cc45a", 3); } }],
+  mureta: [900, 190, 66, () => { for (let x of [-88, -44, 0, 44, 88]) rect(x - 5, -54, 10, 54, "#f2efe4"); line([-94, -52, 94, -52], ink, 13); line([-94, -52, 94, -52], "#fffdf4", 8); line([-94, -26, 94, -26], "#e2dccb", 6); }],
+  gol: [1100, 200, 110, () => { for (let x = -78; x <= 78; x += 13) line([x, -92, x, -4], "#ffffff66", 2); for (let y = -82; y < 0; y += 13) line([-82, y, 82, y], "#ffffff66", 2); line([-84, 0, -84, -96, 84, -96, 84, 0], ink, 12); line([-84, 0, -84, -96, 84, -96, 84, 0], "#ffffff", 7); }],
+  boia: [420, 80, 60, () => { dot(0, -18, 20, "#ffb12e", ink, 5); line([-16, -20, 16, -20], "#fff6e6", 6); line([-34, -3, 34, -3], "#c8f0fa", 5); }],
+  caiaque: [1300, 260, 80, () => { path([-116, -34, -86, -14, 86, -14, 116, -36, 70, -26, -70, -26], "#e8452a", ink, 5); dot(-6, -26, 26, "#5b1a10", null, 0, 7); line([-60, -52, 52, -10], "#f4e3b0", 5); line([-92, -6, 96, -6], "#c8f0fa", 5); }],
+  voadeira: [1700, 270, 90, () => { for (let [x, f] of [[-66, "#dfe8ee"], [0, "#5aa7d8"], [66, "#eef3f5"]]) { path([x - 46, -44, x + 40, -48, x + 54, -34, x + 34, -14, x - 40, -14], f, ink, 5); line([x - 34, -38, x + 32, -41], "#2f7fc4", 5); path([x - 52, -54, x - 40, -54, x - 40, -22, x - 50, -22], "#2a323d", ink, 3); } line([-124, -6, 124, -6], "#c8f0fa", 5); }],
+  flutuante: [2700, 280, 170, () => { rect(-120, -34, 240, 22, "#7b5236"); path([-120, -12, -120, -34, 120, -34, 120, -12], null, ink, 5); for (let x of [-104, -40, 24]) line([x, -34, x, -96], ink, 7); path([-118, -92, -100, -132, 22, -132, 40, -92], "#2f7fc4", ink, 6); for (let x = -92; x < 24; x += 16) line([x, -128, x - 3, -96], "#1f5f9a", 3); rect(-92, -78, 50, 42, "#f2efe4"); path([48, -92, 58, -116, 112, -116, 122, -92], "#dfe8ee", ink, 5); line([56, -92, 56, -34], ink, 6); line([112, -92, 112, -34], ink, 6); for (let x of [62, 90, 118]) path([x - 20, -26, x + 14, -28, x + 18, -16, x - 14, -10], "#cfe2ee", ink, 4); line([-130, -4, 134, -4], "#c8f0fa", 6); }],
+  trapiche: [3600, 290, 190, () => { for (let x of [-108, -72, -36, 0, 36, 72, 108, 134]) line([x, -54, x, 0], "#4a2f1c", 9); path([-124, -66, 140, -66, 140, -52, -124, -52], "#8f5c31", ink, 5); for (let x = -16; x < 140; x += 20) line([x, -66, x, -92], "#6b4022", 5); line([-20, -92, 140, -92], "#6b4022", 7); for (let x of [-118, -70, -22]) line([x, -66, x, -126], "#6b4022", 9); path([-138, -120, -92, -164, -48, -164, -2, -120], telhaB, ink, 6); path([-92, -164, -70, -182, -48, -164], telhaV, ink, 5); line([-118, -92, -22, -92], "#6b4022", 7); line([-134, -3, 142, -3], "#c8f0fa", 5); }],
+  placaOrla: [1500, 250, 190, () => { rect(-82, -90, 10, 90, ink); rect(72, -90, 10, 90, ink); path([-112, -180, 112, -180, 112, -84, -112, -84], "#1f6f9c", cream, 7); label("ORLA DE", 0, -144, 27, cream); label("ALTAMIRA", 0, -106, 39, gold); }],
   avisoC2D: placaObj(2, 1), avisoC2E: placaObj(2, -1), avisoC3D: placaObj(3, 1), avisoC3E: placaObj(3, -1),
   palmeira: [2300, 230, 250, () => { c.translate(-26, 0); palm(0, 0, 1.85); }],
   mata: [2700, 260, 270, () => {
@@ -3960,7 +4073,24 @@ function perfil(k, p) {
 }
 // Fundo: faixa que se repete na horizontal.
 const FW = 1600, FH = 420;
+// Horizonte da orla: serra baixa, rio largo com ilha e, na outra metade, a cidade.
+function fundoOrla(q, C) {
+  // nuvens compridas, como no pôr do sol do Xingu
+  for (let i = 0; i < 13; i++) { let x = sorte(i + 3) * FW, y = 150 + sorte(i + 31) * 150, l = 110 + sorte(i + 7) * 190; for (let d of [-FW, 0, FW]) dot(x + d, y, l, misturar(C.ceu[1], i % 3 ? "#ff8a4a" : "#ffffff", 0.35) + (C.sol ? "55" : "22"), null, 0, 4 + sorte(i) * 7); }
+  let serra = (y, a, f, s) => { let p = [0, FH]; for (let x = 0; x <= FW; x += 12) { let t = (x / FW) * Math.PI * 2; p.push(x, FH - y - a * sin(t * 2 + s) - a * 0.45 * sin(t * 7 + s) - 2.5 * sorte(x + s * 9)); } path([...p, FW, FH], f, null); };
+  serra(62, 14, q.morro[0], 1); serra(46, 9, misturar(q.morro[0], q.morro[1], 0.5), 4);
+  // rio: ocupa o horizonte e espelha o céu
+  let g = c.createLinearGradient(0, FH - 38, 0, FH); g.addColorStop(0, misturar(q.rio0, C.ceu[1], 0.6)); g.addColorStop(1, q.rio0); rect(0, FH - 38, FW, 38, g);
+  for (let i = 0; i < 70; i++) rect(sorte(i + 80) * FW, FH - 35 + sorte(i + 12) * 32, 14 + sorte(i) * 46, 1.6, misturar(q.rio0, "#ffffff", 0.45) + "88");
+  // ilha de mata baixa
+  let mata = (x0, x1, y, r, f) => { for (let x = x0; x < x1; x += r * 0.8) { let b = Math.min(1, (x - x0) / 90, (x1 - x) / 90); dot(x, y, r * (0.4 + 0.6 * b), f, null, 0, r * (0.35 + 0.5 * b) * (0.8 + 0.4 * sorte(x))); } };
+  mata(150, 520, FH - 25, 14, q.morro[1]); rect(170, FH - 25, 330, 5, q.morro[1]); mata(600, 720, FH - 32, 7, misturar(q.morro[1], q.morro[0], 0.4));
+  // cidade: prédios baixos, telhados e árvores
+  for (let i = 0; i < 46; i++) { let x = 880 + i * 15.4, h = 12 + sorte(i + 40) * 26; rect(x, FH - h, 15, h, misturar(["#f4efe2", "#e9d3a8", "#dbe5ea", "#f0b89c"][i % 4], q.tinta0, q.forca0)); rect(x - 1, FH - h - 4, 17, 5, misturar(i % 3 ? "#c9552f" : "#a9b7bf", q.tinta0, q.forca0)); if (h > 18) for (let b = 0; b < 2; b++) rect(x + 3 + b * 6, FH - h + 6, 3, 5, C.farol ? "#ffd070" : "#4a6676"); }
+  mata(870, 1590, FH - 3, 10, q.morro[1]);
+}
 function fundo(m) {
+  m = baseDe(m);
   let k = S?.clima ?? 1;
   return guardar("f" + m + "|" + k, FW, FH, () => {
     c.translate(-FW / 2, -FH);
@@ -3976,13 +4106,14 @@ function fundo(m) {
     }
     let nn = C.chuva ? 16 : 9;
     for (let i = 0; i < nn; i++) { let x = 60 + (i * (FW - 90)) / nn, y = (C.chuva ? 40 : 70) + sorte(i + m) * 130, z = C.chuva ? 1.7 : 1; for (let j = -1; j <= 1; j++) dot(x + j * 36 * z, y, 46 * z, C.nuvem, null, 0, (j ? 10 : 20) * z); }
-    for (let i = 0; i < 2; i++) {
+    if (q.orla) fundoOrla(q, C);
+    else for (let i = 0; i < 2; i++) {
       let pts = [0, FH];
       for (let x = 0; x <= FW; x += 16) { let t = (x / FW) * Math.PI * 2; pts.push(x, FH - (i ? 38 : 82) - 26 * sin(t * (i ? 4 : 3) + i) - 13 * sin(t * (i ? 11 : 7) + m)); }
       path([...pts, FW, FH], q.morro[i], null);
     }
     if (m == 4) for (let i = 0; i < 48; i++) { let x = i * 33.4, h = 46 + sorte(i + 40) * 96; rect(x, FH - h, 29, h, misturar("#34345c", C.tinta?.[0] || "#8fa0c0", 0.4)); for (let a = 0; a < 3; a++) for (let b = 0; b < h / 14 - 1; b++) if (sorte(i * 9 + a * 5 + b) > 0.5) rect(x + 4 + a * 8, FH - h + 6 + b * 14, 5, 7, C.farol ? "#ffb552" : "#c7d4e6"); }
-    if (m == 2 || m == 5) for (let i = 0; i < 80; i++) dot(i * 20 + 10, FH - 10 - sorte(i) * 14, 20, q.morro[1], null);
+    if (m == 2 || m == 5 || q.mataLonge) for (let i = 0; i < 80; i++) dot(i * 20 + 10, FH - 10 - sorte(i) * 14, 20, q.morro[1], null);
     if (C.neblina) { let n = c.createLinearGradient(0, 180, 0, FH); n.addColorStop(0, C.ceu[1] + "00"); n.addColorStop(1, C.ceu[1] + "ee"); rect(0, 180, FW, FH - 180, n); }
   });
 }
@@ -3999,7 +4130,7 @@ const CLIMAS = [
   { nome: "Tempestade", ceu: ["#12141d", "#514a62"], tinta: ["#0b0f20", 0.5], nuvem: "#2a2c3add", chuva: 80, molhado: true, raio: true, farol: 0.9 },
   { nome: "Neblina", ceu: ["#a4b8bc", "#e2eae4"], sol: "#ffffff", y: 170, r: 40, tinta: ["#c9d6d3", 0.24], nuvem: "#ffffff77", neblina: true },
 ],
-  CLIMA_PISTA = [0, 2, 7, 1, 4, 3, 5, 0, 1, 6];
+  CLIMA_PISTA = [0, 2, 7, 1, 4, 3, 5, 0, 1, 6, 1, 0, /* anti-horário */ 2, 5, 1, 2, 5, 0, 6, 7, 3, 4, 2, 5, /* emendadas */ 0, 1, 3, 5, 6, 4];
 let climaEsc = -1; // -1: o clima da pista
 const climaDe = (m) => CLIMA_PISTA[m], clima = () => CLIMAS[S?.clima ?? 1];
 function rgb(h) { h = h.slice(1); if (h.length < 6) h = [...h].map((x) => x + x).join(""); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); }
@@ -4007,12 +4138,13 @@ function misturar(a, b, t) { let x = rgb(a), y = rgb(b); return "#" + x.map((v, 
 const visuais = {};
 // Cores do tema já com a luz do clima.
 function visual(m, k) {
+  m = partesDe(m)[0];
   let id = m + "|" + k;
   if (visuais[id]) return visuais[id];
   for (let g in guardados) if (g.includes("|") && !g.endsWith("|" + k)) delete guardados[g];
   let q = temas[m], C = CLIMAS[k], T = (h, f = 1) => (h && C.tinta ? misturar(h, C.tinta[0], C.tinta[1] * f) : h);
   return (visuais[id] = { ...q, ceu: C.ceu, chao: q.chao.map((h) => T(h)), via: q.via.map((h) => T(h)), zebra: q.zebra.map((h) => T(h, 0.8)), morro: q.morro.map((h, i) => misturar(T(h, 1.2), C.ceu[1], i ? 0.12 : 0.3)), faixa: T(q.faixa, 0.5),
-    solo: SOLOS.map((s) => s.cor?.map((h) => T(h))), mar: ["#2ba6b8", "#35b3c3"].map((h) => T(h)), funda: ["#1f7f96", "#26899f"].map((h) => T(h)), brilho: T("#c9f4f2", 0.7), madeira: ["#a8713f", "#8f5c31", "#9c6638"].map((h) => T(h)), luz: C });
+    solo: SOLOS.map((s) => s.cor?.map((h) => T(h))), mar: ["#2ba6b8", "#35b3c3"].map((h) => T(h)), funda: ["#1f7f96", "#26899f"].map((h) => T(h)), brilho: T("#c9f4f2", 0.7), ...(q.rio ? { rio0: T(q.rio[0]), mar: q.rio.map((h) => T(h)), areia: ["#e2b877", "#d9ae6c"].map((h) => T(h)), calcada: ["#d8d0bf", "#c6bda9"].map((h) => T(h)), tinta0: C.tinta?.[0] || "#ffffff", forca0: C.tinta ? C.tinta[1] : 0 } : {}), madeira: ["#a8713f", "#8f5c31", "#9c6638"].map((h) => T(h)), luz: C });
 }
 // Escurece ou doura um desenho pronto, sem mexer no que tem luz própria.
 function tingir(k, w, h, forca = 1) {
@@ -4419,8 +4551,10 @@ function esfera(t, x, y, r, brilho = 0) {
   c.save(); c.translate(x, y); c.scale(r / 64, r / 64);
   let aberto = t == 2 || t == 6; svg(SIMBOLOS[t], aberto ? null : q.cor, aberto ? q.cor : "#fff8", aberto ? 9 : 5); c.restore();
 }
+// Tamanho da primeira parte: a orla é sempre a primeira de uma emendada.
+const T0N = (T) => T.corte || T.N;
 function telaCorrida(a, X, Y, w, h, dupla) {
-  let T = pista(S.map), q = visual(S.map, S.clima ?? 1), C = q.luz, U = Math.min(h * 0.62, w * 0.42), hy = h * 0.46;
+  let T = pista(S.map), qs = partesDe(S.map).map((b) => visual(b, S.clima ?? 1)), q = qs[0], C = q.luz, U = Math.min(h * 0.62, w * 0.42), hy = h * 0.46;
   c.save(); c.translate(X, Y); c.beginPath(); c.rect(0, 0, w, h); c.clip();
   let camD = a.d - PLANO, base = Math.floor(camD / SEG), frac = camD / SEG - base,
     si = (i) => mod(i, T.N), pd = mod(a.d, T.L) / SEG, p0 = Math.floor(pd),
@@ -4430,7 +4564,9 @@ function telaCorrida(a, X, Y, w, h, dupla) {
   // fundo gira junto com a pista
   if (!T.giro) { let s = 0; T.giro = T.curva.map((v) => (s += v)); }
   let volta = T.giro[p0];
-  let f = fundo(S.map), fh = hy + 34, fw = (FW * fh) / FH, off = mod(volta * 2.2 + a.x * 26, fw);
+  // Nas emendadas, o cenário é o do trecho em que o piloto está.
+  let metade = (i) => (T.corte && i >= T.corte ? 1 : 0); q = qs[metade(p0)];
+  let f = fundo(partesDe(S.map)[metade(p0)]), fh = hy + 34, fw = (FW * fh) / FH, off = mod(volta * 2.2 + a.x * 26, fw);
   for (let x = -off; x < w; x += fw) c.drawImage(f, x, 0, fw + 1, fh);
   rect(0, fh - 1, w, h, q.chao[0]);
   c.translate(0, ty);
@@ -4447,9 +4583,17 @@ function telaCorrida(a, X, Y, w, h, dupla) {
     let p1 = ant; ant = p;
     if (p.y >= maxy || p.y >= p1.y) { continue; }
     let i = si(base + n - 1), par = Math.floor(i / 3) % 2, y1 = Math.min(p1.y, maxy) + 1 / scale, r1 = p1.s * MEIA, r2 = p.s * MEIA;
+    q = qs[metade(i)];
     let zn = T.zona[i], agua = zn && zn.tipo != LAMA_FUNDA;
     rect(0, p.y, w, y1 - p.y, agua ? q.mar[par] : q.chao[par]);
-    if (q.agua && !agua) { c.fillStyle = q.mar[par]; c.beginPath(); let b = q.agua < 0 ? 0 : w; c.moveTo(b, y1); c.lineTo(b, p.y); c.lineTo(p.x + q.agua * r2 * 2.5, p.y); c.lineTo(p1.x + q.agua * r1 * 2.5, y1); c.fill(); }
+    if (q.orla && !agua) {
+      // Rio, faixa de areia ou barranco, e calçadão dos dois lados.
+      let fx = (a0, a1, cor) => { let o = (a0 + a1) / 2, l = Math.abs(a1 - a0) / 2; quad(p1.x + r1 * o, y1, r1 * l, p.x + r2 * o, p.y, r2 * l, cor); }, e = q.agua, ii = e > 0 ? T0N(T) - i : i, beira = 2.62 + 0.12 * sin(i * 0.21);
+      c.fillStyle = q.mar[par]; c.beginPath(); let bd = e < 0 ? 0 : w; c.moveTo(bd, y1); c.lineTo(bd, p.y); c.lineTo(p.x + e * beira * r2, p.y); c.lineTo(p1.x + e * beira * r1, y1); c.fill();
+      if (temPraia(ii, T0N(T))) { fx(e * beira, e * 1.5, q.areia[par]); fx(e * (beira + 0.07), e * (beira - 0.02), q.brilho); }
+      if (n < 90 && (i * 7 + Math.floor(S.time * 2)) % 11 == 0) fx(e * (5.2 + sorte(i) * 3), e * (4.4 + sorte(i) * 3), misturar(q.mar[0], "#ffffff", 0.22));
+      fx(-1.5, -1.12, q.calcada[i % 2]); fx(1.12, 1.52, q.calcada[i % 2]);
+    } else if (q.agua && !agua) { c.fillStyle = q.mar[par]; c.beginPath(); let b = q.agua < 0 ? 0 : w; c.moveTo(b, y1); c.lineTo(b, p.y); c.lineTo(p.x + q.agua * r2 * 2.5, p.y); c.lineTo(p1.x + q.agua * r1 * 2.5, y1); c.fill(); }
     let sl = T.solo[i];
     if (zn?.tipo == LAGO) {
       // Vau: a pista some sob a água, com ondas que andam.
@@ -4861,7 +5005,7 @@ class Rele {
 // cada convidado dirige o próprio carro e manda a posição dele.
 const LONGE = 24000; // até aqui a diferença se corrige andando, sem pulo
 const SITE = "https://ousadiamarketing.com.br/jogos/Kalhambeque/",
-  VERSAO = 14,
+  VERSAO = 15,
   PREFIXO = "ccm-ousadia-v14-",
   LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ",
   MAXSALA = 8;
@@ -5049,6 +5193,14 @@ function largarSala() {
   mode = tempSala ? 3 : 1; kind = 2; temp = null; ultimaOrdem = tempSala ? null : ultimaOrdem;
   roster = roster.filter((v) => !v.caiu);
   begin();
+}
+// Temporada longa: o anfitrião pode parar hoje e retomar outro dia, com pontos, dinheiro e peças.
+function salvaSala() { try { let g = JSON.parse(localStorage.getItem("ccmTempSala")); return g && { ...g, quando: g.temp.i + 1 + (g.temp.feita ? 1 : 0) + "/" + g.temp.lista.length }; } catch { return null; } }
+function continuarSala() {
+  let g = salvaSala(); if (!g) return;
+  roster = roster.filter((v) => !v.caiu); kind = 2; ({ temp, ultimaOrdem, level } = g); nTemp = temp.lista.length; lojaDe = meuPid;
+  if (temp.feita) temp.i++;
+  largarEtapa();
 }
 function voltarSala() { S = null; temp = null; ultimaOrdem = null; roster = roster.filter((v) => !v.caiu); lobby(); }
 // Lista de quem corre: gente da sala e robôs nas vagas livres.
@@ -5260,7 +5412,7 @@ function lobby() {
       return '<button style="--cor:' + colors[i] + '" class="' + (meu ? "sel" : r ? "ocupado" : "") + '" onclick="escolher(' + i + "," + (r ? r.k : garage[i]) + ')"' + (r && !meu ? " disabled" : "") + "><i></i>" + n + "<small>" + (meu ? "você" : r ? cars[r.k][0] : "livre") + "</small></button>";
     }).join("") + "</div>",
     carros = eu >= 0 ? '<div class="carros">' + cars.map((_, i) => '<button class="' + (garage[eu] == i ? "sel" : "") + '" onclick="escolher(' + eu + "," + i + ')"><img alt="" src="' + retrato(i, eu) + '">' + cars[i][0] + "</button>").join("") + "</div>" + paleta(eu, (t) => "pintar(" + eu + "," + t + ");escolher(" + eu + "," + garage[eu] + ")") + ficha(garage[eu], eu) : "",
-    pistaTxt = tempSala ? "Temporada de " + nTemp + " corridas" : maps[circuito] + " · " + voltas + " voltas",
+    pistaTxt = tempSala ? "Temporada de " + nTemp + " corridas" : maps[circuito] + " · " + txtVoltas(voltasDe(circuito, voltas)),
     antes = $(".box")?.scrollTop || 0;
   page(
     "lobby",
@@ -5271,8 +5423,8 @@ function lobby() {
       "<h3>" + (eu < 0 ? "Quem é você?" : gente.length + " na sala") + "</h3>" + pilotos + carros +
       (guest
         ? "<p>" + (eu < 0 ? "Toque no seu nome para entrar." : emEspera ? "Corrida em andamento. Você entra na próxima." : "Tudo pronto. Esperando " + (dono || "o anfitrião") + " largar…") + "</p>"
-        : row(B(tempSala ? "Temporada" : "Corrida avulsa", "tempSala=!tempSala;lobby()", "sel") + (tempSala ? B(nTemp + " corridas", "nTemp=nTemp==10?6:nTemp+2;lobby()") : "")) +
-          (tempSala ? "" : row(B("Pista • " + maps[circuito], "circuito=(circuito+1)%maps.length;lobby()", "larga") + B("Clima • " + (climaEsc < 0 ? "da pista" : CLIMAS[climaEsc].nome), "climaEsc=climaEsc>=CLIMAS.length-1?-1:climaEsc+1;lobby()") + B(voltas + " voltas", "voltas=voltas==3?5:voltas==5?2:3;lobby()"))) +
+        : row(B(tempSala ? "Temporada" : "Corrida avulsa", "tempSala=!tempSala;lobby()", "sel") + (tempSala ? B(nTemp + " corridas", "nTemp=maisCorridas();lobby()") + (salvaSala() ? B("Continuar a salva (" + salvaSala().quando + ")", "continuarSala()", "aqua larga") : "") : "")) +
+          (tempSala ? "" : row(B("Pista • " + maps[circuito], "circuito=proximaPista(circuito);lobby()", "larga") + B(SENTIDOS[sentidoDe(circuito)], "circuito=trocaSentido(circuito);lobby()") + B("Clima • " + (climaEsc < 0 ? "da pista" : CLIMAS[climaEsc].nome), "climaEsc=climaEsc>=CLIMAS.length-1?-1:climaEsc+1;lobby()") + B(txtVoltas(voltasDe(circuito, voltas)), "voltas=voltas==3?5:voltas==5?2:3;lobby()"))) +
           row(B(robos ? "Robôs completam 8" : "Sem robôs", "robos=!robos;lobby()") + B("Robôs • " + ["Fácil", "Médio", "Difícil"][level], "level=(level+1)%3;lobby()", "", !robos))) +
       (guest ? "" : '<p>Pode ir ao WhatsApp mandar o código, mas volte para esta tela: a sala só funciona com ela aberta.</p>') +
       B("Sair da sala", "limparEndereco();home()") + "</div></div>",
@@ -5288,7 +5440,7 @@ function abrirPeloEndereco() {
 }
 addEventListener("hashchange", abrirPeloEndereco);
 
-// Temporada: 6 a 10 corridas, prêmio em dinheiro, oficina e largada invertida.
+// Temporada: 6 a 30 corridas, prêmio em dinheiro, oficina e largada invertida.
 const PREMIOS = [2700, 2850, 3000, 3150, 3300, 3400, 3500, 3600], // invertido de leve: quem chega na frente já leva os pontos
   ABATE = 500, // por carro destruído
   PRECOS = [1500, 2500, 4000, 6000, 9000],
@@ -5303,11 +5455,25 @@ const PREMIOS = [2700, 2850, 3000, 3150, 3300, 3400, 3500, 3600], // invertido d
     6: [[0, 2], [3, 2], [2, 3], [4, 3], [6, 3], [9, 3]],
     8: [[0, 2], [3, 2], [1, 2], [2, 3], [4, 3], [8, 3], [6, 3], [9, 3]],
     10: [[0, 2], [3, 2], [1, 2], [2, 3], [7, 2], [4, 3], [8, 3], [5, 3], [6, 3], [9, 3]],
+    12: [[0, 2], [3, 2], [10, 2], [1, 2], [2, 3], [7, 2], [4, 3], [11, 2], [8, 3], [5, 3], [6, 3], [9, 3]],
   };
+// Temporadas longas: as 12 de ida, depois as emendadas e o sentido anti-horário. Sempre termina na Arena.
+{
+  let ida = CALENDARIO[12].slice(0, 11), fim = [9, 3], emen = [24, 25, 26, 27, 28].map((m) => [m, 1]), volta = ida.map(([m]) => [m + 12, 2]);
+  CALENDARIO[18] = [...ida, ...emen, [29, 1], fim];
+  CALENDARIO[24] = [...ida, [21, 2], ...volta, fim];
+  let resto = []; volta.forEach((q, i) => { resto.push(q); if (i % 2 == 1) resto.push([24 + (i >> 1), 1]); });
+  CALENDARIO[30] = [...ida, ...resto, [21, 2], [29, 1], fim];
+}
+const TAMANHOS = Object.keys(CALENDARIO).map(Number), maisCorridas = () => TAMANHOS[(TAMANHOS.indexOf(nTemp) + 1) % TAMANHOS.length];
+// Quanto mais longa, mais devagar sobem o dinheiro e a dificuldade, para a oficina durar até o fim.
+const ritmo = () => Math.min(1, 12 / temp.lista.length);
 let temp = null, nTemp = 6, lojaDe = 0, prontos = new Set(), ultimaOrdem = null;
 const reais = (n) => "R$ " + Math.round(n).toLocaleString("pt-BR"),
   peca = (a, t) => a.up?.[t] || 0;
-function guardarTemp() { if (net) return; try { temp ? localStorage.setItem("ccmTemporada", JSON.stringify({ temp, ultimaOrdem, kind, who, other, level })) : localStorage.removeItem("ccmTemporada"); } catch {} }
+function guardarTemp() {
+  if (net) { if (!guest) try { temp && (temp.i || temp.feita) ? localStorage.setItem("ccmTempSala", JSON.stringify({ temp, ultimaOrdem, level })) : 0; } catch {} return; }
+  try { temp ? localStorage.setItem("ccmTemporada", JSON.stringify({ temp, ultimaOrdem, kind, who, other, level })) : localStorage.removeItem("ccmTemporada"); } catch {} }
 function tempSalva() { try { return JSON.parse(localStorage.getItem("ccmTemporada")); } catch { return null; } }
 function continuarTemp() {
   let g = tempSalva();
@@ -5341,12 +5507,12 @@ function largarEtapa() {
   let camp = classTemp().map((q) => q.id), ant = temp.antes, evo = {};
   for (let q of temp.p) { let u = temp.up[q.id], w = ant?.up[q.id] || { p: 0, t: 0, m: 0, a: 0 }; evo[q.id] = { up: { ...u }, novo: Object.fromEntries(Object.keys(u).map((x) => [x, u[x] - w[x]])), pts: temp.pts[q.id], sobe: ant && temp.i > 1 ? ant.pos.indexOf(q.id) - camp.indexOf(q.id) : 0 }; }
   temp.antes = { pos: camp, up: JSON.parse(JSON.stringify(temp.up)) };
-  S = { evo, mode, voltas: v, round: -1, temp, nivel: temp.i + (level == 2 ? 1 : 0), ps: temp.p.map((q) => ({ id: q.id, k: q.k, bot: q.bot, rem: !!roster.find((r) => r.id == q.id)?.rem, score: 0, up: { ...temp.up[q.id] } })) };
+  S = { evo, mode, voltas: v, round: -1, temp, nivel: Math.round(temp.i * ritmo()) + (level == 2 ? 1 : 0), ps: temp.p.map((q) => ({ id: q.id, k: q.k, bot: q.bot, rem: !!roster.find((r) => r.id == q.id)?.rem, score: 0, up: { ...temp.up[q.id] } })) };
   guardarTemp();
   next();
 }
 function fecharEtapa() {
-  let mult = 1 + temp.i * 0.12;
+  let r = ritmo(), mult = (1 + temp.i * 0.12 * r) * (0.35 + 0.65 * r);
   for (let a of S.ps) {
     let pos = S.order.indexOf(a.id);
     a.premio = Math.round((PREMIOS[pos] * mult) / 50) * 50;
@@ -5388,7 +5554,7 @@ function resultadoTemporada() {
   temp = S.temp;
   let eu = net ? S.ps[me]?.id : who, ult = S.final, camp = classTemp();
   if (ult) {
-    if (!S.contou) { S.contou = true; stats[camp[0].id] = (stats[camp[0].id] || 0) + 1; try { localStorage.ccm = JSON.stringify(stats); } catch {} if (!net) { try { localStorage.removeItem("ccmTemporada"); } catch {} } }
+    if (!S.contou) { S.contou = true; stats[camp[0].id] = (stats[camp[0].id] || 0) + 1; try { localStorage.ccm = JSON.stringify(stats); } catch {} if (!guest) { try { localStorage.removeItem(net ? "ccmTempSala" : "ccmTemporada"); } catch {} } }
     page("result",
       "<h2>🏆 " + names[camp[0].id] + " venceu a temporada!</h2><small>Frank Matador entrega a chave da garagem.</small>" +
         '<div class="tabela">' + camp.map((q, i) => '<p class="lin' + (q.id == eu ? " eu" : "") + '"><b>' + (i + 1) + 'º</b><span style="color:' + colors[q.id] + '">' + names[q.id] + "</span><span>" + temp.pts[q.id] + " pts</span><span>" + temp.ab[q.id] + " destruídos</span></p>").join("") + "</div>" +
@@ -5432,7 +5598,7 @@ function oficina() {
       '<div class="pecas">' + Object.entries(PECAS).map(([t, [n, d]]) => { let v = u[t], cheio = v >= 5, da = !cheio && din >= PRECOS[v]; return '<button class="' + (da ? "aqua" : "") + '" onclick="comprar(\'' + t + "')\"" + (da ? "" : " disabled") + "><b>" + n + '</b><i class="nv">' + [0, 1, 2, 3, 4].map((x) => "<u" + (x < v ? ' class="on"' : "") + "></u>").join("") + "</i><small>" + d + "</small><em>" + (cheio ? "No máximo" : reais(PRECOS[v])) + "</em></button>"; }).join("") + "</div>" +
       (() => { let l = []; if (u.m > u.p) l.push("<b>Motor " + (u.m - u.p) + " acima do pneu:</b> perde curva e retomada."); if (u.t > u.a) l.push("<b>Turbo " + (u.t - u.a) + " acima da blindagem:</b> sofre mais dano e roda mais."); return '<p class="aviso' + (l.length ? " ruim" : "") + '">' + (l.join("<br>") || "Carro equilibrado: nenhuma peça cobrando preço.") + "</p>"; })() +
       (!net && kind == 1 ? B("Oficina de " + names[lojaDe == who ? other : who] + " ›", "lojaDe=" + (lojaDe == who ? other : who) + ";oficina()") : "") + "</div>" +
-      '<div class="col"><h3>Corrida ' + (temp.i + 2) + " de " + temp.lista.length + "</h3><p><b>" + maps[prox[0]] + "</b> • " + CLIMAS[climaDe(prox[0])].nome + "<br>" + prox[1] + " voltas • " + T.solos + (larg ? "<br>Você larga em " + larg + "º" : "") + "</p>" +
+      '<div class="col"><h3>Corrida ' + (temp.i + 2) + " de " + temp.lista.length + "</h3><p><b>" + maps[prox[0]] + "</b> • " + CLIMAS[climaDe(prox[0])].nome + "<br>" + prox[1] + (prox[1] == 1 ? " volta • " : " voltas • ") + T.solos + (larg ? "<br>Você larga em " + larg + "º" : "") + "</p>" +
       '<div class="tabela">' + classTemp().map((q, i) => '<p class="lin' + (q.id == id ? " eu" : "") + '"><b>' + (i + 1) + 'º</b><span style="color:' + colors[q.id] + '">' + names[q.id] + (net && prontos.has(q.id) ? " ✓" : "") + "</span><span>" + temp.pts[q.id] + " pts</span></p>").join("") + "</div>" +
       (guest ? B(prontos.has(id) ? "Pronto! Esperando a largada…" : "Estou pronto", "mandar(link,{pr:1})", prontos.has(id) ? "" : "gold", prontos.has(id))
         : (net ? "<small>" + [...prontos].length + " de " + humanos.length + " prontos. Larga sozinho no zero.</small>" : "") + (net ? B(prontos.has(id) ? "Esperando os outros…" : "Estou pronto", "anfitriaoPronto()", prontos.has(id) ? "" : "red", prontos.has(id)) : B("Próxima corrida", "proximaEtapa()", "red"))) +
@@ -5475,7 +5641,7 @@ function desenharPodio(agora) {
   let fw = Math.max(W, (FW * (H - 90)) / FH); c.drawImage(f, meio - fw / 2, 0, fw, H - 90); rect(0, H - 92, W, 92, misturar(visual(S.map, S.clima ?? 1).chao[0], "#0a1624", 0.35));
   rect(0, 0, W, H, "#07122455");
   for (let l of [-1, 1]) { c.save(); c.translate(meio + l * W * 0.42, -10); c.rotate(l * (0.42 + 0.1 * sin(t * 1.3 + l))); let g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#fff6c855"); g.addColorStop(1, "#fff6c800"); path([-12, 0, 12, 0, 110, H, -110, H], g, null); c.restore(); }
-  label(podioTitulo, meio, 46, 30, gold, 8);
+  label(podioTitulo, meio, 46, Math.min(30, 900 / podioTitulo.length), gold, 8);
   let larg = Math.min(236, W * 0.27), postos = [[0, 0, 150, 1.5], [1, -1, 104, 0.9], [2, 1, 70, 0.3]];
   for (let [i, l, alt, quando] of postos.slice().reverse()) {
     let q = podioLista[i]; if (!q) continue;
@@ -5520,7 +5686,7 @@ function desenharIntro() {
     let e = 1 - (1 - clamp(t / 0.5, 0, 1)) ** 3, x = -W * 0.7 * (1 - e);
     path([x - 20, 300, x + W * 0.66, 300, x + W * 0.6, 420, x - 20, 420], "#0b1a26e6", null); path([x - 20, 420, x + W * 0.6, 420, x + W * 0.597, 428, x - 20, 428], gold, null);
     let sub = mode == 3 ? "CORRIDA " + (S.temp.i + 1) + " DE " + S.temp.lista.length : mode == 2 ? "COPA • ETAPA " + (S.round + 1) + " DE 6" : "CORRIDA";
-    label(sub, x + 46, 330, 20, "#8ff0ff", 0, "left"); label(maps[S.map], x + 46, 376, 46, cream, 0, "left"); label(clima().nome + " • " + S.voltas + " voltas", x + 46, 406, 20, gold, 0, "left");
+    label(sub, x + 46, 330, 20, "#8ff0ff", 0, "left"); label(maps[S.map], x + 46, 376, Math.min(46, 1000 / maps[S.map].length), cream, 0, "left"); label(clima().nome + " • " + txtVoltas(S.voltas), x + 46, 406, 20, gold, 0, "left");
     faixaRecorde(x + 26, 236, 620, 46);
   } else {
     let u = clamp((t - tour) / (ABERTURA - SEMAFORO - tour), 0, 1);
@@ -5611,7 +5777,7 @@ const LICOES = [
     () => tres([() => cena(6, 5, (a, T) => { let z = T.zonas.find((q) => q.tipo == LAMA_FUNDA); por_(a, z.i0 + 5, -z.livre); fila(a, [[1500, z.livre]]); }), () => cena(7, 0, (a, T) => { por_(a, T.zonas.find((q) => q.tipo == PONTE).i0 + 5, 0); }), () => cena(3, 1, (a, T) => { por_(a, T.zonas.find((q) => q.tipo == LAGO).i0 + 6, 0); })], ["Atoleiro", "Ponte", "Água"])],
   ["Ninguém foge", "O <b>raio</b> parte o líder ao meio: <b>3 segundos</b> perdidos. Quem está em último ganha um raio de tempos em tempos.", "Disparou na frente? O <b>Frank Matador</b> manda o raio dele, e escudo não segura. Quem fica para trás ganha velocidade.",
     () => cena(9, 6, (a) => { por_(a, 150, 0); let b = S.ps[1]; b.d = a.d + 1500; b.x = 0.35; b.choque = 1.8; clarao = { t: S.time - 0.08, em: b.id }; }, () => { balao("Caiu no 1º lugar", W / 2 + 230, 225); })],
-  ["Temporada", "De 6 a 10 corridas, cada vez mais difíceis. Todos pontuam, do 1º ao último: <b>15, 12, 10, 8, 6, 4, 2 e 1</b>. Quem chega na frente leva mais pontos; quem chega atrás leva um pouco mais de dinheiro.", "Entre as corridas há <b>15 segundos de oficina</b> . <b>Motor</b> pede pneu e <b>turbo</b> pede blindagem: peça sozinha cobra preço na curva, na retomada e no dano.",
+  ["Temporada", "De 6 a 30 corridas, cada vez mais difíceis. Todos pontuam, do 1º ao último: <b>15, 12, 10, 8, 6, 4, 2 e 1</b>. Quem chega na frente leva mais pontos; quem chega atrás leva um pouco mais de dinheiro.", "Entre as corridas há <b>15 segundos de oficina</b> . <b>Motor</b> pede pneu e <b>turbo</b> pede blindagem: peça sozinha cobra preço na curva, na retomada e no dano.",
     () => cena(4, 4, () => {}, () => { let g = [podioLista, podioT, podioTitulo]; podioLista = [0, 1, 2].map((i) => ({ id: i, k: garage[i], txt: ["1:12.4", "1:13.1", "1:13.9"][i] })); podioT = performance.now() - 3000; podioTitulo = "OS 3 PRIMEIROS SOBEM NO PÓDIO"; desenharPodio(performance.now()); [podioLista, podioT, podioTitulo] = g; })],
   ["Sala da família", "Cada um no próprio celular, até <b>8 pilotos</b>. Uma pessoa cria a sala e manda o código, o link ou o QR code.", "Quem criou a sala precisa ficar com o jogo aberto na tela.",
     () => cena(3, 2, (a) => { por_(a, 200, 0); }, () => { rect(0, 0, W, H, "#0b1f2ccc"); for (let i = 0; i < 3; i++) { let x = W / 2 + (i - 1) * 250, y = 235 + (i == 1 ? -20 : 20); c.save(); c.translate(x, y); c.rotate((i - 1) * 0.06); path([-108, -66, 108, -66, 108, 66, -108, 66], "#0a1017", "#dfe7ec", 5); rect(-98, -56, 196, 112, ["#ffb27a", "#5a3a8a", "#1088d0"][i]); rect(-98, 14, 196, 42, ["#2f8f5b", "#3a3f60", "#e6c077"][i]); c.drawImage(traseira(garage[i], i), -62, -48, 124, 100); c.restore(); label(names[i], x, y + 106, 24, colors[i], 5); } label("CÓDIGO  KBQE", W / 2, 90, 42, gold, 7); })],
@@ -5686,7 +5852,7 @@ try {
 } catch {}
 let modes = ["Batalha", "Corrida", "Copa", "Temporada"],
   maps = [
-    "Orla do Xingu",
+    "Orla de Altamira",
     "Ferro-velho do Frank",
     "Transamazônica",
     "Praia do Sossego",
@@ -5696,7 +5862,11 @@ let modes = ["Batalha", "Corrida", "Copa", "Temporada"],
     "Estrada do Cacau",
     "Dunas do Xingu",
     "Arena Frank Matador",
+    "Travessão",
+    "Ramal do Igarapé",
   ];
+for (let i = 0; i < 12; i++) maps.push(maps[i] + " • anti-horário");
+maps.push("Da Orla ao Travessão", "Praia e Dunas", "Do Cacau ao Quintal", "BR e Ramal", "Lama e Ferrugem", "Noite do Matador");
 function say(t) {
   clearTimeout(toastTimer);
   $("#toast").textContent = t;
@@ -5812,12 +5982,13 @@ function setup(k) {
               )
               .join(""),
           ) +
-          (mode == 3 ? row(B(nTemp + " corridas", "nTemp=nTemp==10?6:nTemp+2;setup(" + k + ")") + (tempSalva() ? B("Continuar a salva (" + (tempSalva().temp.i + 1 + (tempSalva().temp.feita ? 1 : 0)) + "/" + tempSalva().temp.lista.length + ")", "telaCheia();continuarTemp()", "aqua larga") : "")) : "") +
+          (mode == 3 ? row(B(nTemp + " corridas", "nTemp=maisCorridas();setup(" + k + ")") + (tempSalva() ? B("Continuar a salva (" + (tempSalva().temp.i + 1 + (tempSalva().temp.feita ? 1 : 0)) + "/" + tempSalva().temp.lista.length + ")", "telaCheia();continuarTemp()", "aqua larga") : "")) : "") +
           (mode == 2 ? "<small>Seis etapas alternadas: três corridas de 2 voltas e três batalhas</small>" : "") +
           (k < 3 && mode < 2
             ? row(
-                B((mode ? "Pista • " : "Arena • ") + maps[mode ? circuito : circuito % 6] + (mode && recordes[circuito] ? " · recorde " + recTxt(circuito) : ""), "circuito=(circuito+1)%(mode?maps.length:6);setup(" + k + ")", "larga") +
-                  (mode ? B(voltas + " voltas", "voltas=voltas==3?5:voltas==5?2:3;setup(" + k + ")") : ""),
+                B((mode ? "Pista • " : "Arena • ") + maps[mode ? circuito : circuito % 6] + (mode && recordes[circuito] ? " · recorde " + recTxt(circuito) : ""), mode ? "circuito=proximaPista(circuito);setup(" + k + ")" : "circuito=(circuito+1)%6;setup(" + k + ")", "larga") +
+                  (mode ? B(SENTIDOS[sentidoDe(circuito)], "circuito=trocaSentido(circuito);setup(" + k + ")") : "") +
+                  (mode ? B(txtVoltas(voltasDe(circuito, voltas)), "voltas=voltas==3?5:voltas==5?2:3;setup(" + k + ")") : ""),
               )
             : "")
         : "") +
@@ -5853,7 +6024,7 @@ const keys = Array(8).fill(0),
   pontos = (n) => (n > 4 ? [15, 12, 10, 8, 6, 4, 2, 1] : [10, 7, 4, 1]);
 function begin() {
   if (mode == 3) return novaTemporada();
-  S = { mode, voltas: mode == 2 ? 2 : voltas, round: -1, nivel: level * 2, ps: (net ? gradeSala() : roster).map((a) => ({ ...a, score: 0 })) };
+  S = { mode, voltas: mode == 2 ? 2 : voltasDe(circuito, voltas), round: -1, nivel: level * 2, ps: (net ? gradeSala() : roster).map((a) => ({ ...a, score: 0 })) };
   next();
 }
 function next() {
@@ -5919,7 +6090,7 @@ function play() {
 // Prepara os desenhos antes da contagem: nada trava na hora do VAI.
 function aquecer() {
   try {
-    let T = pista(S.map); visual(S.map, S.clima); fundo(S.map); halo();
+    let T = pista(S.map); for (let b of partesDe(S.map)) { visual(b, S.clima); fundo(b); } halo();
     for (let n of new Set(["caixa", "moeda", "rampa", "oleo", "corrimao", ...Object.values(T.lado).filter(Boolean).flat().map((o) => o[0]), ...obstaculos(T).map((o) => o.tipo)])) objeto(n);
     for (let a of S.ps) { perfil(a.k, a.id); for (let g of [0, -1, 1]) traseira(a.k, a.id, g); }
   } catch (e) { console.warn(e); }
