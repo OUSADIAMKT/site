@@ -29,6 +29,13 @@ export const JOGOS: Jogo[] = [
       "Golfe maluco na Amazônia. 12 personagens, três tacos, vento, chuva e gramado visto de cima na hora de embocar. São 3 ou 10 fases, contra os robôs, no mesmo celular ou em sala online.",
     etiquetas: ["Golfe", "1 a 4 pessoas", "Celular e computador"],
   },
+  {
+    nome: "Bora Faturar!",
+    pasta: "Bora-Faturar",
+    descricao:
+      "Tabuleiro de negócios na Amazônia. Compre, dispute leilões, negocie e transforme a banca em point. Contra os robôs, no mesmo celular ou em sala online.",
+    etiquetas: ["Tabuleiro", "1 a 8 pessoas", "Celular e computador"],
+  },
 ];
 
 export const urlDoJogo = (j: Jogo) => `/jogos/${j.pasta}/`;
