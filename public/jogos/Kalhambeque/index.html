@@ -3938,8 +3938,18 @@ const DIST = 165, // segmentos visíveis
   tiros = [34, 30, 26, 20, 38, 22, 28], // dano por carro
   ajuste = [1.052, 0.988, 0.984, 0.978, 1.006, 0.985, 1.003], // equilíbrio medido em simulação
   xis = [-0.69, -0.23, 0.23, 0.69]; // as 4 faixas do ponto de escolha
+// Melhor volta de cada pista: { t, id do piloto, k do veículo }. A chave muda quando
+// as pistas mudam, para marca antiga não valer em traçado novo.
 let recordes = {};
-try { recordes = JSON.parse(localStorage.ccmRecordes || "{}"); } catch {}
+const CHAVE_REC = "ccmRecordes12", recOk = (q) => q && Number.isFinite(q.t) && q.t > 15 && q.t < 900 && !!names[q.id] && !!cars[q.k];
+// Junta os recordes de outro aparelho: em cada pista fica o menor tempo.
+function juntarRecordes(o) {
+  let mudou = false;
+  if (o && typeof o == "object") for (let m = 0; m < maps.length; m++) { let q = o[m]; if (recOk(q) && (!recordes[m] || q.t < recordes[m].t)) { recordes[m] = { t: q.t, id: q.id, k: q.k }; mudou = true; } }
+  if (mudou) try { localStorage[CHAVE_REC] = JSON.stringify(recordes); } catch {}
+  return mudou;
+}
+const recTxt = (m) => (recordes[m] ? tempo(recordes[m].t) + " • " + names[recordes[m].id] : "");
 const mod = (a, n) => ((a % n) + n) % n;
 function rel(a, b) { let L = pista(S.map).L; return mod(b - a + L / 2, L) - L / 2; }
 function tempo(t) { if (!t) return "–"; let m = Math.floor(t / 60), s = (t % 60).toFixed(1); return m + ":" + (s < 10 ? "0" : "") + s; }
@@ -3947,7 +3957,8 @@ function ordem() { return S.ps.slice().sort((a, b) => (a.out && b.out ? S.order.
 function posicao(a) { return ordem().indexOf(a) + 1; }
 const GRID = 850; // distância entre as filas da largada
 function prepararCorrida() {
-  clarao = { t: -9, em: -1 };
+  clarao = { t: -9, em: -1 }; festaRec = -99;
+  if (net && !guest) cast({ rc: recordes });
   S.off = {}; S.oleo = []; S.ondas = []; S.fuga = 0; S.raio = null; S.raioLivre = 0; S.fimT = 0; S.recorde = false;
   // Largada invertida: quem venceu a última sai atrás. Na primeira, os robôs saem na frente.
   let ult = ultimaOrdem, pos = (a) => (ult && ult.includes(a.id) ? -ult.indexOf(a.id) : 1);
@@ -4137,9 +4148,9 @@ function eventos(a, antes, T, fim) {
         let t = S.time - a.ini;
         a.ini = S.time; a.volta++;
         if (!a.melhor || t < a.melhor) a.melhor = t;
-        if (!a.bot && !net && mode == 1 && (!recordes[S.map] || t < recordes[S.map].t)) {
-          recordes[S.map] = { t, n: names[a.id], c: car_[0] }; S.recorde = true;
-          try { localStorage.ccmRecordes = JSON.stringify(recordes); } catch {}
+        if (!a.bot && !a.aus && juntarRecordes({ [S.map]: { t: +t.toFixed(2), id: a.id, k: a.k } })) {
+          S.recorde = true; festaRec = S.time; bip(660, 1320, 0.35, 0.22);
+          if (net) cast({ rc: recordes });
         }
         a.bala = Math.max(a.bala, 3 + (peca(a, "a") >> 1)); a.turbo++;
         if (a.d >= fim) { a.out = true; a.tfim = S.time; S.order.push(a.id); aviso(a, S.order.length + "º lugar!"); }
@@ -4515,6 +4526,7 @@ function painel(a, w, h, dupla, T) {
   label("VOLTA " + Math.min(S.voltas, a.volta + 1) + "/" + S.voltas, dir, 32, 27, cream, 6, "right");
   label(tempo(a.out ? a.tfim : Math.max(0.0001, S.time)), dir, 56, 20, gold, 5, "right");
   if (a.melhor) label("melhor " + tempo(a.melhor), dir, 76, 15, "#9fe9dd", 4, "right");
+  else if (recordes[S.map]) label("recorde " + recTxt(S.map), dir, 76, 15, gold, 4, "right");
   c.restore();
   let baixa = h < 300; // dupla no computador: uma tela sobre a outra
   classificacao(a, baixa ? (esq + 215) * z : esq * z, y0 + (baixa ? 4 : 142) * z, dupla ? 0.86 * z : 1);
@@ -4604,6 +4616,7 @@ function desenharCorrida() {
   let t = S.time;
   if (t < 0) desenharTensao();
   else if (t < 1) label("VAI!", W / 2, 200, 96, "#83ee74", 13);
+  else if (S.time >= festaRec && S.time - festaRec < 4) { let u = S.time - festaRec; faixaRecorde(W / 2 - 250, 82, 500, 38, Math.min(1, u * 5, (4 - u) * 3), true); }
   else if (S.until > t && !(kind == 1 && tatil)) label(S.msg, W / 2, kind == 1 && !tatil ? H / 2 + 8 : 112, 21, gold, 6);
 }
 
@@ -4732,8 +4745,8 @@ class Rele {
 // cada convidado dirige o próprio carro e manda a posição dele.
 const LONGE = 24000; // até aqui a diferença se corrige andando, sem pulo
 const SITE = "https://ousadiamarketing.com.br/jogos/Kalhambeque/",
-  VERSAO = 12,
-  PREFIXO = "ccm-ousadia-v12-",
+  VERSAO = 13,
+  PREFIXO = "ccm-ousadia-v13-",
   LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ",
   MAXSALA = 8;
 let timer, link, ultimoNet = 0, robos = true, placar = {}, meuPid = -1, prazo = 0, trava = null, corrida = 0, tempSala = true, emEspera = false, abrindo = null;
@@ -4842,7 +4855,7 @@ function difundir(m, todos) {
   for (let q of usados) q.publicar(RAIZ + room + "/t", m);
 }
 function correndoAgora() { return !!S && (screen == "play" || screen == "podio" || screen == "result" || screen == "oficina"); }
-function dadosSala() { return { pt: pintura, l: roster.filter((v) => !v.caiu).map(({ id, k }) => ({ id, k })), m: circuito, vt: voltas, c: correndoAgora() ? 1 : 0, tp: tempSala ? nTemp : 0, d: names[who] }; }
+function dadosSala() { return { rc: recordes, pt: pintura, l: roster.filter((v) => !v.caiu).map(({ id, k }) => ({ id, k })), m: circuito, vt: voltas, c: correndoAgora() ? 1 : 0, tp: tempSala ? nTemp : 0, d: names[who] }; }
 function ouvirConvidado(l, d) {
   if (d.hb) return mandar(l, { eco: d.hb });
   if (d.falta) {
@@ -4871,6 +4884,7 @@ function ouvirConvidado(l, d) {
     return;
   }
   if (!peers.includes(l)) return mandar(l, { novo: 1 });
+  if (d.rc) { if (juntarRecordes(d.rc)) cast({ rc: recordes }); return; }
   if (d.b) return efetivar(l.pid, d.b);
   if (d.pr) { prontos.add(l.pid); cast({ te: temp, pr: [...prontos] }); if (screen == "oficina") oficina(); conferirProntos(); return; }
   if (d.q) {
@@ -5044,6 +5058,12 @@ function ouvirAnfitriao(d) {
   if (d.err) return fail(d.err);
   if (d.nao) { meuPid = d.eu; try { if (d.eu < 0) sessionStorage.removeItem("ccmPid:" + room); else sessionStorage.setItem("ccmPid:" + room, d.eu); } catch {} }
   if (typeof d.t == "string") say(d.t);
+  if (d.rc) {
+    // Fica com os melhores tempos da sala e manda de volta os que só este aparelho tem.
+    if (juntarRecordes(d.rc) && S && screen == "play" && S.time > 5) { festaRec = S.time; S.recorde = true; bip(660, 1320, 0.35, 0.22); }
+    if (Object.keys(recordes).some((m) => !d.rc[m] || recordes[m].t < d.rc[m].t)) mandar(link, { rc: recordes });
+    if (Object.keys(d).length == 1) return;
+  }
   if (d.te) { temp = d.te; prontos = new Set(d.pr); if (S) S.temp = temp; if (d.of) { oficinaDe = temp.i + "/" + S?.round + "/" + corrida; abrirRelogio(d.of); if (screen == "result" || screen == "podio") return oficina(); } if (screen == "oficina") oficina(); return; }
   if (d.g) { if (S) msg(d.g); return; }
   if (d.v) { if (S) aviso(S.ps[me], d.v); return; }
@@ -5262,7 +5282,7 @@ function resultadoTemporada() {
   }
   let ordemP = S.order.map((id) => S.ps.find((a) => a.id == id));
   page("result",
-    "<h2>" + names[S.order[0]] + " venceu!</h2><small>Corrida " + (temp.i + 1) + " de " + temp.lista.length + " • " + maps[S.map] + " • Quem vence larga em último na próxima</small>" +
+    "<h2>" + names[S.order[0]] + " venceu!</h2><small>Corrida " + (temp.i + 1) + " de " + temp.lista.length + " • " + maps[S.map] + " • " + (S.recorde ? "<b>Novo recorde da pista: " + recTxt(S.map) + "</b>" : "Quem vence larga em último na próxima") + "</small>" +
       '<div class="tabela">' + ordemP.map((a, i) => '<p class="lin' + (a.id == eu ? " eu" : "") + '"><b>' + (i + 1) + 'º</b><span style="color:' + colors[a.id] + '">' + names[a.id] + "</span><span>" + (a.tfim ? tempo(a.tfim) : "–") + "</span><span>" + "<b>+" + pontos(8)[i] + " pts</b> • " + reais(a.premio + a.extra + (a.din || 0)) + " • " + (a.moe || 0) + " moedas" + (a.ab ? " • " + a.ab + " 💥" : "") + "</span></p>").join("") + "</div>" +
       B('Ir para a oficina <span id="tempo"></span>', "oficina()", "gold"),
     null);
@@ -5361,6 +5381,17 @@ let sonsFeitos = new Set(), introDe = null;
 const naIntro = () => S && S.race && S.time < -SEMAFORO, naTensao = () => S && S.race && S.time >= -SEMAFORO && S.time < 0;
 function pularIntro() { if (!net && naIntro()) S.time = -SEMAFORO; botaoPular(); }
 function botaoPular() { let tem = ui.querySelector(".pular"); if (naIntro() && !net && screen == "play") { if (!tem) ui.innerHTML = '<div class="pular">' + B("Pular ›", "pularIntro()") + "</div>"; } else if (tem && screen == "play") ui.innerHTML = ""; }
+// Recorde da pista: tempo, dono e veículo, com o carro desenhado ao lado.
+let festaRec = -99; // hora do último recorde batido nesta corrida
+function faixaRecorde(x, y, w, h, e = 1, novo = false) {
+  let q = recordes[S.map]; c.save(); c.globalAlpha *= e;
+  caixaPainel(x, y, w, h, "#0b1a26f2"); c.strokeStyle = gold; c.lineWidth = 3; c.stroke();
+  let m = y + h / 2, z = h / 46;
+  label(novo ? "★ NOVO RECORDE!" : "★ RECORDE DA PISTA", x + 14 * z, m + 6 * z, 17 * z, gold, 0, "left");
+  if (q) { label(tempo(q.t), x + 214 * z, m + 10 * z, 29 * z, cream, 0, "left"); label(names[q.id], x + 312 * z, m + 7 * z, 21 * z, colors[q.id], 0, "left"); label(cars[q.k][0], x + 418 * z, m + 6 * z, 15 * z, "#a9c4c9", 0, "left"); let im = perfil(q.k, q.id), l = 74 * z; c.drawImage(im, x + w - l - 8 * z, m - (l * 210) / 520 - 1 * z, l, (l * 420) / 520); }
+  else label("Ninguém marcou ainda. Seja o primeiro!", x + 214 * z, m + 6 * z, 17 * z, cream, 0, "left");
+  c.restore();
+}
 // Câmera solta: segue um carro que não existe.
 function camera(d, x, z) { let a = S.ps[0]; return Object.assign(Object.create(a), { d, x, z, v: 0, st: 0, bate: 0, boost: 0, fora: false, choque: 0, cine: true }); }
 function gridIntro() { return S.ps.slice().sort((a, b) => b.d - a.d); }
@@ -5374,16 +5405,16 @@ function desenharIntro() {
     path([x - 20, 300, x + W * 0.66, 300, x + W * 0.6, 420, x - 20, 420], "#0b1a26e6", null); path([x - 20, 420, x + W * 0.6, 420, x + W * 0.597, 428, x - 20, 428], gold, null);
     let sub = mode == 3 ? "CORRIDA " + (S.temp.i + 1) + " DE " + S.temp.lista.length : mode == 2 ? "COPA • ETAPA " + (S.round + 1) + " DE 6" : "CORRIDA";
     label(sub, x + 46, 330, 20, "#8ff0ff", 0, "left"); label(maps[S.map], x + 46, 376, 46, cream, 0, "left"); label(clima().nome + " • " + S.voltas + " voltas", x + 46, 406, 20, gold, 0, "left");
+    faixaRecorde(x + 26, 236, 620, 46);
   } else {
     let u = clamp((t - tour) / (ABERTURA - SEMAFORO - tour), 0, 1);
     telaCorrida(camera(-9000 + 5200 * u, 0.9 * (1 - u) - 0.3, 5200 - 2600 * u), 0, 0, W, H, 0);
-    rect(0, 0, W, H, "#071220a6"); cartoes(t - tour);
+    rect(0, 0, W, H, "#071220a6"); cartoes(t - tour); faixaRecorde(W / 2 - 280, 40, 560, 40);
   }
   rect(0, 0, W, 24, "#05090d"); rect(0, H - 24, W, 24, "#05090d");
 }
 function cartoes(t) {
   let G = gridIntro(), n = G.length, col = n > 4 ? 4 : n, lin = Math.ceil(n / col), esp = 12, mx = Math.max(16, margem), lw = Math.min(262, (W - mx * 2 - esp * (col - 1)) / col), lh = lin > 1 ? 180 : 210, x0 = (W - col * lw - (col - 1) * esp) / 2, y0 = lin > 1 ? 88 : 150;
-  label(mode == 3 ? "GRID DE LARGADA • EVOLUÇÃO DOS CARROS" : "GRID DE LARGADA", W / 2, 66, 27, gold, 7);
   G.forEach((a, i) => {
     let e = clamp((t - 0.1 - i * 0.24) / 0.32, 0, 1); if (e <= 0) return;
     let s = 1 - (1 - e) ** 3, x = x0 + (i % col) * (lw + esp), y = y0 + Math.floor(i / col) * (lh + 12) + 46 * (1 - s), eu = !a.bot && (net ? a.id == S.ps[me]?.id : true), cor = corDoCarro(a.k, a.id), ev = S.evo?.[a.id];
@@ -5670,7 +5701,7 @@ function setup(k) {
           (mode == 2 ? "<small>Seis etapas alternadas: três corridas de 2 voltas e três batalhas</small>" : "") +
           (k < 3 && mode < 2
             ? row(
-                B((mode ? "Pista • " : "Arena • ") + maps[mode ? circuito : circuito % 6] + (mode && recordes[circuito] ? " · recorde " + tempo(recordes[circuito].t) : ""), "circuito=(circuito+1)%(mode?maps.length:6);setup(" + k + ")", "larga") +
+                B((mode ? "Pista • " : "Arena • ") + maps[mode ? circuito : circuito % 6] + (mode && recordes[circuito] ? " · recorde " + recTxt(circuito) : ""), "circuito=(circuito+1)%(mode?maps.length:6);setup(" + k + ")", "larga") +
                   (mode ? B(voltas + " voltas", "voltas=voltas==3?5:voltas==5?2:3;setup(" + k + ")") : ""),
               )
             : "")
@@ -6290,7 +6321,7 @@ function result() {
       (S.final
         ? "Frank Matador já quer revanche."
         : "Classificação geral • " + maps[S.map]) +
-      (S.recorde ? " <b>Novo recorde de volta: " + tempo(recordes[S.map].t) + "!</b>" : "") +
+      (S.recorde ? " <b>Novo recorde da pista: " + recTxt(S.map) + "!</b>" : "") +
       "</small>" +
       rank
         .map(
