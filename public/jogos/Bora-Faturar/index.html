@@ -86,6 +86,11 @@ table{width:100%;border-collapse:collapse;font-size:18px;text-align:center;displ
 @media(orientation:portrait){.passeio #rank.tira{width:calc(100vw - 16px)}}
 @media(orientation:portrait){#rank.tira s{display:block;width:16px;height:16px;flex:none;background:center/contain no-repeat}#rank.tira span{display:none}#rank.tira i{flex:1;text-align:center}#rank.tira .eu{outline:2px solid #ffcf33}}
 @media(orientation:landscape) and (max-height:480px){#rank,#rank.tira{width:calc(100% - 4px);height:36px}#rank div{width:calc(25% - 3px);transform:translate(calc(var(--x)*(100% + 4px)),calc(var(--y)*18px))}#rank s{display:block;width:13px;height:13px;flex:none;background:center/contain no-repeat}#rank span,#rank u{display:none}#rank i{flex:1;text-align:center}#rank .eu{outline:2px solid #ffcf33}.passeio #rank{width:calc(100vw - 16px)}}
+.tipo:disabled{opacity:.45;filter:grayscale(1)}.pessoa b small{display:block;font-size:12px;font-weight:400}
+td.on{background:#ffe14a}
+.frente{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:0 0 8px;width:100%}.frente button{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 0 5px;border:3px solid var(--t);border-radius:12px;background:#fff;color:var(--t);font:inherit;line-height:1;min-width:0}.frente b{position:absolute;left:-3px;top:-3px;min-width:18px;height:18px;display:grid;place-items:center;background:var(--t);color:#fff;border-radius:9px 0 8px 0;font-size:13px}.frente canvas,.frente em{width:30px;height:30px}.frente em{display:grid;place-items:center;font-style:normal;font-size:24px}.frente span{font-size:clamp(11px,3.3vw,14px);white-space:nowrap}.frente .ruim{background:#ff9db3}.frente .bom{background:#a5eaa0}.frente .teu{background:#ffe14a}.frente .nada{background:#ddd5ff}
+@media(orientation:landscape) and (max-height:480px){.frente{gap:2px;margin-bottom:4px}.frente button{padding:12px 0 3px;border-width:2px;border-radius:8px}.frente canvas,.frente em{display:none}.frente b{left:50%;top:1px;transform:translateX(-50%);min-width:0;height:12px;background:none;color:var(--t);font-size:12px}.frente span{font-size:10.5px}}
+@media(orientation:landscape) and (min-height:481px){#rank.tira{width:calc(100% - 4px);height:62px}#rank.tira div{width:calc(25% - 3px);height:28px;font-size:16px;transform:translate(calc(var(--x)*(100% + 4px)),calc(var(--y)*31px))}#rank.tira s{display:block;width:22px;height:22px;flex:none;background:center/contain no-repeat}#rank.tira span,#rank.tira u{display:none}#rank.tira i{flex:1;text-align:center}#rank.tira .eu{outline:2px solid #ffcf33}.passeio #rank.tira{width:min(760px,calc(100vw - 16px))}}
 </style></head><body>
 <canvas id="campo" aria-label="Tabuleiro"></canvas>
 <div id="jogo" hidden><div id="topo"><div id="rodada"></div><button class="ic" data-a="hist" aria-label="O que rolou"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></button><button class="ic" id="bsom" data-a="som" aria-label="Desligar som"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="#1b1730"/><path class="o" d="M17 8c2 2 2 6 0 8"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button><button class="ic" data-a="sair" aria-label="Sair da partida"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
@@ -2426,17 +2431,17 @@ var qrcode = function() {
 // ---------- Regras: sem desenho e sem relógio. Quem cria a sala (ou o próprio celular) roda isto. ----------
 const GRUPOS = [
   { n: "Feira", c: "#ff8a2b" }, { n: "Comida", c: "#f5423f" }, { n: "Rio", c: "#2f9bf0" }, { n: "Arte", c: "#ff72b6" },
-  { n: "Turismo", c: "#19c2ae" }, { n: "Festa", c: "#a35cf5" }, { n: "Mídia", c: "#ffd02e" }, { n: "Inovação", c: "#62c93c" },
+  { n: "Turismo", c: "#19c2ae" }, { n: "Festa", c: "#a35cf5" }, { n: "Mídia", c: "#ffd02e" }, { n: "Inovação", c: "#62c93c" }, { n: "Companhias", c: "#aebbd0" },
 ];
-const N = (n, preco, g, ic) => ({ t: "neg", n, preco, g, ic }), C = { t: "carta", n: "Carta" };
+const N = (n, preco, g, ic) => ({ t: "neg", n, preco, g, ic }), C = { t: "carta", n: "Carta" }, S = (n, ic) => ({ ...N(n, 150, 8, ic), est: 1 }); // S: companhia, uma em cada lado
 const CASAS = [
-  { t: "largada", n: "Porto" }, N("Banca de Açaí", 100, 0, "acai"), N("Casa de Farinha", 110, 0, "farinha"), C, N("Tacacá da Esquina", 130, 1, "tacaca"), N("Churrasquinho", 140, 1, "espeto"),
-  { t: "carona", n: "Carona de Voadeira" }, N("Voadeira Expressa", 160, 2, "voadeira"), N("Barco de Linha", 170, 2, "barco"), C, N("Loja de Redes", 190, 3, "rede"), N("Ateliê de Cerâmica", 200, 3, "vaso"),
-  { t: "arraial", n: "Carimbó" }, N("Pousada da Praia", 220, 4, "pousada"), N("Hotel de Selva", 230, 4, "hotel"), C, N("Aparelhagem", 250, 5, "som"), N("Festival de Verão", 260, 5, "palco"),
-  { t: "atolou", n: "Atolou!" }, N("Estúdio de Creator", 280, 6, "camera"), N("TV da Cidade", 290, 6, "tv"), C, N("Fábrica de Chocolate", 320, 7, "chocolate"), N("Startup da Floresta", 350, 7, "foguete"),
+  { t: "largada", n: "Porto" }, N("Banca de Açaí", 100, 0, "acai"), N("Casa de Farinha", 110, 0, "farinha"), C, S("Cia da Água", "agua"), N("Tacacá da Esquina", 130, 1, "tacaca"), N("Churrasquinho", 140, 1, "espeto"),
+  { t: "carona", n: "Carona de Voadeira" }, N("Voadeira Expressa", 160, 2, "voadeira"), N("Barco de Linha", 170, 2, "barco"), C, S("Cia de Transporte", "onibus"), N("Loja de Redes", 190, 3, "rede"), N("Ateliê de Cerâmica", 200, 3, "vaso"),
+  { t: "arraial", n: "Carimbó" }, N("Pousada da Praia", 220, 4, "pousada"), N("Hotel de Selva", 230, 4, "hotel"), C, S("Cia de Energia", "raio"), N("Aparelhagem", 250, 5, "som"), N("Festival de Verão", 260, 5, "palco"),
+  { t: "atolou", n: "Atolou!" }, N("Estúdio de Creator", 280, 6, "camera"), N("TV da Cidade", 290, 6, "tv"), C, S("Cia de Internet", "wifi"), N("Fábrica de Chocolate", 320, 7, "chocolate"), N("Startup da Floresta", 350, 7, "foguete"),
 ];
 const NEG = CASAS.map((c, k) => (c.t == "neg" ? k : -1)).filter((k) => k >= 0);
-const PAR = {}; for (const k of NEG) PAR[k] = NEG.find((q) => q != k && CASAS[q].g == CASAS[k].g);
+const CIAS = NEG.filter((k) => CASAS[k].est), PAR = {}; for (const k of NEG) if (!CASAS[k].est) PAR[k] = NEG.find((q) => q != k && CASAS[q].g == CASAS[k].g);
 const CARTAS = [
   { t: "Teu vídeo viralizou!", d: "Todo mundo te paga $30.", todos: 30 }, { t: "Faltou energia", d: "Pague $60 no gerador.", din: -60 },
   { t: "Fechou publi com a feira", d: "Receba $120.", din: 120 }, { t: "Choveu na hora do evento", d: "Pague $70 na lona.", din: -70 },
@@ -2447,17 +2452,21 @@ const CARTAS = [
   { t: "Conta de luz", d: "Pague $25 por negócio teu.", porNeg: -25 }, { t: "Saiu o edital!", d: "Receba $150.", din: 150 },
   { t: "Bora pro Porto", d: "Vá para o Porto e receba o faturamento.", porto: 1 }, { t: "Live com a família toda", d: "Todo mundo te paga $20.", todos: 20 },
 ];
-const REG = { inicio: 900, porto: 200, taxa: 0.24, mult: [1, 2.1, 3.6], obra: 0.55, aperto: 1.5, trator: 60, arraial: 20, susto: 50, volta: 100, vaga: 65, resgate: 0.6, hipoteca: 0.5, quitar: 0.6 };
+const REG = { inicio: 900, porto: 200, taxa: 0.24, mult: [1, 2.1, 3.6], obra: 0.55, aperto: 1.5, trator: 60, arraial: 20, susto: 50, volta: 100, vaga: 60, vezes: [10, 20, 35, 60], resgate: 0.6, hipoteca: 0.5, quitar: 0.6 };
 const dez = (v) => Math.round(v / 5) * 5;
 const obra = (k) => dez(CASAS[k].preco * REG.obra);
 const valeu = (J, k) => CASAS[k].preco + obra(k) * (J.neg[k].nv - 1);
-const temPar = (J, k) => J.neg[k].d >= 0 && J.neg[PAR[k]].d == J.neg[k].d;
+const temPar = (J, k) => !CASAS[k].est && J.neg[k].d >= 0 && J.neg[PAR[k]].d == J.neg[k].d;
 const apertou = (J) => J.rod > J.max - 3;
 const hipoteca = (J, k) => dez(valeu(J, k) * REG.hipoteca), quitacao = (J, k) => dez(valeu(J, k) * REG.quitar), liquido = (J, k) => valeu(J, k) - (J.neg[k].hip ? quitacao(J, k) : 0);
-const aluguel = (J, k) => (J.neg[k].hip ? 0 : 1) * dez(CASAS[k].preco * REG.taxa * REG.mult[J.neg[k].nv - 1] * (temPar(J, k) ? 2 : 1) * (apertou(J) ? REG.aperto : 1));
+// Companhia (est): não cresce, e o aluguel é o número do dado vezes um valor, maior quanto mais companhias o dono tem.
+const nCias = (J, i) => CIAS.filter((k) => i >= 0 && J.neg[k].d == i).length;
+const parDe = (J, k, i) => (CASAS[k].est ? (CIAS.some((q) => q != k && J.neg[q].d === i) ? i : -1) : J.neg[PAR[k]].d); // dono do que combina com k
+const vezes = (J, k) => REG.vezes[Math.max(1, nCias(J, J.neg[k].d)) - 1] * (apertou(J) ? REG.aperto : 1);
+const aluguel = (J, k, x = 3.5) => (J.neg[k].hip ? 0 : 1) * (CASAS[k].est ? dez(x * vezes(J, k)) : 1) * (CASAS[k].est ? 1 : dez(CASAS[k].preco * REG.taxa * REG.mult[J.neg[k].nv - 1] * (temPar(J, k) ? 2 : 1) * (apertou(J) ? REG.aperto : 1)));
 const donos = (J, i) => NEG.filter((k) => J.neg[k].d == i);
 const patrimonio = (J, i) => J.ps[i].din + donos(J, i).reduce((s, k) => s + liquido(J, k), 0);
-const podeCrescer = (J, i, k) => J.neg[k]?.d == i && !J.neg[k].hip && J.neg[k].nv < 3 && J.ps[i].din >= obra(k);
+const podeCrescer = (J, i, k) => J.neg[k]?.d == i && !J.neg[k].hip && !CASAS[k].est && J.neg[k].nv < 3 && J.ps[i].din >= obra(k);
 const lanceMin = (J) => (J.lei.top < 0 ? J.lei.v : J.lei.v + 10);
 const ordem = (J) => J.ps.map((_, i) => i).sort((a, b) => patrimonio(J, b) - patrimonio(J, a) || J.ps[b].din - J.ps[a].din);
 
@@ -2497,8 +2506,8 @@ function planoDivida(J, i) {
 }
 function ganhar(J, i, v, ev, tag) { J.ps[i].din += v; ev.push({ e: "paga", de: -1, para: i, v, tag }); }
 function andar(J, i, n, ev, rnd) {
-  const p = J.ps[i], de = p.pos; p.pos = (de + n + 24) % 24; ev.push({ e: "anda", i, de, n });
-  if (n > 0 && de + n >= 24 && !p.vis) ganhar(J, i, REG.porto, ev, "porto");
+  const p = J.ps[i], de = p.pos; p.pos = (de + n + CASAS.length) % CASAS.length; ev.push({ e: "anda", i, de, n });
+  if (n > 0 && de + n >= CASAS.length && !p.vis) ganhar(J, i, REG.porto, ev, "porto");
   parar(J, i, ev, rnd);
 }
 function parar(J, i, ev, rnd) {
@@ -2512,7 +2521,8 @@ function parar(J, i, ev, rnd) {
     if (q.d == i) { if (podeCrescer(J, i, k)) { J.fase = "crescer"; return; } return passaVez(J, ev); }
     if (q.hip) { ev.push({ e: "livre", i, k, hip: 1 }); return passaVez(J, ev); }
     if (q.ass) { q.ass = 0; ev.push({ e: "livre", i, k }); return passaVez(J, ev); }
-    pagar(J, i, aluguel(J, k), q.d, ev, "aluguel"); return passaVez(J, ev);
+    if (c.est) ev.push({ e: "vezes", i, k, x: J.dado, m: vezes(J, k), v: aluguel(J, k, J.dado) });
+    pagar(J, i, aluguel(J, k, J.dado), q.d, ev, "aluguel"); return passaVez(J, ev);
   }
   if (c.t == "carta") {
     if (!J.monte.length) { J.monte = CARTAS.map((_, x) => x); for (let x = J.monte.length - 1; x > 0; x--) { const y = Math.floor(rnd() * (x + 1)); [J.monte[x], J.monte[y]] = [J.monte[y], J.monte[x]]; } }
@@ -2520,7 +2530,7 @@ function parar(J, i, ev, rnd) {
     if (d.din > 0) ganhar(J, i, d.din, ev, "carta"); if (d.din < 0) pagar(J, i, -d.din, -1, ev, "carta");
     if (d.porNeg && meus.length) d.porNeg > 0 ? ganhar(J, i, d.porNeg * meus.length, ev, "carta") : pagar(J, i, -d.porNeg * meus.length, -1, ev, "carta");
     if (d.todos) J.ps.forEach((o, j) => { if (j == i || o.vis || p.vis) return; d.todos > 0 ? pagar(J, j, d.todos, i, ev, "carta") : pagar(J, i, -d.todos, j, ev, "carta"); });
-    if (d.cresce) { const m = meus.filter((y) => J.neg[y].nv < 3 && !J.neg[y].hip).sort((a, b) => temPar(J, b) - temPar(J, a) || CASAS[b].preco - CASAS[a].preco)[0]; if (m != null) { J.neg[m].nv++; ev.push({ e: "cresce", i, k: m, nv: J.neg[m].nv }); } else ganhar(J, i, 50, ev, "carta"); }
+    if (d.cresce) { const m = meus.filter((y) => J.neg[y].nv < 3 && !J.neg[y].hip && !CASAS[y].est).sort((a, b) => temPar(J, b) - temPar(J, a) || CASAS[b].preco - CASAS[a].preco)[0]; if (m != null) { J.neg[m].nv++; ev.push({ e: "cresce", i, k: m, nv: J.neg[m].nv }); } else ganhar(J, i, 50, ev, "carta"); }
     if (d.porto) { p.pos = 0; ev.push({ e: "tele", i, k: 0 }); ganhar(J, i, REG.porto, ev, "porto"); }
     if (d.anda && !p.vis) return andar(J, i, d.anda, ev, rnd);
     return passaVez(J, ev);
@@ -2540,8 +2550,7 @@ function passaVez(J, ev) {
   J.lei = null; J.of = null; if (dividas(J, ev)) return executar(J, ev);
   const vivos = J.ps.filter((p) => !p.vis).length;
   if (vivos <= 1 && J.ps.length > 1) return acabar(J, ev);
-  if (J.ext == 1 && !J.ps[J.vez].vis) { J.ext = 2; ev.push({ e: "denovo", i: J.vez }); }
-  else {
+  { // um lançamento por vez, sempre: tirar 6 não dá outra jogada
     J.ext = 0; J.cresceu = 0; J.leiloou = 0; J.vez = (J.vez + 1) % J.ps.length;
     if (J.vez == 0) { J.rod++; if (J.rod > J.max) { J.rod = J.max; return acabar(J, ev); } ev.push({ e: "rodada", r: J.rod, aperto: J.rod == J.max - 2 }); }
   }
@@ -2621,7 +2630,7 @@ function agir(J, i, a, rnd = Math.random) {
     if (a.t == "leiloa") { if (J.neg[a.k]?.d !== i || J.neg[a.k].hip || J.leiloou) return null; J.leiloou = 1; leiloarMeu(J, i, a.k, ev); return fim(); }
     if (a.t != "rolar") return null;
     const x = 1 + Math.floor(rnd() * 6); ev.push({ e: "dado", i, a: x });
-    J.ext = J.ext == 0 && x == 6 ? 1 : 2; andar(J, i, x, ev, rnd); return fim();
+    J.ext = 1; J.dado = x; andar(J, i, x, ev, rnd); return fim();
   }
   const k = J.k;
   if (J.fase == "comprar") {
@@ -2647,8 +2656,8 @@ function baterMartelo(J) {
 
 // ---------- Robôs ----------
 function valor(J, k, i) { // quanto o negócio vale para o jogador i
-  const r = J.max - J.rod + 1, par = J.neg[PAR[k]].d, base = liquido(J, k);
-  return base * (0.95 + (par == i ? 0.75 : par >= 0 ? 0.28 : 0.1) * Math.min(1, r / 4));
+  const r = J.max - J.rod + 1, par = parDe(J, k, i), base = liquido(J, k);
+  return base * (0.95 + (par == i ? (CASAS[k].est ? 0.5 : 0.75) : par >= 0 ? 0.28 : 0.1) * Math.min(1, r / 4));
 }
 const FOLGA = [260, 120, 70], ERRO = [0.35, 0.15, 0.05];
 function robo(J, i, rnd = Math.random) {
@@ -2659,11 +2668,11 @@ function robo(J, i, rnd = Math.random) {
     const h = NEG.filter((k) => J.neg[k].d == i && J.neg[k].hip && p.din - quitacao(J, k) > medo + 60).sort((a, b) => temPar(J, b) - temPar(J, a))[0]; if (h != null && sobra > 1) return { t: "quita", k: h };
     const vit = NEG.filter((k) => J.neg[k].pv && J.neg[k].d != i && p.din - J.neg[k].pv > medo && valor(J, k, i) > J.neg[k].pv * 1.02).sort((a, b) => valor(J, b, i) - J.neg[b].pv - valor(J, a, i) + J.neg[a].pv)[0];
     if (vit != null && !J.ofs.some((o) => o.ok && (o.de == i || o.quero.includes(vit) || o.dou.includes(vit)))) return { t: "leva", k: vit, v: J.neg[vit].pv };
-    if (sobra > 1 && rnd() < 0.1 && !donos(J, i).some((k) => J.neg[k].pv)) { const k = donos(J, i).filter((k) => !J.neg[k].hip && !temPar(J, k) && J.neg[PAR[k]].d >= 0)[0]; if (k != null) return { t: "placa", k, v: dez(valeu(J, k) * 1.4) }; }
+    if (sobra > 1 && rnd() < 0.1 && !donos(J, i).some((k) => J.neg[k].pv)) { const k = donos(J, i).filter((k) => !J.neg[k].hip && !temPar(J, k) && parDe(J, k, -9) >= 0)[0]; if (k != null) return { t: "placa", k, v: dez(valeu(J, k) * 1.4) }; }
     if (p.ofR < J.rod && podeOferta(J, i) && J.rod > 1 && sobra > 0 && rnd() < 0.5) { const o = ideia(J, i, rnd); if (o) return { t: "oferta", o }; }
     return { t: "rolar" };
   }
-  if (J.fase == "comprar") { const v = CASAS[J.k].preco; return { t: p.din - v > (J.neg[PAR[J.k]].d >= 0 ? 0 : medo * 0.6) && rnd() > ERRO[nv] * 0.5 ? "sim" : "nao" }; }
+  if (J.fase == "comprar") { const v = CASAS[J.k].preco; return { t: p.din - v > (parDe(J, J.k, i) >= 0 ? 0 : medo * 0.6) && rnd() > ERRO[nv] * 0.5 ? "sim" : "nao" }; }
   if (J.fase == "crescer") return { t: p.din - obra(J.k) > medo && sobra > 0 ? "sim" : "nao" };
   if (J.fase == "carona") { const l = destinos(J, i).filter((k) => p.din - (J.neg[k].d == i ? obra(k) : CASAS[k].preco) > medo * 0.5).sort((a, b) => (J.neg[b].d == i ? temPar(J, b) * 400 : valor(J, b, i)) - (J.neg[a].d == i ? temPar(J, a) * 400 : valor(J, a, i))); return l.length ? { t: "ir", k: l[0] } : { t: "nao" }; }
   if (J.fase == "vender") return planoDivida(J, i);
@@ -2674,13 +2683,13 @@ function robo(J, i, rnd = Math.random) {
 }
 function avalia(J, i, o) { // vale a pena para quem recebe a proposta?
   const nv = J.ps[i].niv ?? 1, g = o.quero.reduce((s, k) => s + valor(J, k, i), 0), r = o.dou.reduce((s, k) => s + valor(J, k, i), 0);
-  return r + o.din > g * 1.04 + o.quero.reduce((s, k) => s + (J.neg[PAR[k]].d == o.de ? valeu(J, k) * 0.35 : 0), 0) * [0.4, 0.8, 1][nv];
+  return r + o.din > g * 1.04 + o.quero.reduce((s, k) => s + (parDe(J, k, o.de) == o.de ? valeu(J, k) * 0.35 : 0), 0) * [0.4, 0.8, 1][nv];
 }
 const teto = (J, i) => { const p = J.ps[i], k = J.lei.k; return Math.min(p.din - 30, valor(J, k, i) * [0.75, 0.92, 1][p.niv ?? 1]); };
 function ideia(J, i, rnd) { // quer completar uma dupla
-  const p = J.ps[i], alvo = NEG.filter((k) => J.neg[k].d >= 0 && J.neg[k].d != i && J.neg[PAR[k]].d == i && !J.ps[J.neg[k].d].vis); if (!alvo.length) return null;
+  const p = J.ps[i], alvo = NEG.filter((k) => J.neg[k].d >= 0 && J.neg[k].d != i && parDe(J, k, i) == i && !J.ps[J.neg[k].d].vis); if (!alvo.length) return null;
   const k = alvo[Math.floor(rnd() * alvo.length)], d = J.neg[k].d;
-  const dou = donos(J, i).filter((q) => J.neg[PAR[q]].d == d && q != PAR[k])[0];
+  const dou = donos(J, i).filter((q) => !CASAS[q].est && J.neg[PAR[q]].d == d && q != PAR[k])[0];
   if (dou != null) { let din = dez((valeu(J, k) - valeu(J, dou)) * 0.9); din = Math.max(-J.ps[d].din, Math.min(p.din - 20, din)); return { para: d, dou: [dou], quero: [k], din }; }
   const din = dez(valeu(J, k) * (1.35 + rnd() * 0.2)); return p.din - din > 60 ? { para: d, dou: [], quero: [k], din } : null;
 }
@@ -2772,6 +2781,10 @@ const RASTRO = ["#f6c51f", "#bdf3ff", "#4b2160", "#b98a5a", 0, 0, "#bdf3ff", 0];
 
 // ---- Ícones dos negócios, centro em (0,0), raio 16 ----
 const ICONES = {
+  agua() { curva("M0-15C6-6 11-1 11 5C11 11 6 14 0 14S-11 11-11 5C-11-1-6-6 0-15Z", "#2f9bf0"); curva("M-6 5C-6 8-4 10-1 10", 0, 2.5); },
+  onibus() { rr(-14, -11, 28, 20, 4, "#ffcf33"); for (const x of [-10, -2, 6]) rr(x, -7, 6, 7, 1, "#bff5ff", 2); bola(-8, 10, 4, 4, "#3a3350", 2.5); bola(8, 10, 4, 4, "#3a3350", 2.5); },
+  raio() { poli([[3, -15], [-10, 2], [-1, 2], [-4, 15], [10, -4], [1, -4]], "#ffcf33"); },
+  wifi() { for (const r of [16, 10.5]) { c.beginPath(); c.arc(0, 9, r + 1, -PI * 0.78, -PI * 0.22); c.lineCap = "round"; c.lineWidth = 6; c.strokeStyle = TINTA; c.stroke(); c.lineWidth = 2.5; c.strokeStyle = "#62e0ff"; c.stroke(); } bola(0, 8, 3.8, 3.8, "#62e0ff", 2.5); },
   acai() { curva("M-12-2C-12 12 12 12 12-2Z", "#fff"); bola(0, -3, 12, 5, "#5b2575"); bola(-3, -7, 3, 3, "#5b2575", 2); bola(4, -6, 3, 3, "#5b2575", 2); },
   farinha() { curva("M-10-8C-14 12-10 13 0 13S14 12 10-8C4-4-4-4-10-8Z", "#fff"); curva("M-11-8C-6-15 6-15 11-8C5-4-5-4-11-8Z", "#ffd64a"); },
   tacaca() { curva("M-13-3C-13 12-6 13 0 13S13 12 13-3Z", "#4a2a1e"); bola(0, -3, 13, 5, "#f6c51f"); linha([[-4, -9], [-2, -13]], "#fff", 3); linha([[4, -9], [6, -13]], "#fff", 3); },
@@ -2792,10 +2805,10 @@ const ICONES = {
 
 // ---- Tabuleiro em diagonal ----
 const LX = 50, LY = 29, Q = [];
-for (let k = 0; k < 24; k++) Q.push(k <= 6 ? [6 - k, 6] : k <= 12 ? [0, 12 - k] : k <= 18 ? [k - 12, 0] : [6, k - 18]);
-const P = (gx, gy, z = 0) => [(gx - gy) * LX, (gx + gy - 7) * LY - z], centro = (k) => P(Q[k][0] + 0.5, Q[k][1] + 0.5);
+for (let k = 0; k < 28; k++) Q.push(k <= 7 ? [7 - k, 7] : k <= 14 ? [0, 14 - k] : k <= 21 ? [k - 14, 0] : [7, k - 21]);
+const P = (gx, gy, z = 0) => [(gx - gy) * LX, (gx + gy - 8) * LY - z], centro = (k) => P(Q[k][0] + 0.5, Q[k][1] + 0.5);
 const quadra = (gx, gy, w, h, z = 0) => [P(gx, gy, z), P(gx + w, gy, z), P(gx + w, gy + h, z), P(gx, gy + h, z)];
-const ORDEM = [...Array(24).keys()].sort((a, b) => Q[a][0] + Q[a][1] - Q[b][0] - Q[b][1]);
+const ORDEM = [...Array(28).keys()].sort((a, b) => Q[a][0] + Q[a][1] - Q[b][0] - Q[b][1]);
 function palmeira(x, y, e, t) {
   c.save(); c.translate(x, y); c.scale(e, e); membro(0, 0, 4, -44, 6, "#a56a3a"); c.translate(4, -46); c.rotate(sin(t * 1.2 + x) * 0.05);
   for (const [a, k] of [[-0.2, 1], [0.5, 1], [-0.2, -1], [0.5, -1]]) { c.save(); c.scale(k, 1); c.rotate(a); curva("M0 0C10-14 28-12 36 4C24-2 12 0 0 0Z", "#2fae52"); c.restore(); }
@@ -2806,7 +2819,11 @@ function boto(x, y, u) { // u 0..1 salto
   curva("M-30 4C-22-16 4-18 18-8L34-6C36-2 34 0 30 1L18 4C6 16-18 16-30 4Z", "#ff9cc0"); curva("M-30 4L-42-8C-44 2-44 8-42 16Z", "#ff9cc0"); curva("M-4-14L-10-24L-14-12Z", "#ff7fae"); bola(14, -4, 2.4, 2.8, TINTA, 0); c.restore();
   if (u > 0) { for (const s of [-26, 26]) bola(x + s, y, 14, 4, "rgba(255,255,255,.7)", 0); }
 }
-function meio(t) {
+// O miolo foi desenhado para 5 casas de lado; aqui estica para 6.
+const PM = (gx, gy) => [(gx - gy) * LX * 1.2, (gx + gy - 7) * LY * 1.2];
+function meio(t) { c.save(); c.scale(1.2, 1.2); miolo(t); c.restore(); }
+function miolo(t) {
+  const P = (gx, gy) => [(gx - gy) * LX, (gx + gy - 7) * LY], quadra = (gx, gy, w, h) => [P(gx, gy), P(gx + w, gy), P(gx + w, gy + h), P(gx, gy + h)];
   poli(quadra(1, 1, 5, 5), "#7bd64f", 0);
   // praia e rio, de um canto ao outro
   const faixa = (l, cor, lw) => { c.beginPath(); for (const s of [1, -1]) for (let i = 0; i <= 14; i++) { const g = s > 0 ? 1 + (i / 14) * 5 : 6 - (i / 14) * 5, q = P(g, 2.55 + sin(g * 1.5) * 0.42 + s * l); i || s < 0 ? c.lineTo(...q) : c.moveTo(...q); } c.closePath(); forma(cor, lw); };
@@ -2854,13 +2871,13 @@ function canto(k, t) {
 }
 function tabuleiro(V, t, brilho, donoCor) {
   const T = TINTA; // laje
-  poli([P(0, 7), P(7, 7), P(7, 0), P(7, 0, -26), P(7, 7, -26), P(0, 7, -26)], "#8a5230", 4); poli([P(0, 7), P(7, 7), P(7, 7, -9), P(0, 7, -9)], "#5bbf3c", 0); poli([P(7, 7), P(7, 0), P(7, 0, -9), P(7, 7, -9)], "#4aa832", 0);
-  poli([P(0, 7), P(7, 7), P(7, 0), P(7, 0, -26), P(7, 7, -26), P(0, 7, -26)], 0, 4);
+  poli([P(0, 8), P(8, 8), P(8, 0), P(8, 0, -26), P(8, 8, -26), P(0, 8, -26)], "#8a5230", 4); poli([P(0, 8), P(8, 8), P(8, 8, -9), P(0, 8, -9)], "#5bbf3c", 0); poli([P(8, 8), P(8, 0), P(8, 0, -9), P(8, 8, -9)], "#4aa832", 0);
+  poli([P(0, 8), P(8, 8), P(8, 0), P(8, 0, -26), P(8, 8, -26), P(0, 8, -26)], 0, 4);
   meio(t);
   for (const k of ORDEM) {
     const [x, y] = Q[k], d = CASAS[k], q = V.neg[k], g = d.t == "neg" ? GRUPOS[d.g].c : 0;
     poli(quadra(x, y, 1, 1), d.t == "neg" ? (q.d >= 0 ? tom(donoCor(q.d), 0.35) : tom(g, 0.62)) : d.t == "carta" ? "#fff3c9" : "#ffe9b0", 0);
-    if (g) { const l = y == 6 && x < 6 ? [x, y, 1, 0.2] : x == 0 ? [x + 0.8, y, 0.2, 1] : y == 0 ? [x, y + 0.8, 1, 0.2] : [x, y, 0.2, 1]; poli(quadra(...l), g, 2); }
+    if (g) { const l = y == 7 && x < 7 ? [x, y, 1, 0.2] : x == 0 ? [x + 0.8, y, 0.2, 1] : y == 0 ? [x, y + 0.8, 1, 0.2] : [x, y, 0.2, 1]; poli(quadra(...l), g, 2); }
     if (q && q.d >= 0) poli(quadra(x + 0.07, y + 0.07, 0.86, 0.86), 0, 0), (c.lineWidth = 6), (c.strokeStyle = donoCor(q.d)), c.stroke();
     if (brilho?.includes(k)) { c.globalAlpha = 0.45 + sin(t * 7) * 0.3; poli(quadra(x, y, 1, 1), "#fff", 0); c.globalAlpha = 1; }
     poli(quadra(x, y, 1, 1), 0, 3);
@@ -3009,7 +3026,7 @@ function assumir(E, t) { ger++; E.div ||= []; E.ofs ||= []; E.par ||= 0; E.ps.fo
 let pas = 0, pasAlvo = 0;
 function passeio(on) { pasAlvo = on ? 1 : 0; document.body.classList.toggle("passeio", on); if (!on) $("#placa").hidden = true; }
 function placa(k, falta, i) {
-  const d = CASAS[k], q = V.neg[k], t = d.t != "neg" ? { largada: "Passou, recebeu " + din(REG.porto), carta: "Sorte ou prejuízo?", carona: "Escolhe para onde ir", arraial: "Todo mundo te paga " + din(REG.arraial), atolou: "Trator: " + din(REG.trator) }[d.t] : q.d < 0 ? "À venda por " + din(d.preco) : q.d == i ? "É teu!" : q.hip ? "Hipotecado: não paga" : q.ass ? "Assombrado: não paga" : q.pv ? `De ${nome(q.d)}, à venda por ${din(q.pv)}` : `De ${nome(q.d)}, aluguel ${din(aluguel(V, k))}`;
+  const d = CASAS[k], q = V.neg[k], t = d.t != "neg" ? { largada: "Passou, recebeu " + din(REG.porto), carta: "Sorte ou prejuízo?", carona: "Escolhe para onde ir", arraial: "Todo mundo te paga " + din(REG.arraial), atolou: "Trator: " + din(REG.trator) }[d.t] : q.d < 0 ? "À venda por " + din(d.preco) : q.d == i ? "É teu!" : q.hip ? "Hipotecado: não paga" : q.ass ? "Assombrado: não paga" : q.pv ? `De ${nome(q.d)}, à venda por ${din(q.pv)}` : `De ${nome(q.d)}, aluguel ${alug(k)}`;
   const x = $("#placa"); x.hidden = false; x.style.setProperty("--g", d.t == "neg" ? (q.d >= 0 ? cor(q.d) : GRUPOS[d.g].c) : "#ff3f6c"); x.innerHTML = `${d.t == "neg" ? ico(k) : ""}<div><b>${d.n}</b><small>${t}</small></div><strong>${falta || ""}</strong>`; caras(x);
 }
 const sente = (i, h, s = 1.6) => { humor[i] = { h, ate: tempo + s }; faceChip(i); setTimeout(() => faceChip(i), s * 1000 + 60); };
@@ -3031,13 +3048,14 @@ const ANIMA = {
   async anda(e) {
     const p = V.ps[e.i], l = e.n > 0 ? 1 : -1, tot = abs(e.n), A0 = centro(p.pos); mover = { i: e.i, x: A0[0], y: A0[1], k: p.pos, m: { y: 0, r: 0 } }; D.on = 0; passeio(true); placa(p.pos, tot, e.i); await tween(0.55, () => {});
     for (let s = 0; s < tot; s++) {
-      const de = p.pos, k = (de + l + 24) % 24, A = centro(de), B = centro(k); let r = 0;
+      const de = p.pos, k = (de + l + CASAS.length) % CASAS.length, A = centro(de), B = centro(k); let r = 0;
       await tween(0.4, (u) => { const w = min(1, u / 0.86), m = PASSOS[p.o](w, B[0] > A[0] ? 1 : -1); mover = { i: e.i, x: mix(A[0], B[0], w), y: mix(A[1], B[1], w), k: w > 0.5 ? k : de, m: w < 1 ? m : { y: p.o == 4 ? 12 : 0, r: 0 } }; if (!r && w > 0.5) { r = 1; if (RASTRO[p.o] && !p.vis) solta(mover.x, mover.y + 6, p.o == 1 || p.o == 6 ? 6 : 3, [RASTRO[p.o]], 70, 380, 4); } });
       p.pos = k; som(p.o == 3 ? "quica" : "passo"); placa(k, tot - s - 1, e.i);
     }
     solta(mover.x, mover.y + 10, 8, ["#fff", cor(e.i)], 90, 300, 4); await lendo(1.1, CASAS[p.pos].n); rapido = 1; olha(p.pos); passeio(false); mover = null; D.on = 0; await espera(0.25);
   },
   async tele(e) { const p = V.ps[e.i]; som("splash"); olha(p.pos); solta(...centro(p.pos), 14, ["#bdf3ff", "#fff"]); const A = centro(p.pos), B = centro(e.k); olha(e.k); await tween(0.8, (u) => (mover = { i: e.i, x: mix(A[0], B[0], u), y: mix(A[1], B[1], u) - sin(u * PI) * 90, k: e.k, m: { y: 0, r: sin(u * 9) * 0.2 } })); p.pos = e.k; mover = null; solta(...B, 14, ["#bdf3ff", "#fff"]); },
+  async vezes(e) { narra(`<b>${CASAS[e.k].n}:</b> dado ${e.x} × ${din(e.m)} = <b>${din(e.v)}</b>`, e.i, "susto"); som("passo"); await lendo(1.3); },
   async paga(e) {
     if (!e.v) return; const grande = e.tag == "aluguel" || e.de < 0 || e.para < 0; if (e.de >= 0) soma(e.de, -e.v); if (e.para >= 0) soma(e.para, e.v);
     moedas(e.de, e.para, grande ? 7 : 3); som("moeda");
@@ -3049,7 +3067,7 @@ const ANIMA = {
   async venda(e) { V.neg[e.k] = { d: -1, nv: 1, ass: 0 }; soma(e.i, e.v); olha(e.k); narra(`${nome(e.i)} vendeu <b>${CASAS[e.k].n}</b> por ${din(e.v)}`, e.i, "triste"); sente(e.i, "triste"); solta(...centro(e.k), 12, ["#cfc7b0", "#fff"]); som("triste"); await lendo(1.5); },
   async compra(e) {
     V.neg[e.k] = { d: e.i, nv: 1, ass: 0 }; soma(e.i, -e.v); olha(e.k); sente(e.i, "festa"); som("compra"); solta(centro(e.k)[0], centro(e.k)[1] - 20, 26, [cor(e.i), "#fff", "#ffe14a"], 200);
-    if (e.par) diz(e.i, PESSOAS[V.ps[e.i].p].festa); narra(e.par ? `<b>Dupla fechada!</b> ${nome(e.i)} é dono da ${GRUPOS[CASAS[e.k].g].n}: aluguel em dobro` : `${nome(e.i)} comprou <b>${CASAS[e.k].n}</b>`, e.i, "festa"); hud(); await lendo(e.par ? 1.6 : 1.05);
+    if (e.par) diz(e.i, PESSOAS[V.ps[e.i].p].festa); narra(e.par ? `<b>Dupla fechada!</b> ${nome(e.i)} é dono da ${GRUPOS[CASAS[e.k].g].n}: aluguel em dobro` : `${nome(e.i)} comprou <b>${CASAS[e.k].n}</b>${CASAS[e.k].est ? `. Aluguel: ${alug(e.k)}` : ""}`, e.i, "festa"); hud(); await lendo(e.par ? 1.6 : 1.05);
   },
   async cresce(e) { if (e.v) soma(e.i, -e.v); V.neg[e.k].nv = e.nv; olha(e.k); som("cresce"); sente(e.i, "festa"); solta(centro(e.k)[0], centro(e.k)[1] - 40, 24, ["#ffe14a", "#fff", GRUPOS[CASAS[e.k].g].c], 190); narra(`<b>${CASAS[e.k].n}</b> virou ${e.nv == 3 ? "um point lotado" : "loja"}! Aluguel: ${din(aluguel(V, e.k))}`, e.i, "festa"); await lendo(1.2); },
   async carta(e) { const x = CARTAS[e.c], b = x.din > 0 || x.todos > 0 || x.porNeg > 0 || x.cresce || x.porto; som("carta"); const k = $("#carta"); k.innerHTML = `<div class="${b ? "boa" : ""}"><b>${x.t}</b><p>${x.d}</p></div>`; k.hidden = false; narra(`Carta de ${nome(e.i)}`, e.i, b ? "festa" : "ok"); await lendo(2.2, x.t + x.d); k.hidden = true; },
@@ -3061,7 +3079,6 @@ const ANIMA = {
   async assombra(e) { V.neg[e.k].ass = 1; soma(e.i, REG.susto); olha(e.k); som("visagem"); narra(`A Visagem de ${nome(e.i)} assombrou <b>${CASAS[e.k].n}</b>: o próximo visitante não paga`, e.i); await lendo(1.6); },
   async renasce(e) { V.ps[e.i].vis = false; som("cresce"); sente(e.i, "festa", 2); solta(...centro(V.ps[e.i].pos), 30, ["#ffe14a", "#fff"], 220); narra(`<b>${nome(e.i)} voltou à vida</b> com ${din(V.ps[e.i].din)}!`, e.i, "festa"); hud(); await lendo(1.8); },
   async livre(e) { if (!e.hip) { V.neg[e.k].ass = 0; som("visagem"); } olha(e.k); narra(e.hip ? `<b>${CASAS[e.k].n}</b> está hipotecado: ${nome(e.i)} não paga` : `Assombrado! ${nome(e.i)} não paga aluguel`, e.i, "festa"); sente(e.i, "festa"); await lendo(1.2); },
-  async denovo(e) { narra(`Tirou 6: <b>${nome(e.i)} joga de novo!</b>`, e.i, "festa"); som("vez"); await lendo(0.7); },
   async rodada(e) { posRef = posicoes(V); V.rod = e.r; hud(); faixa(e.aperto ? "Hora do aperto!" : `Rodada ${e.r}`, e.aperto ? "3 últimas rodadas: aluguel 50% mais caro" : e.r == V.max ? "É a última!" : ""); som(e.aperto ? "visagem" : "vez"); await espera(e.aperto ? 1.6 : 0.7); },
   async oferta(e) { narra(`${nome(e.de)} ${e.contra ? "fez uma contraproposta" : "quer negociar"} com ${nome(e.para)}`, e.de); som("carta"); await lendo(0.6); },
   async trocou(e) { const o = e.o; for (const k of o.dou) V.neg[k].d = o.para; for (const k of o.quero) V.neg[k].d = o.de; if (o.din) { soma(o.de, -o.din); soma(o.para, o.din); moedas(o.din > 0 ? o.de : o.para, o.din > 0 ? o.para : o.de); } for (const k of [...o.dou, ...o.quero]) solta(centro(k)[0], centro(k)[1] - 20, 16, ["#fff", cor(V.neg[k].d)]); cam.foco = 0; som("compra"); sente(o.de, "festa"); sente(o.para, "festa"); narra(`<b>Negócio fechado</b> entre ${nome(o.de)} e ${nome(o.para)}!`, o.de, "festa"); hud(); await lendo(1.6); },
@@ -3073,7 +3090,7 @@ const ANIMA = {
   pofer({ o }) { logar(`${nome(o.de)} ${o.contra ? "fez contraproposta" : "fez proposta"} para ${nome(o.para)}`); if (meu(o.para)) { som("vez"); if (!tela.hidden) dizer(`Proposta de ${V.ps[o.de].n}!`); } else if (meu(o.de)) dizer(`Proposta enviada para ${V.ps[o.para].n}.`); },
   paceita({ o }) { logar(`${nome(o.para)} aceitou a proposta de ${nome(o.de)}`); if (meu(o.de)) { som("compra"); dizer(`${V.ps[o.para].n} aceitou!`); } },
   precusa({ o, tempo: t }) { logar(`${nome(o.para)} ${t ? "não respondeu a" : "recusou a proposta de"} ${nome(o.de)}`); if (meu(o.de)) dizer(`${V.ps[o.para].n} ${t ? "não respondeu a tempo." : "não aceitou."}`); },
-  placa({ i, k, v }) { if (!v) return; logar(`${nome(i)} pôs <b>${CASAS[k].n}</b> à venda por ${din(v)}`); diz(i, "Vende-se!"); if (!meu(i) && meus().some((j) => V.neg[PAR[k]].d == j)) dizer(`${CASAS[k].n} à venda por ${din(v)}. Fecha a tua dupla!`); },
+  placa({ i, k, v }) { if (!v) return; logar(`${nome(i)} pôs <b>${CASAS[k].n}</b> à venda por ${din(v)}`); diz(i, "Vende-se!"); if (!meu(i) && meus().some((j) => !CASAS[k].est && V.neg[PAR[k]].d == j)) dizer(`${CASAS[k].n} à venda por ${din(v)}. Fecha a tua dupla!`); },
   leva({ o }) { logar(`${nome(o.de)} levou <b>${CASAS[o.quero[0]].n}</b> pela placa`); if (meu(o.para)) dizer(`${V.ps[o.de].n} comprou ${CASAS[o.quero[0]].n}!`); },
   furou({ o }) { logar(`O negócio entre ${nome(o.de)} e ${nome(o.para)} não deu certo`); if (meu(o.de) || meu(o.para)) dizer("O negócio não deu certo: alguém ficou sem o dinheiro ou o imóvel."); },
   async divida(e) { if (e.rep) return; cam.foco = 0; narra(`${nome(e.i)} deve <b>${din(e.v)}</b>${e.para >= 0 ? ` para ${nome(e.para)}` : ""} e não tem o dinheiro. Hora de levantar a grana!`, e.i, "triste"); sente(e.i, "triste", 2); som("triste"); await lendo(1.6); },
@@ -3088,7 +3105,7 @@ function reagir(v) { if (tempo - ultRe < 0.8) return; ultRe = tempo; const i = e
 // ---- Desenho ----
 let W = 0, H = 0, dpr = 1;
 function medir() { dpr = min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; }
-const zoomTudo = (r) => min(r.width / 740, r.height / 512);
+const zoomTudo = (r) => min(r.width / 836, r.height / 568);
 function focar() { if (!V) return; const f = V.fase; brilho = f == "carona" && meu(V.vez) ? destinos(V, V.vez) : null; if (f == "comprar" || f == "crescer") olha(V.k); else if (f == "leilao") olha(V.lei.k); else cam.foco = 0; }
 function desenhar(dt) {
   c = ctx; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.fillStyle = "#2cb9d8"; c.fillRect(0, 0, W, H);
@@ -3100,15 +3117,17 @@ function desenhar(dt) {
   c.save(); if (V) { c.beginPath(); c.rect(0, max(0, r.top - 6 * (1 - pas)), W, H); c.clip(); }
   c.translate(r.left + r.width / 2, r.top + r.height / 2); c.scale(cam.z, cam.z); c.translate(-cam.x, -cam.y);
   const nit = min(3, Math.ceil((V ? zp : z0) * dpr * 2) / 2); if (nit != nitidez) { nitidez = nit; carimbos.clear(); }
-  tabuleiro(E, tempo, brilho, (i) => cor(i)); for (const [x, y, e] of verdes) palmeira(...P(x, y), e, tempo);
+  tabuleiro(E, tempo, brilho, (i) => cor(i)); for (const [x, y, e] of verdes) palmeira(...PM(x, y), e * 1.15, tempo);
+  const fr = mostraFrente() ? frente(V, V.vez) : null; if (fr) chaoFrente(fr);
   if (V) fiosEt(E);
   const nas = {}, minha = V ? eu1() : -1; E.ps.forEach((p, i) => { if (mover?.i == i) return; (nas[p.pos] ||= []).push(i); });
   for (const k of ORDEM) {
     const t = CASAS[k].t; const q = E.neg[k], qd = q?.nv == 3 && q.d >= 0 ? floor(tempo * 5) % 4 : 0;
-    if (t == "neg") { const f = () => predio(k, q, qd / 4, q.d >= 0 ? cor(q.d) : "#fff"); q.ass ? predio(k, q, tempo, cor(q.d)) : carimbar([k, q.d, q.d < 0 ? 0 : q.nv, qd, q.hip || 0, q.pv || 0, E.ps[q.d]?.p].join(), k, f); } else if (t == "carta") cartinha(k, tempo); else if (t == "largada" || t == "atolou") carimbar(t, k, () => canto(k, 0)); else canto(k, tempo);
+    if (t == "neg") { const f = () => { predio(k, q, qd / 4, q.d >= 0 ? cor(q.d) : "#fff"); if (CASAS[k].est) { const [a, b] = centro(k); rr(a + 13, b - 13, 17, 17, 4, "#fff", 2.5); for (const [u, w] of [[-4, -4], [0, 0], [4, 4]]) bola(a + 21.5 + u, b - 4.5 + w, 1.9, 1.9, TINTA, 0); } }; q.ass ? predio(k, q, tempo, cor(q.d)) : carimbar([k, q.d, q.d < 0 ? 0 : q.nv, qd, q.hip || 0, q.pv || 0, E.ps[q.d]?.p].join(), k, f); } else if (t == "carta") cartinha(k, tempo); else if (t == "largada" || t == "atolou") carimbar(t, k, () => canto(k, 0)); else canto(k, tempo);
     const l = nas[k]; if (l) l.forEach((i, j) => { const [x, y] = centro(k), n = l.length; peca(E, i, x + (n > 1 ? (j - (n - 1) / 2) * min(20, 62 / n) : 0), y + 15 + (n > 3 ? (j % 2) * 9 - 3 : 0), 0, n > 3 ? 0.55 : 0.68); });
     if (mover?.k == k) peca(E, mover.i, mover.x, mover.y + 15, mover.m, mix(0.8, 1.05, pas));
   }
+  if (fr) numeroFrente(fr);
   if (V) etiquetas(E, minha);
   if (V && V.fase != "fim" && !mover) { const p = V.ps[V.vez], l = nas[p.pos] || [], j = l.indexOf(V.vez), [x, y] = centro(p.pos), X = x + (l.length > 1 ? (j - (l.length - 1) / 2) * min(20, 62 / l.length) : 0), Y = y - 36 + sin(tempo * 6) * 4; poli([[X - 9, Y - 12], [X + 9, Y - 12], [X, Y]], cor(V.vez), 3); }
   for (const f of fx) { c.globalAlpha = min(1, (f.v - f.t) * 3); bola(f.x, f.y, f.r, f.r, f.c, 1.5); c.globalAlpha = 1; }
@@ -3128,8 +3147,8 @@ function peca(E, i, x, y, m, e) {
 }
 // ---- Etiquetas de dono, do lado de fora do tabuleiro ----
 // Atrás ficam mais longe, para passar por cima dos prédios vizinhos; na frente, logo abaixo da beirada.
-const FORA = Q.map(([x, y], k) => { const [a, b] = centro(k); return y == 6 ? [a - 42, b + 58] : x == 0 ? [a - 98, b - 57] : y == 0 ? [a + 98, b - 57] : [a + 42, b + 58]; });
-const raioEt = () => min(24, max(16, 11.5 / cam.z)), nomesEt = () => min(1, max(0, (cam.z - 0.72) * 6)), entrou = {}, rostos = new Map();
+const FORA = Q.map(([x, y], k) => { const [a, b] = centro(k); return y == 7 ? [a - 42, b + 58] : x == 0 ? [a - 98, b - 57] : y == 0 ? [a + 98, b - 57] : [a + 42, b + 58]; });
+const raioEt = () => min(25, max(16, 11.5 / cam.z)), nomesEt = () => min(1, max(0, (cam.z - 0.6) * 8)), entrou = {}, rostos = new Map();
 function rostoEt(p, cr) {
   const ch = p + cr; let s = rostos.get(ch); if (s) return s; s = document.createElement("canvas"); s.width = s.height = 144; const v = c; c = s.getContext("2d"); c.scale(3, 3); c.beginPath(); c.arc(24, 24, 23, 0, 7); c.fillStyle = tom(cr, 0.45); c.fill(); c.clip(); c.translate(24, 46); c.scale(0.47, 0.47); pessoa(p, cr, "ok", 0.35); c = v; rostos.set(ch, s); return s;
 }
@@ -3141,7 +3160,7 @@ const seloRosto = (p, cr, eu2, hip) => carimboEt([p, cr, eu2, hip].join(), 72, 7
 });
 const seloNome = (t, cr, ct) => { c.font = '12px "Lilita One"'; const w = Math.ceil(c.measureText(t).width) + 12; return [carimboEt([t, cr, ct].join("|"), w + 6, 23, () => { rr(-w / 2, -8.5, w, 17, 6, cr, 2.5); texto(t, 0, 0.5, 12, ct, 0, 0); }), w + 6]; };
 function fiosEt(E) { // liga cada etiqueta à sua casa; vai por baixo dos prédios
-  for (const k of NEG) { const [x, y] = Q[k], [a, b] = centro(k), f = E.neg[k].d >= 0, s = y == 6 ? [-25, 14] : x == 0 ? [-25, -14] : y == 0 ? [25, -14] : [25, 14]; linha([[a + s[0], b + s[1]], FORA[k]], TINTA, f ? 7 : 4); linha([[a + s[0], b + s[1]], FORA[k]], f ? cor(E.neg[k].d) : "rgba(255,255,255,.7)", f ? 3.5 : 1.5); }
+  for (const k of NEG) { const [x, y] = Q[k], [a, b] = centro(k), f = E.neg[k].d >= 0, s = y == 7 ? [-25, 14] : x == 0 ? [-25, -14] : y == 0 ? [25, -14] : [25, 14]; linha([[a + s[0], b + s[1]], FORA[k]], TINTA, f ? 7 : 4); linha([[a + s[0], b + s[1]], FORA[k]], f ? cor(E.neg[k].d) : "rgba(255,255,255,.7)", f ? 3.5 : 1.5); }
 }
 function etiquetas(E, minha) {
   const r = raioEt(), n = nomesEt();
@@ -3157,6 +3176,27 @@ function etiquetas(E, minha) {
     c.restore();
   }
 }
+// ---- O que tem pela frente: as 6 casas que o dado pode alcançar, antes de jogar ----
+const CORRISCO = { ruim: "#ff3f6c", bom: "#35c04a", livre: "#ffffff", teu: "#ffcf33", nada: "#c9bfff" };
+function frente(E, i) {
+  return [1, 2, 3, 4, 5, 6].map((n) => {
+    const k = (E.ps[i].pos + n) % CASAS.length, d = CASAS[k], q = E.neg[k]; let t, r;
+    if (d.t == "largada") [t, r] = ["+" + din(REG.porto), "bom"];
+    else if (d.t == "arraial") [t, r] = ["+" + din(REG.arraial * E.ps.filter((p, j) => j != i && !p.vis).length), "bom"];
+    else if (d.t == "atolou") [t, r] = ["−" + din(REG.trator), "ruim"];
+    else if (d.t == "carta") [t, r] = ["Carta", "nada"];
+    else if (d.t == "carona") [t, r] = ["Carona", "bom"];
+    else if (q.d < 0) [t, r] = [din(d.preco), "livre"];
+    else if (q.d == i) [t, r] = ["Teu", "teu"];
+    else if (q.hip || q.ass) [t, r] = ["Grátis", "bom"];
+    else [t, r] = ["−" + din(aluguel(E, k, n)), "ruim"];
+    return { n, k, t, r };
+  });
+}
+const mostraFrente = () => V && !animando && V.fase == "rolar" && meu(V.vez) && !V.ps[V.vez].vis;
+const faixaFrente = (i) => `<div class="frente">${frente(V, i).map((f) => `<button class="${f.r}" data-a="casa1" data-v="${f.k}" aria-label="Dado ${f.n}: ${CASAS[f.k].n}, ${f.r == "livre" ? "livre por " : ""}${f.t}"><b>${f.n}</b>${CASAS[f.k].t == "neg" ? ico(f.k) : `<em>${{ largada: "⚑", carta: "?", carona: "➜", arraial: "♪", atolou: "!" }[CASAS[f.k].t]}</em>`}<span>${f.t}</span></button>`).join("")}</div>`;
+function chaoFrente(l) { l.forEach((f) => { c.globalAlpha = calmo ? 0.6 : 0.5 + sin(tempo * 4 - f.n * 0.7) * 0.22; poli(quadra(...Q[f.k], 1, 1), CORRISCO[f.r], 0); c.globalAlpha = 1; poli(quadra(...Q[f.k], 1, 1), 0, 4); }); }
+function numeroFrente(l) { const r = min(17, max(11, 8 / cam.z)); l.forEach((f) => { const [x, y] = centro(f.k); bola(x, y + 15, r, r, CORRISCO[f.r], 2.5); texto(f.n, x, y + 16, r * 1.45, f.r == "ruim" || f.r == "bom" ? "#ffffff" : TINTA, f.r == "ruim" || f.r == "bom" ? TINTA : 0); }); }
 function dados() {
   const pronto = V && !animando && V.fase == "rolar" && !V.ps[V.vez].vis; if (!pronto && !(D.on && animando)) return;
   let x, y, h, m;
@@ -3215,9 +3255,9 @@ function painel() {
     const quem = meus().length > 1 ? `${nome(i)}, ` : "";
     if (f == "rolar") {
       const k = V.cresceu ? null : NEG.filter((x) => podeCrescer(V, i, x) && temPar(V, x)).sort((x, y) => V.neg[x].nv - V.neg[y].nv || CASAS[y].preco - CASAS[x].preco);
-      h = `<h3>${p.vis ? `${quem}assombra aí!` : `${quem ? nome(i) + ", é a tua vez!" : "Tua vez!"}`}</h3><button class="b am rola" id="rola">${p.vis ? "Soltar a Visagem" : "Segura e solta o dado"}</button>${k?.length ? `<div class="linha">${k.slice(0, 2).map((x) => B(`Crescer ${CASAS[x].n}<small>${din(obra(x))}, aluguel vai a ${din(aluguelCom(x, V.neg[x].nv + 1))}</small>`, "cresce", "vd mini", x)).join("")}</div>` : ""}`;
+      h = `<h3>${p.vis ? `${quem}assombra aí!` : `${quem ? nome(i) + ", é a tua vez!" : "Tua vez!"}`}</h3>${p.vis ? "" : faixaFrente(i)}<button class="b am rola" id="rola">${p.vis ? "Soltar a Visagem" : "Segura e solta o dado"}</button>${k?.length ? `<div class="linha">${k.slice(0, 2).map((x) => B(`Crescer ${CASAS[x].n}<small>${din(obra(x))}, aluguel vai a ${din(aluguelCom(x, V.neg[x].nv + 1))}</small>`, "cresce", "vd mini", x)).join("")}</div>` : ""}`;
     }
-    if (f == "comprar") h = negocio(V.k, `Aluguel ${din(aluguelCom(V.k, 1, i))}${V.neg[PAR[V.k]].d == i ? ". <strong>Fecha a dupla!</strong>" : V.neg[PAR[V.k]].d >= 0 ? `. O par é de ${nome(V.neg[PAR[V.k]].d)}` : `. Par: ${CASAS[PAR[V.k]].n}`}`) + `<div class="linha">${B(`Comprar ${din(CASAS[V.k].preco)}`, "sim", "vd")}${B("Pôr em leilão", "nao", "cl")}</div>`;
+    if (f == "comprar") h = negocio(V.k, `Aluguel ${alugCom(V.k, 1, i)}${CASAS[V.k].est ? `. Quanto mais companhias, maior${nCias(V, i) ? `. Tu já tem <strong>${nCias(V, i)}</strong>` : ""}` : V.neg[PAR[V.k]].d == i ? ". <strong>Fecha a dupla!</strong>" : V.neg[PAR[V.k]].d >= 0 ? `. O par é de ${nome(V.neg[PAR[V.k]].d)}` : `. Par: ${CASAS[PAR[V.k]].n}`}`) + `<div class="linha">${B(`Comprar ${din(CASAS[V.k].preco)}`, "sim", "vd")}${B("Pôr em leilão", "nao", "cl")}</div>`;
     if (f == "crescer") h = negocio(V.k, `Teu negócio. O aluguel vai de ${din(aluguel(V, V.k))} para ${din(aluguelCom(V.k, V.neg[V.k].nv + 1))}`) + `<div class="linha">${B(`Crescer ${din(obra(V.k))}`, "sim", "vd")}${B("Agora não", "nao", "cl")}</div>`;
     if (f == "carona") h = `<h3>${quem}toca em um negócio que brilha</h3><div class="linha rola-x">${destinos(V, i).map((k) => `<button class="dest" data-a="ir" data-v="${k}" style="--g:${GRUPOS[CASAS[k].g].c}">${ico(k)}<small>${V.neg[k].d == i ? "Crescer " + din(obra(k)) : din(CASAS[k].preco)}</small></button>`).join("")}${B("Ficar", "nao", "cl mini")}</div>`;
     if (f == "vender") h = `<h3>${quem}${quem ? "f" : "F"}alta dinheiro para pagar ${din(V.div[0].v)}</h3>${B("Levantar dinheiro", "avende", "am")}`;
@@ -3227,6 +3267,8 @@ function painel() {
   a.innerHTML = barra() + h; caras(a); barraFixa(); if (f == "vender" && sou && tela.dataset.t != "vender") telaVender();
 }
 const aluguelCom = (k, nv, i = V.neg[k].d) => { const E = copia(V); E.neg[k] = { d: i, nv, ass: 0 }; return aluguel(E, k); };
+const alug = (k, E = V) => (CASAS[k].est ? din(vezes(E, k)) + " × dado" : din(aluguel(E, k)));
+const alugCom = (k, nv, i) => { const E = copia(V); E.neg[k] = { d: i, nv, ass: 0 }; return alug(k, E); };
 function painelLeilao() {
   const L = V.lei, m = lanceMin(V), l = meus().filter((i) => !V.ps[i].vis), a = $("#acao"), pode = (i, v) => i != L.top && V.ps[i].din >= v && !L.fora.includes(i);
   const cab = `<div class="neg" style="--g:${GRUPOS[CASAS[L.k].g].c}">${ico(L.k)}<div><b>${L.top < 0 ? "Sem lance ainda" : `${nome(L.top)}: ${din(L.v)}`}</b><small>${CASAS[L.k].n}${L.de == null ? "" : ", de " + nome(L.de)}, vale ${din(valeu(V, L.k))}</small></div><strong id="seg">${Math.ceil(resta)}</strong></div>`;
@@ -3243,12 +3285,12 @@ function resumo(o) { const d = lista(o.dou) + (o.din > 0 ? `<span class="tag dn"
 function telaCasa(k) {
   const d = CASAS[k], q = V.neg[k]; if (d.t != "neg") return dizer({ largada: `Porto: passou, recebeu $${REG.porto}.`, carta: "Carta: pode ser sorte ou prejuízo.", carona: "Carona: escolha um negócio livre ou teu para visitar.", arraial: `Carimbó: cada um te dá $${REG.arraial}.`, atolou: `Atolou: pague $${REG.trator} no trator.` }[d.t]);
   const i = eu1(), meuAgora = q.d >= 0 && q.d === i && V.fase == "rolar" && V.vez == i && !animando, dono = q.d < 0 ? `À venda por ${din(d.preco)}` : `De ${nome(q.d)}${temPar(V, k) ? ", com a dupla fechada" : ""}`;
-  abrir("info", `<div class="caixa">${negocio(k, dono)}<table><tbody>${["Banca", "Loja", "Point"].map((n, x) => `<tr class="${q.d >= 0 && q.nv == x + 1 ? "top" : ""}"><th>${n}</th><td>${din(dez(d.preco * REG.taxa * REG.mult[x]))}</td><td>${din(dez(d.preco * REG.taxa * REG.mult[x] * 2))}</td></tr>`).join("")}</tbody><thead><tr><th>Aluguel</th><th>Normal</th><th>Com a dupla</th></tr></thead></table><p>Forma dupla com <b>${CASAS[PAR[k]].n}</b>. Cada obra custa ${din(obra(k))}.</p>${q.hip ? `<p><b>Hipotecado.</b> Não cobra aluguel nem cresce até quitar por ${din(quitacao(V, k))}.</p>` : ""}${meuAgora ? `<div class="gere">${q.hip ? B(`Quitar hipoteca<small>paga ${din(quitacao(V, k))}</small>`, "quita", "vd mini", k, V.ps[i].din < quitacao(V, k) ? "disabled" : "") : B(`Hipotecar<small>recebe ${din(hipoteca(V, k))}</small>`, "hipoteca", "az mini", k) + B(`Leiloar<small>lance mínimo ${din(dez(valeu(V, k) / 2))}</small>`, "leiloa", "am mini", k, V.leiloou ? "disabled" : "")}</div>` : ""}${q.d >= 0 && meu(q.d) && !q.hip && !V.ps[q.d].vis && V.fase != "fim" ? `<div class="lado placa"><h3>Placa de Vende-se</h3><div class="fila"><label class="caixinha"><span>$</span><input id="pv" inputmode="numeric" maxlength="4" autocomplete="off" value="${q.pv || dez(liquido(V, k) * (temPar(V, k) ? 1.9 : 1.4))}" aria-label="Preço da placa"></label>${B(q.pv ? "Mudar preço" : "Pôr à venda", "poeplaca", "am mini", k)}${q.pv ? B("Tirar", "tiraplaca", "cl mini", k) : ""}</div><small class="tem">Qualquer jogador compra com um toque, sem negociar.</small></div>` : ""}${q.ass ? "<p><b>Assombrado!</b> O próximo visitante não paga aluguel.</p>" : ""}<div class="fim">${q.d >= 0 && q.d != i && podePropor(i) && !V.ps[q.d].vis ? (q.pv ? B(`Comprar por ${din(q.pv)}`, "levar", "vd", k, V.ps[i].din < q.pv ? "disabled" : "") : "") + B("Propor compra", "propor", q.pv ? "cl" : "vd", k) + B("Trocar", "propoe2", "az", k) : ""}${B("Fechar", "fechar", "am")}</div></div>`);
+  abrir("info", `<div class="caixa">${negocio(k, dono)}<table><tbody>${d.est ? [1, 2, 3, 4, 5, 6].map((x) => `<tr><th>Dado ${x}</th>${REG.vezes.map((m, n) => `<td class="${q.d >= 0 && nCias(V, q.d) == n + 1 ? "on" : ""}">${din(x * m)}</td>`).join("")}</tr>`).join("") : ["Banca", "Loja", "Point"].map((n, x) => `<tr class="${q.d >= 0 && q.nv == x + 1 ? "top" : ""}"><th>${n}</th><td>${din(dez(d.preco * REG.taxa * REG.mult[x]))}</td><td>${din(dez(d.preco * REG.taxa * REG.mult[x] * 2))}</td></tr>`).join("")}</tbody><thead><tr>${d.est ? "<th>Tendo</th><th>1 cia</th><th>2</th><th>3</th><th>As 4</th>" : "<th>Aluguel</th><th>Normal</th><th>Com a dupla</th>"}</tr></thead></table><p>${d.est ? "Quem cai paga <b>o número que tirou no dado</b> vezes um valor. O valor sobe com cada companhia do dono. Companhia não cresce." : `Forma dupla com <b>${CASAS[PAR[k]].n}</b>. Cada obra custa ${din(obra(k))}.`}</p>${q.hip ? `<p><b>Hipotecado.</b> Não cobra aluguel nem cresce até quitar por ${din(quitacao(V, k))}.</p>` : ""}${meuAgora ? `<div class="gere">${q.hip ? B(`Quitar hipoteca<small>paga ${din(quitacao(V, k))}</small>`, "quita", "vd mini", k, V.ps[i].din < quitacao(V, k) ? "disabled" : "") : B(`Hipotecar<small>recebe ${din(hipoteca(V, k))}</small>`, "hipoteca", "az mini", k) + B(`Leiloar<small>lance mínimo ${din(dez(valeu(V, k) / 2))}</small>`, "leiloa", "am mini", k, V.leiloou ? "disabled" : "")}</div>` : ""}${q.d >= 0 && meu(q.d) && !q.hip && !V.ps[q.d].vis && V.fase != "fim" ? `<div class="lado placa"><h3>Placa de Vende-se</h3><div class="fila"><label class="caixinha"><span>$</span><input id="pv" inputmode="numeric" maxlength="4" autocomplete="off" value="${q.pv || dez(liquido(V, k) * (temPar(V, k) ? 1.9 : 1.4))}" aria-label="Preço da placa"></label>${B(q.pv ? "Mudar preço" : "Pôr à venda", "poeplaca", "am mini", k)}${q.pv ? B("Tirar", "tiraplaca", "cl mini", k) : ""}</div><small class="tem">Qualquer jogador compra com um toque, sem negociar.</small></div>` : ""}${q.ass ? "<p><b>Assombrado!</b> O próximo visitante não paga aluguel.</p>" : ""}<div class="fim">${q.d >= 0 && q.d != i && podePropor(i) && !V.ps[q.d].vis ? (q.pv ? B(`Comprar por ${din(q.pv)}`, "levar", "vd", k, V.ps[i].din < q.pv ? "disabled" : "") : "") + B("Propor compra", "propor", q.pv ? "cl" : "vd", k) + B("Trocar", "propoe2", "az", k) : ""}${B("Fechar", "fechar", "am")}</div></div>`);
 }
 // Mesa: os negócios de cada jogador lado a lado, na ordem do ranking, com o que falta para fechar dupla.
 function telaMesa(foco = null) {
-  const o = ordem(V), livres = NEG.filter((k) => V.neg[k].d < 0), ficha = (k) => { const q = V.neg[k]; return `<button class="ficha ${q.hip ? "hip" : ""}" data-a="casa1" data-v="${k}" style="--g:${GRUPOS[CASAS[k].g].c}">${ico(k)}<b>${CASAS[k].n}</b><small>${q.hip ? "hipotecado" : q.pv ? "vende: " + din(q.pv) : q.d < 0 ? din(CASAS[k].preco) : ["Banca", "Loja", "Point"][q.nv - 1] + ", " + din(aluguel(V, k))}</small></button>`; };
-  abrir("mesa", `<div class="caixa mesa"><h2>Mesa de negócios</h2><p>Toca em um negócio para comprar, trocar ou cuidar dele.</p>${o.map((i, x) => { const p = V.ps[i], l = donos(V, i).sort((a, b) => CASAS[a].g - CASAS[b].g || a - b), falta = l.filter((k) => !temPar(V, k)).map((k) => PAR[k]); return `<section id="mesa${i}" style="--c:${cor(i)}"><header>${cara(p.p, i)}<span><b>${x + 1}º ${esc(p.n)}${meu(i) ? " (tu)" : ""}</b><small>${p.vis ? "Visagem" : `Patrimônio ${din(patrimonio(V, i))}, na mão ${din(p.din)}`}</small></span></header>${l.length ? `<div class="fichas">${l.map(ficha).join("")}</div>` : "<p>Nenhum negócio ainda.</p>"}${falta.length ? `<small class="falta">Fecha dupla com: ${falta.map((k) => `<button data-a="casa1" data-v="${k}">${CASAS[k].n}</button> (${V.neg[k].d < 0 ? "livre" : nome(V.neg[k].d)})`).join(", ")}</small>` : ""}</section>`; }).join("")}${livres.length ? `<section style="--c:#c9b98a"><header><span><b>Ainda livres</b></span></header><div class="fichas">${livres.map(ficha).join("")}</div></section>` : ""}<div class="fim gruda">${B("Fechar", "fechar", "am")}</div></div>`);
+  const o = ordem(V), livres = NEG.filter((k) => V.neg[k].d < 0), ficha = (k) => { const q = V.neg[k]; return `<button class="ficha ${q.hip ? "hip" : ""}" data-a="casa1" data-v="${k}" style="--g:${GRUPOS[CASAS[k].g].c}">${ico(k)}<b>${CASAS[k].n}</b><small>${q.hip ? "hipotecado" : q.pv ? "vende: " + din(q.pv) : q.d < 0 ? din(CASAS[k].preco) : (CASAS[k].est ? "" : ["Banca", "Loja", "Point"][q.nv - 1] + ", ") + alug(k)}</small></button>`; };
+  abrir("mesa", `<div class="caixa mesa"><h2>Mesa de negócios</h2><p>Toca em um negócio para comprar, trocar ou cuidar dele.</p>${o.map((i, x) => { const p = V.ps[i], l = donos(V, i).sort((a, b) => CASAS[a].g - CASAS[b].g || a - b), falta = l.filter((k) => !CASAS[k].est && !temPar(V, k)).map((k) => PAR[k]); return `<section id="mesa${i}" style="--c:${cor(i)}"><header>${cara(p.p, i)}<span><b>${x + 1}º ${esc(p.n)}${meu(i) ? " (tu)" : ""}</b><small>${p.vis ? "Visagem" : `Patrimônio ${din(patrimonio(V, i))}, na mão ${din(p.din)}`}</small></span></header>${l.length ? `<div class="fichas">${l.map(ficha).join("")}</div>` : "<p>Nenhum negócio ainda.</p>"}${falta.length ? `<small class="falta">Fecha dupla com: ${falta.map((k) => `<button data-a="casa1" data-v="${k}">${CASAS[k].n}</button> (${V.neg[k].d < 0 ? "livre" : nome(V.neg[k].d)})`).join(", ")}</small>` : ""}</section>`; }).join("")}${livres.length ? `<section style="--c:#c9b98a"><header><span><b>Ainda livres</b></span></header><div class="fichas">${livres.map(ficha).join("")}</div></section>` : ""}<div class="fim gruda">${B("Fechar", "fechar", "am")}</div></div>`);
   if (foco != null) $("#mesa" + foco)?.scrollIntoView({ block: "center" });
 }
 function abrirTroca(de, para, pre = {}) {
@@ -3260,7 +3302,7 @@ let pausou = "";
 function pausar() { const c1 = V.rod + ":" + V.vez + V.ext; if (pausou == c1 || !limite || V.fase != "rolar") return; pausou = c1; resta += 25; limite = resta; cast({ mais: resta }); }
 const vale = (l) => l.reduce((s, k) => s + liquido(V, k), 0);
 // Preço sugerido: maior quando a compra fecha a minha dupla ou desfaz a do dono.
-const preçoJusto = (k, i) => liquido(V, k) * (temPar(V, k) ? 1.9 : V.neg[PAR[k]].d == i ? 1.5 : 1.3);
+const preçoJusto = (k, i) => liquido(V, k) * (temPar(V, k) ? 1.9 : parDe(V, k, i) == i ? 1.5 : 1.3);
 function sugestao() { const { modo, de, para, dou, quero } = T, c1 = modo == "c", l = c1 ? quero : dou, q = c1 ? de : para; return min(floor(V.ps[q].din / 5) * 5, dez(l.reduce((s, k) => s + preçoJusto(k, q), 0))); }
 function sugere() { if (!T.contra && T.modo != "t" && !T.mexeu) T[T.modo == "c" ? "dd" : "dq"] = sugestao(); }
 function contaTroca() { // só os números, para não tirar o cursor da caixinha
@@ -3273,7 +3315,7 @@ function contaTroca() { // só os números, para não tirar o cursor da caixinha
 function telaTroca() {
   const { modo, de, para, dou, quero } = T, y = tela.scrollTop, nd = nome(para);
   const caixa = (d, r) => `<label class="caixinha"><span>$</span><input id="${d}" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="0" value="${T[d] || ""}" aria-label="${r}"></label><div class="mais3">${[-10, 10, 50, 100].map((v) => (v < 0 && modo == "t" ? "" : `<button data-a="grana" data-v="${d}:${v}">${v > 0 ? "+" : ""}${v}</button>`)).join("")}</div>`;
-  const itens = (i, l, a) => donos(V, i).map((k) => `<button class="item ${l.includes(k) ? "on" : ""}" data-a="marca" data-v="${a}:${k}" aria-pressed="${l.includes(k)}" style="--g:${GRUPOS[CASAS[k].g].c}">${ico(k)}<span><b>${CASAS[k].n}</b><small>Vale ${din(liquido(V, k))}${V.neg[k].hip ? ", hipotecado" : ""}${temPar(V, k) ? ", dupla" : V.neg[PAR[k]].d == (a == "dou" ? para : de) ? ", <strong>fecha dupla</strong>" : ""}</small></span></button>`).join("") || "<p>Sem negócios.</p>";
+  const itens = (i, l, a) => donos(V, i).map((k) => `<button class="item ${l.includes(k) ? "on" : ""}" data-a="marca" data-v="${a}:${k}" aria-pressed="${l.includes(k)}" style="--g:${GRUPOS[CASAS[k].g].c}">${ico(k)}<span><b>${CASAS[k].n}</b><small>Vale ${din(liquido(V, k))}${V.neg[k].hip ? ", hipotecado" : ""}${temPar(V, k) ? ", dupla" : CASAS[k].est ? ", companhia" : V.neg[PAR[k]].d == (a == "dou" ? para : de) ? ", <strong>fecha dupla</strong>" : ""}</small></span></button>`).join("") || "<p>Sem negócios.</p>";
   const col = (i, l, a, d) => `<div class="lado"><h3>${a == "dou" ? "Tu oferece" : "Tu pede"}</h3>${caixa(d, a == "dou" ? "Dinheiro que tu oferece" : "Dinheiro que tu pede")}<small class="tem">${a == "dou" ? "Tens" : "Tem"} ${din(V.ps[i].din)}</small>${itens(i, l, a)}<div class="soma">Total <b id="t${a}"></b></div></div>`;
   const preço = (d, t, i) => `<div class="lado preço"><h3>${t}</h3>${caixa(d, t)}<small class="tem">${i == de ? "Tens" : nd + " tem"} ${din(V.ps[i].din)}</small><button id="sug" data-a="sug" hidden></button></div>`;
   const corpo = modo == "c" ? `<h3>Qual tu quer comprar de ${nd}?</h3><div class="lista">${itens(para, quero, "quero")}</div>${preço("dd", "Quanto tu paga", de)}` : modo == "v" ? `<h3>O que tu quer vender para ${nd}?</h3><div class="lista">${itens(de, dou, "dou")}</div>${preço("dq", "Quanto tu quer receber", para)}` : `<div class="duas">${col(de, dou, "dou", "dd")}${col(para, quero, "quero", "dq")}</div>`;
@@ -3295,15 +3337,16 @@ function telaVender(mesma) {
 // ---- Menus ----
 const cfg = { rob: 3, niv: 1, gente: 3, dur: 0, extra: 0, nomes: [], tipos: [0, 1, 2, 3, 4, 5, 6, 7], objs: [0, 1, 2, 3, 4, 5, 6, 7], ...ler("cfg", {}) }, eu = { n: "", p: 0, o: 0, ...ler("eu", {}) }; mudo = ler("mudo", false);
 const salvar = () => { guardar("eu", eu); guardar("cfg", cfg); }, rodadas = (n, d = cfg.dur) => (d > 1 ? min(30, d) : d < 0 ? 6 : (n > 4 ? 10 : 12) + (d ? (n > 4 ? 4 : 6) : 0));
+if (new Set(cfg.objs).size != 8) cfg.objs = [0, 1, 2, 3, 4, 5, 6, 7];
 const nomeEu = () => (eu.n || PESSOAS[eu.p].n).slice(0, 12), sobras = (l, u) => [...l].sort(() => Math.random() - 0.5).filter((x) => !u.includes(x));
 const quem = () => `<div class="par2"><button data-a="escolha" data-v="p"><small>Personagem</small>${cara(eu.p, eu.p)}<b>${PESSOAS[eu.p].n}</b><i>Trocar</i></button><button data-a="escolha" data-v="o"><small>Objeto</small>${obj(eu.o)}<b>${OBJETOS[eu.o]}</b><i>Trocar</i></button></div><label class="campo">Teu apelido<input id="apelido" maxlength="12" autocomplete="off" value="${esc(eu.n)}" placeholder="${PESSOAS[eu.p].n}"></label>`;
 const opc = (n, a, vals, at) => `<div class="opc ${a == "dur" ? "larga" : ""}"><span>${n}</span><div>${vals.map(([v, t]) => `<button class="${v == at ? "on" : ""}" data-a="cfg" data-v="${a}:${v}" aria-pressed="${v == at}">${t}</button>`).join("")}</div></div>`;
 // Rodadas: três atalhos ou qualquer número de 5 a 30. O tempo é uma média medida com robôs.
 const duracao = (n) => { const v = rodadas(n); return `<div class="rodadas"><h3>Rodadas</h3><div class="passo"><button data-a="menosr" data-v="${n}" aria-label="Menos uma rodada" ${v <= 5 ? "disabled" : ""}>−</button><b>${v}</b><button data-a="maisr" data-v="${n}" aria-label="Mais uma rodada" ${v >= 30 ? "disabled" : ""}>+</button></div><div class="atalhos">${[[-1, "Curta"], [0, "Normal"], [1, "Longa"]].map(([d, t]) => `<button class="${rodadas(n, d) == v ? "on" : ""}" data-a="cfg" data-v="dur:${d}" aria-pressed="${rodadas(n, d) == v}">${t} (${rodadas(n, d)})</button>`).join("")}</div><small>A partir de ${round((v * n * 0.33) / 5) * 5 || 5} minutos</small></div>`; };
-const salvo = () => { const j = ler("jogo", null); return j && Array.isArray(j.ps) && j.neg?.length == 24 && j.fase != "fim" ? j : null; };
+const salvo = () => { const j = ler("jogo", null); return j && Array.isArray(j.ps) && j.neg?.length == CASAS.length && j.fase != "fim" ? j : null; };
 const VITRINE = { neg: CASAS.map((q, k) => (q.t == "neg" ? { d: k % 4 ? k % 8 : -1, nv: 1 + (k % 3), ass: 0 } : null)), ps: OBJETOS.map((_, o) => ({ o, pos: o * 3, vis: false })) };
 // Celular que guardou a página antiga: confere a edição no site e recarrega sozinho.
-const EDICAO = 8;
+const EDICAO = 9;
 async function novidade() {
   if (semRede() || !/^https?:$/.test(location.protocol)) return;
   try { const d = await (await fetch(location.pathname + "versao.json?" + Date.now(), { cache: "no-store" })).json(); if (d.v > EDICAO && !V && !rede && !location.search.includes("v=" + d.v)) location.replace(location.pathname + "?v=" + d.v + location.hash); } catch {}
@@ -3317,15 +3360,21 @@ const TELAS = {
   solo() { abrir("solo", `<div class="caixa"><h2>Contra os robôs</h2>${quem()}${opc("Robôs", "rob", [1, 2, 3, 5, 7].map((n) => [n, n]), cfg.rob)}${opc("Nível", "niv", [[0, "Fácil"], [1, "Normal"], [2, "Difícil"]], cfg.niv)}${duracao(cfg.rob + 1)}<div class="fim">${B("Voltar", "casa", "cl")}${B("Jogar", "irsolo", "am")}</div></div>`); },
   celular() { const n = cfg.gente; cfg.extra = min(cfg.extra, 8 - n); abrir("celular", `<div class="caixa"><h2>Mesmo celular</h2>${opc("Pessoas", "gente", [2, 3, 4, 5, 6, 7, 8].map((x) => [x, x]), n)}${n < 8 ? opc("Robôs", "extra", [0, 1, 2, 3].filter((x) => x + n < 9).map((x) => [x, x]), cfg.extra) : ""}${duracao(n + cfg.extra)}<p>Toca no rosto ou no objeto para escolher.</p><div class="lista">${Array.from({ length: n }, (_, i) => `<div class="pessoa" style="--c:${cor(i)}"><button data-a="escolha" data-v="p:${i}" aria-label="Escolher personagem">${cara(cfg.tipos[i], i)}</button><button data-a="escolha" data-v="o:${i}" aria-label="Escolher objeto">${obj(cfg.objs[i])}</button><input id="nome${i}" maxlength="12" autocomplete="off" aria-label="Nome da pessoa ${i + 1}" value="${esc(cfg.nomes[i] || "")}" placeholder="${PESSOAS[cfg.tipos[i]].n}"></div>`).join("")}</div><div class="fim">${B("Voltar", "casa", "cl")}${B("Jogar", "ircelular", "am")}</div></div>`); },
   sala() { abrir("sala", `<div class="caixa"><h2>Sala online</h2>${quem()}<div class="fim">${B("Criar sala", "criar", "am")}</div><div class="entrar"><input id="codigo" maxlength="4" placeholder="Código" autocomplete="off" autocapitalize="characters" aria-label="Código da sala">${B("Entrar", "entrar", "az")}</div><small>De 2 a 8 pessoas, cada uma no próprio celular. Quem cria a sala precisa deixar o jogo aberto na tela.</small><div class="fim">${B("Voltar", "casa", "cl")}</div></div>`); if (convite) $("#codigo").value = convite; },
+  // Cada objeto é de uma pessoa só: a janela mostra com quem está cada um. i: posição no Mesmo celular; "s": sala.
   // Janela para escolher personagem (p) ou objeto (o). i: posição na lista do Mesmo celular.
   escolha(q, i = null) {
-    const v = i == null ? eu[q] : cfg[q == "p" ? "tipos" : "objs"][i]; X = { q, i, v: X?.q == q && X.i === i ? X.v : v }; const P1 = q == "p", nomes = P1 ? PESSOAS.map((p) => p.n) : OBJETOS;
-    $("#popup").innerHTML = `<div class="caixa" role="dialog" aria-modal="true" aria-label="${P1 ? "Escolher personagem" : "Escolher objeto"}"><h2>${P1 ? "Escolhe teu personagem" : "Escolhe teu objeto"}</h2><div class="vitrine"><button data-a="gira" data-v="-1" aria-label="Anterior">‹</button><canvas id="grande" width="480" height="360"></canvas><button data-a="gira" data-v="1" aria-label="Próximo">›</button></div><h3 id="qual"></h3><div class="quem">${nomes.map((n, k) => `<button class="tipo" data-a="olhar" data-v="${k}">${P1 ? cara(k, i ?? k) : obj(k)}<span>${n}</span></button>`).join("")}</div><div class="fim">${B("Cancelar", "fpopup", "cl")}${B("Escolher", "escolhi", "am")}</div></div>`;
+    const de = q == "o" ? pegos(i) : {}, v = i == null || i == "s" ? eu[q] : cfg[q == "p" ? "tipos" : "objs"][i]; X = { q, i, v: X?.q == q && X.i === i ? X.v : v }; const P1 = q == "p", nomes = P1 ? PESSOAS.map((p) => p.n) : OBJETOS;
+    $("#popup").innerHTML = `<div class="caixa" role="dialog" aria-modal="true" aria-label="${P1 ? "Escolher personagem" : "Escolher objeto"}"><h2>${P1 ? "Escolhe teu personagem" : "Escolhe teu objeto"}</h2><div class="vitrine"><button data-a="gira" data-v="-1" aria-label="Anterior">‹</button><canvas id="grande" width="480" height="360"></canvas><button data-a="gira" data-v="1" aria-label="Próximo">›</button></div><h3 id="qual"></h3><div class="quem">${nomes.map((n, k) => `<button class="tipo" data-a="olhar" data-v="${k}" ${de[k] ? "disabled" : ""}>${P1 ? cara(k, i ?? k) : obj(k)}<span>${de[k] ? "Com " + esc(de[k]) : n}</span></button>`).join("")}</div><div class="fim">${B("Cancelar", "fpopup", "cl")}${B("Escolher", "escolhi", "am")}</div></div>`;
     $("#popup").hidden = false; caras($("#popup")); olharOpcao(X.v);
   },
-  regras() { abrir("regras", `<div class="caixa"><h2>Como jogar</h2><ol><li><b>Segura o dado</b> para chacoalhar e solta para jogar. Tirou <b>6</b>, joga de novo, uma vez.</li><li>Caiu em negócio livre? <b>Compra</b> ou manda para o <b>leilão</b> de 10 segundos.</li><li>Caiu no negócio dos outros? Paga aluguel.</li><li><b>Fecha a dupla</b> da mesma cor e o aluguel dobra. Com a dupla, dá para crescer um negócio antes de jogar o dado. Caindo no que é teu, também.</li><li><b>Propor:</b> compra ou vende só com dinheiro, ou troca negócio por negócio. A qualquer hora, até 3 por rodada. Contra os robôs e na sala online, a proposta aparece só para quem recebeu, com 30 segundos, e <b>o jogo não para</b>. No mesmo celular, ela espera a resposta.</li><li><b>Vende-se:</b> toca em um negócio teu, põe o preço, e qualquer um leva com um toque.</li><li><b>Ranking:</b> fica no canto e mostra o patrimônio. Toca nele para ver a mesa com os negócios de todos.</li><li>A ordem é sorteada, e quem joga depois começa com um pouco mais de dinheiro.</li><li>Nas <b>3 últimas rodadas</b>, o aluguel sobe 50%.</li><li>Faltou dinheiro para pagar? Tu escolhe: <b>vender</b> à banca por 60% do valor, <b>hipotecar</b> por 50% e continuar dono, ou <b>leiloar</b> para os outros.</li><li><b>Hipotecado</b> não cobra aluguel até tu quitar por 60%. Na tua vez, antes do dado, toca em um negócio teu para hipotecar, quitar ou leiloar (um leilão por vez).</li><li>Acabou tudo, tu vira <b>Visagem</b>: assombra negócios e, com dois sustos, volta à vida.</li><li>O negócio comprado fica da <b>cor do dono</b>, e o <b>rosto dele aparece do lado de fora</b> do tabuleiro. Os teus têm borda dourada e <b>estrela</b>; tracejado está livre; faixa ligando dois é dupla fechada.</li></ol><p>No fim, vence o <b>maior patrimônio</b>: dinheiro, negócios e obras.</p><p>Toca em qualquer casa para ver os valores. Toca para pular uma mensagem. O relógio lá em cima mostra tudo o que já rolou.</p><div class="fim">${B("Entendi", "casa", "am")}</div></div>`); },
+  regras() { abrir("regras", `<div class="caixa"><h2>Como jogar</h2><ol><li><b>Segura o dado</b> para chacoalhar e solta para jogar. É <b>um lançamento por vez</b>, qualquer que seja o número.</li><li>Antes de jogar, a faixa em cima do botão mostra <b>o que acontece com cada número do dado</b>: vermelho paga, verde ganha ou passa de graça, branco está livre, amarelo é teu.</li><li>Caiu em negócio livre? <b>Compra</b> ou manda para o <b>leilão</b> de 10 segundos.</li><li>Caiu no negócio dos outros? Paga aluguel.</li><li><b>Companhias:</b> Água, Transporte, Energia e Internet, uma em cada lado. O aluguel é <b>o número do dado vezes um valor</b>: $${REG.vezes.join(", $")}, para quem tem 1, 2, 3 ou as 4. Companhia não cresce.</li><li><b>Fecha a dupla</b> da mesma cor e o aluguel dobra. Com a dupla, dá para crescer um negócio antes de jogar o dado. Caindo no que é teu, também.</li><li><b>Propor:</b> compra ou vende só com dinheiro, ou troca negócio por negócio. A qualquer hora, até 3 por rodada. Contra os robôs e na sala online, a proposta aparece só para quem recebeu, com 30 segundos, e <b>o jogo não para</b>. No mesmo celular, ela espera a resposta.</li><li><b>Vende-se:</b> toca em um negócio teu, põe o preço, e qualquer um leva com um toque.</li><li><b>Ranking:</b> fica no canto e mostra o patrimônio. Toca nele para ver a mesa com os negócios de todos.</li><li>A ordem é sorteada, e quem joga depois começa com um pouco mais de dinheiro.</li><li>Nas <b>3 últimas rodadas</b>, o aluguel sobe 50%.</li><li>Faltou dinheiro para pagar? Tu escolhe: <b>vender</b> à banca por 60% do valor, <b>hipotecar</b> por 50% e continuar dono, ou <b>leiloar</b> para os outros.</li><li><b>Hipotecado</b> não cobra aluguel até tu quitar por 60%. Na tua vez, antes do dado, toca em um negócio teu para hipotecar, quitar ou leiloar (um leilão por vez).</li><li>Acabou tudo, tu vira <b>Visagem</b>: assombra negócios e, com dois sustos, volta à vida.</li><li>O negócio comprado fica da <b>cor do dono</b>, e o <b>rosto dele aparece do lado de fora</b> do tabuleiro. Os teus têm borda dourada e <b>estrela</b>; tracejado está livre; faixa ligando dois é dupla fechada.</li></ol><p>No fim, vence o <b>maior patrimônio</b>: dinheiro, negócios e obras.</p><p>Toca em qualquer casa para ver os valores. Toca para pular uma mensagem. O relógio lá em cima mostra tudo o que já rolou.</p><div class="fim">${B("Entendi", "casa", "am")}</div></div>`); },
 };
 let X = null;
+function pegos(i) {
+  const r = {}; if (i == "s") for (const m of membros) { if (m.pid !== meuPid) r[m.o] = m.n; }
+  else if (i != null) for (let j = 0; j < cfg.gente; j++) if (j != i) r[cfg.objs[j]] = cfg.nomes[j] || PESSOAS[cfg.tipos[j]].n;
+  return r;
+}
 function olharOpcao(k) {
   X.v = (+k + 8) % 8; $("#qual").innerHTML = X.q == "p" ? `${PESSOAS[X.v].n}<small>“${PESSOAS[X.v].festa}”</small>` : OBJETOS[X.v];
   $("#popup").querySelectorAll(".tipo").forEach((b, i) => { b.classList.toggle("on", i == X.v); b.setAttribute("aria-pressed", i == X.v); });
@@ -3370,9 +3419,11 @@ function story() {
 // ---- Ações ----
 const ACOES = {
   menosr: (n) => ACOES.cfg("dur:" + max(5, rodadas(+n) - 1)), maisr: (n) => ACOES.cfg("dur:" + min(30, rodadas(+n) + 1)),
-  escolha(v) { const [q, i] = v.split(":"); X = null; TELAS.escolha(q, i ? +i : null); }, olhar: olharOpcao, gira: (v) => olharOpcao(X.v + +v), fpopup() { X = null; $("#popup").hidden = true; $("#popup").innerHTML = ""; },
+  escolha(v) { const [q, i] = v.split(":"); X = null; TELAS.escolha(q, i == "s" ? i : i ? +i : null); }, olhar: olharOpcao, gira(v) { const de = X.q == "o" ? pegos(X.i) : {}; let k = X.v; do k = (k + +v + 8) % 8; while (de[k] && k != X.v); olharOpcao(k); }, fpopup() { X = null; $("#popup").hidden = true; $("#popup").innerHTML = ""; },
   escolhi() {
-    const { q, i, v } = X; if (i == null) eu[q] = v; else { const l = cfg[q == "p" ? "tipos" : "objs"], j = l.slice(0, cfg.gente).indexOf(v); if (j >= 0 && j != i) l[j] = l[i]; l[i] = v; }
+    const { q, i, v } = X, dono = q == "o" && pegos(i)[v]; if (dono) return dizer(`${OBJETOS[v]} já está com ${dono}.`);
+    if (i == "s") { ACOES.fpopup(); return pedirObjeto(v); }
+    if (i == null) eu[q] = v; else { const l = cfg[q == "p" ? "tipos" : "objs"], j = l.slice(0, cfg.gente).indexOf(v); if (j >= 0 && j != i) l[j] = l[i]; l[i] = v; }
     salvar(); ACOES.fpopup(); const y = tela.scrollTop; TELAS[tela.dataset.t]?.(); tela.scrollTop = y;
   },
   casa: menu, solo: TELAS.solo, celular: TELAS.celular, sala: TELAS.sala, regras: TELAS.regras, fechar, story, fstory: () => ($("#story").hidden = true), manda() { arteStory.toBlob((b) => navigator.share({ files: [new File([b], "bora-faturar.jpg", { type: "image/jpeg" })] }).catch(() => {}), "image/jpeg", 0.92); },
@@ -3549,7 +3600,7 @@ class Rele {
 
 // ---------- Sala online ----------
 // O celular de quem cria a sala é o juiz: recebe as jogadas, sorteia e avisa todos.
-const PASTA = "Bora-Faturar", SITE = "https://ousadiamarketing.com.br/jogos/" + PASTA + "/", VERSAO = 3, PREFIXO = "faturar-ousadia-v1-", LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ";
+const PASTA = "Bora-Faturar", SITE = "https://ousadiamarketing.com.br/jogos/" + PASTA + "/", VERSAO = 4, PREFIXO = "faturar-ousadia-v1-", LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ";
 let rede = null, link = null, pares = [], meuPid = 0, sala = "", membros = [], salaRobos = false, salaDur = 0, salaRel = 0, expira = 0, ultPid = 0, trava = null, convite = "", ultimo = 0, pulso = 0;
 // `rede` reúne os dois caminhos: ligação direta (p2p) e servidores de passagem (reles).
 const ficha = (() => { try { let v = sessionStorage.getItem("faturar:tk"); if (!v) sessionStorage.setItem("faturar:tk", (v = Math.random().toString(36).slice(2))); return v; } catch { return Math.random().toString(36).slice(2); } })();
@@ -3600,6 +3651,17 @@ function criarSala() {
   }, 1500);
 }
 const limpo = (s) => String(s ?? "").replace(/\s+/g, " ").trim().slice(0, 12);
+// Cada objeto é de uma pessoa só. Quem chega primeiro fica; o outro recebe um livre e pode trocar.
+const comObjeto = (o, pid) => membros.find((m) => m.o === o && m.pid !== pid);
+const objetoLivre = (o) => { o = OBJETOS[o] ? +o : 0; return comObjeto(o) ? OBJETOS.findIndex((_, k) => !comObjeto(k)) : o; };
+let pedido = null;
+function trocarObjeto(pid, o) { const m = membros.find((q) => q.pid === pid); if (!J && m && OBJETOS[o] && !comObjeto(+o, pid)) m.o = +o; lobby(); }
+function pedirObjeto(o) { if (tipo == "host") { eu.o = o; salvar(); return trocarObjeto(0, o); } pedido = o; mandar(link, { obj: o }); }
+function meuObjeto() { // confere o que a sala confirmou e avisa se outra pessoa pegou antes
+  const m = membros.find((q) => q.pid === meuPid); if (!m) return; const quis = pedido ?? eu.o; pedido = null;
+  if (m.o !== quis) { const d = comObjeto(quis, meuPid); dizer(`${OBJETOS[quis]} já está com ${d ? d.n : "outra pessoa"}. Teu objeto é: ${OBJETOS[m.o]}.`); }
+  eu.o = m.o; salvar();
+}
 function ouvir(l, d) {
   if (d.oi) {
     if (d.oi != VERSAO) return mandar(l, { err: "Versões diferentes. Recarregue a página do jogo." });
@@ -3609,7 +3671,7 @@ function ouvir(l, d) {
     else {
       if (jogando) return mandar(l, { err: "A partida já começou. Espere a próxima." });
       if (membros.length >= 8) return mandar(l, { err: "A sala já tem 8 pessoas." });
-      l.pid = ++ultPid; membros.push({ pid: l.pid, tk, n: limpo(d.n) || "Visitante", p: PESSOAS[d.p] ? +d.p : 0, o: OBJETOS[d.o] ? +d.o : 0 });
+      l.pid = ++ultPid; membros.push({ pid: l.pid, tk, n: limpo(d.n) || "Visitante", p: PESSOAS[d.p] ? +d.p : 0, o: objetoLivre(d.o) });
     }
     pares.push(l); mandar(l, { eu: l.pid });
     if (jogando) { const i = J.ps.findIndex((q) => q.pid == l.pid); if (J.ps[i]?.caiu) { J.ps[i].bot = J.ps[i].caiu = false; aviso([{ e: "voltou", i }]); } emDia(l); }
@@ -3619,6 +3681,7 @@ function ouvir(l, d) {
   if (d.tchau) { l.close?.(); return saiu(l); }
   if (!pares.includes(l)) return mandar(l, { novo: 1 });
   if (d.falta) return emDia(l);
+  if (d.obj != null) return trocarObjeto(l.pid, d.obj);
   const i = J ? J.ps.findIndex((q) => q.pid == l.pid) : -1; if (i < 0) return;
   if (d.re != null && REACOES[d.re]) { diz(i, REACOES[d.re]); return cast({ re: [i, +d.re] }); }
   if (d.pausa) { if (V.vez == i && J.vez == i) pausar(); return; }
@@ -3646,7 +3709,8 @@ function lobby() {
   if (tipo == "host") cast(cadastro()); $("#jogo").hidden = true;
   const host = tipo == "host", url = (location.protocol.startsWith("http") ? location.origin + location.pathname : SITE) + "#sala-" + sala, vagas = max(membros.length, salaRobos ? 4 : 2), dur = host ? cfg.dur : salaDur; let qr = "";
   try { const q = qrcode(0, "M"); q.addData(url); q.make(); qr = `<img class="qr" alt="QR code para entrar na sala" src="${q.createDataURL(5, 10)}">`; } catch {}
-  abrir("lobby", `<div class="caixa"><h2>Sala <em>${sala}</em></h2><div class="lob">${qr}<div class="lista">${Array.from({ length: vagas }, (_, i) => { const m = membros[i]; return m ? `<div class="pessoa" style="--c:${CORES[i]}">${cara(m.p, i)}${obj(m.o)}<b>${esc(m.n)}${m.pid === meuPid ? " (tu)" : ""}</b></div>` : `<div class="pessoa vaga">${salaRobos ? "Robô" : "Vaga"}</div>`; }).join("")}</div></div>${host ? duracao(vagas) : `<p>Partida de ${rodadas(vagas, dur)} rodadas</p>`}<div class="fim">${B("Copiar link", "copiar", "az")}${host ? B("Completar com robôs: " + (salaRobos ? "sim" : "não"), "robos", "vd") : ""}</div><div class="fim">${B("Sair", "casa", "cl")}${host ? B("Começar", "comecar", "am") : "<p>Esperando quem criou a sala começar…</p>"}</div></div>`);
+  if (X?.i == "s") { if (J) ACOES.fpopup(); else TELAS.escolha("o", "s"); }
+  abrir("lobby", `<div class="caixa"><h2>Sala <em>${sala}</em></h2><div class="lob">${qr}<div class="lista">${Array.from({ length: vagas }, (_, i) => { const m = membros[i]; return m ? `<div class="pessoa" style="--c:${CORES[i]}">${cara(m.p, i)}${m.pid === meuPid ? `<button data-a="escolha" data-v="o:s" aria-label="Trocar objeto">${obj(m.o)}</button>` : obj(m.o)}<b>${esc(m.n)}${m.pid === meuPid ? " (tu)<small>Toca no objeto para trocar</small>" : ""}</b></div>` : `<div class="pessoa vaga">${salaRobos ? "Robô" : "Vaga"}</div>`; }).join("")}</div></div>${host ? duracao(vagas) : `<p>Partida de ${rodadas(vagas, dur)} rodadas</p>`}<div class="fim">${B("Copiar link", "copiar", "az")}${host ? B("Completar com robôs: " + (salaRobos ? "sim" : "não"), "robos", "vd") : ""}</div><div class="fim">${B("Sair", "casa", "cl")}${host ? B("Começar", "comecar", "am") : "<p>Esperando quem criou a sala começar…</p>"}</div></div>`);
 }
 function copiarLink() { const u = (location.protocol.startsWith("http") ? location.origin + location.pathname : SITE) + "#sala-" + sala, t = "Bora Faturar! Entra na minha sala: " + u; if (navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)) navigator.share({ text: t }).catch(() => {}); else navigator.clipboard?.writeText(t).then(() => dizer("Link copiado!"), () => dizer(u)); }
 // ---- Convidado ----
@@ -3694,7 +3758,7 @@ function receber(d) {
   }
   if (d.err) return falha(d.err);
   if (d.eu != null) { meuPid = d.eu; return; }
-  if (d.sala) { membros = d.sala; salaRobos = d.rb; salaDur = d.dr; ger++; J = V = null; fila = []; esperas.length = 0; animando = false; return lobby(); }
+  if (d.sala) { membros = d.sala; salaRobos = d.rb; salaDur = d.dr; ger++; J = V = null; fila = []; esperas.length = 0; animando = false; meuObjeto(); return lobby(); }
   if (d.J) { if (d.nao) { dizer("Não deu, a situação mudou."); if (V && !animando && d.J.n == ultN) { mandando = 0; return painel(); } } if (!V || d.J.n != ultN || tela.dataset.t == "ligando") assumir(d.J, d.t); return; }
   if (d.re) return diz(d.re[0], REACOES[d.re[1]] || "");
   if (d.mais) { resta = limite = d.mais; return; }
