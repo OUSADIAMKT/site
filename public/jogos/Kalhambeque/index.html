@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Kalhambeque</title>
-<meta name="description" content="Corrida arcade em pistas da Amazônia, com temporada, oficina, nitro e armas. Jogue solo, em dupla ou com até 8 pessoas, cada uma no próprio celular.">
+<meta name="description" content="Corrida arcade em pistas da Amazônia, com temporada, oficina, nitro e poderes. Jogue solo, em dupla ou com até 8 pessoas, cada uma no próprio celular.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://ousadiamarketing.com.br/jogos/Kalhambeque/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Ousadia Marketing">
 <meta property="og:title" content="Kalhambeque">
-<meta property="og:description" content="Corrida arcade em pistas da Amazônia, com temporada, oficina, nitro e armas. Jogue solo, em dupla ou com até 8 pessoas, cada uma no próprio celular.">
+<meta property="og:description" content="Corrida arcade em pistas da Amazônia, com temporada, oficina, nitro e poderes. Jogue solo, em dupla ou com até 8 pessoas, cada uma no próprio celular.">
 <meta property="og:url" content="https://ousadiamarketing.com.br/jogos/Kalhambeque/">
 <meta property="og:image" content="https://ousadiamarketing.com.br/jogos/Kalhambeque/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -379,7 +379,7 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .barra { height: 0.75em; background: #05131a; border-radius: 1em; overflow: hidden; } .barra u { display: block; height: 100%; border-radius: 1em; background: linear-gradient(90deg, #ff8a1f, #ffcf46); }
 .sala .ficha { grid-template-columns: 1.4fr 1fr; } .sala .ficha img { display: none; }
 .mini { height: 1.9em; vertical-align: middle; margin: -0.5em 0.5em -0.5em 0; }
-.garage img { height: 11vh; }
+.garage img { height: 8.5vh; }
 .pad { position: relative; }
 .pad .raio { display: none; position: absolute; right: 0; bottom: calc(100% + 1.6vh); width: auto; min-width: clamp(96px, 30vh, 170px); height: clamp(46px, 14vh, 84px); border-radius: 2em; padding: 0 0.8em; background: linear-gradient(#bff6ff, #38a8ea); color: #06202e; font-size: 1.05em; opacity: 1 !important; }
 .pad .raio.pronto { display: block; }
@@ -438,6 +438,9 @@ body:has(main:not(:empty) .box) #cheia, body:has(#pads:not(:empty)) #cheia { dis
 #pads.intro .cheia { display: none; }
 #pads .cheia:not(.esq):not(.meio) { right: 1.4vw; }
 .passos { text-align: left; margin: 0 auto; max-width: 30em; line-height: 1.7; padding-left: 1.4em; }
+
+.chao { display: flex; flex-wrap: wrap; gap: 0.2em 1em; margin-top: 0.2em; } .chao .bom { color: #6ee79a; } .chao .ruim { color: #ff9c8a; }
+.aviso { font-size: 0.82em; background: #0b212b; border-radius: 0.8em; padding: 0.45em 0.9em; text-align: left; color: #6ee79a; } .aviso.ruim { color: #ffb4a6; }
 .ousadia { color: #fff7d6; font-size: 0.85em; text-align: center; padding: 0.35em; min-height: 30px; text-shadow: 0 2px 3px #0a1e29, 0 0 6px #0a1e29; }
 </style></head><body>
 <canvas id="scene"></canvas><button id="som" onclick="mudarSom()">Som ligado</button><button id="cheia" onclick="alternarCheia()"></button><main></main><div id="pads"></div><div id="toast"></div><div id="turn"><div><strong>↻</strong><h2>Vire o celular</h2><br>O Kalhambeque se joga com o celular deitado. Desative o bloqueio de rotação.</div></div>
@@ -2823,10 +2826,10 @@ const names = ["Jackson", "Heitor", "Beatriz", "Daniel", "Juliana", "Diego", "Th
   cars = [
     [
       "Maverick V8",
-      9,
-      9,
+      10,
+      10,
       8,
-      6,
+      5,
       4,
       "Canhão V8",
       "Arrancada furiosa",
@@ -2835,10 +2838,10 @@ const names = ["Jackson", "Heitor", "Beatriz", "Daniel", "Juliana", "Diego", "Th
     ],
     [
       "Coiote",
+      7,
       8,
       8,
-      7,
-      7,
+      6,
       10,
       "Foguetes duplos",
       "Super salto",
@@ -2847,10 +2850,10 @@ const names = ["Jackson", "Heitor", "Beatriz", "Daniel", "Juliana", "Diego", "Th
     ],
     [
       "Buggy",
-      8,
       6,
+      5,
       6,
-      8,
+      9,
       10,
       "Bomba de areia",
       "Salto duplo",
@@ -2860,9 +2863,9 @@ const names = ["Jackson", "Heitor", "Beatriz", "Daniel", "Juliana", "Diego", "Th
     [
       "Fuscão",
       8,
-      6,
       5,
-      8,
+      5,
+      9,
       9,
       "Rajada de parafusos",
       "Solta uma peça",
@@ -2871,10 +2874,10 @@ const names = ["Jackson", "Heitor", "Beatriz", "Daniel", "Juliana", "Diego", "Th
     ],
     [
       "Saveiro 2024",
-      8,
-      8,
+      7,
       9,
-      6,
+      10,
+      4,
       6,
       "Pneu quicante",
       "Escudo",
@@ -2883,10 +2886,10 @@ const names = ["Jackson", "Heitor", "Beatriz", "Daniel", "Juliana", "Diego", "Th
     ],
     [
       "Neo 125",
-      9,
-      5,
-      5,
       8,
+      4,
+      4,
+      10,
       8,
       "Pulso elétrico",
       "Turbo instantâneo",
@@ -2895,10 +2898,10 @@ const names = ["Jackson", "Heitor", "Beatriz", "Daniel", "Juliana", "Diego", "Th
     ],
     [
       "Citroën C3 2009",
-      8,
       7,
+      6,
       7,
-      7,
+      6,
       7,
       "Farol de milha",
       "Arranque blindado",
@@ -2906,6 +2909,10 @@ const names = ["Jackson", "Heitor", "Beatriz", "Daniel", "Juliana", "Diego", "Th
       "Pretinho básico, motor nervoso.",
     ],
   ];
+// Retomada e Nitro completam a ficha. Todo veículo soma 42 pontos.
+const RETOMADA = [4, 7, 9, 8, 6, 10, 6], TANQUE = [5, 6, 7, 7, 6, 6, 10],
+  // Quanto cada um se dá em [asfalto, terra, areia, lama, atoleiro, ponte, água]: + perde menos, - perde mais.
+  CHAO = [[0, -0.35, -0.35, -0.6, -0.22, 0, -0.28], [0, 0.4, 0.1, 0.6, 0.35, 0, 0.1], [0, 0.15, 0.88, -0.1, 0, 0, -0.05], [0, 0.3, 0.1, 0.15, 0.1, 0, -0.1], [0, 0.2, -0.1, 0.25, 0.25, 0, 0.5], [0, 0.1, -0.25, -0.2, -0.1, 0, -0.2], [0, 0, -0.1, -0.1, 0, 0, 0.5]];
 function path(a, f, s = ink, l = 3, close = true) {
   c.beginPath();
   for (let i = 0; i < a.length; i += 2) c.lineTo(a[i], a[i + 1]);
@@ -3251,17 +3258,23 @@ function desenharTraseira(k, p, g = 0) {
 }
 // Textos da escolha do veículo.
 const FICHAS = [
-  ["Muscle car", "Pesado e veloz. Empurra quem estiver na frente e atinge a maior velocidade nas retas. Pede atenção nas curvas.", "Retas e empurrão"],
-  ["Gaiola 4x4", "Todo-terreno de verdade. Equilibrado em tudo e bom de briga na lama.", "Terrenos difíceis"],
-  ["Buggy de praia", "Leve e solto nas curvas, retoma rápido depois de uma batida.", "Curvas e retomada"],
-  ["Fusca turbinado", "O mais arisco dos carros. Entra em qualquer brecha, mas sente a pancada.", "Ultrapassagem"],
-  ["Picape", "A mais resistente do jogo. Aguenta tiro, barreira e desaforo.", "Resistência"],
-  ["Moto", "Fina e ágil, passa onde ninguém passa. Um tiro bem dado faz estrago.", "Agilidade"],
-  ["Hatch", "Honesto e sem ponto fraco. O melhor para quem está começando.", "Equilíbrio"],
+  ["Muscle car", "O mais veloz no asfalto, e só no asfalto. Trava na curva e na lama, e afoga depois de pancada ou de água.", "Retas e empurrão", "Pesado: empurra todo mundo"],
+  ["Gaiola 4x4", "Todo-terreno de verdade. Na terra, na lama e no atoleiro ninguém acompanha.", "Terrenos difíceis", "Tração 4x4 na lama e na terra"],
+  ["Buggy de praia", "Na areia, anda quase como no asfalto. Faz a curva escorregando e sai dela com nitro.", "Curvas e drift", "Drift enche 50% mais nitro"],
+  ["Fusca turbinado", "Cola na traseira de quem está na frente e passa na hora certa. Sente a pancada.", "Ultrapassagem", "Vácuo vale em dobro"],
+  ["Picape", "A mais resistente do jogo. Atravessa a água sem afogar e aguenta tiro, mina e desaforo.", "Resistência", "Escudo dura quase o dobro"],
+  ["Moto", "Fina e ágil. Levanta na hora depois de um tombo, mas qualquer tiro derruba.", "Agilidade e retomada", "Volta da pancada na metade do tempo"],
+  ["Hatch", "Não é o mais rápido, mas tem o maior nitro do jogo e passa bem pela água.", "Nitro", "Tanque de nitro gigante"],
 ];
+// Resumo de terreno: onde o carro vai bem e onde sofre.
+function terrenos(k) {
+  let g = [["terra", 1], ["areia", 2], ["lama", 3], ["água", 6]], q = (f) => g.filter(([, i]) => f(CHAO[k][i])).map((x) => x[0]).join(", ");
+  let bom = q((v) => v >= 0.2), ruim = q((v) => v <= -0.2);
+  return '<small class="chao">' + (bom ? '<span class="bom">Bom em: ' + bom + "</span>" : "") + (ruim ? '<span class="ruim">Sofre em: ' + ruim + "</span>" : "") + "</small>";
+}
 function ficha(k, p) {
   let a = cars[k], barra = (n, v) => "<span>" + n + '</span><i class="barra"><u style="width:' + v * 10 + '%"></u></i>';
-  return '<div class="ficha"><img alt="" src="' + retrato(k, p) + '"><div><b>' + a[0] + "</b> <em>" + FICHAS[k][0] + "</em><p>" + FICHAS[k][1] + "</p><small>Melhor em: " + FICHAS[k][2] + " • Arma: " + a[6] + '</small></div><div class="barras">' + barra("Velocidade", a[1]) + barra("Força", a[2]) + barra("Blindagem", a[3]) + barra("Agilidade", a[4]) + "</div></div>";
+  return '<div class="ficha"><img alt="" src="' + retrato(k, p) + '"><div><b>' + a[0] + "</b> <em>" + FICHAS[k][0] + "</em><p>" + FICHAS[k][1] + "</p><small><b>" + FICHAS[k][3] + "</b> • Melhor em: " + FICHAS[k][2] + "</small>" + terrenos(k) + '</div><div class="barras">' + barra("Velocidade", a[1]) + barra("Força", a[2]) + barra("Blindagem", a[3]) + barra("Agilidade", a[4]) + barra("Retomada", RETOMADA[k]) + barra("Nitro", TANQUE[k]) + "</div></div>";
 }
 
 // Os clipes são incorporados durante a montagem. O primeiro toque libera o áudio no celular.
@@ -3710,6 +3723,17 @@ function pista(m) {
     if (T.zona[mod(i, N)]?.tipo == LAMA_FUNDA || !livreEm(i * SEG, 2600)) continue;
     for (let j = 0; j < 5; j++) T.moedas.push({ d: mod((i + j * 4) * SEG, T.L), x: clamp(x0 + dx * j, -0.85, 0.85), z: 0 });
   }
+  // Mais fileiras de poderes nos espaços livres da volta.
+  for (let f of [0.05, 0.235, 0.445, 0.66, 0.87]) {
+    let melhor = 1e9, d = -1;
+    for (let i = Math.round(N * (f - 0.05)); i < N * (f + 0.05); i += 3) {
+      if (i < 40 || i > N - 30 || !livreEm(i * SEG, 3200)) continue;
+      let ruim = Math.abs(curva[i]) * 4 + Math.abs(i / N - f) * 100; for (let j = -8; j < 8; j++) if (T.zona[mod(i + j, N)]) ruim += 90;
+      if (ruim < melhor) { melhor = ruim; d = i * SEG; }
+    }
+    if (d >= 0 && melhor < 80) T.caixas.push(d);
+  }
+  T.moedas = T.moedas.filter((o) => o.z || !T.caixas.some((q) => Math.abs(q - o.d) < 700));
   for (let z of T.zonas) T.solos += ", " + SOLOS[z.tipo].nome.toLowerCase();
   T.solos = [...new Set(T.solos.split(", "))].join(", ");
   T.altura = Math.max(...T.mapa.map((p) => p[1]));
@@ -3903,7 +3927,7 @@ function tingir(k, w, h, forca = 1) {
 const DIST = 165, // segmentos visíveis
   CAMH = 900, FOCO = 0.84, PLANO = 1360,
   tiros = [34, 30, 26, 20, 38, 22, 28], // dano por carro
-  ajuste = [1.0068, 1.0075, 0.9975, 0.999, 1.0095, 0.9915, 1.003], // equilíbrio medido em simulação
+  ajuste = [1.052, 0.988, 0.984, 0.978, 1.006, 0.985, 1.003], // equilíbrio medido em simulação
   xis = [-0.66, -0.22, 0.22, 0.66];
 // Acelerar sozinho é opção para quem está começando; o padrão é usar o botão.
 let autoAcel = false;
@@ -3917,12 +3941,14 @@ function rel(a, b) { let L = pista(S.map).L; return mod(b - a + L / 2, L) - L / 
 function tempo(t) { if (!t) return "–"; let m = Math.floor(t / 60), s = (t % 60).toFixed(1); return m + ":" + (s < 10 ? "0" : "") + s; }
 function ordem() { return S.ps.slice().sort((a, b) => (a.out && b.out ? S.order.indexOf(a.id) - S.order.indexOf(b.id) : a.out ? -1 : b.out ? 1 : b.d - a.d)); }
 function posicao(a) { return ordem().indexOf(a) + 1; }
+const GRID = 850; // distância entre as filas da largada
 function prepararCorrida() {
-  S.off = {}; S.oleo = []; S.raio = null; S.raioLivre = 0; S.fimT = 0; S.recorde = false;
+  clarao = { t: -9, em: -1 };
+  S.off = {}; S.oleo = []; S.ondas = []; S.fuga = 0; S.raio = null; S.raioLivre = 0; S.fimT = 0; S.recorde = false;
   // Largada invertida: quem venceu a última sai atrás. Na primeira, os robôs saem na frente.
   let ult = ultimaOrdem, pos = (a) => (ult && ult.includes(a.id) ? -ult.indexOf(a.id) : 1);
   S.ps.slice().sort((a, b) => (ult ? pos(a) - pos(b) : 0) || !!b.bot - !!a.bot).forEach((a, i) =>
-    Object.assign(a, { d: (i + 1) * -420, x: i % 2 ? 0.42 : -0.42, v: 0, st: 0, volta: 0, ini: 0, melhor: 0, turbo: 0, tv: 0, nitro: Math.min(1, 0.5 + peca(a, "t") * 0.1), qn: 0, vacuo: 0, raspou: 0, bala: 3 + (peca(a, "a") >> 1), ab: 0, solo: 0, drift: 0, giro: 0, alvo: 0, troca: 0, largada: 0, z: 0, vz: 0, moe: 0, pego: {}, raio: 0, nr: 0, choque: 0, ultP: null, tfim: 0, fora: false, bate: 0, nh: 0, ug: 0, uv: 1, nf: 0, nt: 0, pediu: false, ad: 0, ax: 0, ult: null }));
+    Object.assign(a, { d: (i + 1) * -GRID, x: i % 2 ? 0.45 : -0.45, giros: 0, saida: 0, v: 0, st: 0, volta: 0, ini: 0, melhor: 0, turbo: 0, tv: 0, nitro: Math.min(1, 0.5 + peca(a, "t") * 0.1), qn: 0, vacuo: 0, raspou: 0, bala: 3 + (peca(a, "a") >> 1), ab: 0, solo: 0, drift: 0, giro: 0, alvo: 0, troca: 0, largada: 0, z: 0, vz: 0, moe: 0, pego: {}, raio: 0, nr: 0, pod: [], afoga: 0, usoB: 0, choque: 0, ultP: null, tfim: 0, fora: false, bate: 0, nh: 0, ug: 0, uv: 1, nf: 0, nt: 0, pediu: false, ad: 0, ax: 0, ult: null }));
   S.ps.forEach((a) => { a.ad = a.d; a.ax = a.x; });
 }
 // Quem simula o carro neste aparelho. Na sala, cada convidado dirige o seu.
@@ -3935,10 +3961,11 @@ function rodar(b, giro, fator, flash) {
 function atingir(b, dano, quem) {
   if (b.out || b.flash > 0) return false;
   if (b.shield > 0) { b.shield = 0; b.flash = 0.6; aviso(b, "Escudo segurou!"); return false; }
-  if (quem) dano *= 1 + peca(quem, "a") * 0.16;
+  if (quem) dano *= 1 + peca(quem, "a") * 0.12;
+  dano *= 1 + sobraT(b) * 0.15;
   b.hp -= dano * (1.22 - cars[b.k][3] * 0.04);
   let fim = b.hp <= 0;
-  rodar(b, fim ? 1.5 : 0.85, fim ? 0.05 : 0.42, 2.3);
+  rodar(b, (fim ? 1.5 : 0.85) * (b.k == 5 ? 0.5 : 1) * (1 + sobraT(b) * 0.12), fim ? 0.05 : 0.42, 2.3);
   if (fim) { b.hp = 100; if (quem) { quem.ab = (quem.ab || 0) + 1; aviso(quem, mode == 3 ? "DESTRUIU! +" + reais(ABATE) : "DESTRUIU!"); } msg(quem ? names[quem.id] + " destruiu " + names[b.id] + "!" : names[b.id] + " foi pelos ares!"); }
   else if (quem) msg(names[quem.id] + " acertou " + names[b.id] + "!");
   if (!b.bot && meu(b, S.ps.indexOf(b))) vibrar(60);
@@ -3949,13 +3976,62 @@ function aviso(a, t) {
   a.txt = t; a.txtT = 1.5;
   if (net && !guest && a.rem && !a.bot) mandar(peers.find((l) => l.pid == a.id), { v: t });
 }
-function sortear(a) {
-  let p = posicao(a), n = S.ps.length, r = Math.random(), tras = n > 1 ? (p - 1) / (n - 1) : 0;
-  if (r < 0.36 + tras * 0.16) { a.turbo++; aviso(a, "+ nitro"); }
-  else if (r < 0.62) { a.bala = Math.min(6, a.bala + 2); aviso(a, "+2 munições"); }
-  else if (r < 0.8) { a.shield = 7; aviso(a, "Escudo!"); }
-  else if (r < 0.9 && a.hp < 80) { a.hp = 100; aviso(a, "Carro consertado"); }
-  else { S.oleo.push({ d: mod(a.d - 500, pista(S.map).L), x: a.x, f: a.id, t: 14 }); aviso(a, "Óleo na pista!"); }
+// ---- Poderes ----
+// Cada orbe da pista mostra o que entrega. Cabem 3 no carro e o FOGO lança o primeiro.
+const CARRO = 430; // comprimento do carro na pista
+const PODERES = [null, { nome: "MÍSSIL", cor: "#ff4040", diz: "Persegue o carro da frente" }, { nome: "ONDA", cor: "#9a6bff", diz: "Derruba quem está em volta" }, { nome: "MINA", cor: "#ff5fb8", diz: "Fica na pista atrás de você" }, { nome: "ESCUDO", cor: "#3bdc80", diz: "Segura uma pancada" }, { nome: "RAIO", cor: "#ffe14a", diz: "Parte o líder ao meio: 3 segundos" }, { nome: "NITRO", cor: "#46c0ff", diz: "Meia barra na hora" }],
+  FILEIRAS = [[1, 6, 3], [4, 1, 2], [6, 5, 1], [2, 6, 4], [1, 3, 6], [5, 1, 2], [4, 6, 1]], ALCANCE = 2700;
+function tipoOrbe(j, n) { let q = FILEIRAS[(j + S.map * 3) % FILEIRAS.length]; return q[(n + Math.floor(sorte(j * 7 + S.map) * 3)) % 3]; }
+function pegarPoder(a, t) {
+  let ponta = lider() == a;
+  if (t == 6) { a.turbo += 1.6; aviso(a, "+ nitro"); return true; }
+  if (a.pod.length >= 3) return false;
+  // Na ponta não há quem perseguir: míssil e raio viram mina.
+  if (ponta && (t == 1 || t == 5)) t = 3;
+  a.pod.push(t); aviso(a, PODERES[t].nome + "!");
+  if (!a.bot && meu(a, S.ps.indexOf(a))) bip(520, 1040, 0.12, 0.16);
+  return true;
+}
+// Usa o poder guardado; sem poder, sai o tiro comum.
+function disparar(a) {
+  if (a.cool || a.giro || a.choque) return;
+  let t = a.pod[0];
+  if (!t) { if (a.bala > 0) { a.bala--; atirar(a); } return; }
+  if (t == 5 && (S.raio || S.raioLivre > S.time || lider() == a)) { a.cool = 0.4; aviso(a, lider() == a ? "Você é o líder!" : "Raio recarregando"); return; }
+  a.pod.shift(); a.cool = 0.6;
+  if (!a.bot && meu(a, S.ps.indexOf(a))) { vibrar(25); bip(t == 2 ? 90 : 700, t == 2 ? 40 : 200, 0.25, 0.25, "sawtooth"); }
+  if (guest) return;
+  if (t == 1) S.shots.push({ d: a.d + 420, x: a.x, from: a.id, k: 10, v: Math.max(a.v, 6000) + 5200, life: 4.5 });
+  else if (t == 2) { S.ondas.push({ id: a.id, t: 0.7 }); for (let b of S.ps) if (b != a && !b.out && Math.abs(rel(a.d, b.d)) < ALCANCE) atingir(b, 16, a); }
+  else if (t == 3) S.oleo.push({ d: mod(a.d - 420, pista(S.map).L), x: a.x, f: a.id, t: 14, m: 1 });
+  else if (t == 4) a.shield = a.k == 4 ? 9 : 5;
+  else if (t == 5) lancarRaio(a, true);
+}
+function roboPoder(a, dt) {
+  let t = a.pod[0], v = [0.18, 0.36, 0.7][level], perto = (x, y) => S.ps.some((b) => { let g = rel(a.d, b.d); return b != a && !b.out && g > x && g < y; });
+  let quer = t == 1 ? perto(700, 9000) : t == 2 ? perto(-2300, 2300) : t == 3 ? perto(-5000, -500) : t == 4 ? S.shots.some((h) => h.k == 10 && h.from != a.id && rel(h.d, a.d) > 0 && rel(h.d, a.d) < 6000) || Math.random() < 0.05 : t == 5 ? lider()?.d - a.d > 1500 : false;
+  return quer && Math.random() < dt * v;
+}
+// ---- Peças: motor pede pneu e turbo pede blindagem ----
+const sobraM = (a) => Math.max(0, peca(a, "m") - peca(a, "p")), sobraT = (a) => Math.max(0, peca(a, "t") - peca(a, "a"));
+// ---- Pelotão junto ----
+// Quem fica para trás ganha velocidade; quem se afasta do grupo perde.
+let pelotao = true;
+const VERDE = [0.58, 0.82], SEGUNDO = VMAX * 0.93;
+function elastico(a) {
+  if (!pelotao || S.time < 4 || a.out) return 1;
+  let v = S.ps.filter((b) => !b.out); if (v.length < 2) return 1;
+  let ref = v.reduce((s, b) => s + b.d, 0) / v.length, dif = (ref - a.d) / SEGUNDO;
+  return 1 + clamp(dif * 0.04, -0.13, 0.17);
+}
+// Disparou na frente? O Frank Matador manda o raio, e escudo não segura.
+function cuidarFuga(dt) {
+  if (!pelotao) return;
+  let L = ordem().filter((b) => !b.out);
+  if (L.length < 3 || S.time < 9 || S.raio || S.raioLivre > S.time) return void (S.fuga = 0);
+  let meio = L[Math.floor(L.length / 2)], fugiu = L[0].d - L[1].d > SEGUNDO * 2 || L[0].d - meio.d > SEGUNDO * 3.6;
+  S.fuga = fugiu ? (S.fuga || 0) + dt : 0;
+  if (S.fuga > 1) { S.fuga = 0; S.raioLivre = S.time + 12; S.raio = { de: -1, em: L[0].id, t: 1.8 }; avisoRaio(-1, L[0].id); msg("Frank Matador: ninguém foge sozinho!"); }
 }
 function robo(a, T, dt) {
   let i = Math.floor(mod(a.d, T.L) / SEG), k = T.curva[(i + 14) % T.N];
@@ -3965,6 +4041,8 @@ function robo(a, T, dt) {
   for (let q of T.caixas) { let g = mod(q - a.d, T.L); if (g < 9000 && g > 300) alvo = xis.reduce((m, x) => (Math.abs(x - a.alvo) < Math.abs(m - a.alvo) ? x : m)); }
   if (Math.random() < [0.5, 0.8, 0.97][level] || a.desvio)
     for (let o of [...obstaculos(T).filter((_, j) => !(S.off["c" + j] > S.time)), ...S.oleo]) { let g = mod(o.d - a.d, T.L), x = o.tipo ? obsX(o) : o.x, l = 0.18 + (TIPOS[o.tipo]?.larg || 0.33); if (g < 5200 && Math.abs(x - alvo) < l) alvo = x + (x > 0 ? -l - 0.12 : l + 0.12); }
+  // Carro mais lento à frente: abre para ultrapassar em vez de bater atrás.
+  for (let b of S.ps) { let g = rel(a.d, b.d); if (b != a && !b.out && g > 200 && g < 2200 && Math.abs(b.x - alvo) < 0.4 && Math.abs(b.x - a.x) < 0.5 && a.v > b.v - 300) { let l = (a.x >= b.x ? 1 : -1); if (Math.abs(b.x + l * 0.46) > 0.92) l = -l; alvo = b.x + l * 0.46; break; } }
   // Atoleiro à frente: quase sempre procura a faixa seca.
   if (zf?.tipo == LAMA_FUNDA && (a.id * 7 + a.volta * 3 + zf.i0) % 10 < [5, 7, 9][level]) alvo = zf.livre;
   // Rampa à frente: parte dos robôs aproveita o salto.
@@ -3973,7 +4051,8 @@ function robo(a, T, dt) {
   a.mira = clamp((alvo - a.x) * 4 + T.curva[i] * 0.13, -1, 1);
   if (!(a.qn > 0) && a.nitro > 0.35 && S.time > 3 && Math.abs(k) < 1.5 && Math.random() < dt * [0.2, 0.4, 0.7][level]) a.qn = 0.8 + Math.random() * 1.5;
   if (a.qn > 0) { a.qn -= dt; key |= 16; }
-  if (a.bala && !a.cool && S.time > 5) for (let b of S.ps) { let g = rel(a.d, b.d); if (b != a && !b.out && g > 500 && g < 7000 && Math.abs(b.x - a.x) < 0.5 && Math.random() < dt * [0.22, 0.45, 0.9][level]) key |= 8; }
+  if (a.pod.length) { if (!a.cool && S.time > 5 && roboPoder(a, dt)) key |= 8; }
+  else if (a.bala && !a.cool && S.time > 5) for (let b of S.ps) { let g = rel(a.d, b.d); if (b != a && !b.out && g > 500 && g < 7000 && Math.abs(b.x - a.x) < 0.5 && Math.random() < dt * [0.22, 0.45, 0.9][level]) key |= 8; }
   return key;
 }
 // ---- Rampa, moedas e raio ----
@@ -3994,25 +4073,27 @@ function pegarMoeda(a) {
   if (!a.bot) bip(980, 1470, 0.09, 0.16);
   darNitro(a, 0.03);
 }
-// O raio carrega só para quem está em último e mira em quem está em primeiro.
-const lider = () => ordem().find((b) => !b.out), podeRaio = (a) => { let L = ordem(); return !a.out && L.indexOf(a) >= Math.floor(L.length / 2) && !L[0].out && L[0] != a; };
+// O raio carrega para quem está em último e cai em quem está em primeiro.
+const lider = () => ordem().find((b) => !b.out);
 function cuidarRaio(dt) {
-  let L = ordem(), u = L[L.length - 1];
-  if (S.time > 6 && L.length > 1 && !L[0].out && !u.out && !(S.raioLivre > S.time)) u.raio = Math.min(1, (u.raio || 0) + dt / 9);
-  for (let a of S.ps) if ((a.bot || a.aus) && a.raio >= 1 && a == u && Math.random() < dt * [0.05, 0.1, 0.16][level]) { a.raio = 0; lancarRaio(a, true); }
+  let L = ordem().filter((b) => !b.out), u = L[L.length - 1];
+  if (S.time > 6 && L.length > 1 && !u.pod.includes(5)) { u.raio = Math.min(1, (u.raio || 0) + dt / 11); if (u.raio >= 1) { u.raio = 0; u.pod = [5, ...u.pod].slice(0, 3); aviso(u, "RAIO na mão!"); } }
+  cuidarFuga(dt);
+  for (let q of S.ondas) q.t -= dt;
+  S.ondas = S.ondas.filter((q) => q.t > 0);
   let q = S.raio;
   if (q && (q.t -= dt) <= 0) {
-    let b = S.ps.find((v) => v.id == q.em), de = S.ps.find((v) => v.id == q.de);
+    let b = S.ps.find((v) => v.id == q.em);
     S.raio = null; cairRaio(q.em);
     if (!b || b.out) return;
-    if (b.shield > 0) { b.shield = 0; b.flash = 0.6; aviso(b, "Escudo segurou o raio!"); msg(names[b.id] + " bloqueou o raio!"); }
-    else { rodar(b, 0.75, 0.42, 1.6); b.choque = 4; aviso(b, "Atingido pelo raio!"); msg("⚡ " + names[de.id] + " acertou " + names[b.id] + "!"); }
+    if (b.shield > 0 && q.de >= 0) { b.shield = 0; b.flash = 0.6; aviso(b, "Escudo segurou o raio!"); msg(names[b.id] + " bloqueou o raio!"); }
+    else { rodar(b, 0.01, 0.28, 4.2); b.choque = 3; aviso(b, q.de < 0 ? "Fugiu do pelotão! -3 s" : "Partido ao meio! -3 s"); msg("⚡ " + (q.de < 0 ? "Frank Matador" : names[q.de]) + " partiu " + names[b.id] + " ao meio!"); }
   }
 }
 function lancarRaio(a, ja) {
-  if ((!ja && !(a.raio >= 1)) || S.raio || S.raioLivre > S.time) return;
+  if (S.raio || S.raioLivre > S.time) return;
   let b = lider(); if (!b || b == a) return;
-  a.raio = 0; S.raioLivre = S.time + 14; S.raio = { de: a.id, em: b.id, t: 1.8 };
+  S.raioLivre = S.time + 12; S.raio = { de: a.id, em: b.id, t: 1.8 };
   avisoRaio(a.id, b.id); msg("⚡ " + names[a.id] + " chamou o raio!");
 }
 let clarao = { t: -9, em: -1 };
@@ -4022,12 +4103,13 @@ function atirar(a) {
   a.cool = 0.75;
   if (!guest) S.shots.push({ d: a.d + 420, x: a.x, from: a.id, k: a.k, v: a.v + 7500, life: 1.7 });
 }
+const P_ = (id) => S.ps.find((v) => v.id == id);
 // Tudo o que o carro encontra no trecho que acabou de percorrer.
 function eventos(a, antes, T, fim) {
   let car_ = cars[a.k];
   if (a.out) return;
       let passou = (q, folga = 60) => mod(q - antes + folga, T.L) <= a.d - antes + folga * 2;
-      T.caixas.forEach((q, j) => { if (passou(q)) xis.forEach((x, n) => { let id = "b" + j + n; if (Math.abs(a.x - x) < 0.25 && !(S.off[id] > S.time)) { if (guest) return; S.off[id] = S.time + 4; sortear(a); } }); });
+      T.caixas.forEach((q, j) => { if (passou(q)) xis.forEach((x, n) => { let id = "b" + j + n; if (Math.abs(a.x - x) < 0.25 && !(S.off[id] > S.time)) { if (guest) return; if (pegarPoder(a, tipoOrbe(j, n))) S.off[id] = S.time + (tipoOrbe(j, n) == 5 ? 9 : 4); } }); });
       if (meu(a, S.ps.indexOf(a))) {
         for (let r of T.rampas) if (!a.z && passou(r.d) && Math.abs(a.x - r.x) < RAMPA) { a.vz = 900 + a.v * 0.217; a.z = 1; a.drift = 0; if (!a.bot) { vibrar(25); bip(220, 520, 0.18, 0.18); } }
         T.moedas.forEach((m, j) => { if (passou(m.d) && Math.abs(a.x - m.x) < 0.24 && Math.abs(a.z - m.z) < 330 && !(a.pego[j] > S.time)) { a.pego[j] = S.time + 6; pegarMoeda(a); } });
@@ -4042,7 +4124,7 @@ function eventos(a, antes, T, fim) {
       });
       if (a.z < 60) T.turbos.forEach((o) => { if (passou(o.d) && Math.abs(a.x - o.x) < 0.3) a.boost = Math.max(a.boost, 0.95); });
       if (guest) return;
-      for (let o of S.oleo) if (o.t > 0 && a.z < 100 && passou(o.d) && Math.abs(a.x - o.x) < 0.33 && !(o.f == a.id && o.t > 13)) { o.t = 0; if (!a.flash && !a.shield) { rodar(a, 0.8, 0.5, 1.8); aviso(a, "Óleo!"); } }
+      for (let o of S.oleo) if (o.t > 0 && a.z < 100 && passou(o.d) && Math.abs(a.x - o.x) < 0.33 && !(o.f == a.id && o.t > 13)) { o.t = 0; if (atingir(a, 24, P_(o.f))) aviso(a, "Mina!"); }
       if (a.d >= (a.volta + 1) * T.L) {
         let t = S.time - a.ini;
         a.ini = S.time; a.volta++;
@@ -4065,14 +4147,19 @@ function tickCorrida(dt) {
     let key = keys[guest ? me : i];
     if (!meu(a, i)) key = 0;
     if (S.time < 0) {
-      // Largada perfeita: acelerar no último instante da contagem.
-      if (!a.bot && key & 80 && !(a.prev & 80)) a.largada = S.time > -0.7 ? 1 : 0;
+      // Arrancadão: segurar enche o conta-giros, soltar esvazia. Vale onde o ponteiro estiver no VAI.
+      if (S.time > -SEMAFORO) a.giros = clamp((a.giros || 0) + (key & 80 ? dt * 0.95 : -dt * 0.8), 0, 1);
+      if (a.bot || a.aus) a.giros = 0.7 + (sorte(a.id * 7 + S.map * 3 + (S.round || 0) + corrida) - 0.5) * [0.95, 0.7, 0.45][level];
       a.prev = key;
       continue;
     }
-    if (a.largada == 1) { a.boost = 1.5; a.v = VMAX * 0.45; aviso(a, "Largada perfeita!"); }
-    a.largada = 0;
-    for (let m of ["cool", "boost", "shield", "stun", "flash", "giro", "txtT", "bate", "choque"]) a[m] = Math.max(0, (a[m] || 0) - dt);
+    // Saída: verde embala melhor, vermelho queima pneu. A diferença é de décimos, não de meia pista.
+    if (!a.largada) {
+      a.largada = 1; let g = a.giros || 0, ok = g >= VERDE[0] && g <= VERDE[1];
+      a.saida = ok ? 1.32 : g > VERDE[1] ? 0.72 : g > 0.35 ? 1 : 0.86; a.queima = ok || g > VERDE[1] ? 0.9 : 0;
+      if (meu(a, i) && !a.bot) { aviso(a, ok ? "Arrancada perfeita!" : g > VERDE[1] ? "Queimou pneu!" : "Largou!"); if (ok) vibrar(40); }
+    }
+    for (let m of ["cool", "boost", "shield", "stun", "flash", "giro", "txtT", "bate", "choque", "afoga", "queima"]) a[m] = Math.max(0, (a[m] || 0) - dt);
     // Convidado sem dar sinal: um robô segura o volante até ele voltar.
     if (net && !guest && a.rem && !a.bot && S.time > 3 && performance.now() - (a.visto || 0) > 3500) a.aus = true;
     if (!meu(a, i)) {
@@ -4085,7 +4172,7 @@ function tickCorrida(dt) {
       voar(a, dt);
       a.fora = Math.abs(a.x) > 1.08; a.solo = a.z > 0 ? 0 : soloEm(T, Math.floor(mod(a.d, T.L) / SEG), a.x);
       if (!guest) {
-        if (a.pediu && a.bala > 0 && !a.cool && !a.giro) { a.bala--; atirar(a); }
+        if (a.pediu) disparar(a);
         a.pediu = false;
         eventos(a, a.ult ?? a.d, T, fim);
         a.ult = a.d;
@@ -4097,16 +4184,20 @@ function tickCorrida(dt) {
     if (a.turbo > (a.tv || 0)) { darNitro(a, 0.32 * (a.turbo - (a.tv || 0))); a.tv = a.turbo; }
     if (auto) { key = robo(a, T, dt); st = a.mira; if (a.out) key = 0; }
     else st = (key & 2 ? 1 : 0) - (key & 1 ? 1 : 0);
+    let tanque = 0.8 + TANQUE[a.k] * 0.035, reto = RETOMADA[a.k], sm = sobraM(a);
+    // Motor afogado: depois da pancada, quem tem pouca retomada demora a pegar.
+    if (a.giroA && !a.giro && !a.choque) a.afoga = Math.max(0, 7 - reto) * 0.16 + sm * 0.05;
+    a.giroA = a.giro > 0;
     let car_ = cars[a.k], sp = a.v / VMAX, seg = Math.floor(mod(a.d, T.L) / SEG), k = T.curva[seg];
     a.st += (st - a.st) * Math.min(1, dt * (a.solo == 3 || a.solo == LAMA_FUNDA ? 4 + peca(a, "p") : a.solo == LAGO ? 5 : 6.2));
     // Drift: segura na curva, abre a traseira e enche o nitro. Fora da curva, é freio.
     let freio = key & 4 && !a.giro, der = freio && sp > 0.42 && (a.drift > 0 || key & 3 || Math.abs(a.st) > 0.35) && !(a.z > 0);
-    if (der && Math.abs(k) + Math.abs(a.st) * 2 > 1.6) { a.drift += dt; if (!a.fora) darNitro(a, dt * (0.1 + Math.min(0.12, Math.abs(k) * 0.022))); marcarPneu(a, seg); }
+    if (der && Math.abs(k) + Math.abs(a.st) * 2 > 1.6) { a.drift += dt; if (!a.fora) darNitro(a, dt * tanque * (a.k == 2 ? 1.5 : 1) * (0.1 + Math.min(0.12, Math.abs(k) * 0.022))); marcarPneu(a, seg); }
     else if (der) { a.drift += dt; marcarPneu(a, seg); }
     else a.drift = 0;
     // Nitro: gasta enquanto segura.
     let quer = key & 16 && !a.giro && !a.stun && !(freio && !der);
-    if (quer && a.nitro > (a.quei ? 0 : 0.07)) { if (!a.quei && !auto) { vibrar(25); bip(180, 700, 0.25, 0.14, "sawtooth"); } a.quei = true; a.boost = Math.max(a.boost, 0.25); a.nitro = Math.max(0, a.nitro - dt / (3.3 * (1 + peca(a, "t") * 0.12))); }
+    if (quer && a.nitro > (a.quei ? 0 : 0.07)) { if (!a.quei && !auto) { vibrar(25); bip(180, 700, 0.25, 0.14, "sawtooth"); } a.quei = true; a.boost = Math.max(a.boost, 0.25); a.nitro = Math.max(0, a.nitro - dt / (3.3 * tanque * (1 + peca(a, "t") * 0.08))); }
     else a.quei = false;
     if (a.bot) darNitro(a, dt * [0.012, 0.022, 0.034][level]);
     // Vácuo: colado atrás de alguém, ganha velocidade e enche o nitro. Passar raspando também.
@@ -4117,45 +4208,41 @@ function tickCorrida(dt) {
       if (g > 450 && g < 3600 && dx < 0.26 && sp > 0.55) atras = true;
       if (!a.raspou && Math.abs(g) < 260 && dx > 0.27 && dx < 0.5 && a.v - b.v > 500 && a.z < 60) { a.raspou = 3; darNitro(a, 0.1); if (!auto) { aviso(a, "Raspando! + nitro"); bip(600, 1100, 0.12, 0.14); } }
     }
-    a.vacuo = clamp((a.vacuo || 0) + (atras ? dt * 1.6 : -dt * 2.5), 0, 1);
-    if (atras) darNitro(a, dt * 0.05 * a.vacuo);
+    a.vacuo = clamp((a.vacuo || 0) + (atras ? dt * (a.k == 3 ? 3 : 1.6) : -dt * 2.5), 0, 1);
+    if (atras) darNitro(a, dt * (a.k == 3 ? 0.1 : 0.05) * a.vacuo);
     let acel = auto || autoAcel || key & 64 || a.boost > 0;
-    if (key & 8 && a.bala > 0 && !a.cool && !a.giro) {
-      a.bala--; a.nf = (a.nf || 0) + 1;
-      atirar(a);
-    }
+    if (key & 8 && !a.cool && !a.giro && !a.choque && (a.pod.length ? !(a.prev & 8) || auto : a.bala > 0)) { a.nf = (a.nf || 0) + 1; disparar(a); }
     a.prev = key;
     let ar = a.z > 0;
     a.fora = !ar && Math.abs(a.x) > 1.08;
     // O solo tira aderência e velocidade. Pneu melhor devolve até 75% disso.
     let antesSolo = a.solo;
     a.solo = ar ? 0 : soloEm(T, seg, a.x);
-    if (key & 32 && !(a.prev2 & 32) && a.raio >= 1 && podeRaio(a)) { a.nr = (a.nr || 0) + 1; a.raio = 0; if (!guest) lancarRaio(a, true); }
-    a.prev2 = key;
+    if (antesSolo == LAGO && a.solo != LAGO) a.afoga = Math.max(a.afoga || 0, clamp(-CHAO[a.k][LAGO] * 3, 0, 1));
     if (a.solo != antesSolo && a.solo >= 4 && !a.bot && a.v > 4000) { vibrar(40); if (a.solo != PONTE) { a.bate = 0.25; tocar("salto", 0.25); } }
-    let solo = SOLOS[a.solo], rec = peca(a, "p") * (solo.fixo ? 0.05 : 0.15), molhado = clima().molhado && a.solo < 3 ? 0.9 : 1, ade = 1 - (1 - solo.ade * molhado) * (1 - rec), vsolo = 1 - (1 - solo.vel) * (1 - rec);
-    let max = VMAX * (0.955 + car_[1] * 0.0045) * ajuste[a.k] * vsolo * (1 + peca(a, "m") * 0.013);
+    let solo = SOLOS[a.solo], rec = clamp(peca(a, "p") * (solo.fixo ? 0.05 : 0.13) + CHAO[a.k][a.solo], -0.7, 0.92), molhado = clima().molhado && a.solo < 3 ? 0.9 : 1, ade = 1 - (1 - solo.ade * molhado) * (1 - rec), vsolo = 1 - (1 - solo.vel) * (1 - rec);
+    let max = VMAX * (0.94 + car_[1] * 0.006) * ajuste[a.k] * vsolo * (1 + peca(a, "m") * 0.009);
     if (a.bot) {
-      let gente = P.filter((o) => !o.bot && !o.out), ref = gente.length ? Math.max(...gente.map((o) => o.d)) : a.d;
-      max *= [0.895, 0.962, 1][level] * (1 + clamp((ref - a.d) / 36000, -1, 1) * [0.07, 0.06, 0.045][level]);
+      max *= [0.93, 0.965, 1][level];
       max *= (1 - Math.abs(k) * 0.008) * (1 + (mode == 3 ? (0.04 * temp.i) / (temp.lista.length - 1) : 0));
-    } else max *= 1 + clamp((ordem()[0].d - a.d - 9000) / 60000, 0, 0.035);
+    }
     if (a.out) max *= 0.7;
-    max *= 1 + 0.03 * a.vacuo;
+    max *= (1 + (a.k == 3 ? 0.055 : 0.03) * a.vacuo) * elastico(a);
     // Curva forte sem drift: o pneu arrasta e o carro perde embalo.
     if (der) max *= 0.985;
     else if (freio) max *= acel ? 0.42 : 0;
     else if (!acel) max = 0;
-    else if (!a.z) max *= 1 - clamp(Math.abs(k) - 1.8, 0, 4) * 0.022;
-    if (a.boost) max *= 1.3 + peca(a, "t") * 0.012;
+    else if (!a.z) max *= 1 - clamp(Math.abs(k) - 1.8, 0, 4) * (0.022 + (7 - car_[4]) * 0.0035 + sm * 0.004);
+    if (a.boost) max *= 1.3 + peca(a, "t") * 0.008;
     if (a.fora) max *= (a.boost ? 0.75 : 0.5) + peca(a, "p") * 0.03;
     if (a.giro || a.stun) max *= 0.45;
-    if (a.choque) max *= 0.84;
-    a.v += (max - a.v) * Math.min(1, dt * (a.v > max ? (!acel && !freio ? 0.42 : (freio && !der) || a.fora || a.solo == LAMA_FUNDA || a.solo == LAGO ? 2.6 : a.solo == PONTE ? 1.6 : 0.9) : (0.62 + car_[4] * 0.045 + peca(a, "m") * 0.045) * (a.boost ? 1.9 : 1)));
+    if (a.choque) max *= 0.32;
+    if (a.afoga) max *= 0.5;
+    a.v += (max - a.v) * Math.min(1, dt * (a.v > max ? (!acel && !freio ? 0.42 : (freio && !der) || a.fora || a.solo == LAMA_FUNDA || a.solo == LAGO ? 2.6 : a.solo == PONTE ? 1.6 : 0.9) : (0.6 + reto * 0.055 + Math.min(peca(a, "m"), peca(a, "p")) * 0.03) * (1 - Math.min(0.3, sm * 0.055)) * (a.choque ? 3 : 1) * (S.time < 2.2 ? a.saida || 1 : 1) * (a.boost ? 1.9 : 1)));
     sp = a.v / VMAX;
     let ajuda = a.bot ? 0.7 : [0.68, 0.98, 1.16][level];
-    if (!a.giro) a.x += (0.55 + ade * 0.45) * a.st * (0.9 + car_[4] * 0.022) * 1.85 * Math.min(1, sp * 1.25) * (der ? 1.5 : 1 - clamp(Math.abs(k) - 2, 0, 4) * 0.05) * (ar ? 0.5 : 1) * dt;
-    a.x -= (k / 6) * 1.75 * sp * sp * ajuda * (1 + (1 - ade) * (a.bot ? 0.3 : 0.55) - peca(a, "p") * 0.03) * (ar ? 0.45 : 1) * dt;
+    if (!a.giro) a.x += (0.55 + ade * 0.45) * a.st * (0.86 + car_[4] * 0.028 - sm * 0.022) * 1.85 * Math.min(1, sp * 1.25) * (der ? 1.5 : 1 - clamp(Math.abs(k) - 2, 0, 4) * 0.05) * (ar ? 0.5 : 1) * dt;
+    a.x -= (k / 6) * 1.75 * sp * sp * ajuda * (1 + (7 - car_[4]) * 0.03 + sm * 0.035 + (1 - ade) * (a.bot ? 0.3 : 0.55) - peca(a, "p") * 0.03) * (ar ? 0.45 : 1) * dt;
     a.x = clamp(a.x, -2, 2);
     // A ponte tem guarda-corpo: encosta e volta.
     if (a.solo == PONTE && Math.abs(a.x) > 0.96) { let q = Math.sign(a.x) * 0.96; a.x += clamp(q - a.x, -2.6 * dt, 2.6 * dt); a.v *= 1 - dt * 0.5; a.bate = Math.max(a.bate, 0.12); }
@@ -4170,15 +4257,22 @@ function tickCorrida(dt) {
   for (let i = 0; i < P.length; i++)
     for (let j = i + 1; j < P.length; j++) {
       let a = P[i], b = P[j], g = rel(a.d, b.d), dx = b.x - a.x;
-      // Nos 2 primeiros segundos ninguém se bate: a largada sai limpa.
-      if (S.time < 2 || a.out || b.out || Math.abs(g) > 330 || Math.abs(dx) > 0.4 || Math.abs(a.z - b.z) > 160) continue;
-      let s = Math.sign(dx) || 1, fa = 6 + cars[a.k][2], fb = 6 + cars[b.k][2], e = (0.4 - Math.abs(dx)) * 0.35;
-      let ma = meu(a, i), mb = meu(b, j);
-      if (ma) a.x -= ((s * e * fb) / (fa + fb)) * 44 * dt;
-      if (mb) b.x += ((s * e * fa) / (fa + fb)) * 44 * dt;
-      let [f, t] = g > 0 ? [b, a] : [a, b];
-      if (t.v > f.v && Math.abs(dx) < 0.28) { let m = t.v, mt = t == a ? ma : mb, mf = f == a ? ma : mb; if (mt) t.v += (f.v * 0.95 - t.v) * Math.min(1, dt * 14); if (mf) f.v = Math.min(VMAX * 1.2, f.v + (m - f.v) * Math.min(1, dt * 9)); }
-      if (!a.bate) a.bate = 0.35; if (!b.bate) b.bate = 0.35;
+      if (a.out || b.out || Math.abs(g) > CARRO || Math.abs(dx) > 0.36 || Math.abs(a.z - b.z) > 160) continue;
+      let s = Math.sign(dx) || (a.id < b.id ? 1 : -1), fa = 6 + cars[a.k][2], fb = 6 + cars[b.k][2], ma = meu(a, i), mb = meu(b, j), pa = fb / (fa + fb), pb = fa / (fa + fb);
+      if (!ma) pb = 1; if (!mb) pa = 1;
+      let [f, t] = g > 0 ? [b, a] : [a, b], mt = t == a ? ma : mb, mf = f == a ? ma : mb, fundoX = 0.36 - Math.abs(dx), dentro = CARRO - Math.abs(g);
+      if (Math.abs(g) > CARRO * 0.5 && Math.abs(dx) < 0.3) {
+        // Batida por trás: quem vem atrás para no para-choque e empurra; não atravessa.
+        if (mt) { t.d -= Math.min(dentro, Math.max(0, t.v * dt * 0.98)); t.ad = t.d; }
+        if (t.v > f.v) { let v = t.v; if (mt) t.v += (f.v * 0.96 - t.v) * Math.min(1, dt * 22); if (mf) f.v = Math.min(VMAX * 1.2, f.v + (v - f.v) * Math.min(1, dt * 9 * (t == a ? pb : pa) * 2)); }
+        // Escorrega para o lado mais livre, para ninguém ficar preso.
+        if (mt) t.x -= (t == a ? s : -s) * dt * 0.35;
+      } else {
+        // Lado a lado: lata com lata, os dois se afastam na hora.
+        let e = Math.min(fundoX, dt * 3.4);
+        if (ma) a.x -= s * e * pa; if (mb) b.x += s * e * pb;
+      }
+      if (!a.bate) { a.bate = 0.35; if (!a.bot && ma) { vibrar(20); bip(110, 60, 0.08, 0.2, "square"); } } if (!b.bate) { b.bate = 0.35; if (!b.bot && mb) { vibrar(20); bip(110, 60, 0.08, 0.2, "square"); } }
     }
   for (let h of S.shots) {
     h.life -= dt;
@@ -4188,8 +4282,8 @@ function tickCorrida(dt) {
     let perto = P.filter((o) => o.id != h.from && !o.out).map((o) => [rel(antes, o.d), o]).filter((q) => q[0] > -100 && q[0] < 9000).sort((a, b) => a[0] - b[0])[0];
     if (perto) {
       let o = perto[1];
-      h.x += clamp(o.x - h.x, -1, 1) * dt * 2.1;
-      if (perto[0] < h.v * dt + 200 && Math.abs(o.x - h.x) < 0.34) { atingir(o, tiros[h.k], P.find((q) => q.id == h.from)); h.life = 0; }
+      h.x += clamp(o.x - h.x, -1, 1) * dt * (h.k == 10 ? 6 : 2.1);
+      if (perto[0] < h.v * dt + 200 && Math.abs(o.x - h.x) < 0.34) { atingir(o, h.k == 10 ? 32 : tiros[h.k], P.find((q) => q.id == h.from)); h.life = 0; }
     }
   }
   S.shots = S.shots.filter((h) => h.life > 0);
@@ -4204,6 +4298,21 @@ function tickCorrida(dt) {
   }
 }
 // ---- Desenho ----
+const SIMBOLOS = [null,
+  "M-34 8 L18 -16 L34 -34 L30 -12 L4 34 L-4 10 Z M-34 34 L-20 12 M-44 18 L-30 2",
+  "M-12 0 A12 12 0 1 0 12 0 A12 12 0 1 0 -12 0 M-26 -20 A33 33 0 0 0 -26 20 M26 -20 A33 33 0 0 1 26 20 M-38 -30 A48 48 0 0 0 -38 30 M38 -30 A48 48 0 0 1 38 30",
+  "M-20 0 A20 20 0 1 0 20 0 A20 20 0 1 0 -20 0 M0 -20 L0 -38 M0 20 L0 38 M-20 0 L-38 0 M20 0 L38 0 M-14 -14 L-27 -27 M14 14 L27 27 M14 -14 L27 -27 M-14 14 L-27 27",
+  "M0 -38 L32 -26 Q34 16 0 40 Q-34 16 -32 -26 Z",
+  "M8 -42 L-24 6 L-3 6 L-10 42 L26 -10 L4 -10 Z",
+  "M-32 -26 L-8 0 L-32 26 M-6 -26 L18 0 L-6 26 M18 -26 L42 0 L18 26"];
+function esfera(t, x, y, r, brilho = 0) {
+  let q = PODERES[t]; if (!q || r < 1.5) return;
+  if (brilho) { let g = c.createRadialGradient(x, y, r * 0.6, x, y, r * (1.7 + brilho * 0.25)); g.addColorStop(0, q.cor + "aa"); g.addColorStop(1, q.cor + "00"); c.fillStyle = g; c.fillRect(x - r * 2, y - r * 2, r * 4, r * 4); }
+  dot(x, y, r, "#0d1a28", q.cor, Math.max(1.5, r * 0.16));
+  if (r < 6) return dot(x, y, r * 0.5, q.cor, null);
+  c.save(); c.translate(x, y); c.scale(r / 64, r / 64);
+  let aberto = t == 2 || t == 6; svg(SIMBOLOS[t], aberto ? null : q.cor, aberto ? q.cor : "#fff8", aberto ? 9 : 5); c.restore();
+}
 function telaCorrida(a, X, Y, w, h, dupla) {
   let T = pista(S.map), q = visual(S.map, S.clima ?? 1), C = q.luz, U = Math.min(h * 0.62, w * 0.42), hy = h * 0.46;
   c.save(); c.translate(X, Y); c.beginPath(); c.rect(0, 0, w, h); c.clip();
@@ -4270,11 +4379,11 @@ function telaCorrida(a, X, Y, w, h, dupla) {
   let lista = Array.from({ length: DIST }, () => []);
   let por = (d, fx) => { let z = mod(d - camD, T.L), n = Math.floor(z / SEG + frac); if (n >= 0 && n < DIST - 1) lista[n].push({ z, f: fx }); };
   obstaculos(T).forEach((o, j) => { if (!(S.off["c" + j] > S.time) || TIPOS[o.tipo].fixo) por(o.d, (p) => estampa(o.tipo, p, obsX(o))); });
-  T.caixas.forEach((d, j) => xis.forEach((v, n) => { if (!(S.off["b" + j + n] > S.time)) por(d, (p) => estampa("caixa", p, v, 60 + 50 * sin(S.time * 4 + n))); }));
+  T.caixas.forEach((d, j) => xis.forEach((v, n) => { if (!(S.off["b" + j + n] > S.time)) por(d, (p) => { let t = tipoOrbe(j, n), r = 250 * p.s, px = p.x + p.s * MEIA * v; if (r < 1.5) return; dot(px, p.y, r * 0.9, PODERES[t].cor + "44", null, 0, r * 0.22); esfera(t, px, p.y - (300 + 40 * sin(S.time * 3 + n * 2)) * p.s, r, 0.5 + 0.5 * sin(S.time * 5 + n)); }); }));
   for (let o of T.rampas) por(o.d, (p) => { if (p.s < (FOCO / (PLANO - 260)) * U) estampa("rampa", p, o.x); });
   T.moedas.forEach((o, j) => { if (!(a.pego?.[j] > S.time)) por(o.d, (p) => { let t = objeto("moeda"), l = 330 * p.s, lx = l * Math.max(0.12, Math.abs(cos(S.time * 4 + j * 0.5))), y = p.y - (110 + o.z + 30 * sin(S.time * 3 + j)) * p.s; if (l > 2) { if (!o.z) dot(p.x + p.s * MEIA * o.x, p.y, l * 0.35, "#0b152444", null, 0, l * 0.08); c.drawImage(t, p.x + p.s * MEIA * o.x - lx / 2, y - l, lx, l); } }); });
-  for (let o of S.oleo) por(o.d, (p) => estampa("oleo", p, o.x));
-  for (let o of S.shots) por(o.d, (p) => { let px = p.x + p.s * MEIA * o.x, r = p.s * 130; dot(px, p.y - p.s * 260, r * 1.7, gold + "66", null); dot(px, p.y - p.s * 260, r, colors[o.from], cream, 2); });
+  for (let o of S.oleo) por(o.d, (p) => { let r = 170 * p.s, px = p.x + p.s * MEIA * o.x, pisca = Math.floor(S.time * 6) % 2; if (r < 1) return; dot(px, p.y, r * (1.5 + 0.2 * sin(S.time * 8)), "#ff5fb833", "#ff5fb8", Math.max(1, r * 0.07), r * 0.42); dot(px, p.y - r * 0.35, r * 0.72, "#2a1626", "#ff5fb8", Math.max(1.5, r * 0.12), r * 0.5); dot(px, p.y - r * 0.62, r * 0.24, pisca ? "#ffffff" : "#ff2f8f", null); });
+  for (let o of S.shots) por(o.d, (p) => { if (o.k == 10) { let r = p.s * 150, px = p.x + p.s * MEIA * o.x, y = p.y - p.s * 250; for (let i = 6; i > 0; i--) dot(px + (sorte(i + Math.floor(S.time * 30)) - 0.5) * r * 0.5, y + i * r * 0.32, r * (0.75 - i * 0.07), i > 3 ? "#ff7a1a55" : "#ff4040aa", null); esfera(1, px, y, r, 1); return; } let px = p.x + p.s * MEIA * o.x, r = p.s * 130; dot(px, p.y - p.s * 260, r * 1.7, gold + "66", null); dot(px, p.y - p.s * 260, r, colors[o.from], cream, 2); });
   for (let b of S.ps) if (b != a) por(b.d, (p) => { // Quem vem atrás de você aparece esmaecido e some antes de tapar os botões.
     let perto = p.s / ((FOCO / PLANO) * U); if (perto > 1.7) return; if (perto > 1.12) c.globalAlpha = 0.5 * (1.7 - perto) / 0.58; carroTras(b, p, false); c.globalAlpha = 1; });
   let estampa = (nome, p, ox, sobe = 0) => {
@@ -4326,7 +4435,12 @@ function carroTras(a, p, eu) {
   }
   let anda = a.v > 200 ? sin(S.time * 38 + a.id) * larg * 0.006 * (a.fora ? 3 : 1) : 0;
   if (a.flash && !a.giro && Math.floor(S.time * 14) % 2) c.globalAlpha *= 0.55;
-  if (a.giro) {
+  if (a.choque > 0) {
+    // Partido ao meio: as metades se separam, tremem e se juntam no fim dos 3 segundos.
+    let im = traseira(a.k, a.id), ab = Math.min(1, (3 - a.choque) * 6, a.choque * 2.2) * larg * 0.2, tr = sin(S.time * 60) * larg * 0.008;
+    for (let l of [-1, 1]) { c.save(); c.translate(l * ab + tr, 0); c.rotate((l * ab) / larg * 0.75); c.drawImage(im, l < 0 ? 0 : 260, 0, 260, 420, l < 0 ? -larg / 2 : 0, -alt, larg / 2, alt); c.restore(); }
+    if (ab > 2) for (let i = 0; i < 3; i++) { let g = Math.floor(S.time * 24) + i * 5, pts = []; for (let j = 0; j <= 6; j++) pts.push((sorte(g + j) - 0.5) * ab * 1.7, -alt * 1.12 * (1 - j / 6)); line(pts, i ? "#8ff0ff" : "#ffffff", Math.max(1.5, larg * (i ? 0.014 : 0.028))); }
+  } else if (a.giro) {
     let q = Math.floor(a.giro * 9) % 4, im = q % 2 ? perfil(a.k, a.id) : traseira(a.k, a.id);
     if (q == 3) c.scale(-1, 1);
     c.drawImage(im, -larg / 2, -alt, larg, alt);
@@ -4347,6 +4461,8 @@ function carroTras(a, p, eu) {
   if (a.giro > 0.86) for (let i = 0; i < 12; i++) { let g = i * 3 + Math.floor(S.time * 18), r = larg * (0.15 + (1.5 - a.giro) * 0.7); dot(cos(i * 2.4) * r * sorte(g), -alt * 0.45 + sin(i * 2.4) * r * sorte(g + 2), larg * (0.1 + 0.13 * sorte(g + 4)), ["#ff5a1f", "#ffb02e", "#fff0a0", "#3a3038cc"][i % 4], null); }
   if (a.choque) for (let i = 0; i < 4; i++) { let g = Math.floor(S.time * 16) + i * 9, x = (sorte(g) - 0.5) * larg, y = -alt * sorte(g + 2); line([x, y, x + larg * 0.1 * (sorte(g + 4) - 0.5), y + alt * 0.12, x + larg * 0.2 * (sorte(g + 5) - 0.5), y + alt * 0.24], i % 2 ? "#ffffff" : "#6ad8ff", Math.max(1.5, larg * 0.018)); }
   if (S.raio?.em == a.id) { let y = -alt - larg * 0.34; for (let j = -1; j <= 1; j++) dot(j * larg * 0.2, y, larg * 0.2, "#2a3048", null, 0, larg * (j ? 0.1 : 0.15)); svg(`M${larg * 0.02} ${y + larg * 0.08} L${-larg * 0.07} ${y + larg * 0.22} L${larg * 0.01} ${y + larg * 0.21} L${-larg * 0.04} ${y + larg * 0.34} L${larg * 0.08} ${y + larg * 0.17} L${larg * 0.01} ${y + larg * 0.18}Z`, "#ffe14a", ink, 1.6); }
+  let on = S.ondas?.find((q) => q.id == a.id);
+  if (on) { let u = 1 - on.t / 0.7; c.globalAlpha = 1 - u; dot(0, -alt * 0.2, larg * (0.6 + u * 3.2), "#9a6bff33", "#c9b2ff", larg * 0.09 * (1 - u) + 1, larg * (0.25 + u * 1.1)); dot(0, -alt * 0.2, larg * (0.4 + u * 2.2), null, "#ffffff", larg * 0.05 * (1 - u) + 1, larg * (0.18 + u * 0.75)); c.globalAlpha = 1; }
   if (a.shield) dot(0, -alt * 0.45, larg * 0.58, "#70ffff33", "#b9ffff", 3);
   if (!eu && larg > 26) label(names[a.id], 0, -alt - 6, clamp(larg * 0.16, 11, 20), colors[a.id], 4);
   c.restore();
@@ -4363,13 +4479,12 @@ function painel(a, w, h, dupla, T) {
   for (let i = 0; i < Math.max(3, a.bala); i++) dot(esq + 10 + i * 20, 107, 7, i < a.bala ? "#ef512c" : "#1c2b38aa", ink, 3);
   dot(esq + 142, 107, 8, "#ffca32", "#7a4b05", 2.5); label("$", esq + 142, 111, 11, "#7a4b05"); label(String(a.moe || 0), esq + 154, 113, 17, gold, 4, "left");
   if (mode == 3) label((a.ab || 0) + " 💥", esq + 200, 131, 15, cream, 4, "right");
-  // Raio: carrega enquanto você está em último.
-  if (!a.bot && !a.out && (a.raio > 0.02)) {
-    let cheio = a.raio >= 1, pode = cheio && podeRaio(a), x = W2 / 2 - 85, y = dupla ? 62 : 50;
-    caixaPainel(x - 6, y - 4, 182, 26); rect(x + 30, y + 4, 136, 10, "#06101a"); rect(x + 30, y + 4, 136 * Math.min(1, a.raio), 10, cheio ? "#8ff0ff" : "#3f8fd0"); label("⚡", x + 14, y + 17, 20, cheio ? "#ffe14a" : "#7f93a5"); if (cheio) label(pode ? "RAIO PRONTO" : "GUARDADO", x + 98, y + 14, 12, ink);
-  }
-  if (S.raio?.em == a.id) label("RAIO EM " + S.raio.t.toFixed(1) + "s • ESCUDO SEGURA", W2 / 2, (dupla ? 0.3 : 0.27) * h / z, dupla ? 17 : 25, "#8ff0ff", 6);
-  botaoRaio(a);
+  // Poderes guardados: o primeiro sai no FOGO.
+  { let x = W2 / 2 - 58; for (let j = 0; j < 3; j++) { let t = a.pod?.[j], r = j ? 17 : 23, px = x + [0, 53, 98][j]; if (t) esfera(t, px, 28, r, j ? 0 : 0.5 + 0.5 * sin(S.time * 6)); else dot(px, 28, r * 0.8, "#0b1a2688", "#ffffff33", 2); } if (a.pod?.[0]) label(PODERES[a.pod[0]].nome, x, 68, 15, PODERES[a.pod[0]].cor, 5); }
+  // Último colocado: o raio está carregando.
+  if (!a.bot && !a.out && a.raio > 0.02) { let x = W2 / 2 - 60, y = 76; caixaPainel(x - 6, y - 4, 132, 18); rect(x + 24, y + 2, 92, 7, "#06101a"); rect(x + 24, y + 2, 92 * Math.min(1, a.raio), 7, "#ffe14a"); label("⚡", x + 10, y + 12, 15, "#ffe14a"); }
+  if (S.raio?.em == a.id) label((S.raio.de < 0 ? "FUGIU! " : "") + "RAIO EM " + S.raio.t.toFixed(1) + "s" + (S.raio.de < 0 ? "" : " • ESCUDO SEGURA"), W2 / 2, (dupla ? 0.3 : 0.27) * h / z, dupla ? 17 : 25, "#8ff0ff", 6);
+  botaoFogo(a);
   // energia
   rect(esq, 121, 126, 11, ink); rect(esq + 2, 123, 1.22 * clamp(a.hp, 0, 100), 7, a.hp > 50 ? "#83ee74" : a.hp > 25 ? gold : "#ff4b3a");
   let dir = W2 - (dupla == 1 && tatil ? 44 : 14 + margem / z);
@@ -4383,9 +4498,11 @@ function painel(a, w, h, dupla, T) {
   if (!dupla) label(Math.round((a.v / VMAX) * 165) + " km/h • " + (a.z > 0 ? "No ar!" : a.fora ? "Fora da pista" : SOLOS[a.solo || 0].nome), w / 2, h - 16, 21, cream, 6);
   if (a.txtT > 0) label(a.txt, w / 2, h * 0.36, dupla ? 24 : 34, gold, 7);
 }
-function botaoRaio(a) {
-  let i = S.ps.indexOf(a), b = pads.querySelector('.raio[data-i="' + i + '"]');
-  if (b) b.classList.toggle("pronto", a.raio >= 1 && podeRaio(a) && !S.raio);
+// O botão FOGO mostra o poder que vai sair.
+function botaoFogo(a) {
+  let b = pads.querySelector('.losango [data-b="8"][data-i="' + S.ps.indexOf(a) + '"]'); if (!b) return;
+  let q = PODERES[a.pod?.[0]], t = q ? q.nome : "FOGO"; if (b.dataset.t == t) return;
+  b.dataset.t = t; b.textContent = t; b.style.background = q ? q.cor : ""; b.style.color = q ? "#0b1420" : "";
 }
 // Caixa translúcida de cantos redondos, para o painel não brigar com a pista.
 function caixaPainel(x, y, w, h, cor = "#0b1a26b8") {
@@ -4452,7 +4569,7 @@ function desenharCorrida() {
   let t = S.time;
   if (t < 0) desenharTensao();
   else if (t < 1) label("VAI!", W / 2, 200, 96, "#83ee74", 13);
-  else if (S.until > t && !(kind == 1 && tatil)) label(S.msg, W / 2, kind == 1 && !tatil ? H / 2 + 8 : 40, 21, gold, 6);
+  else if (S.until > t && !(kind == 1 && tatil)) label(S.msg, W / 2, kind == 1 && !tatil ? H / 2 + 8 : 112, 21, gold, 6);
 }
 
 // Caminhos da sala por WebSocket seguro.
@@ -4580,8 +4697,8 @@ class Rele {
 // cada convidado dirige o próprio carro e manda a posição dele.
 const LONGE = 24000; // até aqui a diferença se corrige andando, sem pulo
 const SITE = "https://ousadiamarketing.com.br/jogos/Kalhambeque/",
-  VERSAO = 9,
-  PREFIXO = "ccm-ousadia-v9-",
+  VERSAO = 10,
+  PREFIXO = "ccm-ousadia-v10-",
   LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ",
   MAXSALA = 8;
 let timer, link, ultimoNet = 0, robos = true, placar = {}, meuPid = -1, prazo = 0, trava = null, corrida = 0, tempSala = true, emEspera = false, abrindo = null;
@@ -4744,9 +4861,8 @@ function ouvirConvidado(l, d) {
     a.ultP = { t: agora, d: p[1] }; a.aus = false;
     a.ad = novo; a.z = Math.max(0, p[10] || 0); a.vz = p[11] || 0;
     if (p[12] > (a.moe || 0)) a.moe = p[12];
-    if (p[13] > (a.nr || 0)) { a.nr = p[13]; lancarRaio(a); }
     a.ax = clamp(p[2] / 1000, -2, 2); a.v = clamp(p[3], 0, VMAX * 1.7); a.st = p[4] / 100; a.boost = p[5] / 10; a.drift = p[6] / 10;
-    if (a.nf == null || p[7] > a.nf) { a.pediu = p[7] > (a.nf || 0); a.nf = p[7]; }
+    if (a.nf == null || p[7] > a.nf) { if (p[7] > (a.nf || 0)) a.pediu = true; a.nf = p[7]; }
   }
 }
 function convidadoSaiu(l) {
@@ -4785,9 +4901,10 @@ function sincronizar(t) {
     ultimoEnvio = t;
     let off = {}; for (let k in S.off) if (S.off[k] > S.time) off[k] = +(S.off[k] - S.time).toFixed(1);
     let m = { c: corrida, t: +S.time.toFixed(2), o: S.order, f: off,
-      a: S.ps.map((a) => [a.d | 0, (a.x * 1000) | 0, a.v | 0, (a.st * 100) | 0, (a.boost * 10) | 0, (a.drift * 10) | 0, +a.flash.toFixed(1), +a.shield.toFixed(1), a.hp | 0, a.turbo, a.bala, a.volta, a.out ? 1 : 0, +a.melhor.toFixed(1), +a.tfim.toFixed(1), a.bot ? 1 : 0, a.nh || 0, +(a.ug || 0).toFixed(2), a.uv || 1, +a.giro.toFixed(2), a.ab || 0, a.z | 0, a.vz | 0, +(a.raio || 0).toFixed(2), +(a.choque || 0).toFixed(1), a.moe || 0]),
+      a: S.ps.map((a) => [a.d | 0, (a.x * 1000) | 0, a.v | 0, (a.st * 100) | 0, (a.boost * 10) | 0, (a.drift * 10) | 0, +a.flash.toFixed(1), +a.shield.toFixed(1), a.hp | 0, a.turbo, a.bala, a.volta, a.out ? 1 : 0, +a.melhor.toFixed(1), +a.tfim.toFixed(1), a.bot ? 1 : 0, a.nh || 0, +(a.ug || 0).toFixed(2), a.uv || 1, +a.giro.toFixed(2), a.ab || 0, a.z | 0, a.vz | 0, +(a.raio || 0).toFixed(2), +(a.choque || 0).toFixed(1), a.moe || 0, +a.pod.join("")]),
       h: S.shots.map((h) => [h.d | 0, (h.x * 1000) | 0, h.from, h.k, h.v | 0, +h.life.toFixed(2)]),
-      z: S.oleo.map((o) => [o.d | 0, (o.x * 1000) | 0, o.f, +o.t.toFixed(1)]) };
+      z: S.oleo.map((o) => [o.d | 0, (o.x * 1000) | 0, o.f, +o.t.toFixed(1), o.m || 0]) };
+    if (S.ondas.length) m.x = S.ondas.map((q) => [q.id, +q.t.toFixed(2)]);
     if (S.raio) m.r = [S.raio.de, S.raio.em, +S.raio.t.toFixed(2)];
     difundir(m);
   }
@@ -4906,7 +5023,7 @@ function ouvirAnfitriao(d) {
     if (i < 0) return;
     // Mesma corrida: o carro deste aparelho continua onde está, sem pulo.
     let meuCarro = S && screen == "play" && corrida == d.n && !d.s.done && S.ps[me];
-    if (meuCarro && Math.abs(meuCarro.d - d.s.ps[i].d) < LONGE) for (let k of ["d", "x", "v", "st", "z", "vz", "boost", "drift", "pego", "moe", "nt", "nf", "nr", "nh", "giro", "nitro", "tv", "quei", "vacuo", "raspou"]) d.s.ps[i][k] = meuCarro[k];
+    if (meuCarro && Math.abs(meuCarro.d - d.s.ps[i].d) < LONGE) for (let k of ["d", "x", "v", "st", "z", "vz", "boost", "drift", "pego", "moe", "nt", "nf", "nr", "nh", "giro", "nitro", "tv", "saida", "largada", "quei", "vacuo", "raspou"]) d.s.ps[i][k] = meuCarro[k];
     let seguia = !!meuCarro;
     S = d.s; me = i; relogio = null; meuPid = S.ps[i].id; corrida = d.n; placar = d.pl || {}; mode = S.mode; circuito = S.map; temp = S.temp || null; prontos = new Set(); if (S.done) ultimaOrdem = S.order;
     for (let a of S.ps) { a.ad = a.d; a.ax = a.x; }
@@ -4933,11 +5050,14 @@ function aplicar(m) {
     else if (q[16] > (a.nh || 0)) { a.giro = q[17]; a.v *= q[18]; a.boost = a.drift = 0; vibrar(60); }
     a.moe = Math.max(a.moe || 0, q[25] || 0);
     a.nh = q[16]; a.flash = q[6]; a.shield = q[7]; a.hp = q[8]; a.turbo = q[9]; a.bala = q[10]; a.volta = q[11]; a.out = !!q[12]; a.melhor = q[13]; a.tfim = q[14]; a.bot = !!q[15]; a.ab = q[20] || 0; a.raio = q[23] || 0; a.choque = q[24] || 0;
+    // O poder recém-lançado some na hora; a lista da sala confirma em seguida.
+    if (!meu || !(a.cool > 0.25)) a.pod = q[26] ? String(q[26]).split("").map(Number) : [];
   });
   for (let k in m.f) S.off[k] = Math.max(S.off[k] || 0, S.time + m.f[k]);
   S.shots = m.h.map(([d, x, from, k, v, life]) => ({ d: d + v * la, x: x / 1000, from, k, v, life }));
   if (m.r) { if (!S.raio) avisoRaio(m.r[0], m.r[1]); S.raio = { de: m.r[0], em: m.r[1], t: m.r[2] }; } else if (S.raio) { cairRaio(S.raio.em); S.raio = null; }
-  S.oleo = m.z.map(([d, x, f, t]) => ({ d, x: x / 1000, f, t }));
+  S.oleo = m.z.map(([d, x, f, t, m]) => ({ d, x: x / 1000, f, t, m }));
+  S.ondas = (m.x || []).map(([id, t]) => ({ id, t }));
 }
 // ---- Sala de espera ----
 function qr(texto) {
@@ -4994,20 +5114,20 @@ function abrirPeloEndereco() {
 addEventListener("hashchange", abrirPeloEndereco);
 
 // Temporada: 6 a 10 corridas, prêmio em dinheiro, oficina e largada invertida.
-const PREMIOS = [5000, 4000, 3300, 2700, 2200, 1800, 1500, 1200],
-  ABATE = 800, // por carro destruído
+const PREMIOS = [2700, 2850, 3000, 3150, 3300, 3400, 3500, 3600], // invertido de leve: quem chega na frente já leva os pontos
+  ABATE = 500, // por carro destruído
   PRECOS = [1500, 2500, 4000, 6000, 9000],
   PECAS = {
-    p: ["Pneu", "Segura melhor na curva, na areia, na terra e na lama"],
-    t: ["Turbo", "Nitro mais forte, dura mais e já larga com a barra mais cheia"],
-    m: ["Motor", "Mais velocidade final e arrancada"],
-    a: ["Arma", "Mais dano. Níveis 2 e 4 dão 1 tiro extra"],
+    p: ["Pneu", "Curva, areia, terra e lama. É o que segura um motor forte"],
+    t: ["Turbo", "Nitro mais forte e mais longo. Pede blindagem no mesmo nível"],
+    m: ["Motor", "Mais velocidade final. Pede pneu no mesmo nível"],
+    a: ["Arma e blindagem", "Mais dano, aguenta um turbo forte. Níveis 2 e 4: 1 tiro extra"],
   },
   // [pista, voltas], da mais leve para a mais difícil
   CALENDARIO = {
-    6: [[0, 2], [3, 2], [2, 3], [4, 3], [6, 3], [9, 4]],
-    8: [[0, 2], [3, 2], [1, 2], [2, 3], [4, 3], [8, 3], [6, 3], [9, 4]],
-    10: [[0, 2], [3, 2], [1, 2], [2, 3], [7, 2], [4, 3], [8, 3], [5, 3], [6, 3], [9, 4]],
+    6: [[0, 2], [3, 2], [2, 3], [4, 3], [6, 3], [9, 3]],
+    8: [[0, 2], [3, 2], [1, 2], [2, 3], [4, 3], [8, 3], [6, 3], [9, 3]],
+    10: [[0, 2], [3, 2], [1, 2], [2, 3], [7, 2], [4, 3], [8, 3], [5, 3], [6, 3], [9, 3]],
   };
 let temp = null, nTemp = 6, lojaDe = 0, prontos = new Set(), ultimaOrdem = null;
 const reais = (n) => "R$ " + Math.round(n).toLocaleString("pt-BR"),
@@ -5135,6 +5255,7 @@ function oficina() {
   page("oficina",
     '<div class="oficina"><div class="col"><h3>Oficina do Frank Matador</h3><div class="caixa"><div class="grana">' + reais(din) + "<small>" + names[id] + '</small></div><div class="relogio" id="tempo"></div></div>' +
       '<div class="pecas">' + Object.entries(PECAS).map(([t, [n, d]]) => { let v = u[t], cheio = v >= 5, da = !cheio && din >= PRECOS[v]; return '<button class="' + (da ? "aqua" : "") + '" onclick="comprar(\'' + t + "')\"" + (da ? "" : " disabled") + "><b>" + n + '</b><i class="nv">' + [0, 1, 2, 3, 4].map((x) => "<u" + (x < v ? ' class="on"' : "") + "></u>").join("") + "</i><small>" + d + "</small><em>" + (cheio ? "No máximo" : reais(PRECOS[v])) + "</em></button>"; }).join("") + "</div>" +
+      (() => { let l = []; if (u.m > u.p) l.push("<b>Motor " + (u.m - u.p) + " acima do pneu:</b> perde curva e retomada."); if (u.t > u.a) l.push("<b>Turbo " + (u.t - u.a) + " acima da blindagem:</b> sofre mais dano e roda mais."); return '<p class="aviso' + (l.length ? " ruim" : "") + '">' + (l.join("<br>") || "Carro equilibrado: nenhuma peça cobrando preço.") + "</p>"; })() +
       (!net && kind == 1 ? B("Oficina de " + names[lojaDe == who ? other : who] + " ›", "lojaDe=" + (lojaDe == who ? other : who) + ";oficina()") : "") + "</div>" +
       '<div class="col"><h3>Corrida ' + (temp.i + 2) + " de " + temp.lista.length + "</h3><p><b>" + maps[prox[0]] + "</b> • " + CLIMAS[climaDe(prox[0])].nome + "<br>" + prox[1] + " voltas • " + T.solos + (larg ? "<br>Você larga em " + larg + "º" : "") + "</p>" +
       '<div class="tabela">' + classTemp().map((q, i) => '<p class="lin' + (q.id == id ? " eu" : "") + '"><b>' + (i + 1) + 'º</b><span style="color:' + colors[q.id] + '">' + names[q.id] + (net && prontos.has(q.id) ? " ✓" : "") + "</span><span>" + temp.pts[q.id] + " pts</span></p>").join("") + "</div>" +
@@ -5252,7 +5373,16 @@ function desenharTensao() {
   path([W / 2 - 128, y - 50, W / 2 + 128, y - 50, W / 2 + 128, y + 50, W / 2 - 128, y + 50], "#0c141d", "#2c3a47", 5); line([W / 2 - 80, y - 50, W / 2 - 80, 0, W / 2 + 80, 0, W / 2 + 80, y - 50], "#2c3a47", 6);
   for (let i = 0; i < 3; i++) { let x = W / 2 - 78 + i * 78, on = i < n; if (on) { let h = c.createRadialGradient(x, y, 10, x, y, 62); h.addColorStop(0, "#ff3b30aa"); h.addColorStop(1, "#ff3b3000"); rect(x - 62, y - 62, 124, 124, h); } dot(x, y, 30, on ? "#ff3b30" : "#2a1519", "#05090d", 5); if (on) dot(x - 9, y - 10, 8, "#ffc9c2", null); }
   let falta = Math.ceil(-t), u = 1 - (-t - Math.floor(-t)); if (falta <= 3 && falta > 0) { c.save(); c.globalAlpha = clamp(1.6 * (1 - u), 0, 1); c.translate(W / 2, 262); c.scale(1.5 - 0.5 * Math.min(1, u * 3), 1.5 - 0.5 * Math.min(1, u * 3)); label(String(falta), 0, 34, 104, cream, 12); c.restore(); }
-  if (t > -1.2) label(autoAcel ? "NITRO!" : "ACELERA!", W / 2, 322, 24 + 3 * bate, gold, 6);
+  // Conta-giros do arrancadão: um por piloto humano desta tela.
+  let meus = kind == 1 ? [S.ps[0], S.ps[1]] : [S.ps[net ? me : 0]];
+  meus.forEach((a, i) => contaGiros(a, kind == 1 ? W * (0.25 + 0.5 * i) : W / 2, 372, kind == 1 ? 58 : 74));
+}
+function contaGiros(a, x, y, r) {
+  let g = a.giros || 0, ang = (v) => Math.PI * (1 + v), arco = (de, ate, cor) => { c.beginPath(); c.arc(x, y, r * 0.8, ang(de), ang(ate)); c.lineCap = "butt"; c.lineWidth = r * 0.2; c.strokeStyle = cor; c.stroke(); }, ok = g >= VERDE[0] && g <= VERDE[1];
+  c.beginPath(); c.arc(x, y, r * 1.08, Math.PI, 0); c.closePath(); c.fillStyle = "#0b1622ee"; c.fill(); c.lineWidth = 4; c.strokeStyle = ok ? "#4ade80" : "#dfe7ec"; c.stroke();
+  arco(0, VERDE[0], "#33506180"); arco(...VERDE, "#4ade80"); arco(VERDE[1], 1, "#ff4b3a");
+  let p = ang(g), tr = g > VERDE[1] ? sin(S.time * 80) * 0.02 : 0; line([x, y - 3, x + cos(p + tr) * r * 0.92, y - 3 + sin(p + tr) * r * 0.92], cream, 5); dot(x, y - 3, 8, cream, ink, 3);
+  label(ok ? "SEGURA NO VERDE!" : g > VERDE[1] ? "SOLTA! VAI QUEIMAR PNEU" : (autoAcel ? "NITRO" : "ACELERA") + " ATÉ O VERDE", x, y + 24, kind == 1 ? 15 : 19, ok ? "#4ade80" : g > VERDE[1] ? "#ff8a78" : gold, 5);
 }
 // ---- Som ----
 function tocarUma(id, f) { if (sonsFeitos.has(id)) return; sonsFeitos.add(id); f(); }
@@ -5283,19 +5413,19 @@ let folha = 0;
 const LICOES = [
   ["Dirigir", "Segure <b>ACELERA</b> para andar. O polegar entre dois botões aperta os dois: acelerar com drift ou com fogo.", "Solte o acelerador antes da curva forte. Se preferir, ligue a aceleração automática abaixo ou na pausa.",
     () => cena(0, 0, (a, T) => { por_(a, 200, 0); fila(a, [[1600, -0.45], [3200, 0.4], [5200, -0.1]]); }, () => { botoes(); balao("Curva", 112, 372); balao("4 botões, estilo Super Nintendo", W - 215, 205); balao("Sua posição", 330, 40); })],
-  ["Largada e nitro", "Aperte <b>ACELERA</b> quando a última luz acender e saia na frente. Apertou cedo? Solte e aperte de novo.", "<b>NITRO</b> gasta enquanto você segura. A barra enche com drift, caixas, moedas, voltas, andando no vácuo de um rival e passando raspando.",
-    () => cena(3, 1, (a) => { por_(a, 180, 0); a.boost = 1.5; a.nitro = 0.7; fila(a, [[1300, -0.5], [2100, 0.5]]); }, () => { path([W / 2 - 104, 70, W / 2 + 104, 70, W / 2 + 104, 142, W / 2 - 104, 142], "#101b26", ink, 6); for (let i = 0; i < 3; i++) dot(W / 2 - 64 + i * 64, 106, 24, "#ff3b30", "#05090d", 4); bola(W - 80, 420, 44, "#ffca32", "ACELERA", ink); balao("Agora!", W - 205, 420); })],
+  ["Arrancadão e nitro", "Na contagem, segure e solte <b>ACELERA</b> para deixar o ponteiro no <b>verde</b> na hora do VAI. No vermelho, queima pneu.", "<b>NITRO</b> gasta enquanto você segura. A barra enche com drift, orbes, moedas, voltas, vácuo e passando raspando.",
+    () => cena(3, 1, (a) => { por_(a, 180, 0); a.boost = 1.5; a.nitro = 0.7; fila(a, [[1300, -0.5], [2100, 0.5]]); }, () => { path([W / 2 - 104, 70, W / 2 + 104, 70, W / 2 + 104, 142, W / 2 - 104, 142], "#101b26", ink, 6); for (let i = 0; i < 3; i++) dot(W / 2 - 64 + i * 64, 106, 24, "#ff3b30", "#05090d", 4); bola(W - 80, 420, 44, "#ffca32", "ACELERA", ink); S.time = -0.4; let q = { giros: 0.7 }; contaGiros(q, W / 2, 372, 74); })],
   ["Drift", "Na curva fechada, segure <b>DRIFT</b> com a direção virada. O carro escorrega, faz a curva e <b>enche o nitro</b>.", "Em linha reta, o mesmo botão serve de freio.",
     () => cena(5, 3, (a, T) => { let i = T.curva.findIndex((v, j) => v > 4 && j > 80 && !T.zona[j]); por_(a, i, 0.25); a.st = 1; a.drift = 0.9; for (let q = 0; q < 14; q++) marcarPneu(Object.assign({}, a, { x: a.x - q * 0.012 }), i + 5 + q); }, () => { bola(W - 190, 430, 38, "#4fc27c", "DRIFT", ink); balao("Segure na curva", W - 330, 430); })],
-  ["Caixas e tiros", "As <b>caixas ?</b> dão nitro, munição, escudo, conserto ou óleo. As setas no chão aceleram.", "Atire para atrasar rivais. Quem zera a energia explode, volta para a pista e rende dinheiro na Temporada.",
-    () => cena(1, 2, (a, T) => { a.d = T.caixas[1] - 2400; a.x = 0; a.shield = 5; let b = S.ps[1]; b.d = a.d + 1500; b.x = -0.55; b.flash = 0; S.shots = [{ d: a.d + 900, x: -0.3, from: 0, k: 0, v: 0, life: 1 }]; }, () => { balao("Escudo", W / 2 + 190, 300); balao("Caixas", W / 2 + 130, 175); })],
+  ["Poderes", "Passe por cima de um <b>orbe</b> para guardar o poder. Cabem 3, e o <b>FOGO</b> lança o primeiro. Sem poder, o FOGO atira.", "<b>Míssil</b> persegue • <b>Onda</b> derruba em volta • <b>Mina</b> fica para trás • <b>Escudo</b> segura uma pancada • <b>Raio</b> cai no líder • <b>Nitro</b> enche a barra.",
+    () => cena(1, 2, (a, T) => { a.d = T.caixas[1] - 3000; a.x = 0; a.pod = [1, 4, 5]; let b = S.ps[1]; b.d = a.d + 1500; b.x = -0.62; b.flash = 0; S.shots = [{ d: a.d + 700, x: -0.4, from: 0, k: 10, v: 0, life: 1 }]; }, () => { [1, 2, 3, 4, 5, 6].forEach((t, i) => { let x = W / 2 + (i - 2.5) * 118; esfera(t, x, 420, 30, 0.5); label(PODERES[t].nome, x, 474, 17, PODERES[t].cor, 5); }); })],
   ["Rampas e moedas", "Suba na <b>rampa</b> para voar por cima da lama, da água e dos obstáculos. Quanto mais rápido, mais longe.", "Cada <b>moeda</b> enche um pouco o nitro. Na Temporada, também vale R$&nbsp;40.",
     () => tres([() => cena(3, 1, (a, T) => { let r = T.rampas[0]; a.d = r.d - 2300; a.x = r.x; S.ps[1].d = r.d + 9000; }), () => cena(3, 1, (a, T) => { let r = T.rampas[0]; a.d = r.d + 1500; a.x = r.x; a.z = 560; a.vz = 400; S.ps[1].d = r.d + 9000; })], ["Suba", "Voe"])],
   ["Lama, ponte e água", "As placas amarelas avisam. O <b>atoleiro</b> segura muito, mas sempre sobra uma faixa seca.", "A <b>ponte de madeira</b> e a <b>água</b> freiam todo mundo. Guarde nitro para a saída.",
     () => tres([() => cena(6, 5, (a, T) => { let z = T.zonas.find((q) => q.tipo == LAMA_FUNDA); por_(a, z.i0 + 5, -z.livre); fila(a, [[1500, z.livre]]); }), () => cena(7, 0, (a, T) => { por_(a, T.zonas.find((q) => q.tipo == PONTE).i0 + 5, 0); }), () => cena(3, 1, (a, T) => { por_(a, T.zonas.find((q) => q.tipo == LAGO).i0 + 6, 0); })], ["Atoleiro", "Ponte", "Água"])],
-  ["O raio do último", "Ficou em <b>último</b>? A barra do raio enche. Cheia, o botão <b>RAIO</b> aparece: aperte e ele cai em quem está em <b>primeiro</b>.", "Quem está na frente é avisado 1,8 segundo antes. Um <b>escudo</b> bloqueia o raio.",
-    () => cena(9, 6, (a) => { por_(a, 150, 0); let b = S.ps[1]; b.d = a.d + 1500; b.x = 0.35; b.choque = 3; clarao = { t: S.time - 0.08, em: b.id }; a.raio = 1; }, () => { bola(W - 95, 330, 50, "#8fe6ff", "⚡ RAIO", "#06202e"); balao("Caiu no 1º lugar", W / 2 + 230, 225); })],
-  ["Temporada", "De 6 a 10 corridas, cada vez mais difíceis. Todos pontuam, do 1º ao último: <b>15, 12, 10, 8, 6, 4, 2 e 1</b>. O dinheiro vem da posição, de carro <b>destruído</b> e de <b>moeda</b>.", "Entre as corridas há <b>15 segundos de oficina</b> para melhorar pneu, turbo, motor e arma. Quem vence larga em último na próxima.",
+  ["Ninguém foge", "O <b>raio</b> parte o líder ao meio: <b>3 segundos</b> perdidos. Quem está em último ganha um raio de tempos em tempos.", "Disparou na frente? O <b>Frank Matador</b> manda o raio dele, e escudo não segura. Quem fica para trás ganha velocidade.",
+    () => cena(9, 6, (a) => { por_(a, 150, 0); let b = S.ps[1]; b.d = a.d + 1500; b.x = 0.35; b.choque = 1.8; clarao = { t: S.time - 0.08, em: b.id }; }, () => { balao("Caiu no 1º lugar", W / 2 + 230, 225); })],
+  ["Temporada", "De 6 a 10 corridas, cada vez mais difíceis. Todos pontuam, do 1º ao último: <b>15, 12, 10, 8, 6, 4, 2 e 1</b>. Quem chega na frente leva mais pontos; quem chega atrás leva um pouco mais de dinheiro.", "Entre as corridas há <b>15 segundos de oficina</b> . <b>Motor</b> pede pneu e <b>turbo</b> pede blindagem: peça sozinha cobra preço na curva, na retomada e no dano.",
     () => cena(4, 4, () => {}, () => { let g = [podioLista, podioT, podioTitulo]; podioLista = [0, 1, 2].map((i) => ({ id: i, k: garage[i], txt: ["1:12.4", "1:13.1", "1:13.9"][i] })); podioT = performance.now() - 3000; podioTitulo = "OS 3 PRIMEIROS SOBEM NO PÓDIO"; desenharPodio(performance.now()); [podioLista, podioT, podioTitulo] = g; })],
   ["Sala da família", "Cada um no próprio celular, até <b>8 pilotos</b>. Uma pessoa cria a sala e manda o código, o link ou o QR code.", "Quem criou a sala precisa ficar com o jogo aberto na tela.",
     () => cena(3, 2, (a) => { por_(a, 200, 0); }, () => { rect(0, 0, W, H, "#0b1f2ccc"); for (let i = 0; i < 3; i++) { let x = W / 2 + (i - 1) * 250, y = 235 + (i == 1 ? -20 : 20); c.save(); c.translate(x, y); c.rotate((i - 1) * 0.06); path([-108, -66, 108, -66, 108, 66, -108, 66], "#0a1017", "#dfe7ec", 5); rect(-98, -56, 196, 112, ["#ffb27a", "#5a3a8a", "#1088d0"][i]); rect(-98, 14, 196, 42, ["#2f8f5b", "#3a3f60", "#e6c077"][i]); c.drawImage(traseira(garage[i], i), -62, -48, 124, 100); c.restore(); label(names[i], x, y + 106, 24, colors[i], 5); } label("CÓDIGO  KBQE", W / 2, 90, 42, gold, 7); })],
@@ -5334,7 +5464,7 @@ function help(n = folha) {
   try { fotos[folha] ||= f().toDataURL("image/jpeg", 0.86); } catch (e) { console.warn(e); }
   page("help",
     '<div class="licao"><div class="foto">' + (fotos[folha] ? '<img alt="" src="' + fotos[folha] + '">' : "") + '</div><div class="texto"><small>' + (folha + 1) + " de " + LICOES.length + "</small><h2>" + t + "</h2><p>" + a + "</p><p>" + b + "</p>" +
-      (folha == 0 && !tatil ? "<small>Teclado: setas ou A/D dirigem • ↑ ou W acelera • Shift ou Q nitro • ↓ ou S drift • Espaço fogo • E raio • Esc pausa</small>" : "") +
+      (folha == 0 && !tatil ? "<small>Teclado: setas ou A/D dirigem • ↑ ou W acelera • Shift ou Q nitro • ↓ ou S drift • Espaço fogo e poder • Esc pausa</small>" : "") +
       (folha == 0 ? B(rotuloAcel(), "mudarAcel();help(0)") : "") +
       row(B("‹ Anterior", "help(folha-1)", "", folha == 0) + (folha == LICOES.length - 1 ? B("Bora!", "folha=0;home()", "gold") : B("Próximo ›", "help(folha+1)", "gold"))) + "</div></div>" +
       '<div class="pontos">' + LICOES.map((q, i) => '<button aria-label="' + q[0] + '" class="' + (i == folha ? "on" : "") + '" onclick="help(' + i + ')"></button>').join("") + "</div>");
@@ -5639,7 +5769,6 @@ function controls() {
       [1, "◀"],
       [2, "▶"],
     ],
-    raio = [32, "⚡ RAIO"],
     acao = [
       [4, "PULO"],
       [8, "FOGO"],
@@ -5653,8 +5782,8 @@ function controls() {
       ? ""
       : race
         ? kind == 1
-          ? [0, 1].map((i) => '<div class="lado">' + pad(i, [...dir, raio]) + losango(i) + "</div>").join("")
-          : pad(me, [...dir, raio]) + losango(me)
+          ? [0, 1].map((i) => '<div class="lado">' + pad(i, dir) + losango(i) + "</div>").join("")
+          : pad(me, dir) + losango(me)
         : kind == 1
           ? pad(0, [...dir, acao[0], acao[2]]) + pad(1, [acao[2], acao[0], ...dir])
           : pad(me, dir) + pad(me, acao));
@@ -5718,8 +5847,8 @@ pads.onpointerup =
       }
     };
 // Teclado: P1 usa WASD e espaço. P2 usa setas e Enter. No solo, valem os dois.
-const mapaP1 = { KeyA: 1, KeyD: 2, KeyW: 32, KeyS: 64, Space: 128, KeyQ: 16, ShiftLeft: 16, KeyE: 256, KeyR: 256 },
-  mapaP2 = { ArrowLeft: 1, ArrowRight: 2, ArrowUp: 32, ArrowDown: 64, Enter: 128, NumpadEnter: 128, ShiftRight: 16, Slash: 256, Backspace: 256 },
+const mapaP1 = { KeyA: 1, KeyD: 2, KeyW: 32, KeyS: 64, Space: 128, KeyQ: 16, ShiftLeft: 16, KeyE: 128 },
+  mapaP2 = { ArrowLeft: 1, ArrowRight: 2, ArrowUp: 32, ArrowDown: 64, Enter: 128, NumpadEnter: 128, ShiftRight: 16, Slash: 128 },
   apertadas = new Set();
 function lerTeclado() {
   if (!S) return;
