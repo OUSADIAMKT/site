@@ -37,6 +37,8 @@ p,small,li,.item small{font-family:Nunito,system-ui,sans-serif;font-weight:700}b
 .caixa{width:min(580px,100%);background:#fff7e0;border:5px solid var(--t);border-radius:24px;padding:16px 16px 20px;box-shadow:0 8px 0 var(--t)}h2{margin:0 0 10px;font-size:30px;line-height:1.05;text-align:center}h2 em{font-style:normal;color:#d92350;letter-spacing:.12em}h3{font-size:19px;margin:12px 0 6px}.caixa p,.caixa li{font-size:16px;line-height:1.35}.caixa p{text-align:center;margin:8px 0}.caixa>small,.entrar+small{display:block;text-align:center;font-size:14px;margin-top:10px}ol{margin:8px 0;padding-left:22px}li{margin:6px 0}
 .quem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.tipo{padding:3px 2px 7px;border:4px solid transparent;border-radius:16px;background:#f1e2b8;font-size:clamp(12px,3.4vw,16px);line-height:1.05}.tipo canvas{width:min(100%,84px);display:block;margin:auto}.tipo.on{border-color:var(--t);background:#8fe3ff}
 .campo{display:block;margin:12px 0}input{width:100%;min-height:48px;margin-top:4px;padding:8px 14px;border:4px solid var(--t);border-radius:14px;background:#fff;color:var(--t);font:inherit;font-size:19px}input::placeholder{color:#8d87a0}
+.par2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.par2 button{border:4px solid var(--t);border-radius:18px;background:#f1e2b8;padding:7px 6px 10px;display:flex;flex-direction:column;align-items:center}.par2 small{font-size:14px}.par2 canvas{width:112px;height:112px}.par2 b{font-size:18px;line-height:1.1;min-height:1.1em;margin:2px 0 7px}.par2 i{font-style:normal;margin-top:auto;border:3px solid var(--t);border-radius:11px;background:#5fd0f5;padding:4px 16px 6px;font-size:16px}
+#popup{position:fixed;inset:0;z-index:6;overflow:auto;display:flex;padding:12px;background:rgba(18,30,50,.72);touch-action:pan-y}#popup .caixa{margin:auto;width:min(480px,100%);animation:pop .2s}#popup h2{font-size:26px;margin-bottom:6px}.vitrine{display:flex;align-items:center;gap:6px;background:#8fe3ff;border:4px solid var(--t);border-radius:18px;padding:4px}.vitrine canvas{flex:1;width:0;height:auto;max-height:200px;object-fit:contain}.vitrine button{width:46px;height:56px;border:3px solid var(--t);border-radius:13px;background:#fff;font-size:32px;line-height:1;padding:0 0 5px}#qual{text-align:center;font-size:24px;margin:8px 0;min-height:52px;line-height:1.1}#qual small{display:block;font-size:16px;margin-top:3px}
 .opc{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:11px 0;font-size:18px}.opc div{display:flex;border:4px solid var(--t);border-radius:14px;overflow:hidden}.opc button{border:0;background:#fff;min-width:35px;min-height:44px;padding:5px 11px;font-size:16px}.opc button+button{border-left:3px solid var(--t)}.opc .on{background:#ffcf33}
 .fim{display:flex;flex-wrap:wrap;gap:11px;justify-content:center;margin-top:15px}.entrar{display:flex;gap:10px;margin-top:18px}.entrar input{margin:0;text-transform:uppercase;letter-spacing:.2em;text-align:center}
 .lista{display:grid;gap:7px;flex:1}.pessoa{display:flex;align-items:center;gap:8px;background:#f1e2b8;border-left:10px solid var(--c);border-radius:12px;padding:4px 8px;min-height:50px;font-size:18px}.pessoa canvas{width:52px;height:52px;flex:none;display:block}.pessoa button{flex:none;border:3px solid var(--t);border-radius:12px;background:#fff;padding:0 2px}.pessoa input{margin:0}.vaga{border-left-color:#c9b98a;color:#6d6040}
@@ -55,15 +57,17 @@ table{width:100%;border-collapse:collapse;font-size:18px;text-align:center;displ
 @media(orientation:landscape){#jogo{grid-template:auto minmax(0,1fr)/clamp(130px,19vw,220px) minmax(0,1fr) clamp(236px,31vw,360px);gap:6px 10px}#topo{grid-area:1/2/2/4}#placar{grid-area:1/1/3/2;grid-template-columns:minmax(0,1fr)!important;align-content:start;gap:5px}#palco{grid-area:2/2}#painel{grid-area:2/3;align-self:end;max-height:100%;overflow:auto}#barrab{flex-wrap:wrap}#barrab span{margin:0}.chip q{left:102%!important;right:auto!important;top:20%;transform:none!important}.chip em{left:80%}
 .premios{grid-template-columns:1fr 1fr}#tela[data-t=casa]{flex-direction:row;gap:5vw}}
 @media(orientation:landscape) and (min-height:600px){.chip{height:62px}.chip canvas{width:46px;height:56px}.chip b{font-size:16px}.chip i{font-size:20px}#tela[data-t=casa]{flex-direction:column;gap:4vh}}
-@media(orientation:landscape) and (max-height:480px){.chip{height:auto;min-height:0;flex:1}#placar{height:100%;grid-auto-rows:minmax(0,52px)}.chip canvas{height:100%;max-height:46px}#placar[data-q="8"] u{display:none}h1{font-size:min(14vw,30vh)}nav{gap:8px;width:280px}nav .b{min-height:44px;font-size:18px;padding:5px 16px 7px}.caixa{width:min(660px,100%)}.quem{grid-template-columns:repeat(8,minmax(0,1fr))}#acao{min-height:92px}.rola{min-height:58px}.linha{flex-wrap:wrap}}
+@media(orientation:landscape) and (max-height:480px){.chip{height:auto;min-height:0;flex:1}#placar{height:100%;grid-auto-rows:minmax(0,52px)}.chip canvas{height:100%;max-height:46px}#placar[data-q="8"] u{display:none}h1{font-size:min(14vw,30vh)}nav{gap:8px;width:280px}nav .b{min-height:44px;font-size:18px;padding:5px 16px 7px}.caixa{width:min(660px,100%)}#popup .caixa{width:min(700px,100%)}#popup .vitrine canvas{max-height:110px}#qual{min-height:0;font-size:20px;margin:5px 0}.quem{grid-template-columns:repeat(8,minmax(0,1fr))}#acao{min-height:92px}.rola{min-height:58px}.linha{flex-wrap:wrap}}
 @media(max-height:700px) and (orientation:portrait){.chip{height:46px}.chip canvas{height:40px}#acao{min-height:104px}.narra canvas{width:60px;height:60px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}.chip em,#faixa.on{animation-duration:1.5s!important}}
+@media(max-width:520px){.opc.larga{display:block}.opc.larga div{margin-top:5px}.opc.larga button{flex:1;padding:5px 2px}}
+@media(orientation:landscape) and (max-height:480px){#popup .fim{position:sticky;bottom:-12px;background:#fff7e0;margin:6px -4px -20px;padding:6px 0 14px}#popup h2{font-size:20px;margin-bottom:4px}}
 </style></head><body>
 <canvas id="campo" aria-label="Tabuleiro"></canvas>
 <div id="jogo" hidden><div id="topo"><div id="rodada"></div><button class="ic" id="bsom" data-a="som" aria-label="Desligar som"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="#1b1730"/><path class="o" d="M17 8c2 2 2 6 0 8"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button><button class="ic" data-a="sair" aria-label="Sair da partida"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <div id="placar"></div><div id="palco"></div>
 <div id="painel"><div id="acao" role="status"></div><div id="barrab"><button data-a="troca" id="btroca">Trocar</button><button data-a="negs">Negócios</button><span><button data-a="re" data-v="0">Égua!</button><button data-a="re" data-v="1">Te mete!</button><button data-a="re" data-v="2">Paga, mana!</button></span></div></div></div>
-<div id="carta" hidden></div><div id="faixa" aria-hidden="true"></div><div id="tela"></div><div id="story" hidden></div><div id="aviso" role="status"></div>
+<div id="carta" hidden></div><div id="faixa" aria-hidden="true"></div><div id="tela"></div><div id="popup" hidden></div><div id="story" hidden></div><div id="aviso" role="status"></div>
 <script>/*Copyright (c) 2015 Michelle Bu and Eric Zhang, http://peerjs.com
 
 (The MIT License)
@@ -2404,7 +2408,7 @@ const N = (n, preco, g, ic) => ({ t: "neg", n, preco, g, ic }), C = { t: "carta"
 const CASAS = [
   { t: "largada", n: "Porto" }, N("Banca de Açaí", 100, 0, "acai"), N("Casa de Farinha", 110, 0, "farinha"), C, N("Tacacá da Esquina", 130, 1, "tacaca"), N("Churrasquinho", 140, 1, "espeto"),
   { t: "carona", n: "Carona de Voadeira" }, N("Voadeira Expressa", 160, 2, "voadeira"), N("Barco de Linha", 170, 2, "barco"), C, N("Loja de Redes", 190, 3, "rede"), N("Ateliê de Cerâmica", 200, 3, "vaso"),
-  { t: "arraial", n: "Arraial" }, N("Pousada da Praia", 220, 4, "pousada"), N("Hotel de Selva", 230, 4, "hotel"), C, N("Aparelhagem", 250, 5, "som"), N("Festival de Verão", 260, 5, "palco"),
+  { t: "arraial", n: "Carimbó" }, N("Pousada da Praia", 220, 4, "pousada"), N("Hotel de Selva", 230, 4, "hotel"), C, N("Aparelhagem", 250, 5, "som"), N("Festival de Verão", 260, 5, "palco"),
   { t: "atolou", n: "Atolou!" }, N("Estúdio de Creator", 280, 6, "camera"), N("TV da Cidade", 290, 6, "tv"), C, N("Fábrica de Chocolate", 320, 7, "chocolate"), N("Startup da Floresta", 350, 7, "foguete"),
 ];
 const NEG = CASAS.map((c, k) => (c.t == "neg" ? k : -1)).filter((k) => k >= 0);
@@ -2744,7 +2748,10 @@ function canto(k, t) {
   c.save(); c.translate(...centro(k)); const T = CASAS[k].t;
   if (T == "largada") { rr(-34, -8, 68, 10, 3, "#a56a3a"); membro(-28, -6, -28, -44, 4, "#a56a3a"); membro(28, -6, 28, -44, 4, "#a56a3a"); rr(-38, -56, 76, 20, 6, "#ff3f6c"); texto("PORTO", 0, -46, 16); texto("+$" + REG.porto, 0, -22, 15, "#ffe14a"); }
   if (T == "carona") { bola(0, 0, 38, 16, "#2cb9d8", 2.5); c.translate(0, sin(t * 3) * 1.5); objeto(1, t); texto("CARONA", 0, -44, 14); }
-  if (T == "arraial") { membro(-32, 2, -32, -40, 3, "#a56a3a"); membro(32, 2, 32, -40, 3, "#a56a3a"); linha([[-32, -40], [-10, -32], [10, -32], [32, -40]], TINTA, 2.5); for (let i = 0; i < 5; i++) { const x = -26 + i * 13, y = -36 + (i % 4 ? 4 : 0) + sin(t * 4 + i); poli([[x - 5, y], [x + 5, y], [x + 5, y + 12], [x, y + 8], [x - 5, y + 12]], CORES[i], 2); } const f = sin(t * 14) * 3; curva(`M-10 2C-16-10-4-14 ${f}-26C6-14 16-10 10 2Z`, "#ff8a2b"); curva(`M-5 2C-8-5-1-8 ${f / 2}-14C4-6 8-4 5 2Z`, "#ffe14a", 0); membro(-14, 3, 14, 3, 4, "#7a4326"); texto("ARRAIAL", 0, -52, 14); }
+  if (T == "arraial") { membro(-32, 2, -32, -40, 3, "#a56a3a"); membro(32, 2, 32, -40, 3, "#a56a3a"); linha([[-32, -40], [-10, -32], [10, -32], [32, -40]], TINTA, 2.5); for (let i = 0; i < 5; i++) { const x = -26 + i * 13, y = -36 + (i % 4 ? 4 : 0) + sin(t * 4 + i); poli([[x - 5, y], [x + 5, y], [x + 5, y + 12], [x, y + 8], [x - 5, y + 12]], CORES[i], 2); } // curimbó, o tambor do carimbó, e as maracas no ritmo
+    const b = abs(sin(t * 7)); bola(0, 3, 27, 7, "rgba(20,15,40,.2)", 0); rr(-19, -17, 38, 19, 7, "#a5562c"); for (const x of [-9, 7]) linha([[x, -16], [x, 1]], "#ffcf33", 3); bola(-19, -7.5, 6 + b, 10 + b, "#fff0cf"); bola(-19, -7.5, 2.5, 4.5, "#e3c48e", 0);
+    for (const l of [-1, 1]) { c.save(); c.translate(l * 25, -9 - b * 3); c.rotate(l * (0.35 + sin(t * 14) * 0.18)); linha([[0, 0], [0, 10]], TINTA, 4); bola(0, -4, 5.5, 7, l < 0 ? "#ff5a3d" : "#62c93c", 2.5); c.restore(); }
+    texto("CARIMBÓ", 0, -52, 14); }
   if (T == "atolou") { bola(0, 2, 40, 17, "#8a5230", 2.5); bola(-14, 6, 8, 3, "#a86a42", 0); c.save(); c.translate(0, 2); c.rotate(-0.2); rr(-24, -26, 34, 20, 4, "#ffcf33"); rr(6, -20, 18, 14, 4, "#ffcf33"); rr(10, -17, 9, 7, 2, "#bff5ff", 2); c.restore(); curva("M-34 2C-20-12 20-10 34 2C20 12-20 12-34 2Z", "#6f3f24"); texto("ATOLOU!", 0, -38, 14); }
   c.restore();
 }
@@ -2927,7 +2934,7 @@ const ANIMA = {
   async leilao(e) { olha(e.k); som("martelo"); narra(`<b>Leilão!</b> ${CASAS[e.k].n}, a partir de ${din(dez(CASAS[e.k].preco / 2))}`); await espera(0.8); },
   async lance(e) { V.lei.top = e.i; V.lei.v = e.v; som("lance"); sente(e.i, "festa", 0.8); await espera(0.05); },
   async martelo(e) { som("martelo"); narra(e.i < 0 ? "Ninguém quis. Fica à venda." : `<b>Vendido!</b> ${nome(e.i)} levou por ${din(e.v)}`, e.i < 0 ? null : e.i, "festa"); await espera(e.i < 0 ? 1 : 0.7); },
-  async arraial(e) { narra(`Arraial! Todo mundo dá $${REG.arraial} para ${nome(e.i)}`, e.i, "festa"); sente(e.i, "festa"); solta(...centro(12), 26, CORES, 200); som("compra"); await espera(0.7); },
+  async arraial(e) { narra(`Carimbó! Todo mundo dá $${REG.arraial} para ${nome(e.i)}`, e.i, "festa"); sente(e.i, "festa"); solta(...centro(12), 26, CORES, 200); som("compra"); await espera(0.7); },
   async visagem(e) { const p = V.ps[e.i]; p.vis = true; p.din = 0; som("visagem"); sente(e.i, "triste", 2); solta(...centro(p.pos), 24, ["#f3f0ff", "#c9bfff"]); narra(`${nome(e.i)} quebrou e virou <b>Visagem</b>! Agora assombra os negócios dos outros.`, e.i, "triste"); hud(); await espera(2.4); },
   async assombra(e) { V.neg[e.k].ass = 1; soma(e.i, REG.susto); olha(e.k); som("visagem"); narra(`A Visagem de ${nome(e.i)} assombrou <b>${CASAS[e.k].n}</b>: o próximo visitante não paga`, e.i); await espera(1.6); },
   async renasce(e) { V.ps[e.i].vis = false; som("cresce"); sente(e.i, "festa", 2); solta(...centro(V.ps[e.i].pos), 30, ["#ffe14a", "#fff"], 220); narra(`<b>${nome(e.i)} voltou à vida</b> com ${din(V.ps[e.i].din)}!`, e.i, "festa"); hud(); await espera(1.8); },
@@ -3047,7 +3054,7 @@ function resumo(o) { const d = lista(o.dou) + (o.din > 0 ? `<span class="tag dn"
 
 // ---- Telas de consulta e troca ----
 function telaCasa(k) {
-  const d = CASAS[k], q = V.neg[k]; if (d.t != "neg") return dizer({ largada: `Porto: passou, recebeu $${REG.porto}.`, carta: "Carta: pode ser sorte ou prejuízo.", carona: "Carona: escolha um negócio livre ou teu para visitar.", arraial: `Arraial: cada um te dá $${REG.arraial}.`, atolou: `Atolou: pague $${REG.trator} no trator.` }[d.t]);
+  const d = CASAS[k], q = V.neg[k]; if (d.t != "neg") return dizer({ largada: `Porto: passou, recebeu $${REG.porto}.`, carta: "Carta: pode ser sorte ou prejuízo.", carona: "Carona: escolha um negócio livre ou teu para visitar.", arraial: `Carimbó: cada um te dá $${REG.arraial}.`, atolou: `Atolou: pague $${REG.trator} no trator.` }[d.t]);
   const i = eu1(), dono = q.d < 0 ? `À venda por ${din(d.preco)}` : `De ${nome(q.d)}${temPar(V, k) ? ", com a dupla fechada" : ""}`;
   abrir("info", `<div class="caixa">${negocio(k, dono)}<table><tbody>${["Banca", "Loja", "Point"].map((n, x) => `<tr class="${q.d >= 0 && q.nv == x + 1 ? "top" : ""}"><th>${n}</th><td>${din(dez(d.preco * REG.taxa * REG.mult[x]))}</td><td>${din(dez(d.preco * REG.taxa * REG.mult[x] * 2))}</td></tr>`).join("")}</tbody><thead><tr><th>Aluguel</th><th>Normal</th><th>Com a dupla</th></tr></thead></table><p>Forma dupla com <b>${CASAS[PAR[k]].n}</b>. Cada obra custa ${din(obra(k))}.</p><div class="fim">${q.d >= 0 && q.d != i && podePropor(i) && !V.ps[q.d].vis ? B("Propor troca", "propor", "az", k) : ""}${B("Fechar", "fechar", "am")}</div></div>`);
 }
@@ -3068,11 +3075,11 @@ function telaTroca() {
 
 // ---- Menus ----
 const cfg = { rob: 3, niv: 1, gente: 3, dur: 0, extra: 0, nomes: [], tipos: [0, 1, 2, 3, 4, 5, 6, 7], objs: [0, 1, 2, 3, 4, 5, 6, 7], ...ler("cfg", {}) }, eu = { n: "", p: 0, o: 0, ...ler("eu", {}) }; mudo = ler("mudo", false);
-const salvar = () => { guardar("eu", eu); guardar("cfg", cfg); }, rodadas = (n, d = cfg.dur) => (n > 4 ? 8 : 12) + (d ? (n > 4 ? 4 : 6) : 0);
+const salvar = () => { guardar("eu", eu); guardar("cfg", cfg); }, rodadas = (n, d = cfg.dur) => (d < 0 ? 6 : (n > 4 ? 8 : 12) + (d ? (n > 4 ? 4 : 6) : 0));
 const nomeEu = () => (eu.n || PESSOAS[eu.p].n).slice(0, 12), sobras = (l, u) => [...l].sort(() => Math.random() - 0.5).filter((x) => !u.includes(x));
-const quem = () => `<h3>Personagem</h3><div class="quem">${PESSOAS.map((p, i) => `<button class="tipo ${i == eu.p ? "on" : ""}" data-a="tipo" data-v="${i}" aria-pressed="${i == eu.p}">${cara(i, i)}<span>${p.n}</span></button>`).join("")}</div><h3>Objeto</h3><div class="quem">${OBJETOS.map((n, i) => `<button class="tipo ${i == eu.o ? "on" : ""}" data-a="objeto" data-v="${i}" aria-pressed="${i == eu.o}">${obj(i)}<span>${n}</span></button>`).join("")}</div><label class="campo">Teu apelido<input id="apelido" maxlength="12" autocomplete="off" value="${esc(eu.n)}" placeholder="${PESSOAS[eu.p].n}"></label>`;
-const opc = (n, a, vals, at) => `<div class="opc"><span>${n}</span><div>${vals.map(([v, t]) => `<button class="${v == at ? "on" : ""}" data-a="cfg" data-v="${a}:${v}" aria-pressed="${v == at}">${t}</button>`).join("")}</div></div>`;
-const duracao = (n) => opc("Partida", "dur", [[0, `Normal (${rodadas(n, 0)})`], [1, `Longa (${rodadas(n, 1)})`]], cfg.dur);
+const quem = () => `<div class="par2"><button data-a="escolha" data-v="p"><small>Personagem</small>${cara(eu.p, eu.p)}<b>${PESSOAS[eu.p].n}</b><i>Trocar</i></button><button data-a="escolha" data-v="o"><small>Objeto</small>${obj(eu.o)}<b>${OBJETOS[eu.o]}</b><i>Trocar</i></button></div><label class="campo">Teu apelido<input id="apelido" maxlength="12" autocomplete="off" value="${esc(eu.n)}" placeholder="${PESSOAS[eu.p].n}"></label>`;
+const opc = (n, a, vals, at) => `<div class="opc ${a == "dur" ? "larga" : ""}"><span>${n}</span><div>${vals.map(([v, t]) => `<button class="${v == at ? "on" : ""}" data-a="cfg" data-v="${a}:${v}" aria-pressed="${v == at}">${t}</button>`).join("")}</div></div>`;
+const duracao = (n) => opc("Rodadas", "dur", [[-1, "Curta (6)"], [0, `Normal (${rodadas(n, 0)})`], [1, `Longa (${rodadas(n, 1)})`]], cfg.dur);
 const salvo = () => { const j = ler("jogo", null); return j && Array.isArray(j.ps) && j.neg?.length == 24 && j.fase != "fim" ? j : null; };
 const VITRINE = { neg: CASAS.map((q, k) => (q.t == "neg" ? { d: k % 4 ? k % 8 : -1, nv: 1 + (k % 3), ass: 0 } : null)), ps: OBJETOS.map((_, o) => ({ o, pos: o * 3, vis: false })) };
 function menu() {
@@ -3081,10 +3088,29 @@ function menu() {
 }
 const TELAS = {
   solo() { abrir("solo", `<div class="caixa"><h2>Contra os robôs</h2>${quem()}${opc("Robôs", "rob", [1, 2, 3, 5, 7].map((n) => [n, n]), cfg.rob)}${opc("Nível", "niv", [[0, "Fácil"], [1, "Normal"], [2, "Difícil"]], cfg.niv)}${duracao(cfg.rob + 1)}<div class="fim">${B("Voltar", "casa", "cl")}${B("Jogar", "irsolo", "am")}</div></div>`); },
-  celular() { const n = cfg.gente; cfg.extra = min(cfg.extra, 8 - n); abrir("celular", `<div class="caixa"><h2>Mesmo celular</h2>${opc("Pessoas", "gente", [2, 3, 4, 5, 6, 7, 8].map((x) => [x, x]), n)}${n < 8 ? opc("Robôs", "extra", [0, 1, 2, 3].filter((x) => x + n < 9).map((x) => [x, x]), cfg.extra) : ""}${duracao(n + cfg.extra)}<p>Toca no rosto ou no objeto para trocar.</p><div class="lista">${Array.from({ length: n }, (_, i) => `<div class="pessoa" style="--c:${cor(i)}"><button data-a="girar" data-v="${i}" aria-label="Trocar personagem">${cara(cfg.tipos[i], i)}</button><button data-a="girao" data-v="${i}" aria-label="Trocar objeto">${obj(cfg.objs[i])}</button><input id="nome${i}" maxlength="12" autocomplete="off" aria-label="Nome da pessoa ${i + 1}" value="${esc(cfg.nomes[i] || "")}" placeholder="${PESSOAS[cfg.tipos[i]].n}"></div>`).join("")}</div><div class="fim">${B("Voltar", "casa", "cl")}${B("Jogar", "ircelular", "am")}</div></div>`); },
+  celular() { const n = cfg.gente; cfg.extra = min(cfg.extra, 8 - n); abrir("celular", `<div class="caixa"><h2>Mesmo celular</h2>${opc("Pessoas", "gente", [2, 3, 4, 5, 6, 7, 8].map((x) => [x, x]), n)}${n < 8 ? opc("Robôs", "extra", [0, 1, 2, 3].filter((x) => x + n < 9).map((x) => [x, x]), cfg.extra) : ""}${duracao(n + cfg.extra)}<p>Toca no rosto ou no objeto para escolher.</p><div class="lista">${Array.from({ length: n }, (_, i) => `<div class="pessoa" style="--c:${cor(i)}"><button data-a="escolha" data-v="p:${i}" aria-label="Escolher personagem">${cara(cfg.tipos[i], i)}</button><button data-a="escolha" data-v="o:${i}" aria-label="Escolher objeto">${obj(cfg.objs[i])}</button><input id="nome${i}" maxlength="12" autocomplete="off" aria-label="Nome da pessoa ${i + 1}" value="${esc(cfg.nomes[i] || "")}" placeholder="${PESSOAS[cfg.tipos[i]].n}"></div>`).join("")}</div><div class="fim">${B("Voltar", "casa", "cl")}${B("Jogar", "ircelular", "am")}</div></div>`); },
   sala() { abrir("sala", `<div class="caixa"><h2>Sala online</h2>${quem()}<div class="fim">${B("Criar sala", "criar", "am")}</div><div class="entrar"><input id="codigo" maxlength="4" placeholder="Código" autocomplete="off" autocapitalize="characters" aria-label="Código da sala">${B("Entrar", "entrar", "az")}</div><small>De 2 a 8 pessoas, cada uma no próprio celular. Quem cria a sala precisa deixar o jogo aberto na tela.</small><div class="fim">${B("Voltar", "casa", "cl")}</div></div>`); if (convite) $("#codigo").value = convite; },
+  // Janela para escolher personagem (p) ou objeto (o). i: posição na lista do Mesmo celular.
+  escolha(q, i = null) {
+    const v = i == null ? eu[q] : cfg[q == "p" ? "tipos" : "objs"][i]; X = { q, i, v: X?.q == q && X.i === i ? X.v : v }; const P1 = q == "p", nomes = P1 ? PESSOAS.map((p) => p.n) : OBJETOS;
+    $("#popup").innerHTML = `<div class="caixa" role="dialog" aria-modal="true" aria-label="${P1 ? "Escolher personagem" : "Escolher objeto"}"><h2>${P1 ? "Escolhe teu personagem" : "Escolhe teu objeto"}</h2><div class="vitrine"><button data-a="gira" data-v="-1" aria-label="Anterior">‹</button><canvas id="grande" width="480" height="360"></canvas><button data-a="gira" data-v="1" aria-label="Próximo">›</button></div><h3 id="qual"></h3><div class="quem">${nomes.map((n, k) => `<button class="tipo" data-a="olhar" data-v="${k}">${P1 ? cara(k, i ?? k) : obj(k)}<span>${n}</span></button>`).join("")}</div><div class="fim">${B("Cancelar", "fpopup", "cl")}${B("Escolher", "escolhi", "am")}</div></div>`;
+    $("#popup").hidden = false; caras($("#popup")); olharOpcao(X.v);
+  },
   regras() { abrir("regras", `<div class="caixa"><h2>Como jogar</h2><ol><li><b>Segura o dado</b> para chacoalhar e solta para jogar. Dado duplo joga de novo, uma vez.</li><li>Caiu em negócio livre? <b>Compra</b> ou manda para o <b>leilão</b> de 10 segundos.</li><li>Caiu no negócio dos outros? Paga aluguel.</li><li><b>Fecha a dupla</b> da mesma cor e o aluguel dobra. Com a dupla, dá para crescer um negócio antes de jogar o dado. Caindo no que é teu, também.</li><li><b>Troca:</b> uma proposta por rodada, a qualquer hora. O tempo da vez para enquanto a pessoa responde.</li><li>A ordem é sorteada, e quem joga depois começa com um pouco mais de dinheiro.</li><li>Nas <b>3 últimas rodadas</b>, o aluguel sobe 50%.</li><li>Faltou dinheiro? A banca compra de volta os teus negócios, do mais barato em diante. Acabou tudo, tu vira <b>Visagem</b>: assombra negócios e, com dois sustos, volta à vida.</li></ol><p>No fim, vence o <b>maior patrimônio</b>: dinheiro, negócios e obras.</p><p>Toca em qualquer casa para ver os valores. Toca durante a animação para acelerar.</p><div class="fim">${B("Entendi", "casa", "am")}</div></div>`); },
 };
+let X = null;
+function olharOpcao(k) {
+  X.v = (+k + 8) % 8; $("#qual").innerHTML = X.q == "p" ? `${PESSOAS[X.v].n}<small>“${PESSOAS[X.v].festa}”</small>` : OBJETOS[X.v];
+  $("#popup").querySelectorAll(".tipo").forEach((b, i) => { b.classList.toggle("on", i == X.v); b.setAttribute("aria-pressed", i == X.v); });
+}
+function vitrineViva() { // a opção marcada, grande e se mexendo
+  const k = $("#grande"); if (!X || !k) return; const t = calmo ? 0.35 : tempo;
+  comC(k, 240, 180, () => {
+    bola(120, 158, 92, 17, "#7bd64f", 4);
+    if (X.q == "p") { c.translate(120, 156); c.scale(1.32, 1.32); pessoa(X.v, cor(X.i ?? X.v), t % 3 > 1.9 ? "festa" : "ok", t); }
+    else { const u = (t * 1.6) % 2, m = u < 1 && !calmo ? PASSOS[X.v](u, 1) : null, e = 2.1, q = m?.m || 0; c.translate(120, 156); bola(0, 0, 44, 10, "rgba(20,15,40,.25)", 0); c.scale(e, e); if (m) { c.translate(0, -m.y * 0.7 - q); c.rotate(m.r); c.translate(0, q); if (m.a) c.scale(2 - m.a, m.a); } objeto(X.v, t, !!m); }
+  });
+}
 function novaPartida(ps, t, max) {
   ps = ps.map((p) => ({ n: p.n, p: p.p, o: p.o, bot: !!p.bot, niv: p.niv ?? 1, pid: p.pid })).sort(() => Math.random() - 0.5); tipo = t; ger++; J = novoJogo(ps, max); assumir(J, tempoDe(J)); if (t == "host") cast({ J: copia(J), t: tempoDe(J) }); else guardar("jogo", J);
   ligarSom(); faixa("Bora faturar!", `${V.max} rodadas. Começa: ${nome(0)}`);
@@ -3116,10 +3142,13 @@ function story() {
 
 // ---- Ações ----
 const ACOES = {
+  escolha(v) { const [q, i] = v.split(":"); X = null; TELAS.escolha(q, i ? +i : null); }, olhar: olharOpcao, gira: (v) => olharOpcao(X.v + +v), fpopup() { X = null; $("#popup").hidden = true; $("#popup").innerHTML = ""; },
+  escolhi() {
+    const { q, i, v } = X; if (i == null) eu[q] = v; else { const l = cfg[q == "p" ? "tipos" : "objs"], j = l.slice(0, cfg.gente).indexOf(v); if (j >= 0 && j != i) l[j] = l[i]; l[i] = v; }
+    salvar(); ACOES.fpopup(); const y = tela.scrollTop; TELAS[tela.dataset.t]?.(); tela.scrollTop = y;
+  },
   casa: menu, solo: TELAS.solo, celular: TELAS.celular, sala: TELAS.sala, regras: TELAS.regras, fechar, story, fstory: () => ($("#story").hidden = true), manda() { arteStory.toBlob((b) => navigator.share({ files: [new File([b], "bora-faturar.jpg", { type: "image/jpeg" })] }).catch(() => {}), "image/jpeg", 0.92); },
-  tipo(v) { eu.p = +v; salvar(); const y = tela.scrollTop; TELAS[tela.dataset.t]?.(); tela.scrollTop = y; }, objeto(v) { eu.o = +v; salvar(); const y = tela.scrollTop; TELAS[tela.dataset.t]?.(); tela.scrollTop = y; },
   cfg(v) { const [a, b] = v.split(":"); cfg[a] = +b; salvar(); const y = tela.scrollTop; tela.dataset.t == "lobby" ? lobby() : TELAS[tela.dataset.t]?.(); tela.scrollTop = y; },
-  girar(v) { do cfg.tipos[v] = (cfg.tipos[v] + 1) % 8; while (cfg.gente < 8 && cfg.tipos.slice(0, cfg.gente).filter((x) => x == cfg.tipos[v]).length > 1); salvar(); const y = tela.scrollTop; TELAS.celular(); tela.scrollTop = y; }, girao(v) { do cfg.objs[v] = (cfg.objs[v] + 1) % 8; while (cfg.gente < 8 && cfg.objs.slice(0, cfg.gente).filter((x) => x == cfg.objs[v]).length > 1); salvar(); const y = tela.scrollTop; TELAS.celular(); tela.scrollTop = y; },
   irsolo() { const l = [{ n: nomeEu(), p: eu.p, o: eu.o }]; novaPartida([...l, ...robos(cfg.rob, cfg.niv, l)], "local", rodadas(cfg.rob + 1)); },
   ircelular() { const l = Array.from({ length: cfg.gente }, (_, i) => ({ n: (cfg.nomes[i] || PESSOAS[cfg.tipos[i]].n).slice(0, 12), p: cfg.tipos[i], o: cfg.objs[i] })); novaPartida([...l, ...robos(cfg.extra, cfg.niv, l)], "local", rodadas(l.length + cfg.extra)); },
   continuar() { const j = salvo(); if (!j) return menu(); tipo = "local"; assumir(j, j.fase == "leilao" ? 10 : 0); },
@@ -3152,10 +3181,10 @@ cv.addEventListener("pointerup", (e) => {
   if (k < 0) return; ligarSom(); if (brilho?.includes(k)) return agora({ t: "ir", k }); telaCasa(k);
 });
 document.addEventListener("contextmenu", (e) => { if (!e.target.closest("#story")) e.preventDefault(); });
-addEventListener("keydown", (e) => { if (e.target.matches?.("input") || e.repeat) return; if (e.code == "Space" && vezDeRolar()) { e.preventDefault(); segura(); } if (e.code == "Escape" && V) { if (!$("#story").hidden) ACOES.fstory(); else if (tela.hidden) ACOES.sair(); else if (V.fase != "fim") fechar(); } });
+addEventListener("keydown", (e) => { if (e.target.matches?.("input") || e.repeat) return; if (e.code == "Space" && vezDeRolar()) { e.preventDefault(); segura(); } if (e.code == "Escape" && X) return ACOES.fpopup(); if (e.code == "Escape" && V) { if (!$("#story").hidden) ACOES.fstory(); else if (tela.hidden) ACOES.sair(); else if (V.fase != "fim") fechar(); } });
 addEventListener("keyup", (e) => { if (e.code == "Space") largar(); });
 addEventListener("resize", medir); medir(); document.fonts?.load('20px "Lilita One"').then(() => carimbos.clear()).catch(() => {});
-let ant = 0; function quadro(t) { requestAnimationFrame(quadro); const dt = min(0.05, (t - ant) / 1000 || 0.016); ant = t; passar(dt); desenhar(dt); }
+let ant = 0; function quadro(t) { requestAnimationFrame(quadro); const dt = min(0.05, (t - ant) / 1000 || 0.016); ant = t; passar(dt); desenhar(dt); vitrineViva(); }
 // Aba escondida: o desenho para, mas a partida de quem criou a sala continua.
 let ulta = performance.now(); setInterval(() => { const t = performance.now(); if (document.hidden && V) passar(min(1.2, (t - ulta) / 1000)); ulta = t; }, 500);
 
@@ -3433,7 +3462,7 @@ function receber(d) {
   if (d.mais) { resta = limite = d.mais; return; }
   if (d.j) { if (!V) return mandar(link, { falta: 1 }); if (d.j.n > ultN) aplicar(d.j); }
 }
-function peloEndereco() { const m = /^#sala-([a-z]{4})$/i.exec(location.hash || ""); if (m && !J && !rede) { convite = m[1].toUpperCase(); TELAS.sala(); dizer("Escolhe teu personagem e toca em Entrar."); } }
+function peloEndereco() { const m = /^#sala-([a-z]{4})$/i.exec(location.hash || ""); if (m && !J && !rede) { convite = m[1].toUpperCase(); TELAS.sala(); dizer("Escolhe personagem e objeto e toca em Entrar."); } }
 addEventListener("hashchange", peloEndereco);
 addEventListener("pagehide", () => mandar(link, { tchau: 1 }));
 menu(); if (mudo) $("#bsom").classList.add("off"); peloEndereco(); requestAnimationFrame(quadro);
