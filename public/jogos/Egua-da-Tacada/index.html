@@ -24,7 +24,7 @@ nav{display:grid;gap:14px;width:min(330px,86vw)}
 .caixa{width:min(560px,100%);background:#fff7e0;border:5px solid var(--t);border-radius:24px;padding:18px 18px 22px;box-shadow:0 8px 0 var(--t)}
 h2{margin:0 0 12px;font-weight:400;font-size:30px;line-height:1.05;text-align:center}h2 em{font-style:normal;color:#d92350;letter-spacing:.12em}h3{font-weight:400;font-size:21px;margin:16px 0 8px}
 .caixa p,.caixa li,small,.pods p{font-family:Nunito,system-ui,sans-serif;font-weight:700;font-size:16px}.caixa p{text-align:center;margin:8px 0}small{display:block;text-align:center;font-size:14px;margin-top:10px}ol,ul{margin:8px 0;padding-left:22px}li{margin:5px 0}
-.ex{margin:-6px 0 4px;text-align:right}.quem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.tipo{padding:4px 2px 8px;border:4px solid transparent;border-radius:16px;background:#f1e2b8;font-size:clamp(10px,2.75vw,16px);white-space:nowrap}.tipo canvas,.pessoa canvas{width:100%;display:block}.tipo.on{border-color:var(--t);background:#8fe3ff}
+.ex{margin:-6px 0 4px;text-align:right}.quem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.quem h3{grid-column:1/-1;margin:6px 0 0}.tipo{padding:4px 2px 8px;border:4px solid transparent;border-radius:16px;background:#f1e2b8;font-size:clamp(10px,2.75vw,16px);white-space:nowrap}.tipo canvas,.pessoa canvas{width:100%;display:block}.tipo.on{border-color:var(--t);background:#8fe3ff}
 .campo{display:block;margin:12px 0;font-size:17px}input{width:100%;min-height:48px;margin-top:4px;padding:8px 14px;border:4px solid var(--t);border-radius:14px;background:#fff;color:var(--t);font:inherit;font-size:19px}input::placeholder{color:#8d87a0}
 .opc{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;font-size:18px}.opc div{display:flex;border:4px solid var(--t);border-radius:14px;overflow:hidden}.opc button{border:0;background:#fff;min-width:50px;min-height:44px;padding:6px 13px}.opc button+button{border-left:3px solid var(--t)}.opc .on{background:#ffcf33}
 .caixa>.fim:last-child{position:sticky;bottom:-16px;background:#fff7e0;margin:10px -6px -22px;padding:10px 0 18px;z-index:1;border-radius:0 0 18px 18px}.fim{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}.entrar{display:flex;gap:10px;margin-top:18px}.entrar input{margin:0;text-transform:uppercase;letter-spacing:.2em;text-align:center}
@@ -2838,6 +2838,170 @@ function texto(t, x, y, tam, cor = "#fff", borda = TINTA, lw = 0, al = "center")
   c.lineWidth = lw || tam * 0.26; c.strokeStyle = borda; c.strokeText(t, x, y); c.fillStyle = cor; c.fillText(t, x, y);
 }
 
+// ---------- Turma da Ousadia: o mesmo desenho do Bora Faturar!. Gerado; mude lá e gere de novo. ----------
+const TURMA = (() => {
+const { abs, sin, cos, PI, round } = Math, TINTA = "#1b1730"; let c;
+const PESSOAS = [
+  { n: "Jackson", pele: "#b87246", cab: "#17110f", tipo: "aba", festa: "Bora faturar!", chora: "Isso é lag!" },
+  { n: "Juliana", pele: "#dca67c", cab: "#271b1b", tipo: "preso", festa: "Mana, arrasei!", chora: "Mana do céu…" },
+  { n: "Heitor", pele: "#f2c8a6", cab: "#3b2a22", tipo: "guri", festa: "Tá na mão!", chora: "Não valeu!" },
+  { n: "Beatriz", pele: "#e8b184", cab: "#5a3220", tipo: "rabo", festa: "Te mete comigo!", chora: "Ah, não!" },
+  { n: "Daniel", pele: "#f0c49e", cab: "#ecc35c", tipo: "liso", festa: "Olha o pai!", chora: "Logo eu?" },
+  { n: "Diego", pele: "#e6b68e", cab: "#4b464c", tipo: "grisalho", festa: "Fechou negócio!", chora: "Me quebrou…" },
+  { n: "Thayane", pele: "#f3cbae", cab: "#33211c", tipo: "diva", festa: "Égua, é meu!", chora: "Que facada!" },
+  { n: "Jakellyne", pele: "#8f5836", cab: "#1c1417", tipo: "longo", festa: "Paga, mana!", chora: "Vou chorar…" },
+];
+function forma(cor, lw = 3) { if (cor) { c.fillStyle = cor; c.fill(); } if (lw) { c.lineWidth = lw; c.strokeStyle = TINTA; c.lineJoin = c.lineCap = "round"; c.stroke(); } }
+function bola(x, y, rx, ry, cor, lw = 3, g = 0) { c.beginPath(); c.ellipse(x, y, rx, ry ?? rx, g, 0, 7); forma(cor, lw); }
+function rr(x, y, w, h, r, cor, lw = 3) { c.beginPath(); c.roundRect(x, y, w, h, r); forma(cor, lw); }
+function poli(ps, cor, lw = 3) { c.beginPath(); ps.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.closePath(); forma(cor, lw); }
+function linha(ps, cor, lw) { c.beginPath(); ps.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.lineWidth = lw; c.strokeStyle = cor; c.lineJoin = c.lineCap = "round"; c.stroke(); }
+function membro(x0, y0, x1, y1, lw, cor) { linha([[x0, y0], [x1, y1]], TINTA, lw + 5); linha([[x0, y0], [x1, y1]], cor, lw); }
+function curva(d, cor, lw = 3) { const p = new Path2D(d); if (cor) { c.fillStyle = cor; c.fill(p); } if (lw) { c.lineWidth = lw; c.strokeStyle = TINTA; c.lineJoin = c.lineCap = "round"; c.stroke(p); } }
+function tom(h, f) { const n = parseInt(h.slice(1), 16), g = (s) => { const v = (n >> s) & 255; return round(f < 0 ? v * (1 + f) : v + (255 - v) * f); }; return `rgb(${g(16)},${g(8)},${g(0)})`; }
+function pessoa(q, cor, h = "ok", t = 0, so = "") { // so: "tras" (cabelo de trás), "cabeca" ou tudo
+  const p = PESSOAS[q], T = p.tipo, s = p.pele, b = p.cab, pulo = h == "festa" ? -abs(sin(t * 9)) * 8 : 0, dy = h == "triste" ? 5 : sin(t * 2.4) * 0.8;
+  c.save(); if (!so) c.translate(0, pulo);
+  if (so != "cabeca") {
+  if (T == "ondas") curva("M-32-66C-52-40-40-10-34 2H34C42-10 52-40 32-66Z", b);
+  if (T == "rabo") { // xuxinha pequena, de cabelo ralo e meio crespo
+    c.save(); c.translate(24, -80); c.rotate(sin(t * 3) * 0.12); curva("M0 2C3-7 11-10 15-6C20-7 23-2 21 3C24 7 20 12 15 11C11 14 5 11 2 7Z", b, 2.6); for (const [x, y] of [[9, 0], [16, 3]]) { c.beginPath(); c.arc(x, y, 3, PI * 0.8, PI * 2); c.lineWidth = 1.7; c.strokeStyle = "#8a5a3c"; c.stroke(); } c.restore();
+  }
+  if (T == "preso") { // rabo de cavalo baixo, caindo de lado, com as pontas mais claras
+    c.save(); c.translate(24, -42); c.rotate(sin(t * 2.4) * 0.05); curva("M-6-14C14-18 26-4 24 12C23 24 30 28 22 38C8 40-2 30 0 16C1 6-6 0-6-14Z", b); linha([[16, 14], [16, 24], [21, 33]], "#8f5c36", 3.5); linha([[8, 12], [8, 24], [13, 33]], "#8f5c36", 3); c.restore();
+  }
+  if (T == "longo") { // cabelo preto, liso e comprido
+    curva("M-33-70C-48-46-46-14-42 8C-34 14-26 12-20 8H20C26 12 34 14 42 8C46-14 48-46 33-70Z", b);
+    for (const l of [[[-39, -40], [-39, -20], [-36, 2]], [[39, -40], [39, -20], [36, 2]]]) linha(l, "#4a3a44", 2.5);
+  }
+  if (T == "diva") { // cabelo solto até o ombro, com mechas claras nas pontas
+    curva("M-33-68C-46-46-46-22-38-8C-30-4-24-8-20-14H22C26-6 34-4 40-8C48-24 46-46 33-68Z", b);
+    for (const l of [[[-39, -40], [-38, -26], [-34, -13]], [[-33, -36], [-31, -22], [-28, -13]], [[40, -42], [40, -27], [36, -13]], [[34, -36], [33, -22], [30, -12]]]) linha(l, "#b27a45", 3);
+  }
+  if (T == "franja") curva("M-35-66C-42-40-40-26-34-16H34C40-26 42-40 35-66Z", b);
+  }
+  if (so == "tras") return c.restore();
+  if (!so) {
+  if (h == "festa") { const l = T == "diva" || T == "longo" ? 52 : 42; membro(-26, -10, -l, -48, 10, s); membro(26, -10, l, -50, 10, s); }
+  curva("M-34 12C-36-14-20-24 0-24S36-14 34 12Z", cor); curva("M-11-25C-8-12 8-12 11-25Z", s);
+  if (T == "guri") { // camiseta listrada
+    c.save(); c.clip(new Path2D("M-34 12C-36-14-20-24 0-24S36-14 34 12Z")); for (const y of [-9, -1, 7]) linha([[-36, y + 1.5], [0, y], [36, y + 1.5]], "rgba(255,255,255,.75)", 2.6); c.restore();
+    curva("M-34 12C-36-14-20-24 0-24S36-14 34 12Z", 0); curva("M-11-25C-8-12 8-12 11-25Z", s);
+  }
+  if (T == "longo") { c.beginPath(); c.moveTo(-12, -23); c.quadraticCurveTo(0, -4, 12, -23); c.lineWidth = 2; c.strokeStyle = "#eef2f7"; c.stroke(); bola(0, -12, 2.4, 2.4, "#fff", 1.5); }
+  if (T == "preso") { bola(-17, -7, 4.5, 4.5, "#2b2735", 2); bola(-17, -7, 1.6, 1.6, "#fff", 0); }
+  if (T == "diva") { c.beginPath(); c.moveTo(-13, -23); c.quadraticCurveTo(0, -5, 13, -23); c.lineWidth = 4.5; c.strokeStyle = TINTA; c.stroke(); c.lineWidth = 2; c.strokeStyle = "#eef2f7"; c.stroke(); bola(0, -11, 3.2, 3.8, "#ffb3c4", 2); }
+  }
+  c.translate(0, -54 + dy); c.rotate(h == "triste" ? 0.1 : sin(t * 1.7 + q) * 0.03);
+  bola(-32, 3, 6, 8, s); bola(32, 3, 6, 8, s);
+  if (T == "coque") { bola(0, -40, 15, 13, b); bola(-33, 14, 4, 5, "#ffcf33", 2.5); bola(33, 14, 4, 5, "#ffcf33", 2.5); }
+  if (T == "cachos") for (const [x, y] of [[-30, -10], [-26, -26], [-12, -35], [6, -36], [22, -28], [30, -12]]) bola(x, y, 12, 12, b);
+  curva("M-32-2C-32-26-18-34 0-34S32-26 32-2C32 20 18 30 0 30S-32 20-32-2Z", s);
+  // rosto
+  const pisca = sin(t * 1.3 + q * 2) > 0.985, tr = h == "triste";
+  if (T == "barba") curva("M-32 0C-32 24-16 32 0 32S32 24 32 0C24 10 12 8 0 8S-24 10-32 0Z", b);
+  if (T == "grisalho") { // barba rala: sombra, pelinhos e bigode fino
+    c.save(); c.globalAlpha = 0.62; curva("M-31 3C-31 22-16 30 0 30S31 22 31 3C28 11 25 15 19 16C13 9 7 8.5 0 10C-7 8.5-13 9-19 16C-25 15-28 11-31 3Z", b, 0); c.restore();
+    for (const [x, y] of [[-27, 11], [-24, 17], [-19, 21], [-14, 25], [-8, 27], [-2, 25], [4, 27], [9, 26], [15, 24], [20, 20], [24, 16], [27, 10], [-12, 20], [12, 20], [0, 28], [-21, 14], [21, 14], [-29, 6], [29, 6], [-16, 17], [16, 17], [-10, 23], [10, 22], [-5, 29], [7, 29], [-22, 22], [22, 22]]) linha([[x, y], [x + 0.6, y - 2.8]], (x * 7 + y) % 3 ? b : "#a9a4aa", 1.7);
+    curva("M-15 16C-10 7.5-3 7.5 0 9.5C3 7.5 10 7.5 15 16C8 13 3 13 0 13.5C-3 13-8 13-15 16Z", b, 0);
+  }
+  if (pisca) { linha([[-17, -2], [-7, -2]], TINTA, 3); linha([[7, -2], [17, -2]], TINTA, 3); }
+  else if (T == "rabo") for (const l of [-1, 1]) { // olhos amendoados
+    const d = new Path2D(l < 0 ? "M-22-2.5C-18-10-8-9.5-3.5 1C-7.5 6.5-17 6.5-22-2.5Z" : "M22-2.5C18-10 8-9.5 3.5 1C7.5 6.5 17 6.5 22-2.5Z"), y = tr ? 0 : -1.4;
+    c.fillStyle = "#fff"; c.fill(d); c.save(); c.clip(d); bola(l * 12 + 0.6, y, 5.6, 6.4, "#2a1a16", 0); bola(l * 12 + 2.6, y - 2.2, 2, 2, "#fff", 0); bola(l * 12 - 1.4, y + 2.4, 1, 1, "#fff", 0); c.restore(); c.lineWidth = 2.6; c.lineJoin = "round"; c.strokeStyle = TINTA; c.stroke(d);
+  }
+  else { bola(-12, -2, 7, 8, "#fff", 2.5); bola(12, -2, 7, 8, "#fff", 2.5); bola(-10, tr ? 1 : -1, 3.4, 4.2, TINTA, 0); bola(14 - 4, tr ? 1 : -1, 3.4, 4.2, TINTA, 0); }
+  const gs = T == "preso" || T == "aba" ? 6 : T == "rabo" ? 2.8 : 4;
+  if (T == "preso") { const f = h == "festa" ? 1 : 0; for (const l of [-1, 1]) linha([[l * 21, -17 - f], [l * 6, -9 - f]], b, 6.5); if (tr) for (const l of [-1, 1]) { const u = (t * 1.4 + (l > 0 ? 0.5 : 0)) % 1; c.globalAlpha = 1 - u; bola(l * (38 + u * 12), -18 - u * 16, 5 + u * 4, 4 + u * 3, "#fff", 2); c.globalAlpha = 1; } }
+  else if (tr) { linha([[-20, -12], [-8, -16]], TINTA, 3.5); linha([[20, -12], [8, -16]], TINTA, 3.5); bola(-20, 10 + ((t * 14) % 12), 3.4, 5, "#6fdcff", 2); }
+  else { linha([[-19, -15], [-8, -15 - (h == "festa") * 3]], T == "liso" ? tom(b, -0.35) : b, gs); linha([[19, -15], [8, -15 - (h == "festa") * 3]], T == "liso" ? tom(b, -0.35) : b, gs); }
+  if (T == "grisalho" && h == "ok" && !pisca) for (const x of [-12, 12]) { // olhar desconfiado, de canto
+    bola(x, -2, 7, 8, "#fff", 2.5); bola(x + 3.4, -0.5, 3.4, 4.2, TINTA, 0); c.beginPath(); c.ellipse(x, -2, 8, 9, 0, PI * 1.02, PI * 1.98); c.closePath(); c.fillStyle = s; c.fill(); linha([[x - 8, -3], [x + 8, -3]], TINTA, 3); }
+  if (T != "barba" && T != "grisalho") { if (T == "rabo") for (const x of [-21, 21]) bola(x, 11, 7, 4.5, "rgba(255,95,95,.3)", 0); bola(-21, 9, 5, 3, "rgba(255,90,90,.28)", 0); bola(21, 9, 5, 3, "rgba(255,90,90,.28)", 0); }
+  if (T == "preso") { // aparelho nos dentes
+    const d = new Path2D(h == "festa" ? "M-12 10C-5 12.5 5 12.5 12 10C11 20 6 23 0 23S-11 20-12 10Z" : tr ? "M-13 23C-12 12-6 9.5 0 9.5S12 12 13 23C6 20.5-6 20.5-13 23Z" : "M-11 21C-10 13-5 11 0 11S10 13 11 21C5 19-5 19-11 21Z"), y = h == "festa" ? 15.5 : tr ? 15.5 : 15.6;
+    c.fillStyle = "#fff"; c.fill(d); c.save(); c.clip(d); linha([[-14, y], [14, y]], "#8d99ad", 1.6); for (const x of [-8, -3, 3, 8]) { c.fillStyle = "#6f7c92"; c.fillRect(x - 1.5, y - 1.7, 3, 3.4); } c.restore(); c.lineWidth = 3; c.strokeStyle = "#b5525c"; c.lineJoin = "round"; c.stroke(d);
+  } else if (h == "festa") { c.beginPath(); c.arc(0, 11, 10, 0, PI); c.closePath(); forma("#8f1f33"); if (T == "diva") { c.lineWidth = 2.5; c.strokeStyle = "#c2414f"; c.stroke(); } } else if (T == "grisalho") { if (tr) { c.beginPath(); c.arc(0, 23, 6, PI, 0); c.lineWidth = 3.5; c.strokeStyle = TINTA; c.stroke(); } else curva("M-9 16C-5 13.5 5 13.5 10 15.5C6 20.5-5 20.5-9 16Z", "#d98079", 2.5); } else if (T == "longo" && !tr) { curva("M-14 10C-7 12.5 7 12.5 14 10C12 21 6 24 0 24S-12 21-14 10Z", "#fff", 2.5); c.lineWidth = 3; c.strokeStyle = "#d02840"; c.stroke(new Path2D("M-14 10C-7 12.5 7 12.5 14 10C12 21 6 24 0 24S-12 21-14 10Z")); } else if (T == "guri" && !tr) { curva("M-11 11C-5 13 5 13 11 11C9 19 5 21.5 0 21.5S-9 19-11 11Z", "#fff", 2.5); linha([[0, 13], [0, 16]], "#c9c3cf", 1.3); } else if (T == "aba" && !tr) { curva("M-15 9C-8 12 8 12 15 9C14 22 7 26 0 26S-14 22-15 9Z", "#fff", 3); linha([[-12, 16.5], [0, 18.5], [12, 16.5]], "#c9c3cf", 1.5); } else if (T == "diva") { curva(tr ? "M-9 22C-6 17-2 16 0 18C2 16 6 17 9 22C4 21-4 21-9 22Z" : "M-10 14C-6 11-3 11 0 13C3 11 7 10 11 12C7 21-5 22-10 14Z", "#c2414f", 2.5); if (!tr) linha([[-6, 15], [0, 16], [7, 14]], "#7d2230", 1.8); } else if (tr) { c.beginPath(); c.arc(0, 20, 7, PI, 0); forma(0, 3.5); } else { c.beginPath(); c.arc(0, 10, 8, 0.15, PI - 0.15); forma(T == "barba" ? "#fff" : 0, 3.5); }
+  // cabelo e acessórios
+  if (T == "fone") { curva("M-33-6C-34-32-18-40 0-40S34-32 33-6C22-12 24-20 8-20S-22-20-33-6Z", b); c.beginPath(); c.arc(0, -4, 37, PI * 1.03, PI * 1.97); c.lineWidth = 10; c.strokeStyle = TINTA; c.stroke(); c.lineWidth = 5; c.strokeStyle = "#ffcf33"; c.stroke(); rr(-43, -10, 13, 24, 6, "#ffcf33"); rr(30, -10, 13, 24, 6, "#ffcf33"); linha([[-36, 14], [-24, 22], [-14, 21]], TINTA, 4); }
+  if (T == "ondas") { curva("M-34 4C-40-32-16-42 2-40S40-30 34 4C30-12 16-18 4-24C-6-14-26-12-34 4Z", b); for (let i = 0; i < 5; i++) bola(24 + cos(i * 1.257) * 7, -26 + sin(i * 1.257) * 7, 5, 5, "#ff6fa5", 2); bola(24, -26, 4, 4, "#ffcf33", 2); }
+  if (T == "bone") { curva("M-33-8C-34-34-16-42 0-42S34-34 33-8Z", "#2f9bf0"); curva("M-34-9C-46-10-52-4-50 0C-40-2-30-6-20-9Z", "#1f6fc4"); bola(0, -41, 4, 3, "#fff"); curva("M8-9C12-2 24-2 32-8Z", b, 0); }
+  if (T == "rabo") { // cabelo baixinho, puxado para a xuxinha, com uns fiozinhos crespos soltos
+    curva("M-33-6C-35-26-20-37 0-37S35-26 33-6C31-15 27-22 18-26C8-29-8-29-18-26C-27-22-31-15-33-6Z", b, 2.8);
+    for (const [x, y] of [[-20, -29], [-10, -32], [1, -33], [12, -31]]) { c.beginPath(); c.arc(x, y, 2.6, PI * 0.9, PI * 2.05); c.lineWidth = 1.6; c.lineCap = "round"; c.strokeStyle = "#8a5a3c"; c.stroke(); }
+    for (const d of ["M-32-9C-37-8-36-3-32-4", "M32-9C37-8 36-3 32-4", "M-9-28C-10-24-5-23-6-26", "M-2-36C-4-41 2-43 2-39"]) { c.lineWidth = 2; c.lineCap = "round"; c.strokeStyle = b; c.stroke(new Path2D(d)); }
+    bola(25, -28, 5.5, 5.5, "#a95cf2", 2.5); bola(23.5, -29.5, 1.5, 1.5, "#dcbcff", 0);
+  }
+  if (T == "cachos") { bola(0, -29, 27, 7, b, 0); for (const x of [-12, 8]) { c.beginPath(); c.arc(x, -30, 5, PI * 1.1, PI * 1.9); c.lineWidth = 2; c.lineCap = "round"; c.strokeStyle = tom(p.cab, -0.22); c.stroke(); } }
+  if (T == "cachos") for (const [x, y] of [[-22, -24], [-8, -29], [8, -29], [22, -23]]) bola(x, y, 9, 8, b, 0);
+  if (T == "barba") { curva("M-33-6C-32-36-12-42 6-40C24-40 36-26 33-6C24-18 12-18-2-20C-14-20-26-16-33-6Z", b); rr(-24, -11, 21, 15, 6, "rgba(20,20,40,.9)"); rr(3, -11, 21, 15, 6, "rgba(20,20,40,.9)"); linha([[-3, -6], [3, -6]], TINTA, 3); linha([[-19, -7], [-14, -7]], "#fff", 2.5); linha([[8, -7], [13, -7]], "#fff", 2.5); }
+  if (T == "coque") { curva("M-33-4C-34-32-16-40 0-40S34-32 33-4C24-22 10-28 0-28S-24-22-33-4Z", b); linha([[-26, -25], [0, -33], [26, -25]], "#ff5a3d", 5); }
+  if (T == "aba") { // boné bege, com a aba para a frente
+    curva("M-33 2C-36-10-34-18-30-22L-25-20C-28-14-28-6-29 2Z", b, 2.5); curva("M33 2C36-10 34-18 30-22L25-20C28-14 28-6 29 2Z", b, 2.5);
+    curva("M-34-17C-36-40-18-49 0-49S36-40 34-17C24-27-24-27-34-17Z", "#cdb393"); linha([[0, -48], [0, -30]], "#a58c6e", 2); bola(0, -49, 4, 2.6, "#cdb393", 2.5); curva("M-38-13C-32-33 32-33 38-13C26-22-26-22-38-13Z", "#b89d7c");
+  }
+  if (T == "grisalho") { // cabelo baixinho e grisalho, com a careca no coco da cabeça
+    curva("M-33 0C-36-14-34-27-25-33C-17-38-9-38 0-38S17-38 25-33C34-27 36-14 33 0C31-8 30-14 27-19C16-24-16-24-27-19C-30-14-31-8-33 0Z", b);
+    curva("M-12.5-36C-9-42 9-42 12.5-36C8-31.5-8-31.5-12.5-36Z", s, 2.6); linha([[-4, -37.3], [1, -37.8]], "rgba(255,255,255,.85)", 2); bola(5, -37, 1.1, 0.9, "rgba(255,255,255,.85)", 0);
+    for (const [x, y] of [[-26, -25], [-19, -25], [-11, -25], [-3, -25.5], [5, -25], [13, -25.5], [20, -25], [26, -24], [-30, -15], [30, -15], [-20, -31], [20, -31], [-8, -29], [8, -29], [0, -29]]) linha([[x, y], [x + 1.5, y - 2.5]], "#a9a4aa", 1.8);
+  }
+  if (T == "preso") { // cabelo puxado para trás e sardas
+    curva("M-34-1C-38-30-18-42 1-42S38-30 34-1C32-14 24-27 3-30C-20-27-31-14-34-1Z", b); linha([[-22, -28], [-8, -36]], "#4d3833", 2.5); linha([[10, -36], [24, -27]], "#4d3833", 2.5);
+    for (const [x, y] of [[-19, 7], [-14, 10], [-23, 11], [15, 8], [20, 11], [24, 7]]) bola(x, y, 1.1, 1.1, "#a8683f", 0); bola(34, 13, 2.4, 2.4, "#eef2f7", 1.5);
+  }
+  if (T == "longo") { // risca no meio, óculos dourados grandes e brincos compridos
+    curva("M-36 14C-43-22-26-43 0-43S43-22 36 14C31 4 31-10 25-20C17-24 6-29 0-36C-6-29-17-24-25-20C-31-10-31 4-36 14Z", b); linha([[-31, -14], [-25, -27], [-13, -36]], "#4a3a44", 2.5); linha([[31, -14], [25, -27], [13, -36]], "#4a3a44", 2.5);
+    for (const l of [-1, 1]) { const d = new Path2D(l < 0 ? "M-28-12.5L-5-11.5C-3-7-3 4-7 8C-13 11-21 9-24 5C-27 0-29-7-28-12.5Z" : "M28-12.5L5-11.5C3-7 3 4 7 8C13 11 21 9 24 5C27 0 29-7 28-12.5Z"); c.fillStyle = "rgba(255,255,255,.04)"; c.fill(d); c.lineJoin = "round"; c.lineWidth = 4.2; c.strokeStyle = TINTA; c.stroke(d); c.lineWidth = 2; c.strokeStyle = "#f4c95a"; c.stroke(d); linha([[l * 33, 12], [l * 33, 24]], TINTA, 3.5); linha([[l * 33, 12], [l * 33, 24]], "#f4c95a", 1.6); bola(l * 33, 25, 2, 2.6, "#f4c95a", 1.5); }
+    linha([[-4, -7], [4, -7]], TINTA, 4.2); linha([[-4, -7], [4, -7]], "#f4c95a", 2);
+  }
+  if (T == "liso") { // cabelo liso repartido ao meio-lado, com as mechas caindo no rosto
+    curva("M-7-36C-13-45-28-42-34-28C-38-18-38-4-33 5C-29 3-28-5-27-10C-22-14-12-20-7-36Z", b);
+    curva("M-9-35C-5-47 20-48 31-34C40-22 39-4 33 6C29 3 29-6 27-12C16-15-2-22-9-35Z", b);
+    const m = tom(b, -0.24), cl = tom(b, 0.45); for (const l of [[[-15, -35], [-25, -24], [-31, -8]], [[2, -36], [16, -26], [30, -14]]]) linha(l, m, 2.2); linha([[-21, -35], [-30, -23]], cl, 2.6); linha([[10, -40], [22, -34], [31, -22]], cl, 2.8);
+  }
+  if (T == "guri") { // cabelo curto, óculos pretos com friso dourado
+    curva("M-33 0C-37-20-32-42-4-43C24-46 38-24 33 0C31-7 30-13 27-19C18-22 6-20-6-25C-12-21-20-19-27-18C-30-13-31-7-33 0Z", b); linha([[-20, -29], [-8, -36], [6, -37]], "#6b5145", 2.5); linha([[12, -31], [22, -28]], "#6b5145", 2.5);
+    for (const l of [-1, 1]) { c.beginPath(); c.roundRect(l < 0 ? -26 : 3, -11, 23, 19, [4, 4, 8, 8]); c.fillStyle = "rgba(160,190,255,.05)"; c.fill(); c.lineWidth = 3.8; c.strokeStyle = TINTA; c.stroke(); linha([[l * 5, -13], [l * 24, -13]], "#f0b95a", 2); linha([[l * 26, -7], [l * 32, -8]], TINTA, 3.5); } linha([[-3, -5], [3, -5]], TINTA, 3.5);
+  }
+  if (T == "diva") { // risca de lado e óculos escuros grandes; na tristeza, eles escorregam
+    curva("M-36 10C-42-24-24-43 2-42C30-42 42-22 36 10C32 2 30-10 24-18C14-20 2-26-6-35C-10-24-24-14-29-6C-31 0-33 6-36 10Z", b); linha([[-31, -14], [-25, -26], [-13, -35]], "#b27a45", 2.5); linha([[33, -8], [28, -22], [14, -33]], "#b27a45", 2.5);
+    const g = tr ? 9 : 0; for (const l of [-1, 1]) { linha([[l * 25, -7 + g], [l * 33, -5 + g]], TINTA, 4.5); c.beginPath(); c.roundRect(l < 0 ? -28 : 3, -13 + g, 25, 20, [5, 5, 9, 9]); forma("#2b2430", 4); linha([[l < 0 ? -23 : 8, -4 + g], [l < 0 ? -17 : 14, -9 + g]], "rgba(255,255,255,.75)", 2.5); } linha([[-4, -7 + g], [4, -7 + g]], TINTA, 4.5);
+  }
+  if (T == "franja") { curva("M-35 0C-38-32-18-42 0-42S38-32 35 0L28-13H-28Z", b); c.beginPath(); c.arc(-12, -2, 11, 0, 7); forma(0, 3); c.beginPath(); c.arc(12, -2, 11, 0, 7); forma(0, 3); }
+  c.restore();
+}
+const prontos = new Map();
+function cabeca(ctx, q, x, y, r, h = "ok") { // só a cabeça, já guardada, no tamanho pedido
+  const ch = "c" + q + h; let k = prontos.get(ch);
+  if (!k) { k = document.createElement("canvas"); k.width = k.height = 260; const g = k.getContext("2d"); desenhar(g, q, "#fff", h, 0.35, "tras", 130, 130 + 108, 2); desenhar(g, q, "#fff", h, 0.35, "cabeca", 130, 130 + 108, 2); prontos.set(ch, k); }
+  const e = r / 64; ctx.drawImage(k, x - 130 * e, y - 130 * e, 260 * e, 260 * e);
+}
+function busto(q, cor, h = "ok") { // figura para menus, como endereço de imagem
+  const ch = "b" + q + cor + h; let u = prontos.get(ch); if (u) return u; const k = document.createElement("canvas"); k.width = k.height = 180; desenhar(k.getContext("2d"), q, cor, h, 0.35, "", 90, 164, 1.45); u = k.toDataURL(); prontos.set(ch, u); return u;
+}
+function costas(ctx, q, x, y, r) { // vista de trás, guardada
+  const ch = "v" + q; let k = prontos.get(ch);
+  if (!k) {
+    k = document.createElement("canvas"); k.width = k.height = 260; const v = c; c = k.getContext("2d"); c.translate(130, 130); c.scale(2, 2);
+    const p = PESSOAS[q], T = p.tipo, s = p.pele, b = p.cab, cl = tom(b, 0.3);
+    if (T == "rabo") { curva("M22-30C27-40 40-40 42-31C48-27 45-16 37-17C31-13 23-18 22-24Z", b); }
+    bola(-32, 3, 6, 8, s); bola(32, 3, 6, 8, s); curva("M-32-2C-32-26-18-34 0-34S32-26 32-2C32 20 18 30 0 30S-32 20-32-2Z", s);
+    if (T == "aba") { curva("M-32 4C-30 16-22 20 0 20S30 16 32 4Z", b); curva("M-34 8C-37-36-18-49 0-49S37-36 34 8C20 14-20 14-34 8Z", "#cdb393"); curva("M-12 11C-10-1 10-1 12 11Z", b, 2.5); linha([[-13, 9], [13, 9]], "#a58c6e", 4); linha([[0, -48], [0, -2]], "#a58c6e", 2); bola(0, -49, 4, 2.6, "#cdb393", 2.5); }
+    else if (T == "longo" || T == "diva") { curva("M-36-4C-40-30-20-44 0-44S40-30 36-4C42 14 42 32 34 42C20 48-20 48-34 42C-42 32-42 14-36-4Z", b); for (const l of [-22, -8, 8, 22]) linha([[l * 0.8, -26], [l, 8], [l * 1.1, 34]], T == "diva" ? "#b27a45" : "#4a3a44", 3); }
+    else if (T == "preso") { curva("M-34 6C-38-30-18-42 0-42S38-30 34 6C26 20-26 20-34 6Z", b); bola(0, 2, 7, 6, "#ff6fa5", 2.5); curva("M-7 6C-14 18-13 34-4 46C4 48 13 38 11 24C11 16 9 10 7 6Z", b); linha([[-2, 12], [-3, 26], [2, 40]], "#8f5c36", 3); }
+    else if (T == "grisalho") { curva("M-33 6C-36-26-18-38 0-38S36-26 33 6C24 18-24 18-33 6Z", b); bola(0, -20, 14, 12, s, 2.6); linha([[-5, -25], [1, -27]], "rgba(255,255,255,.85)", 2.4); for (const [a, d] of [[-24, -8], [-20, 4], [-10, 8], [0, 6], [10, 9], [20, 4], [24, -9], [-18, -22], [18, -22]]) linha([[a, d], [a + 1.5, d - 3]], "#a9a4aa", 2); }
+    else { curva("M-34 6C-38-30-18-43 0-43S38-30 34 6C27 20-27 20-34 6Z", b); for (const l of [-16, 0, 16]) linha([[l * 0.6, -32], [l, -8], [l, 8]], T == "liso" ? tom(b, -0.22) : cl, 2.6); if (T == "rabo") bola(24, -26, 6, 6, "#a95cf2", 2.5); }
+    c = v; prontos.set(ch, k);
+  }
+  const e = r / 64; ctx.drawImage(k, x - 130 * e, y - 130 * e, 260 * e, 260 * e);
+}
+function desenhar(ctx, q, cor, h, t, so = "", x = 0, y = 0, e = 1) { const v = c; c = ctx; c.save(); c.translate(x, y); c.scale(e, e); pessoa(q, cor, h, t, so); c.restore(); c = v; }
+return { PESSOAS, desenhar, cabeca, costas, busto };
+})();
+// A turma entra depois dos 12 bonecos da casa: p 12 a 19.
+const PRIMEIRO = TIPOS.length; TURMA.PESSOAS.forEach((q) => { TIPOS.push({ nome: q.n, frase: q.festa }); PELE.push(q.pele); });
+CALCA.push("#3a3350", "#2c4a7a", "#8d6b43", "#ff9d2e", "#3f6b4a", "#4a4a5c", "#2b2735", "#7a3b5e"); PE.push("#fff", "#ff6fa5", "#2a7de0", "#a95cf2", "#fff", "#4a2f22", "#ff3f6c", "#ffcf33");
+const NA_ORDEM = TIPOS.map((_, i) => (i + PRIMEIRO) % TIPOS.length); // a turma aparece primeiro na escolha
 // p: tipo, cor: camisa, taco: ângulo do taco, h: "ok" | "festa" | "triste", t: tempo
 function boneco(p, cor, taco, h, t) {
   const pele = PELE[p], sobe = h == "festa" ? -Math.abs(Math.sin(t * 9)) * 26 : 0, resp = Math.sin(t * 3) * 1.2;
@@ -2849,6 +3013,8 @@ function boneco(p, cor, taco, h, t) {
   if (p == 10) for (let i = -3; i < 4; i++) { c.save(); c.translate(-8, -48); c.rotate(-0.35 + i * 0.36 + Math.sin(t * 3 + i) * 0.04); c.beginPath(); c.ellipse(0, -38, 7, 27, 0, 0, 7); forma(i % 2 ? "#ffcf33" : cor, 3.5); bola2(0, -54, 3.5, 5, i % 2 ? cor : "#fff", 0); c.restore(); }
   membro(-8, -24, -10, -7, 10, curta ? pele : calca); membro(8, -24, 10, -7, 10, curta ? pele : calca); if (curta && p != 3) { membro(-8, -25, -9, -18, 13, calca); membro(8, -25, 9, -18, 13, calca); }
   rr(-20, -9, 20, 10, 5, PE[p] || pele); rr(2, -9, 20, 10, 5, PE[p] || pele);
+  const turma = (so) => TURMA.desenhar(c, p - PRIMEIRO, cor, h, t, so, 3, -76 + 54 * 0.74 + resp * 1.5, 0.74);
+  if (p >= PRIMEIRO) turma("tras");
   const mx = 14 + Math.cos(taco) * 4, my = -36 + Math.sin(taco) * 6;
   if (h != "festa") membro(-13, -46, mx, my, 8, pele);
   // tronco
@@ -2871,9 +3037,11 @@ function boneco(p, cor, taco, h, t) {
   if (p == 0) { c.beginPath(); c.moveTo(-15, -30); c.lineTo(-20, -15); c.lineTo(20, -15); c.lineTo(15, -30); c.closePath(); forma(cor); for (let i = -1; i < 2; i++) bola2(i * 10, -24, 2.5, 2.5, "#fff", 0); }
   if (p == 1) { c.save(); c.beginPath(); c.moveTo(-14, -56); c.quadraticCurveTo(-20, -36, -15, -21); c.lineTo(15, -21); c.quadraticCurveTo(22, -36, 14, -56); c.clip(); for (let i = 0; i < 3; i++) { c.fillStyle = "#fff"; c.fillRect(-24, -50 + i * 11, 50, 4); } c.restore(); }
   if (p == 3) { rr(-13, -47, 27, 27, 6, "#fff", 3); texto("CHEF", 1, -35, 8, "#d33", "#fff", 1); }
+  if (p == PRIMEIRO + 2) { c.save(); c.beginPath(); c.moveTo(-13, -54); c.quadraticCurveTo(-19, -36, -13, -23); c.lineTo(13, -23); c.quadraticCurveTo(20, -36, 12, -54); c.clip(); for (let i = 0; i < 3; i++) { c.fillStyle = "rgba(255,255,255,.8)"; c.fillRect(-24, -48 + i * 9, 50, 3); } c.restore(); }
   // braços e taco
   if (h == "festa") { membro(-13, -50, -28, -72, 8, pele); membro(13, -50, 28, -74, 8, pele); }
   c.save(); if (h == "festa") { c.translate(28, -76); c.rotate(-1.9 + Math.sin(t * 9) * 0.3); } else { c.translate(mx, my); c.rotate(taco); }
+  if (p >= PRIMEIRO) { membro(-6, 0, 30, 0, 3.5, "#dfe5ee"); linha([[-6, 0], [4, 0]], cor, 5); c.beginPath(); c.roundRect(27, -8, 15, 20, [4, 9, 9, 4]); forma(cor); linha([[34, -3], [34, 7]], "#fff", 2.5); }
   if (p == 1 || p == 0 || p == 9) { membro(-6, 0, 28, 0, 4, "#c98a45"); c.beginPath(); c.ellipse(37, 0, 13, 8, 0, 0, 7); forma(p == 1 ? "#e9b567" : p ? "#c2552f" : "#ff8f3a"); if (p != 1) linha([[29, 0], [46, 0]], "#fff", 2.5); }
   if (p == 4) { membro(-6, 0, 28, 0, 4, "#c98a45"); for (const q of [-0.5, 0, 0.5]) { c.save(); c.translate(27, 0); c.rotate(q + Math.sin(t * 5 + q) * 0.12); c.beginPath(); c.ellipse(12, 0, 13, 5, 0, 0, 7); forma(["#ff4f7a", "#ffcf33", "#2fbf71"][q * 2 + 1], 3); c.restore(); } }
   if (p == 5) { membro(-6, 0, 28, 0, 4, "#8a5a36"); bola2(36, 0, 12, 10, "#c98a45"); linha([[31, -6], [31, 6]], "#fff", 2.5); linha([[39, -7], [39, 7]], "#e23b3b", 2.5); }
@@ -2887,6 +3055,7 @@ function boneco(p, cor, taco, h, t) {
   c.restore();
   if (h != "festa") membro(12, -48, mx + 2, my, 8, pele);
   // cabeça
+  if (p >= PRIMEIRO) { turma("cabeca"); c.restore(); return; }
   c.translate(3, -76 + resp * 1.5 + (h == "triste" ? 5 : 0)); c.rotate(h == "triste" ? 0.16 : Math.sin(t * 2) * 0.02);
   if (p == 0) { c.beginPath(); c.moveTo(-20, -6); c.quadraticCurveTo(-34, 14, -24, 34); c.quadraticCurveTo(-10, 34, -9, 10); c.closePath(); forma("#211a26"); }
   if (p == 4) { c.beginPath(); c.moveTo(-18, -10); c.quadraticCurveTo(-36, 0, -27, 24); c.quadraticCurveTo(-14, 26, -10, 8); c.closePath(); forma("#2a1a1c"); }
@@ -3644,7 +3813,7 @@ function dica() {
 function cara(k, p, i) { if (!k) return; const v = c, fs = k.width / 130; c = k.getContext("2d"); c.clearRect(0, 0, k.width, k.height); c.save(); c.scale(fs, fs); c.translate(60, 122); boneco(p, CORES[i], 0.9, "ok", 1); c.restore(); c = v; }
 let eu = ler("eu", { n: "", p: 0 }), cfg = { rob: 1, niv: 0, gente: 2, fas: 3, modo: "passeio", nomes: ["", "", "", ""], tipos: [0, 1, 2, 3], ...ler("cfg", {}) }; mudo = ler("mudo", false);
 const nomeEu = () => (eu.n || TIPOS[eu.p].nome).slice(0, 12);
-const quem = () => `<div class="quem">${TIPOS.map((t, i) => `<button class="tipo ${i == eu.p ? "on" : ""}" data-a="tipo" data-v="${i}" aria-pressed="${i == eu.p}"><canvas width="200" height="200" data-p="${i}"></canvas><span>${t.nome}</span></button>`).join("")}</div><label class="campo">Seu apelido<input id="apelido" maxlength="12" autocomplete="off" value="${esc(eu.n)}" placeholder="${TIPOS[eu.p].nome}"></label>`;
+const quem = () => `<div class="quem">${NA_ORDEM.map((i) => [TIPOS[i], i]).map(([t, i]) => `${i == PRIMEIRO ? "<h3>Turma da Ousadia</h3>" : i == 0 ? "<h3>Gente da Amazônia</h3>" : ""}<button class="tipo ${i == eu.p ? "on" : ""}" data-a="tipo" data-v="${i}" aria-pressed="${i == eu.p}"><canvas width="200" height="200" data-p="${i}"></canvas><span>${t.nome}</span></button>`).join("")}</div><label class="campo">Seu apelido<input id="apelido" maxlength="12" autocomplete="off" value="${esc(eu.n)}" placeholder="${TIPOS[eu.p].nome}"></label>`;
 const caras = () => tela.querySelectorAll("canvas[data-p]").forEach((k) => cara(k, +k.dataset.p, +(k.dataset.c ?? k.dataset.p % 4)));
 const opc = (nome, acao, vals, atual) => `<div class="opc"><span>${nome}</span><div>${vals.map(([v, t]) => `<button class="${v == atual ? "on" : ""}" data-a="${acao}" data-v="${v}" aria-pressed="${v == atual}">${t}</button>`).join("")}</div></div>`;
 const salvo = () => { const j = ler("jogo", null); return j && j.ver == 6 && Array.isArray(j.l) && j.l.every((k) => BURACOS[k]) && Array.isArray(j.ps) && j.ps.length && (j.b > 0 || j.n > 1) ? j : null; };
@@ -3686,7 +3855,7 @@ const salvar = () => { guardar("eu", eu); guardar("cfg", cfg); };
 const ACOES = {
   casa, solo: TELAS.solo, celular: TELAS.celular, sala: TELAS.sala, regras: TELAS.regras, proximo,
   tipo(v) { eu.p = +v; salvar(); TELAS[tela.dataset.t]?.(); }, rob(v) { cfg.rob = +v; salvar(); TELAS.solo(); }, niv(v) { cfg.niv = +v; salvar(); TELAS.solo(); }, modo(v) { cfg.modo = v; ACOES.fas(cfg.fas); }, fas(v) { cfg.fas = +v; salvar(); tela.dataset.t == "lobby" ? lobby() : TELAS[tela.dataset.t]?.(); }, gente(v) { cfg.gente = +v; salvar(); TELAS.celular(); },
-  girar(v) { cfg.tipos[v] = (cfg.tipos[v] + 1) % TIPOS.length; salvar(); TELAS.celular(); },
+  girar(v) { cfg.tipos[v] = NA_ORDEM[(NA_ORDEM.indexOf(cfg.tipos[v]) + 1) % TIPOS.length]; salvar(); TELAS.celular(); },
   irsolo() { const l = [{ n: nomeEu(), p: eu.p }], r = TIPOS.map((_, p) => p).filter((p) => p != eu.p).sort(() => Math.random() - 0.5); for (let i = 0; i < cfg.rob; i++) l.push({ n: "Robô " + TIPOS[r[i]].nome, p: r[i], bot: true, niv: cfg.niv }); novaPartida(l, "local"); },
   ircelular() { novaPartida(Array.from({ length: cfg.gente }, (_, i) => ({ n: cfg.nomes[i] || TIPOS[cfg.tipos[i]].nome + (cfg.tipos.slice(0, i).includes(cfg.tipos[i]) ? " " + (i + 1) : ""), p: cfg.tipos[i] })), "local"); },
   continuar() { const j = salvo(); if (!j) return casa(); tipo = "local"; J = j; limparFx(); rel = 0; const b = bolaVez(); cam.x = b.x; cam.y = b.y; mudarJ(); },
@@ -3842,7 +4011,7 @@ class Rele {
 
 // ---------- Sala online ----------
 // O celular de quem cria a sala é o juiz: recebe as tacadas, sorteia e avisa todos.
-const PASTA = "Egua-da-Tacada", SITE = "https://ousadiamarketing.com.br/jogos/" + PASTA + "/", VERSAO = 6, PREFIXO = "egua-ousadia-v2-", LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ";
+const PASTA = "Egua-da-Tacada", SITE = "https://ousadiamarketing.com.br/jogos/" + PASTA + "/", VERSAO = 7, PREFIXO = "egua-ousadia-v2-", LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ";
 let rede = null, link = null, pares = [], meuPid = 0, sala = "", membros = [], salaRobos = false, salaFases = 3, salaModo = "passeio", relogio = 0, expira = 0, ultPid = 0, trava = null, convite = "", ultimo = 0, pulso = 0;
 // `rede` reúne os dois caminhos: ligação direta (p2p) e servidores de passagem (reles).
 const ficha = (() => { try { let v = sessionStorage.getItem("egua:tk"); if (!v) sessionStorage.setItem("egua:tk", (v = Math.random().toString(36).slice(2))); return v; } catch { return Math.random().toString(36).slice(2); } })();
