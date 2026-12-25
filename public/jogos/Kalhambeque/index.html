@@ -363,6 +363,9 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .tabela .eu { background: #ffffff1f; outline: 2px solid #ffcf46; }
 @media (max-width: 640px) { .oito button { font-size: 9.6px; } }
 .noar::before { content: "● "; color: #4ade80; }
+.faixas { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5em; width: 100%; }
+.faixas button { text-align: left; min-height: 48px; padding: 0.4em 0.8em; }
+.faixas b, .faixas small { display: block; }
 .ousadia { color: #fff7d6; font-size: 0.85em; text-align: center; padding: 0.35em; min-height: 30px; text-shadow: 0 2px 3px #0a1e29, 0 0 6px #0a1e29; }
 </style></head><body>
 <canvas id="scene"></canvas><button id="som" onclick="mudarSom()">Som ligado</button><main></main><div id="pads"></div><div id="toast"></div><div id="turn"><div><strong>↻</strong><h2>Vire o celular</h2><br>O Kalhambeque se joga com o celular deitado. Desative o bloqueio de rotação.</div></div>
@@ -2740,10 +2743,10 @@ const names = ["Jackson", "Heitor", "Beatriz", "Daniel", "Juliana", "Diego", "Th
   cars = [
     [
       "Maverick V8",
-      10,
-      10,
+      9,
+      9,
       8,
-      4,
+      6,
       4,
       "Canhão V8",
       "Arrancada furiosa",
@@ -2752,8 +2755,8 @@ const names = ["Jackson", "Heitor", "Beatriz", "Daniel", "Juliana", "Diego", "Th
     ],
     [
       "Coiote",
-      7,
-      9,
+      8,
+      8,
       7,
       7,
       10,
@@ -2765,9 +2768,9 @@ const names = ["Jackson", "Heitor", "Beatriz", "Daniel", "Juliana", "Diego", "Th
     [
       "Buggy Amarelo",
       8,
-      5,
-      5,
-      9,
+      6,
+      6,
+      8,
       10,
       "Bomba de areia",
       "Salto duplo",
@@ -2776,10 +2779,10 @@ const names = ["Jackson", "Heitor", "Beatriz", "Daniel", "Juliana", "Diego", "Th
     ],
     [
       "Black",
-      7,
+      8,
       6,
-      3,
-      10,
+      5,
+      8,
       9,
       "Rajada de parafusos",
       "Solta uma peça",
@@ -2800,10 +2803,10 @@ const names = ["Jackson", "Heitor", "Beatriz", "Daniel", "Juliana", "Diego", "Th
     ],
     [
       "Neo 125",
-      10,
-      3,
-      3,
-      10,
+      9,
+      5,
+      5,
+      8,
       8,
       "Pulso elétrico",
       "Turbo instantâneo",
@@ -2813,9 +2816,9 @@ const names = ["Jackson", "Heitor", "Beatriz", "Daniel", "Juliana", "Diego", "Th
     [
       "Citroën C3 2009",
       8,
-      6,
-      6,
-      8,
+      7,
+      7,
+      7,
       7,
       "Farol de milha",
       "Arranque blindado",
@@ -3180,53 +3183,196 @@ function atualizarSom() {
 let mus = null, motores = [], musAtiva = true;
 try { musAtiva = localStorage.getItem("ccmMusica") !== "0"; } catch {}
 const nota = (n) => 440 * 2 ** ((n - 69) / 12);
-// Baixo por compasso (Mi, Sol, Lá, Dó/Ré) e solo em pentatônica de Mi menor.
-const acordes = [28, 28, 31, 33, 28, 28, 36, 38],
-  baixo = [0, null, 0, 12, 0, null, 0, 10, 0, null, 0, 12, 7, null, 10, null],
-  solo = [
-    [76, , , 74, , , 71, , 74, , 76, , , , , ,], [, , 79, , 76, , 74, , 71, , 74, , , , , ,],
-    [74, , , 71, , , 67, , 71, , 74, , , , , ,], [76, , 79, , 81, , 79, , 76, , , , 74, , 76, ,],
-    [83, , , 81, , , 79, , 76, , 79, , , , , ,], [81, , 79, , 76, , 74, , 76, , , , , , , ,],
-    [79, , , 76, , , 79, , 83, , , , 81, , 79, ,], [78, , , 81, , , 78, , 74, , 78, , 81, , 83, ,],
-  ];
+// Uma música original por pista, na mesma ordem de `maps`.
+// Melodia: 16 passos por compasso, em graus da escala (0 a 9, a=10, b=11…). Ponto é silêncio.
+// Baixo: r raiz, o oitava, f quinta. Bateria: bumbo, caixa, prato e batuque.
+const MAIOR = [0, 2, 4, 5, 7, 9, 11], MENOR = [0, 2, 3, 5, 7, 8, 10], HARM = [0, 2, 3, 5, 7, 8, 11];
+const RITMOS = {
+  rock: ["x.....x.x..x....", "....x.......x...", "x.x.x.x.x.x.x.x.", ""],
+  corrida: ["x..x..x.x..x..x.", "....x.......x..x", "x.xxx.xxx.xxx.xx", ""],
+  lambada: ["x..x..x.x..x..x.", "...x..x....x..x.", "x.xxx.xxx.xxx.xx", "..x..x....x..x.."],
+  tecno: ["x...x...x...x...", "...x..x...x..x..", "..x...x...x...x.", "x..x..x.x..x..x."],
+  melody: ["x...x...x...x...", "....x..x....x...", "..x...x...x...x.", "x.....x...x....."],
+  pesado: ["x..x......x.....", "........x.......", "x...x...x...x...", ""],
+  carimbo: ["x.....x...x.....", "............x...", "x.xxx.xxx.xxx.xx", "x..xx.x.x..xx.x."],
+  surf: ["x...x...x...x...", "..x..xx...x..x..", "x.x.x.x.x.x.x.x.", ""],
+  metal: ["x.xxx.xxx.xxx.xx", "....x.......x...", "x...x...x...x...", ""],
+};
+const TRILHAS = [
+  { nome: "Café na Orla", estilo: "Guitarrada", bpm: 142, raiz: 38, esc: MAIOR, prog: [0, 5, 3, 4], baixo: "r..r..f.o..f..r.", bat: "lambada", base: "corte", solo: "guitarrada",
+    A: ["2.4.7..6.4.2.4..", "5.7.9..7.5.4.5..", "3.5.7..5.3.5.7.8", "6.4.1..4.6.8.6.."], B: ["9.9..7.4..4.2...", "9.9..7.5..5.7...", "a.a..9.7..7.5...", "8.8..6.4..6.8..."] },
+  { nome: "Ferrugem e Gasolina", estilo: "Rock de garagem", bpm: 150, raiz: 28, esc: MENOR, prog: [0, 0, 5, 6], baixo: "r.rrr.r.r.rrf.o.", bat: "rock", base: "guitarra", solo: "guitarra",
+    A: ["0..0.2.0.3.2.4..", "0..0.2.4.5.4.2..", "5..5.7.5.9.7.5..", "6..6.8.6.4.3.1.."], B: ["7...6.4.2...4...", "7...6.7.9...7...", "5...7.9.c...9...", "8...6.8.6...4..."] },
+  { nome: "Poeira na BR", estilo: "Corrida anos 90", bpm: 158, raiz: 33, esc: MENOR, prog: [0, 5, 2, 6], baixo: "r.o.r.o.r.o.r.of", bat: "corrida", base: "arpejo", solo: "chip",
+    A: ["7..4..7.b..9..7.", "7..5..7.9..7..5.", "9..6..9.b..9..6.", "8..6..8.a..8..6."], B: ["b...9...7..9..b.", "c...e...c..9..7.", "b...d...b..9..6.", "a...8...6..8..a."] },
+  { nome: "Sossego Nada", estilo: "Surf de rio", bpm: 150, raiz: 31, esc: MAIOR, prog: [0, 3, 5, 4], baixo: "r..rf..fo..of..r", bat: "surf", base: "corte", solo: "guitarrada",
+    A: ["4..4..2.4..7....", "5..5..3.5..7....", "7..7..5.7..9....", "8..6..4.6..8...."], B: ["b.9.7.9.b...9...", "a.7.5.7.a...7...", "9.7.5.7.9...c...", "b.8.6.8.b......."] },
+  { nome: "Altamira 2 da Manhã", estilo: "Tecnobrega", bpm: 164, raiz: 30, esc: MENOR, prog: [5, 6, 0, 2], baixo: "r..r..o.r..r..o.", bat: "tecno", base: "arpejo", solo: "synth",
+    A: ["..5.7.9...7.5.7.", "..6.8.a...8.6.8.", "..7.9.b...9.7.4.", "..9.b.d.b.9.6.4."], B: ["c..c..b.9..7....", "a..a..8.6..8....", "b..b..9.7..4....", "9..b..d.b..9...."] },
+  { nome: "Festa no Quintal", estilo: "Brega marcante", bpm: 134, raiz: 36, esc: MENOR, prog: [0, 2, 6, 3], baixo: "r..r..r.f..f..o.", bat: "melody", base: "pad", solo: "synth",
+    A: ["7...4.5.7..9....", "6...4.6.9..b....", "8...6.8.a..8....", "a...7.5.7..5.3.."], B: ["b.9.7...b.9.7...", "d.b.9...d.b.9...", "a.8.6...a.8.6...", "c.a.7...5.7.a..."] },
+  { nome: "Atolou, Acelera", estilo: "Rock pesado", bpm: 128, raiz: 28, esc: [0, 1, 3, 5, 7, 8, 10], prog: [0, 1, 0, 6], baixo: "r..r..r.r.....rr", bat: "pesado", base: "guitarra", solo: "guitarra",
+    A: ["0.....2..1.0....", "1.....3..5.3....", "4.....7..4.2....", "6.....4..3.1...."], B: ["7.7.7.8.7...4...", "8.8.8.a.8...5...", "7.7.7.9.b...9...", "a.a.8.6.8......."] },
+  { nome: "Carimbó Turbinado", estilo: "Carimbó", bpm: 140, raiz: 33, esc: [0, 2, 4, 5, 7, 9, 10], prog: [0, 6, 3, 0], baixo: "r.....f.o.....f.", bat: "carimbo", base: "corte", solo: "flauta",
+    A: ["7.7.4.7.9.7.4.2.", "6.6.8.6.a.8.6.4.", "7.7.5.7.a.7.5.3.", "7.4.2.4.7......."], B: ["b..b.9.b..9.7...", "a..a.8.a..8.6...", "a..a.7.a..7.5...", "9..7.4.2.0......"] },
+  { nome: "Miragem", estilo: "Surf do deserto", bpm: 166, raiz: 28, esc: [0, 1, 4, 5, 7, 8, 10], prog: [0, 0, 3, 1], baixo: "r.r.f.f.o.o.f.f.", bat: "surf", base: "guitarra", solo: "guitarrada",
+    A: ["4.4.5.4.2.4.2.1.", "0.0.1.2.4.......", "5.5.7.5.3.5.3.2.", "3.3.5.3.1......."], B: ["7...8.7.4.2.....", "7...9.8.7.9.....", "a...9.a.7.5.....", "8...7.5.3.1....."] },
+  { nome: "Matador", estilo: "Metal de final", bpm: 176, raiz: 26, esc: HARM, prog: [0, 5, 3, 4], baixo: "rrr.rrr.rrr.r.o.", bat: "metal", base: "guitarra", solo: "guitarra",
+    A: ["7.6.7.9.7.6.7.4.", "7.5.7.9.c.9.7.5.", "a.9.a.7.5.7.a.c.", "b.a.8.6.4.6.8.b."], B: ["e...b...9..b..e.", "c...9...7..9..c.", "c...a...7..a..c.", "d...b...8..6..4."] },
+];
+// Forma de 32 compassos: entrada, A A, B B, respiro, A em terças, B em terças.
+const FORMA = ["", "A", "A", "B", "B", "-", "A2", "B2"];
+const VOLUME = [1.1, 1.02, 0.98, 1.11, 0.94, 0.99, 1.08, 0.92, 1.04, 0.86]; // nivela as músicas entre si
 function distorcer(q) { let a = new Float32Array(513); for (let i = 0; i < 513; i++) { let x = i / 256 - 1; a[i] = Math.tanh(x * q); } return a; }
 function ruido(ctx) { let b = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; }
-function montarMusica(ctx, saida) {
-  let geral = ctx.createGain(); geral.gain.value = 0.2; geral.connect(saida);
+function montarMusica(ctx, saida, qual) {
+  let t = TRILHAS[qual], comp = ctx.createDynamicsCompressor(), geral = ctx.createGain();
+  comp.threshold.value = -16; comp.ratio.value = 5; comp.attack.value = 0.004; comp.release.value = 0.12;
+  geral.gain.value = 0.25 * VOLUME[qual]; comp.connect(geral); geral.connect(saida);
   let dist = ctx.createWaveShaper(); dist.curve = distorcer(6);
-  let filtro = ctx.createBiquadFilter(); filtro.type = "lowpass"; filtro.frequency.value = 2300;
-  let g = ctx.createGain(); g.gain.value = 0.22; dist.connect(filtro); filtro.connect(g); g.connect(geral);
-  return { ctx, geral, dist, ru: ruido(ctx), passo: 0, prox: 0 };
+  let filtro = ctx.createBiquadFilter(); filtro.type = "lowpass"; filtro.frequency.value = 2500;
+  let g = ctx.createGain(); g.gain.value = 0.2; dist.connect(filtro); filtro.connect(g); g.connect(comp);
+  // Eco do solo, no tempo da música.
+  let L = 60 / t.bpm / 4, solo = ctx.createGain(), eco = ctx.createDelay(1), volta = ctx.createGain(), nivel = ctx.createGain();
+  eco.delayTime.value = L * 3; volta.gain.value = 0.32; nivel.gain.value = 0.3;
+  solo.connect(comp); solo.connect(eco); eco.connect(volta); volta.connect(eco); eco.connect(nivel); nivel.connect(comp);
+  let suave_ = ctx.createBiquadFilter(); suave_.type = "lowpass"; suave_.frequency.value = 1500; suave_.connect(comp);
+  return { ctx, geral, comp, dist, solo, macio: suave_, ru: ruido(ctx), passo: 0, prox: 0, qual, t, L };
 }
-function toque(m, t, freq, dur, vol, tipo, destino) {
-  let o = m.ctx.createOscillator(), g = m.ctx.createGain();
+function toque(m, t, freq, dur, vol, tipo, destino, op = {}) {
+  let o = m.ctx.createOscillator(), g = m.ctx.createGain(), fim = t + dur;
   o.type = tipo; o.frequency.value = freq;
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.006); g.gain.setTargetAtTime(0, t + dur * 0.7, dur * 0.12);
-  o.connect(g); g.connect(destino || m.geral); o.start(t); o.stop(t + dur * 1.4);
+  if (op.de) { o.frequency.setValueAtTime(freq * op.de, t); o.frequency.exponentialRampToValueAtTime(freq, t + 0.05); }
+  if (op.vib && dur > 0.18) for (let x = t + 0.14, k = 0; x < fim; x += 0.045, k++) o.frequency.linearRampToValueAtTime(freq * (1 + (k % 2 ? op.vib : -op.vib)), x);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + (op.ataque || 0.005));
+  if (op.corda) g.gain.setTargetAtTime(vol * 0.12, t + 0.01, op.corda); // corda dedilhada: ataca e some
+  g.gain.setTargetAtTime(0, t + dur * 0.85, Math.min(0.05, dur * 0.12));
+  o.connect(g); g.connect(destino || m.comp); o.start(t); o.stop(fim + 0.12);
 }
-function chiado(m, t, dur, vol, f) {
+function chiado(m, t, dur, vol, f, tipo = "highpass") {
   let s = m.ctx.createBufferSource(), g = m.ctx.createGain(), q = m.ctx.createBiquadFilter();
-  s.buffer = m.ru; q.type = "highpass"; q.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-  s.connect(q); q.connect(g); g.connect(m.geral); s.start(t, Math.random() * 0.5); s.stop(t + dur);
+  s.buffer = m.ru; q.type = tipo; q.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  s.connect(q); q.connect(g); g.connect(m.comp); s.start(t, Math.random() * 0.5); s.stop(t + dur);
 }
-function passoMusica(m, t, n, L) {
-  let comp = Math.floor(n / 16) % 16, i = n % 16, raiz = acordes[comp % 8], b = baixo[i];
-  if (b != null) toque(m, t, nota(raiz + b), L * 0.95, 0.42, "sawtooth");
-  // guitarra em quintas, com distorção
-  if (i % 8 == 0 || i % 8 == 3 || i % 8 == 6) for (let q of [12, 19, 24]) toque(m, t, nota(raiz + q), L * (i % 8 == 3 ? 1 : 1.8), 0.3, "sawtooth", m.dist);
-  if (i == 0 || i == 6 || i == 8 || i == 11) { let o = m.ctx.createOscillator(), g = m.ctx.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.13); g.gain.setValueAtTime(0.95, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.2); o.connect(g); g.connect(m.geral); o.start(t); o.stop(t + 0.21); }
-  if (i == 4 || i == 12 || (comp % 8 == 7 && i > 12)) { chiado(m, t, 0.17, 0.5, 1300); toque(m, t, 190, 0.08, 0.3, "triangle"); }
-  if (i % 2 == 0) chiado(m, t, 0.045, 0.16, 7500);
-  if (comp >= 4) { let s = solo[comp % 8][i]; if (s) toque(m, t, nota(s), L * 2, 0.17, "square"); }
+function tambor(m, t, de, ate, dur, vol) {
+  let o = m.ctx.createOscillator(), g = m.ctx.createGain();
+  o.frequency.setValueAtTime(de, t); o.frequency.exponentialRampToValueAtTime(ate, t + dur * 0.6); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.connect(g); g.connect(m.comp); o.start(t); o.stop(t + dur + 0.01);
 }
-const PASSO = 60 / 152 / 4;
+const grau = (t, g) => { let n = t.esc.length, o = Math.floor(g / n); return t.esc[g - o * n] + 12 * o; };
+const SOLOS_ = {
+  guitarrada: (m, t, f, d, v) => { toque(m, t, f, Math.min(d, 0.4), 0.3 * v, "triangle", m.solo, { corda: 0.13 }); toque(m, t, f * 2, 0.1, 0.07 * v, "square", m.solo, { corda: 0.03 }); toque(m, t, f, Math.min(d, 0.3), 0.07 * v, "sawtooth", m.solo, { corda: 0.07 }); },
+  guitarra: (m, t, f, d, v) => { toque(m, t, f, d, 0.42 * v, "sawtooth", m.dist, { vib: 0.006, de: 0.96 }); toque(m, t, f * 1.004, d, 0.09 * v, "square", m.solo, { vib: 0.006 }); },
+  chip: (m, t, f, d, v) => { toque(m, t, f, d, 0.15 * v, "square", m.solo, { vib: 0.005 }); toque(m, t, f * 1.006, d, 0.08 * v, "sawtooth", m.solo); },
+  synth: (m, t, f, d, v) => { toque(m, t, f, d, 0.11 * v, "sawtooth", m.solo, { de: 0.94 }); toque(m, t, f * 1.008, d, 0.11 * v, "sawtooth", m.solo, { de: 0.94 }); toque(m, t, f / 2, d, 0.06 * v, "square", m.solo); },
+  flauta: (m, t, f, d, v) => { toque(m, t, f, d, 0.27 * v, "sine", m.solo, { vib: 0.007, ataque: 0.025 }); toque(m, t, f * 2, d, 0.05 * v, "triangle", m.solo, { ataque: 0.03 }); chiado(m, t, 0.05, 0.035 * v, 3500); },
+};
+function passoMusica(m, t, n) {
+  let q = m.t, L = m.L, comp = Math.floor(n / 16) % 32, i = n % 16, parte = FORMA[comp >> 2], c4 = comp % 4, ac = q.prog[c4], R = RITMOS[q.bat], respiro = parte == "-", entrada = !parte, vira = c4 == 3 && i >= 12;
+  // baixo
+  let b = q.baixo[i];
+  if (b != "." && !(respiro && c4 < 2)) toque(m, t, nota(q.raiz + grau(q, ac) + (b == "o" ? 12 : b == "f" ? 7 : 0)), L * 1.5, 0.34, q.bat == "tecno" || q.bat == "melody" ? "square" : "sawtooth", m.macio);
+  if (b != "." && !respiro && (q.base == "guitarra" || q.bat == "corrida")) toque(m, t, nota(q.raiz + grau(q, ac) + (b == "o" ? 12 : b == "f" ? 7 : 0) + 12), L * 1.1, 0.13, "sawtooth", m.dist);
+  // base
+  let triade = [0, 2, 4].map((g) => q.raiz + 24 + grau(q, ac + g));
+  if (q.base == "guitarra") { if ("x..x..x.x.x..x..".charAt(i) == "x") for (let g of [12, 19, 24]) toque(m, t, nota(q.raiz + grau(q, ac) + g), L * (i % 8 == 6 ? 1.9 : 1.2), 0.26, "sawtooth", m.dist); }
+  else if (q.base == "corte") { if (i % 4 == 2 || i == 7 || i == 15) for (let g of triade) toque(m, t, nota(g + 12), 0.09, 0.075, "sawtooth", null, { corda: 0.03 }); }
+  else if (q.base == "arpejo") toque(m, t, nota(triade[[0, 1, 2, 1][i % 4]] + (i % 8 > 3 ? 24 : 12)), L * 0.8, i % 4 ? 0.06 : 0.085, "square", m.solo);
+  if ((q.base == "pad" || q.base == "arpejo") && i == 0) for (let g of triade) toque(m, t, nota(g + 12), L * 15.5, 0.075, "sawtooth", m.macio, { ataque: 0.05 });
+  // bateria, com virada no fim de cada parte
+  if (!(respiro && c4 < 3)) {
+    if (R[0][i] == "x") tambor(m, t, 160, 48, 0.18, 0.72);
+    if (R[1][i] == "x" || (vira && (i % 2 == 0 || comp % 8 == 7))) { chiado(m, t, 0.16, 0.42, 1400); toque(m, t, 195, 0.07, 0.28, "triangle"); }
+  } else if (i % 4 == 0) chiado(m, t, 0.05, 0.14, 6000);
+  if (R[2][i] == "x" && !entrada) chiado(m, t, i % 4 == 2 ? 0.09 : 0.045, i % 4 ? 0.2 : 0.28, 7000);
+  if (R[3][i] == "x") tambor(m, t, i % 8 < 4 ? 260 : 340, i % 8 < 4 ? 150 : 210, 0.13, 0.4);
+  if (i == 0 && c4 == 0 && comp % 8 == 4) chiado(m, t, 0.9, 0.3, 4500);
+  // solo
+  if (parte && !respiro) {
+    let linha = q[parte[0]][c4], ch = linha[i];
+    if (ch != ".") {
+      let g = parseInt(ch, 16), d = 1; while (i + d < 16 && linha[i + d] == "." && d < 6) d++;
+      let toca = SOLOS_[q.solo], base = q.raiz + (q.raiz < 32 ? 36 : 24) + (q.solo == "guitarra" ? 0 : 12);
+      toca(m, t, nota(base + grau(q, g)), L * d * 0.92, 1.45);
+      if (parte[1]) toca(m, t, nota(base + grau(q, g + 2)), L * d * 0.92, 0.85);
+    }
+  } else if (respiro && c4 > 1 && i % 2 == 0) SOLOS_[q.solo](m, t, nota(q.raiz + 36 + grau(q, ac + [0, 2, 4, 7, 9, 7, 4, 2][i / 2])), L * 1.8, 0.6);
+}
+// ---- Rádio: trilha da pista, música do próprio jogador ou nada ----
+// A playlist do jogador fica só neste aparelho (IndexedDB). Nada é enviado.
+let previa = -1, minhas = [], vezMinha = 0, tocador = null, usarMinha = false;
+try { usarMinha = localStorage.getItem("ccmMinha") === "1"; } catch {}
+function pararTrilha() { if (!mus) return; let m = mus; mus = null; m.geral.gain.setTargetAtTime(0, m.ctx.currentTime, 0.04); setTimeout(() => { try { m.geral.disconnect(); } catch {} }, 400); }
+function caixaMusica(modo, f) {
+  try { let r = indexedDB.open("kalhambeque", 1); r.onupgradeneeded = () => r.result.createObjectStore("musica"); r.onsuccess = () => { try { f(r.result.transaction("musica", modo).objectStore("musica")); } catch {} }; r.onerror = () => {}; } catch {}
+}
+function guardarMinhas() { caixaMusica("readwrite", (s) => s.put(minhas.map(({ arq, nome }) => ({ arq, nome })), "lista")); try { localStorage.setItem("ccmMinha", usarMinha ? "1" : "0"); } catch {} }
+// Um só tocador para a lista toda: o celular libera o som uma vez e vale para as próximas.
+function carregarMinha(n) {
+  if (!minhas.length) { try { tocador?.pause(); } catch {} return; }
+  if (!tocador) {
+    tocador = new Audio(); tocador.volume = 0.6;
+    tocador.onended = () => carregarMinha(vezMinha + 1);
+    tocador.onerror = () => { let ruim = minhas[vezMinha]; if (!ruim || tocador.src != ruim.url) return; say("Este aparelho não toca “" + ruim.nome + "”. Tente um MP3."); tirarMinha(vezMinha); };
+  }
+  vezMinha = mod(n, minhas.length);
+  let q = minhas[vezMinha]; q.url ||= URL.createObjectURL(q.arq);
+  tocador.src = q.url;
+  if (tocador.deve) tocador.play().catch(() => {});
+  if (screen == "radio") radio();
+}
+function escolherMinhas(arqs) {
+  let novas = [...arqs].filter((a) => a.size <= 40e6).map((arq) => ({ arq, nome: arq.name.replace(/\.[^.]+$/, "").slice(0, 44) }));
+  if (novas.length < arqs.length) say("Cada arquivo pode ter até 40 MB.");
+  if (!novas.length) return;
+  let antes = minhas.length;
+  minhas = [...minhas, ...novas].slice(0, 15);
+  usarMinha = musAtiva = true; previa = -1; try { localStorage.setItem("ccmMusica", "1"); } catch {}
+  guardarMinhas(); if (!antes) carregarMinha(0); liberarMinha(); radio();
+}
+function tirarMinha(i) {
+  let [f] = minhas.splice(i, 1); if (f?.url) URL.revokeObjectURL(f.url);
+  if (!minhas.length) { usarMinha = false; previa = -1; }
+  guardarMinhas(); carregarMinha(i < vezMinha ? vezMinha - 1 : vezMinha); if (screen == "radio") radio();
+}
+caixaMusica("readonly", (s) => { let a = s.get("lista"); s.transaction.oncomplete = () => { if (a.result?.length && !minhas.length) { minhas = a.result; carregarMinha(0); } }; });
+// O celular só deixa tocar depois de um toque na tela: aproveita o primeiro.
+function liberarMinha() { let t = tocador; if (!t || t.liberado || !t.src) return; t.liberado = true; t.muted = true; t.play().then(() => { if (!t.deve) t.pause(); t.muted = false; }).catch(() => { t.liberado = false; t.muted = false; }); }
+document.addEventListener("pointerup", liberarMinha, { passive: true });
+function tocarMinha(sim) { let t = tocador; if (!t) return; if (sim && !t.deve && t.liberado) t.play().catch(() => {}); else if (!sim && !t.paused && t.deve) t.pause(); t.deve = sim; }
+function ouvirMinha(i) { iniciarSom(); if (!ativo) mudarSom(); if (previa == 99 && vezMinha == i) previa = -1; else { previa = 99; if (vezMinha != i) carregarMinha(i); } radio(); }
+function fonteMusica(op) {
+  musAtiva = op != "nada"; usarMinha = op == "minha";
+  try { localStorage.setItem("ccmMusica", musAtiva ? "1" : "0"); localStorage.setItem("ccmMinha", usarMinha ? "1" : "0"); } catch {}
+}
+function mudarMusica() { let ops = ["pista", ...(minhas.length ? ["minha"] : []), "nada"], at = !musAtiva ? "nada" : usarMinha && minhas.length ? "minha" : "pista"; fonteMusica(ops[(ops.indexOf(at) + 1) % ops.length]); }
+const rotuloMusica = () => (!musAtiva ? "Música desligada" : usarMinha && minhas.length ? "Minha playlist" : "Música da pista");
+function ouvir(i) { previa = previa == i ? -1 : i; iniciarSom(); if (previa >= 0 && !ativo) mudarSom(); radio(); }
+function radio() {
+  let topo = $(".box")?.scrollTop || 0, at = !musAtiva ? "nada" : usarMinha && minhas.length ? "minha" : "pista";
+  page("radio",
+    "<h2>Rádio Kalhambeque</h2>" +
+      row(B("Música da pista", "fonteMusica('pista');radio()", at == "pista" ? "sel" : "") + B("Minha playlist", minhas.length ? "fonteMusica('minha');radio()" : "$('#arq').click()", at == "minha" ? "sel" : "") + B("Sem música", "fonteMusica('nada');radio()", at == "nada" ? "sel" : "")) +
+      '<input id="arq" type="file" accept="audio/*" multiple hidden onchange="escolherMinhas(this.files)">' +
+      minhas.map((f, i) => '<div class="row minhas">' + B((previa == 99 && vezMinha == i ? "■ " : "▶ ") + f.nome.replace(/[<>&"]/g, ""), "ouvirMinha(" + i + ")", previa == 99 && vezMinha == i ? "aqua larga" : "larga") + B("Tirar", "tirarMinha(" + i + ")") + "</div>").join("") +
+      B("+ Adicionar músicas do aparelho", "$('#arq').click()", "gold", minhas.length >= 15) +
+      "<small>Até 15 arquivos de áudio. Eles ficam só neste aparelho e não são enviados para ninguém.</small>" +
+      '<div class="faixas">' + TRILHAS.map((t, i) => '<button class="' + (previa == i ? "aqua" : "") + '" onclick="ouvir(' + i + ')"><b>' + (previa == i ? "■ " : "▶ ") + t.nome + "</b><small>" + t.estilo + " • " + maps[i] + "</small></button>").join("") + "</div>",
+    "previa=-1;home()");
+  $(".box").scrollTop = topo;
+}
 function atualizarTrilha() {
-  if (!contexto || contexto.state != "running") return;
+  if (!contexto || contexto.state != "running") { if (!ativo) tocarMinha(false); return; }
   let rodando = ativo && screen == "play" && S && !espera;
-  if (rodando && musAtiva) {
-    if (!mus) mus = montarMusica(contexto, contexto.destination);
+  let noRadio = screen == "radio" && ativo && previa >= 0, daMinha = noRadio ? previa == 99 : rodando && musAtiva && usarMinha && !!minhas.length,
+    qual = noRadio ? (previa == 99 ? -1 : previa) : rodando && musAtiva && !daMinha ? S.map : -1;
+  tocarMinha(daMinha);
+  // Trocou de pista ou de estação: solta a anterior e começa do início.
+  if (mus && ((qual >= 0 && mus.qual != qual) || (screen != "play" && screen != "pause" && qual < 0))) pararTrilha();
+  if (qual >= 0) {
+    if (!mus) mus = montarMusica(contexto, contexto.destination, qual);
     if (mus.prox < contexto.currentTime) mus.prox = contexto.currentTime + 0.05;
-    while (mus.prox < contexto.currentTime + 0.16) { passoMusica(mus, mus.prox, mus.passo++, PASSO); mus.prox += PASSO; }
+    while (mus.prox < contexto.currentTime + 0.16) { passoMusica(mus, mus.prox, mus.passo++); mus.prox += mus.L; }
   }
   let quem = rodando && S.race ? (kind == 1 ? S.ps.slice(0, 2) : [S.ps[me] || S.ps[0]]) : [];
   for (let i = 0; i < 2; i++) {
@@ -3243,7 +3389,6 @@ function atualizarTrilha() {
     m.f.frequency.setTargetAtTime(420 + v * 900 + (a.boost ? 1500 : 0), t, 0.05); m.g.gain.setTargetAtTime(kind == 1 ? 0.035 : 0.055, t, 0.06);
   }
 }
-function mudarMusica() { musAtiva = !musAtiva; try { localStorage.setItem("ccmMusica", musAtiva ? "1" : "0"); } catch {} }
 
 // Pistas, temas e desenhos usados na corrida vista de trás.
 const SEG = 200, // comprimento de um segmento
@@ -3268,7 +3413,24 @@ const SOLOS = [
   { nome: "Terra", ade: 0.86, vel: 0.97, cor: ["#bb673b", "#ae5d34"], po: "#d9935f99" },
   { nome: "Areia", ade: 0.8, vel: 0.91, cor: ["#dcb670", "#d1aa63"], po: "#f1d79a99" },
   { nome: "Lama", ade: 0.64, vel: 0.94, cor: ["#6d4b31", "#62432b"], po: "#4a311fcc" },
+  { nome: "Atoleiro", ade: 0.5, vel: 0.56, cor: ["#4a2f1c", "#3f2716"], po: "#3a2414ee" },
+  { nome: "Ponte de madeira", ade: 0.94, vel: 0.8, cor: ["#a8713f", "#8f5c31"], po: "#c9a27566", fixo: true },
+  { nome: "Dentro d'água", ade: 0.66, vel: 0.64, cor: ["#2ba6b8", "#35b3c3"], po: "#d6f8f6dd" },
 ],
+  LAMA_FUNDA = 4, PONTE = 5, LAGO = 6,
+  // Trechos especiais: [tipo, posição na volta, segmentos, lado do atoleiro]
+  especiais = [
+    [[5, 0.43, 80], [6, 0.68, 42]],
+    [[4, 0.24, 55, -1], [4, 0.66, 55, 1]],
+    [[4, 0.2, 55, 1], [5, 0.45, 90], [4, 0.66, 60, -1], [6, 0.88, 40]],
+    [[6, 0.22, 46], [5, 0.45, 80], [6, 0.68, 46]],
+    [[5, 0.24, 80], [6, 0.66, 40]],
+    [[6, 0.24, 42], [4, 0.45, 50, -1], [5, 0.67, 70]],
+    [[4, 0.2, 60, 1], [6, 0.42, 50], [4, 0.66, 60, -1], [5, 0.88, 70]],
+    [[5, 0.23, 80], [4, 0.44, 55, 1], [6, 0.67, 48]],
+    [[6, 0.44, 52], [5, 0.67, 80]],
+    [[4, 0.22, 55, -1], [6, 0.44, 45], [5, 0.66, 80], [4, 0.89, 50, 1]],
+  ],
   // Trechos que se repetem ao longo da volta: [solo, segmentos]
   terreno = [
     [[0, 330], [1, 70]], [[1, 190], [0, 150]], [[1, 330], [3, 90]], [[0, 150], [2, 210]], [[0, 1]],
@@ -3335,26 +3497,67 @@ function pista(m) {
   let ciclo = terreno[m], soma2 = ciclo.reduce((a, b) => a + b[1], 0);
   T.solo = curva.map((_, i) => { let q = i % soma2; for (let [t, n] of ciclo) { if (q < n) return t; q -= n; } return 0; });
   T.solos = [...new Set(ciclo.map((v) => SOLOS[v[0]].nome))].join(", ").toLowerCase();
+  // Trechos especiais: procura por perto um lugar plano, sem caixas nem setas.
+  T.zonas = []; T.zona = Array(N).fill(null);
+  for (let [tipo, f, n, l] of especiais[m]) {
+    let melhor = 1e9, i0 = 0;
+    for (let i = Math.round(N * (f - 0.09)); i < N * (f + 0.09); i += 4) {
+      if (i < 90 || i + n > N - 60) continue;
+      let ruim = Math.abs(i / N - f) * 60;
+      for (let j = 0; j <= n; j += 4) ruim += Math.abs(alt[i + j] - alt[i]) / (tipo == LAGO ? 60 : 220) + Math.abs(curva[i + j]) * (tipo == PONTE ? 0.8 : 0.35);
+      for (let q of [...T.caixas, ...T.turbos.map((o) => o.d)]) if (q / SEG > i - 16 && q / SEG < i + n + 8) ruim += 900;
+      if (T.zonas.some((z) => i < z.i1 + 70 && i + n > z.i0 - 70)) ruim += 5000;
+      if (ruim < melhor) { melhor = ruim; i0 = i; }
+    }
+    if (tipo == LAGO) { // água não sobe ladeira: nivela o trecho e emenda as pontas
+      let a0 = alt[i0], a1 = alt[i0 + n], nivel = (a0 + a1) / 2;
+      for (let j = -24; j <= n + 24; j++) { let q = i0 + j, t = j < 0 ? suave(1 + j / 24) : j > n ? suave(1 - (j - n) / 24) : 1; alt[q] += (nivel - 40 - alt[q]) * t; }
+    }
+    let z = { tipo, i0, i1: i0 + n, x0: tipo == LAMA_FUNDA ? (l < 0 ? -1.1 : -0.22) : -9, x1: tipo == LAMA_FUNDA ? (l < 0 ? 0.22 : 1.1) : 9, livre: l < 0 ? 0.62 : -0.62 };
+    T.zonas.push(z);
+    for (let i = i0; i < z.i1; i++) {
+      T.zona[i] = z;
+      if (tipo != LAMA_FUNDA) T.lado[i] = tipo == PONTE ? ((i - i0) % 5 ? undefined : [["corrimao", -1.12], ["corrimao", 1.12]]) : undefined;
+      else if (T.lado[i]) T.lado[i] = T.lado[i].filter((o) => Math.abs(o[1]) > 1.5);
+    }
+    let av = i0 - 46;
+    (T.lado[av] ||= []).push([["avisoLama", "avisoPonte", "avisoLago"][tipo - 4], -1.42], [["avisoLama", "avisoPonte", "avisoLago"][tipo - 4], 1.42]);
+  }
+  for (let z of T.zonas) T.solos += ", " + SOLOS[z.tipo].nome.toLowerCase();
+  T.solos = [...new Set(T.solos.split(", "))].join(", ");
   T.altura = Math.max(...T.mapa.map((p) => p[1]));
   return (feitas[m] = T);
 }
+// Solo sob o carro: o trecho especial vale mais que o chão comum.
+function soloEm(T, seg, x) { let z = T.zona[seg]; return z && x >= z.x0 && x <= z.x1 ? z.tipo : T.solo[seg] || 0; }
 // Obstáculos: mais numerosos e mais pesados conforme o nível da corrida.
 // O sorteio é fixo por pista e nível, então todos os celulares veem o mesmo.
 const TIPOS = {
   cone: { larg: 0.27, fator: 0.6, dano: 0 }, buraco: { larg: 0.32, fator: 0.7, dano: 4, fixo: true },
   tronco: { larg: 0.44, fator: 0.45, dano: 10 }, barreira: { larg: 0.4, fator: 0.4, dano: 14 }, rolo: { larg: 0.3, fator: 0.5, dano: 10 },
-};
+  pedra: { larg: 0.34, fator: 0.45, dano: 9, fixo: true }, caixote: { larg: 0.33, fator: 0.68, dano: 3 },
+  boi: { larg: 0.36, fator: 0.42, dano: 8, fixo: true }, jacare: { larg: 0.4, fator: 0.5, dano: 9, fixo: true },
+},
+  // O que aparece em cada pista além dos cones.
+  daPista = [
+    ["caixote", "buraco", "pedra"], ["caixote", "barreira", "rolo", "pedra"], ["boi", "tronco", "buraco", "pedra"], ["caixote", "pedra", "tronco"], ["buraco", "barreira", "caixote", "rolo"],
+    ["boi", "caixote", "rolo", "tronco"], ["tronco", "boi", "pedra", "buraco"], ["boi", "caixote", "tronco", "pedra"], ["pedra", "caixote", "tronco"], ["barreira", "rolo", "caixote", "pedra"],
+  ],
+  LENTO = { boi: 0.28, jacare: 0.42 };
 function obstaculos(T) {
   let nv = clamp(S.nivel || 0, 0, 10);
   if (T.obs && T.obsN == nv) return T.obs;
   let n = Math.round(9 + nv * 1.7), lista = [];
   for (let i = 0; i < n; i++) {
     let r = sorte(i * 5.3 + nv * 17 + T.N), f = 0.05 + (0.93 * (i + 0.35 * sorte(i * 2 + nv))) / n, d = Math.round(T.N * f) * SEG,
-      tipo = r > nv * 0.085 ? "cone" : ["buraco", "tronco", "barreira", "rolo"][Math.floor(sorte(i * 9 + nv * 3) * clamp(nv / 1.6, 1, 4))];
+      pool = daPista[S.map], tipo = r > 0.22 + nv * 0.07 ? "cone" : pool[Math.floor(sorte(i * 9 + nv * 3) * pool.length)];
     // Nada em cima das caixas de item.
     if (T.caixas.some((q) => Math.abs(q - d) < 1800)) d += 3000;
-    lista.push({ d: mod(d, T.L), x: (sorte(i * 3 + nv + 1) - 0.5) * 1.5, tipo, mov: tipo == "rolo" ? 0.9 + sorte(i) * 0.7 : 0, f: i });
+    // Trecho especial já é desafio suficiente: o obstáculo vai para depois dele.
+    for (let z of T.zonas) if (d > (z.i0 - 14) * SEG && d < (z.i1 + 10) * SEG) d = (z.i1 + 16) * SEG;
+    lista.push({ d: mod(d, T.L), x: (sorte(i * 3 + nv + 1) - 0.5) * 1.5, tipo, mov: tipo == "rolo" ? 0.9 + sorte(i) * 0.7 : LENTO[tipo] || 0, f: i });
   }
+  if (nv > 1) T.zonas.forEach((z, i) => z.tipo == LAGO && lista.push({ d: Math.round((z.i0 + z.i1) / 2) * SEG, x: 0, tipo: "jacare", mov: LENTO.jacare, f: i }));
   T.obsN = nv;
   return (T.obs = lista);
 }
@@ -3401,21 +3604,46 @@ const objetos = {
   barreira: [1700, 250, 130, () => { line([-80, 0, -80, -50], ink, 11); line([80, 0, 80, -50], ink, 11); path([-112, -46, -112, -104, 112, -104, 112, -46], cream, ink, 7); for (let i = -96; i < 100; i += 48) path([i, -50, i + 24, -50, i + 40, -100, i + 16, -100], "#e0372b", null); dot(-90, -114, 10, gold, ink, 4); dot(90, -114, 10, gold, ink, 4); }],
   buraco: [1300, 220, 50, () => { dot(0, -22, 100, "#8a6242", null, 1, 21); dot(0, -21, 84, "#17120f", "#3b2a1e", 5, 15); }],
   rolo: [900, 130, 130, () => { dot(0, -58, 52, "#1b222d", "#0a0f16", 7); dot(0, -58, 30, "#e0372b", ink, 5); dot(0, -58, 13, cream, ink, 4); for (let i = 0; i < 8; i++) line([cos(i * 0.785) * 40, -58 + sin(i * 0.785) * 40, cos(i * 0.785) * 50, -58 + sin(i * 0.785) * 50], "#77868d", 6); }],
+  avisoLama: [820, 130, 170, () => { line([0, 0, 0, -60], ink, 9); path([0, -166, 60, -106, 0, -46, -60, -106], "#ffc83a", ink, 7); path([-34, -92, -22, -106, -8, -98, 6, -110, 20, -100, 34, -92, 22, -80, -22, -80], "#5a3820", ink, 4); dot(-8, -122, 6, "#5a3820", ink, 3); dot(14, -128, 5, "#5a3820", ink, 3); }],
+  avisoPonte: [820, 130, 170, () => { line([0, 0, 0, -60], ink, 9); path([0, -166, 60, -106, 0, -46, -60, -106], "#ffc83a", ink, 7); line([-36, -92, 36, -92], ink, 8); for (let x of [-28, -10, 10, 28]) line([x, -92, x, -78], ink, 6); line([-34, -118, 34, -118], ink, 5); for (let x of [-26, 0, 26]) line([x, -118, x, -94], ink, 5); }],
+  avisoLago: [820, 130, 170, () => { line([0, 0, 0, -60], ink, 9); path([0, -166, 60, -106, 0, -46, -60, -106], "#ffc83a", ink, 7); for (let y of [-120, -104, -88]) line([-32, y, -20, y - 7, -8, y, 4, y - 7, 16, y, 28, y - 7], "#14607a", 6); }],
+  corrimao: [420, 60, 120, () => { rect(-9, -112, 18, 112, "#6b4022"); rect(-9, -112, 18, 8, "#c98f58"); line([-28, -92, 28, -92], "#8f5c31", 12); line([-28, -52, 28, -52], "#8f5c31", 10); }],
+  pedra: [1250, 190, 110, () => { path([-84, -6, -72, -52, -34, -88, 18, -94, 62, -66, 86, -8], "#7d8790", ink, 7); path([-58, -44, -30, -74, 12, -80, -10, -48], "#a9b3ba", null); line([20, -72, 34, -40, 24, -14], "#5c656d", 5); }],
+  caixote: [900, 130, 120, () => { path([-52, -6, -52, -104, 52, -104, 52, -6], "#b87c44", ink, 7); for (let y of [-80, -55, -30]) line([-48, y, 48, y], "#8a5529", 5); line([-46, -98, 46, -12], "#d9a066", 10); line([46, -98, -46, -12], "#d9a066", 10); path([-52, -6, -52, -104, 52, -104, 52, -6], null, ink, 7); }],
+  boi: [1500, 230, 170, () => {
+    for (let x of [-62, -36, 34, 60]) { rect(x - 8, -50, 16, 48, "#e9dfcf"); rect(x - 8, -10, 16, 10, ink); }
+    path([-82, -112, -40, -126, 10, -140, 34, -122, 74, -114, 84, -70, 66, -42, -70, -42, -88, -72], "#f6efe2", ink, 6); dot(8, -134, 24, "#f6efe2", null, 0, 16);
+    path([-60, -108, -34, -110, -26, -84, -52, -74], "#8a5b3c", null); path([22, -98, 48, -100, 52, -72, 30, -64], "#8a5b3c", null); line([-86, -100, -98, -64], ink, 5);
+    path([72, -124, 104, -120, 108, -84, 92, -70, 74, -86], "#f6efe2", ink, 6); path([88, -86, 110, -88, 106, -70, 92, -68], "#e8a99a", ink, 4); dot(92, -104, 4, ink, null); line([74, -126, 62, -146], "#d8c9a8", 8); line([98, -124, 108, -146], "#d8c9a8", 8);
+  }],
+  jacare: [1700, 260, 80, () => { path([-118, -10, -84, -34, -20, -46, 40, -40, 64, -44, 116, -22, 112, -8, 40, -6], "#3f7a45", ink, 6); for (let x = -70; x < 40; x += 20) path([x - 8, -38, x, -54, x + 8, -40], "#2f5f37", ink, 3); dot(56, -46, 9, "#ffe14a", ink, 4); dot(57, -46, 3, ink, null); for (let x = 74; x < 112; x += 9) path([x, -14, x + 4, -6, x + 8, -14], cream, null); line([-124, -4, 122, -4], "#dff8f4", 6); }],
   cacau: [2000, 220, 210, () => { rect(-8, -90, 16, 90, "#6b4427"); for (let [x, y, r, f] of [[-44, -112, 44, "#2c6b2f"], [44, -114, 46, "#2c6b2f"], [0, -152, 50, "#3b8a3c"]]) dot(x, y, r, f, "#174a20", 5); for (let [x, y] of [[-12, -70], [14, -84], [-30, -104], [34, -108]]) dot(x, y, 8, "#e08a2c", ink, 3, 13); }],
   caixa: [560, 110, 120, () => { path([-46, -8, -46, -100, 46, -100, 46, -8], gold, ink, 7); path([-36, -18, -36, -90, 36, -90, 36, -18], "#ff9d1f", null); label("?", 0, -28, 78, cream, 9); }],
   oleo: [900, 160, 46, () => { dot(0, -20, 74, "#12141c", "#2f3350", 4, 17); dot(-20, -24, 22, "#5a5f8c", null, 0, 4); }],
 };
 function objeto(nome) {
-  let o = objetos[nome];
-  return guardar(nome, o[1], o[2], o[3]);
+  let o = objetos[nome], k = S?.clima ?? 1, luz = CLIMAS[k].farol && (nome == "poste" || nome == "neon" || nome == "predio" || nome == "caixa");
+  return guardar(nome + "|" + k, o[1], o[2], () => {
+    o[3]();
+    if (!luz) tingir(k, o[1], o[2], nome.startsWith("seta") || nome.startsWith("aviso") ? 0.45 : 1);
+  });
 }
+function halo() { return guardar("halo", 128, 128, () => { let g = c.createRadialGradient(0, -64, 3, 0, -64, 62); g.addColorStop(0, "#fff3b0bb"); g.addColorStop(0.35, "#ffe9905a"); g.addColorStop(1, "#ffe99000"); rect(-64, -128, 128, 128, g); }); }
 // Carros vistos de trás: origem no centro da base, tela 260 x 210.
 function pneu(x, w, h) { path([x - w / 2, -2, x - w / 2, -h, x + w / 2, -h, x + w / 2, -2], "#1b2230", "#080d14", 6); for (let i = 1; i < 4; i++) line([x - w / 3, (-h * i) / 4, x + w / 3, (-h * i) / 4], "#3d4a5e", 3); }
 function capacete(x, y, r, p) { dot(x, y, r, colors[p], ink, 5); line([x, y - r + 3, x, y + r - 6], cream, 6); line([x - r + 5, y + r * 0.45, x + r - 5, y + r * 0.45], ink, 5); }
 function lanterna(x, y, w = 24) { path([x - w / 2, y - 7, x + w / 2, y - 7, x + w / 2, y + 7, x - w / 2, y + 7], "#ff3b30", ink, 4); rect(x - w / 2 + 4, y - 4, w / 3, 4, "#ffc2ae"); }
 function chapa(y) { path([-21, y - 9, 21, y - 9, 21, y + 9, -21, y + 9], cream, ink, 3); label("XINGU", 0, y + 5, 13, ink); }
 function traseira(k, p) {
-  return guardar("t" + k + p, 260, 210, () => {
+  let cl = S?.clima ?? 1;
+  return guardar("t" + k + p + "|" + cl, 260, 210, () => {
+    desenharTraseira(k, p); tingir(cl, 260, 210, 0.42);
+    if (CLIMAS[cl].farol) for (let [x, y] of LANTERNAS[k]) { let g = c.createRadialGradient(x, y, 2, x, y, 30); g.addColorStop(0, "#ff5a48dd"); g.addColorStop(1, "#ff2a1800"); rect(x - 30, y - 30, 60, 60, g); }
+  });
+}
+const LANTERNAS = [[[-68, -57], [68, -57]], [[-52, -64], [52, -64]], [[-52, -64], [52, -64]], [[-70, -46], [70, -46]], [[-81, -66], [81, -66]], [[0, -78]], [[-74, -82], [74, -82]]];
+function desenharTraseira(k, p) {
+  {
     let f = cars[k][8];
     if (k == 5) {
       pneu(0, 30, 74);
@@ -3471,37 +3699,79 @@ function traseira(k, p) {
       if (alto) for (let x of [-34, -12, 12, 34]) dot(x, -156, 10, "#fff1a8", ink, 4);
       else { line([-20, -30, -20, -8], "#c3ccd2", 8); line([20, -30, 20, -8], "#c3ccd2", 8); }
     }
-  });
+  }
 }
 function perfil(k, p) {
-  return guardar("p" + k + p, 260, 210, () => car(k, 0, -4, 1.6, 0, 1, p));
+  let cl = S?.clima ?? 1;
+  return guardar("p" + k + p + "|" + cl, 260, 210, () => { car(k, 0, -4, 1.6, 0, 1, p); tingir(cl, 260, 210, 0.42); });
 }
 // Fundo: faixa que se repete na horizontal.
 const FW = 1600, FH = 420;
 function fundo(m) {
-  return guardar("f" + m, FW, FH, () => {
+  let k = S?.clima ?? 1;
+  return guardar("f" + m + "|" + k, FW, FH, () => {
     c.translate(-FW / 2, -FH);
-    let q = temas[m], g = c.createLinearGradient(0, 0, 0, FH);
-    g.addColorStop(0, q.ceu[0]); g.addColorStop(1, q.ceu[1]);
+    let q = visual(m, k), C = CLIMAS[k], g = c.createLinearGradient(0, 0, 0, FH);
+    g.addColorStop(0, C.ceu[0]); g.addColorStop(0.55, misturar(C.ceu[0], C.ceu[1], 0.5)); g.addColorStop(0.92, C.ceu[1]);
     rect(0, 0, FW, FH, g);
-    if (q.noite) for (let i = 0; i < 90; i++) dot(sorte(i) * FW, sorte(i + 200) * 240, 1 + sorte(i + 9) * 1.6, "#fff6d8", null);
-    dot(FW * 0.62, 225, q.noite ? 46 : 78, q.sol + "44", null); dot(FW * 0.62, 225, q.noite ? 34 : 56, q.sol, null);
-    for (let i = 0; i < 9; i++) { let x = 90 + i * 172, y = 70 + sorte(i + m) * 130; for (let j = -1; j <= 1; j++) dot(x + j * 36, y, 46, q.noite ? "#6a4a8a55" : "#ffffff88", null, 0, j ? 10 : 20); }
+    for (let i = 0; i < (C.estrelas || 0); i++) dot(sorte(i) * FW, sorte(i + 200) * 270, 0.8 + sorte(i + 9) * 1.7, "#fff6d8" + ["", "aa", "77"][i % 3], null);
+    if (C.sol) {
+      let x = FW * 0.62, h = c.createRadialGradient(x, C.y, C.r * 0.7, x, C.y, C.r * 4);
+      h.addColorStop(0, C.sol + "99"); h.addColorStop(1, C.sol + "00"); rect(x - C.r * 4, C.y - C.r * 4, C.r * 8, C.r * 8, h);
+      if (!C.neblina) dot(x, C.y, C.r, C.sol, null);
+      if (C.lua) { dot(x - 10, C.y - 8, 7, "#d3d8ee", null); dot(x + 12, C.y + 9, 5, "#d3d8ee", null); dot(x + 6, C.y - 14, 4, "#d3d8ee", null); }
+    }
+    let nn = C.chuva ? 16 : 9;
+    for (let i = 0; i < nn; i++) { let x = 60 + (i * (FW - 90)) / nn, y = (C.chuva ? 40 : 70) + sorte(i + m) * 130, z = C.chuva ? 1.7 : 1; for (let j = -1; j <= 1; j++) dot(x + j * 36 * z, y, 46 * z, C.nuvem, null, 0, (j ? 10 : 20) * z); }
     for (let i = 0; i < 2; i++) {
       let pts = [0, FH];
       for (let x = 0; x <= FW; x += 16) { let t = (x / FW) * Math.PI * 2; pts.push(x, FH - (i ? 38 : 82) - 26 * sin(t * (i ? 4 : 3) + i) - 13 * sin(t * (i ? 11 : 7) + m)); }
       path([...pts, FW, FH], q.morro[i], null);
     }
-    if (m == 4) for (let i = 0; i < 48; i++) { let x = i * 33.4, h = 46 + sorte(i + 40) * 96; rect(x, FH - h, 29, h, "#191738"); for (let a = 0; a < 3; a++) for (let b = 0; b < h / 14 - 1; b++) if (sorte(i * 9 + a * 5 + b) > 0.5) rect(x + 4 + a * 8, FH - h + 6 + b * 14, 5, 7, "#ffb552"); }
+    if (m == 4) for (let i = 0; i < 48; i++) { let x = i * 33.4, h = 46 + sorte(i + 40) * 96; rect(x, FH - h, 29, h, misturar("#34345c", C.tinta?.[0] || "#8fa0c0", 0.4)); for (let a = 0; a < 3; a++) for (let b = 0; b < h / 14 - 1; b++) if (sorte(i * 9 + a * 5 + b) > 0.5) rect(x + 4 + a * 8, FH - h + 6 + b * 14, 5, 7, C.farol ? "#ffb552" : "#c7d4e6"); }
     if (m == 2 || m == 5) for (let i = 0; i < 80; i++) dot(i * 20 + 10, FH - 10 - sorte(i) * 14, 20, q.morro[1], null);
+    if (C.neblina) { let n = c.createLinearGradient(0, 180, 0, FH); n.addColorStop(0, C.ceu[1] + "00"); n.addColorStop(1, C.ceu[1] + "ee"); rect(0, 180, FW, FH - 180, n); }
   });
+}
+
+// Clima e hora do dia. Cada pista tem o seu; na corrida avulsa dá para trocar.
+// tinta: cor e força que recaem sobre chão, pista e objetos.
+const CLIMAS = [
+  { nome: "Amanhecer", ceu: ["#40639f", "#ffc08f"], sol: "#ffe6b0", y: 318, r: 60, tinta: ["#ff9566", 0.17], nuvem: "#ffd3bd99" },
+  { nome: "Dia ensolarado", ceu: ["#1088d0", "#d6f3ff"], sol: "#fffbe0", y: 120, r: 46, tinta: null, nuvem: "#ffffffcc" },
+  { nome: "Entardecer", ceu: ["#b23f35", "#ffd070"], sol: "#fff0a0", y: 292, r: 82, tinta: ["#ff6322", 0.2], nuvem: "#ff9a6a88" },
+  { nome: "Anoitecer", ceu: ["#1c1b50", "#e8788a"], sol: "#ffc08a", y: 352, r: 62, tinta: ["#2b2468", 0.4], nuvem: "#8a5a9a77", estrelas: 45, farol: 0.6 },
+  { nome: "Noite", ceu: ["#050920", "#27416c"], sol: "#f2f4ff", y: 120, r: 34, lua: true, tinta: ["#07102f", 0.58], nuvem: "#30406a66", estrelas: 130, farol: 1 },
+  { nome: "Chuva", ceu: ["#4c616d", "#aebcb8"], tinta: ["#33454f", 0.3], nuvem: "#7d8e95cc", chuva: 46, molhado: true },
+  { nome: "Tempestade", ceu: ["#12141d", "#514a62"], tinta: ["#0b0f20", 0.5], nuvem: "#2a2c3add", chuva: 80, molhado: true, raio: true, farol: 0.9 },
+  { nome: "Neblina", ceu: ["#a4b8bc", "#e2eae4"], sol: "#ffffff", y: 170, r: 40, tinta: ["#c9d6d3", 0.24], nuvem: "#ffffff77", neblina: true },
+],
+  CLIMA_PISTA = [0, 2, 7, 1, 4, 3, 5, 0, 1, 6];
+let climaEsc = -1; // -1: o clima da pista
+const climaDe = (m) => CLIMA_PISTA[m], clima = () => CLIMAS[S?.clima ?? 1];
+function rgb(h) { h = h.slice(1); if (h.length < 6) h = [...h].map((x) => x + x).join(""); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); }
+function misturar(a, b, t) { let x = rgb(a), y = rgb(b); return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join(""); }
+const visuais = {};
+// Cores do tema já com a luz do clima.
+function visual(m, k) {
+  let id = m + "|" + k;
+  if (visuais[id]) return visuais[id];
+  for (let g in guardados) if (g.includes("|") && !g.endsWith("|" + k)) delete guardados[g];
+  let q = temas[m], C = CLIMAS[k], T = (h, f = 1) => (h && C.tinta ? misturar(h, C.tinta[0], C.tinta[1] * f) : h);
+  return (visuais[id] = { ...q, ceu: C.ceu, chao: q.chao.map((h) => T(h)), via: q.via.map((h) => T(h)), zebra: q.zebra.map((h) => T(h, 0.8)), morro: q.morro.map((h, i) => misturar(T(h, 1.2), C.ceu[1], i ? 0.12 : 0.3)), faixa: T(q.faixa, 0.5),
+    solo: SOLOS.map((s) => s.cor?.map((h) => T(h))), mar: ["#2ba6b8", "#35b3c3"].map((h) => T(h)), funda: ["#1f7f96", "#26899f"].map((h) => T(h)), brilho: T("#c9f4f2", 0.7), madeira: ["#a8713f", "#8f5c31", "#9c6638"].map((h) => T(h)), luz: C });
+}
+// Escurece ou doura um desenho pronto, sem mexer no que tem luz própria.
+function tingir(k, w, h, forca = 1) {
+  let t = CLIMAS[k].tinta; if (!t) return;
+  c.globalCompositeOperation = "source-atop"; c.globalAlpha = t[1] * forca; rect(-w / 2, -h, w, h, t[0]); c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
 }
 
 // Corrida com voltas, vista de trás. Bits: 1 ◀, 2 ▶, 4 derrapar/frear, 8 fogo, 16 turbo.
 const DIST = 165, // segmentos visíveis
   CAMH = 1050, FOCO = 0.84, PLANO = 1440,
   tiros = [34, 30, 26, 20, 38, 22, 28], // dano por carro
-  ajuste = [1.0052, 1.0073, 0.9984, 0.9985, 1.0057, 0.9857, 0.9991], // equilíbrio medido em simulação
+  ajuste = [1.0085, 1.0075, 0.9975, 0.999, 1.0095, 0.9915, 1.003], // equilíbrio medido em simulação
   xis = [-0.66, -0.22, 0.22, 0.66];
 let recordes = {};
 try { recordes = JSON.parse(localStorage.ccmRecordes || "{}"); } catch {}
@@ -3558,10 +3828,12 @@ function robo(a, T, dt) {
   let i = Math.floor(mod(a.d, T.L) / SEG), k = T.curva[(i + 14) % T.N];
   a.troca -= dt;
   if (a.troca < 0) { a.troca = 1.4 + Math.random() * 2.4; a.alvo = (Math.random() - 0.5) * 1.3; }
-  let alvo = clamp(a.alvo + k * 0.07, -0.8, 0.8);
+  let alvo = clamp(a.alvo + k * 0.07, -0.8, 0.8), zf = T.zona[(i + 26) % T.N] || T.zona[(i + 12) % T.N] || T.zona[i];
   for (let q of T.caixas) { let g = mod(q - a.d, T.L); if (g < 9000 && g > 300) alvo = xis.reduce((m, x) => (Math.abs(x - a.alvo) < Math.abs(m - a.alvo) ? x : m)); }
   if (Math.random() < [0.5, 0.8, 0.97][level] || a.desvio)
     for (let o of [...obstaculos(T).filter((_, j) => !(S.off["c" + j] > S.time)), ...S.oleo]) { let g = mod(o.d - a.d, T.L), x = o.tipo ? obsX(o) : o.x, l = 0.18 + (TIPOS[o.tipo]?.larg || 0.33); if (g < 5200 && Math.abs(x - alvo) < l) alvo = x + (x > 0 ? -l - 0.12 : l + 0.12); }
+  // Atoleiro à frente: quase sempre procura a faixa seca.
+  if (zf?.tipo == LAMA_FUNDA && (a.id * 7 + a.volta * 3 + zf.i0) % 10 < [5, 7, 9][level]) alvo = zf.livre;
   let key = 0;
   a.mira = clamp((alvo - a.x) * 4 + T.curva[i] * 0.13, -1, 1);
   if (a.turbo && !a.boost && S.time > 3 && Math.abs(k) < 1.5 && Math.random() < dt * [0.1, 0.17, 0.28][level]) key |= 16;
@@ -3626,7 +3898,7 @@ function tickCorrida(dt) {
       let erro = a.ad - a.d;
       a.d += Math.abs(erro) > 5000 ? erro : erro * Math.min(1, dt * 8);
       a.x += (a.ax - a.x) * Math.min(1, dt * 10);
-      a.fora = Math.abs(a.x) > 1.08; a.solo = T.solo[Math.floor(mod(a.d, T.L) / SEG)] || 0;
+      a.fora = Math.abs(a.x) > 1.08; a.solo = soloEm(T, Math.floor(mod(a.d, T.L) / SEG), a.x);
       if (!guest) {
         if (a.pediu && a.bala > 0 && !a.cool && !a.giro) { a.bala--; atirar(a); }
         a.pediu = false;
@@ -3639,7 +3911,7 @@ function tickCorrida(dt) {
     if (auto) { key = robo(a, T, dt); st = a.mira; if (a.out) key = 0; }
     else st = (key & 2 ? 1 : 0) - (key & 1 ? 1 : 0);
     let car_ = cars[a.k], sp = a.v / VMAX, seg = Math.floor(mod(a.d, T.L) / SEG), k = T.curva[seg];
-    a.st += (st - a.st) * Math.min(1, dt * (a.solo == 3 ? 4 + peca(a, "p") : 9));
+    a.st += (st - a.st) * Math.min(1, dt * (a.solo == 3 || a.solo == LAMA_FUNDA ? 4 + peca(a, "p") : a.solo == LAGO ? 6 : 9));
     // Derrapagem: soltar depois de carregar dá miniturbo.
     let freio = key & 4 && !a.giro, der = freio && sp > 0.45 && (a.drift > 0 || Math.abs(a.st) > 0.4);
     if (der) a.drift += dt;
@@ -3652,8 +3924,10 @@ function tickCorrida(dt) {
     a.prev = key;
     a.fora = Math.abs(a.x) > 1.08;
     // O solo tira aderência e velocidade. Pneu melhor devolve até 75% disso.
-    a.solo = T.solo[seg];
-    let solo = SOLOS[a.solo], rec = peca(a, "p") * 0.15, ade = 1 - (1 - solo.ade) * (1 - rec), vsolo = 1 - (1 - solo.vel) * (1 - rec);
+    let antesSolo = a.solo;
+    a.solo = soloEm(T, seg, a.x);
+    if (a.solo != antesSolo && a.solo >= 4 && !a.bot && a.v > 4000) { vibrar(40); if (a.solo != PONTE) { a.bate = 0.25; tocar("salto", 0.25); } }
+    let solo = SOLOS[a.solo], rec = peca(a, "p") * (solo.fixo ? 0.05 : 0.15), molhado = clima().molhado && a.solo < 3 ? 0.9 : 1, ade = 1 - (1 - solo.ade * molhado) * (1 - rec), vsolo = 1 - (1 - solo.vel) * (1 - rec);
     let max = VMAX * (0.955 + car_[1] * 0.0045) * ajuste[a.k] * vsolo * (1 + peca(a, "m") * 0.013);
     if (a.bot) {
       let gente = P.filter((o) => !o.bot && !o.out), ref = gente.length ? Math.max(...gente.map((o) => o.d)) : a.d;
@@ -3666,12 +3940,14 @@ function tickCorrida(dt) {
     if (a.boost) max *= 1.3 + peca(a, "t") * 0.012;
     if (a.fora) max *= (a.boost ? 0.75 : 0.5) + peca(a, "p") * 0.03;
     if (a.giro || a.stun) max *= 0.45;
-    a.v += (max - a.v) * Math.min(1, dt * (a.v > max ? (freio || a.fora ? 2.4 : 0.9) : (0.72 + car_[4] * 0.05 + peca(a, "m") * 0.05) * (a.boost ? 1.9 : 1)));
+    a.v += (max - a.v) * Math.min(1, dt * (a.v > max ? (freio || a.fora || a.solo == LAMA_FUNDA || a.solo == LAGO ? 2.6 : a.solo == PONTE ? 1.6 : 0.9) : (0.72 + car_[4] * 0.05 + peca(a, "m") * 0.05) * (a.boost ? 1.9 : 1)));
     sp = a.v / VMAX;
     let ajuda = a.bot ? 0.7 : [0.55, 0.78, 0.95][level];
     if (!a.giro) a.x += (0.55 + ade * 0.45) * a.st * (0.9 + car_[4] * 0.022) * 1.85 * Math.min(1, sp * 1.25) * (der ? 1.42 : 1) * dt;
     a.x -= (k / 6) * 1.75 * sp * sp * ajuda * (1 + (1 - ade) * (a.bot ? 0.3 : 0.55) - peca(a, "p") * 0.03) * dt;
     a.x = clamp(a.x, -2, 2);
+    // A ponte tem guarda-corpo: encosta e volta.
+    if (a.solo == PONTE && Math.abs(a.x) > 0.96) { a.x = Math.sign(a.x) * 0.96; a.v *= 1 - dt * 0.5; a.bate = Math.max(a.bate, 0.12); }
     let antes = a.d;
     a.d += a.v * dt;
     a.ad = a.d; a.ax = a.x;
@@ -3715,7 +3991,7 @@ function tickCorrida(dt) {
 }
 // ---- Desenho ----
 function telaCorrida(a, X, Y, w, h, dupla) {
-  let T = pista(S.map), q = temas[S.map], U = Math.min(h * 0.62, w * 0.42), hy = h * 0.46;
+  let T = pista(S.map), q = visual(S.map, S.clima ?? 1), C = q.luz, U = Math.min(h * 0.62, w * 0.42), hy = h * 0.46;
   c.save(); c.translate(X, Y); c.beginPath(); c.rect(0, 0, w, h); c.clip();
   let camD = a.d - PLANO, base = Math.floor(camD / SEG), frac = camD / SEG - base,
     si = (i) => mod(i, T.N), pd = mod(a.d, T.L) / SEG, p0 = Math.floor(pd),
@@ -3742,15 +4018,37 @@ function telaCorrida(a, X, Y, w, h, dupla) {
     let p1 = ant; ant = p;
     if (p.y >= maxy || p.y >= p1.y) { continue; }
     let i = si(base + n - 1), par = Math.floor(i / 3) % 2, y1 = Math.min(p1.y, maxy) + 1 / scale, r1 = p1.s * MEIA, r2 = p.s * MEIA;
-    rect(0, p.y, w, y1 - p.y, q.chao[par]);
-    if (q.agua) { c.fillStyle = par ? "#2ba6b8" : "#35b3c3"; c.beginPath(); let b = q.agua < 0 ? 0 : w; c.moveTo(b, y1); c.lineTo(b, p.y); c.lineTo(p.x + q.agua * r2 * 2.5, p.y); c.lineTo(p1.x + q.agua * r1 * 2.5, y1); c.fill(); }
-    quad(p1.x, y1, r1 * 1.13, p.x, p.y, r2 * 1.13, q.zebra[par]);
+    let zn = T.zona[i], agua = zn && zn.tipo != LAMA_FUNDA;
+    rect(0, p.y, w, y1 - p.y, agua ? q.mar[par] : q.chao[par]);
+    if (q.agua && !agua) { c.fillStyle = q.mar[par]; c.beginPath(); let b = q.agua < 0 ? 0 : w; c.moveTo(b, y1); c.lineTo(b, p.y); c.lineTo(p.x + q.agua * r2 * 2.5, p.y); c.lineTo(p1.x + q.agua * r1 * 2.5, y1); c.fill(); }
     let sl = T.solo[i];
-    quad(p1.x, y1, r1, p.x, p.y, r2, sl ? SOLOS[sl].cor[par] : q.via[par]);
+    if (zn?.tipo == LAGO) {
+      // Vau: a pista some sob a água, com ondas que andam.
+      quad(p1.x, y1, r1 * 1.06, p.x, p.y, r2 * 1.06, q.funda[par]);
+      let on = (i + Math.floor(S.time * 7)) % 5;
+      if (!on) for (let j = 0; j < 5; j++) { let g = Math.floor(i / 5) * 5 + j, v = sorte(g * 3.1) * 3.4 - 1.7, u = 0.05 + 0.09 * sorte(g * 7.7), ym = y1 - (y1 - p.y) * 0.35; quad(p1.x + r1 * v, y1, r1 * u, p1.x + r1 * v, ym, r1 * u * 0.8, q.brilho); }
+      if (i == zn.i0 || i == zn.i1 - 1) quad(p1.x, y1, r1 * 1.3, p.x, p.y, r2 * 1.3, misturar(q.brilho, q.mar[0], 0.35));
+    } else if (zn?.tipo == PONTE) {
+      quad(p1.x, y1, r1 * 1.16, p.x, p.y, r2 * 1.16, q.madeira[1]);
+      quad(p1.x, y1, r1, p.x, p.y, r2, q.madeira[i % 3 == 1 ? 1 : i % 3 == 2 ? 2 : 0]);
+      for (let s of [-0.5, 0.5]) quad(p1.x + r1 * s, y1, r1 * 0.17, p.x + r2 * s, p.y, r2 * 0.17, q.madeira[i % 2 ? 0 : 2]);
+      if (i % 2) quad(p1.x, y1, r1, p.x, y1 - Math.max(1, (y1 - p.y) * 0.16), r1, "#3b2412");
+    } else {
+      quad(p1.x, y1, r1 * 1.13, p.x, p.y, r2 * 1.13, q.zebra[par]);
+      quad(p1.x, y1, r1, p.x, p.y, r2, sl ? q.solo[sl][par] : q.via[par]);
+    }
+    if (zn?.tipo == LAMA_FUNDA) {
+      let ini = i - zn.i0, fi = zn.i1 - i, bo = 0.12 * sorte(i), m0 = Math.max(-1, zn.x0) + (zn.x0 > -1 ? bo : 0), m1 = Math.min(1, zn.x1) - (zn.x1 < 1 ? bo : 0), ab = Math.min(1, ini / 6 + 0.3, fi / 6 + 0.2), mx = (m0 + m1) / 2, ml = ((m1 - m0) / 2) * ab;
+      quad(p1.x + r1 * mx, y1, r1 * ml, p.x + r2 * mx, p.y, r2 * ml, q.solo[4][par]);
+      for (let s of [-0.45, 0.35]) if ((i + (s > 0 ? 3 : 0)) % 7 < 4) quad(p1.x + r1 * (mx + s * ml), y1, r1 * 0.05, p.x + r2 * (mx + s * ml), p.y, r2 * 0.05, misturar(q.solo[4][0], "#c9a78a", 0.4));
+    }
     if (i < 3) { for (let j = 0; j < 12; j++) if ((j + i) % 2) quad(p1.x + r1 * (j / 6 - 0.917), y1, r1 / 12, p.x + r2 * (j / 6 - 0.917), p.y, r2 / 12, cream); }
-    else if (par && q.faixa && !sl && n < 110) for (let s of [-0.34, 0.34]) quad(p1.x + r1 * s, y1, r1 * 0.014, p.x + r2 * s, p.y, r2 * 0.014, q.faixa);
+    else if (par && q.faixa && !sl && !zn && n < 110) for (let s of [-0.34, 0.34]) quad(p1.x + r1 * s, y1, r1 * 0.014, p.x + r2 * s, p.y, r2 * 0.014, q.faixa);
     for (let o of T.turbos) { let g = i - o.d / SEG; if (g >= 0 && g < 5) quad(p1.x + r1 * o.x, y1, r1 * 0.24 * (1 - g * 0.09), p.x + r2 * o.x, p.y, r2 * 0.24 * (1 - (g + 1) * 0.09), (g + Math.floor(S.time * 12)) % 2 ? "#ffef6b" : "#ff7a1a"); }
-    if (n > DIST * 0.55) { c.globalAlpha = Math.min(0.85, ((n / DIST - 0.55) / 0.45) ** 2); rect(0, p.y, w, y1 - p.y, q.ceu[1]); c.globalAlpha = 1; }
+    // Farol: clareia a pista à frente quando está escuro.
+    if (C.farol && n > 5 && n < 52) { c.globalAlpha = 0.3 * C.farol * (1 - n / 52); let fx = a.x * (1 - n / 70); quad(p1.x + r1 * fx * 0.9, y1, r1 * (0.2 + n * 0.011), p.x + r2 * fx * 0.9, p.y, r2 * (0.2 + (n + 1) * 0.011), "#fff0b8"); c.globalAlpha = 1; }
+    let fd = C.neblina ? 0.16 : 0.55;
+    if (n > DIST * fd) { c.globalAlpha = Math.min(C.neblina ? 0.93 : 0.85, ((n / DIST - fd) / (1 - fd)) ** (C.neblina ? 0.75 : 2)); rect(0, p.y, w, y1 - p.y, q.ceu[1]); c.globalAlpha = 1; }
     maxy = p.y;
   }
   // objetos por segmento, do fundo para a frente
@@ -3765,6 +4063,7 @@ function telaCorrida(a, X, Y, w, h, dupla) {
     let o = objetos[nome], larg = o[0] * p.s, alt = (larg * o[2]) / o[1], px = p.x + p.s * MEIA * ox;
     if (px + larg < 0 || px - larg > w || larg < 2) return;
     c.drawImage(objeto(nome), px - larg / 2, p.y - alt - sobe * p.s, larg, alt);
+    if (C.farol && nome == "poste") { let z = larg * 2.6; c.drawImage(halo(), px + larg * 0.27 - z / 2, p.y - alt * 0.93 - z / 2, z, z); }
   };
   let feito = false;
   let eu = () => { feito = true; let z = PLANO, n = Math.floor(z / SEG + frac), t = z / SEG + frac - n, A = pj[n], B = pj[n + 1], s = (FOCO / z) * U; carroTras(a, { x: A.x + (B.x - A.x) * t, y: hy + s * (camY - altP), s }, true); };
@@ -3772,7 +4071,8 @@ function telaCorrida(a, X, Y, w, h, dupla) {
     let i = si(base + n), A = pj[n], B = pj[n + 1], lado = T.lado[i], largada = i == 3;
     if (lado || lista[n].length || largada) {
       c.save(); c.beginPath(); c.rect(0, -30, w, Math.max(0, A.clip + 31)); c.clip();
-      if (n > DIST * 0.8) c.globalAlpha = (DIST - n) / (DIST * 0.2);
+      if (C.neblina && n > DIST * 0.16) c.globalAlpha = Math.max(0.06, 1 - (n / DIST - 0.16) / 0.6);
+      else if (n > DIST * 0.8) c.globalAlpha = (DIST - n) / (DIST * 0.2);
       if (largada && A.s * MEIA > 6) { let r = A.s * MEIA * 1.25, t = r * 0.17; rect(A.x - r - t / 3, A.y - r * 1.05, t / 1.5, r * 1.05, ink); rect(A.x + r - t / 3, A.y - r * 1.05, t / 1.5, r * 1.05, ink); rect(A.x - r - t, A.y - r * 1.32, r * 2 + t * 2, r * 0.32, ink); rect(A.x - r - t * 0.8, A.y - r * 1.29, r * 2 + t * 1.6, r * 0.26, "#d93d28"); if (r > 40) label("KALHAMBEQUE", A.x, A.y - r * 1.08, r * 0.2, cream); }
       if (lado && n > 5) for (let [nome, ox] of lado) estampa(nome, A, ox);
       if (lista[n].length) {
@@ -3784,7 +4084,12 @@ function telaCorrida(a, X, Y, w, h, dupla) {
     if (!feito && n * SEG - frac * SEG <= PLANO) eu();
   }
   if (a.boost > 0.1) { c.globalAlpha = Math.min(0.5, a.boost); for (let i = 0; i < 16; i++) { let g = i * 2.4 + Math.floor(S.time * 30), r = w * (0.36 + 0.1 * sorte(g)); line([w / 2 + cos(g) * r, h * 0.5 + sin(g) * r * 0.8, w / 2 + cos(g) * r * 1.5, h * 0.5 + sin(g) * r * 1.2], cream, 2.5); } c.globalAlpha = 1; }
-  if (q.chuva) { c.globalAlpha = 0.4; for (let i = 0; i < 46; i++) { let g = i + Math.floor(S.time * 22) * 7, rx = sorte(g) * w * 1.1, ry = sorte(g + 3) * h; line([rx, ry, rx - 7, ry + 26], "#dcecf2", 1.6); } c.globalAlpha = 1; }
+  if (C.raio) {
+    // Relâmpago: um clarão curto e fraco, com pelo menos 7 s de intervalo.
+    let g = Math.floor(S.time / 7), t = S.time - g * 7 - sorte(g) * 0.5;
+    if (S.time > 0 && t > 0 && t < 0.7 && sorte(g + 50) > 0.25) { c.globalAlpha = 0.3 * (1 - t / 0.7); rect(0, 0, w, h, "#dfe6ff"); c.globalAlpha = 0.9 * (1 - t / 0.7); let x = w * (0.15 + 0.7 * sorte(g + 7)), pts = [x, 0]; for (let j = 1; j < 7; j++) pts.push(x + (sorte(g * 3 + j) - 0.5) * 70, (hy * 0.8 * j) / 6); line(pts, "#fffbe6", 3); c.globalAlpha = 1; }
+  }
+  if (C.chuva) { c.globalAlpha = 0.4; for (let i = 0; i < C.chuva; i++) { let g = i + Math.floor(S.time * 22) * 7, rx = sorte(g) * w * 1.1, ry = sorte(g + 3) * h; line([rx, ry, rx - 7, ry + 26], "#dcecf2", 1.6); } c.globalAlpha = 1; }
   c.translate(0, -ty);
   painel(a, w, h, dupla, T);
   c.restore();
@@ -3804,9 +4109,13 @@ function carroTras(a, p, eu) {
     let tomba = a.st * (a.k == 5 ? 0.24 : 0.05) + (a.drift ? a.st * 0.1 : 0);
     if (a.boost > 0) for (let i of a.k == 5 ? [0] : [-1, 1]) { let g = larg * (0.2 + 0.09 * sorte(Math.floor(S.time * 40) + i)); path([i * larg * 0.15 - larg * 0.05, -larg * 0.07, i * larg * 0.15, g * 0.9, i * larg * 0.15 + larg * 0.05, -larg * 0.07], "#ff7a1a", null); path([i * larg * 0.15 - larg * 0.026, -larg * 0.07, i * larg * 0.15, g * 0.45, i * larg * 0.15 + larg * 0.026, -larg * 0.07], "#fff3a0", null); }
     c.save(); c.transform(1, tomba * 0.35, -a.st * 0.1 - (a.drift ? a.st * 0.16 : 0), 1, 0, anda); c.rotate(tomba);
-    c.drawImage(traseira(a.k, a.id), -larg / 2, -alt, larg, alt);
+    // Na água e no atoleiro o carro afunda um pouco.
+    let fundo_ = a.solo == LAGO ? 0.17 : a.solo == LAMA_FUNDA ? 0.1 : 0;
+    c.drawImage(traseira(a.k, a.id), 0, 0, 260, 210 * (1 - fundo_), -larg / 2, -alt * (1 - fundo_), larg, alt * (1 - fundo_));
     c.restore();
-    if (a.drift || ((a.fora || a.solo) && a.v > 3000)) for (let i = 0; i < 6; i++) { let g = Math.floor(S.time * 24) + i * 7, l = i % 2 ? 1 : -1, cor = a.fora && !a.solo ? "#caa27a99" : a.solo && a.drift < 0.65 ? SOLOS[a.solo].po : a.drift > 0.65 ? "#ff8a1fcc" : "#e8edf0aa"; dot(l * larg * (0.34 + 0.18 * sorte(g)), -larg * 0.16 * sorte(g + 3), larg * (0.03 + 0.05 * sorte(g + 5)), cor, null); }
+    if (fundo_) dot(0, 0, larg * 0.43, a.solo == LAGO ? "#d6f8f6bb" : "#3a2414dd", null, 0, larg * 0.045);
+    if (a.solo >= 4 && a.solo != PONTE && a.v > 1500) for (let i = 0; i < 12; i++) { let g = Math.floor(S.time * 22) + i * 5, l = i % 2 ? 1 : -1, al = sorte(g + 3); dot(l * larg * (0.38 + 0.34 * sorte(g)), -larg * 0.42 * al * Math.min(1, a.v / 6000), larg * (0.02 + 0.045 * sorte(g + 5)), SOLOS[a.solo].po, null); }
+    if (a.drift || ((a.fora || (a.solo && a.solo < 4)) && a.v > 3000)) for (let i = 0; i < 6; i++) { let g = Math.floor(S.time * 24) + i * 7, l = i % 2 ? 1 : -1, cor = a.fora && !a.solo ? "#caa27a99" : a.solo && a.solo < 4 && a.drift < 0.65 ? SOLOS[a.solo].po : a.drift > 0.65 ? "#ff8a1fcc" : "#e8edf0aa"; dot(l * larg * (0.34 + 0.18 * sorte(g)), -larg * 0.16 * sorte(g + 3), larg * (0.03 + 0.05 * sorte(g + 5)), cor, null); }
   }
   c.globalAlpha = 1;
   // Carro destruído: bola de fogo enquanto dura o giro longo.
@@ -3870,6 +4179,8 @@ function minimapa(a, T, dir, y, t) {
   caixaPainel(x, y, lw, lh);
   c.beginPath(); T.mapa.forEach((p, i) => i % 6 == 0 && c.lineTo(x + m + p[0] * t, y + m + p[1] * t)); c.closePath();
   paint(null, ink, 11); paint(null, "#e9e2c4", 6);
+  // Trechos especiais no mapa: lama, ponte e água.
+  for (let z of T.zonas) { c.beginPath(); for (let i = z.i0; i <= z.i1; i += 4) c.lineTo(x + m + T.mapa[i][0] * t, y + m + T.mapa[i][1] * t); paint(null, ["#5a3820", "#c98540", "#38b6d8"][z.tipo - 4], 6); }
   // Linha de chegada, atravessada na pista.
   let [p, q] = [T.mapa[0], T.mapa[8]], g = Math.atan2(q[1] - p[1], q[0] - p[0]);
   c.save(); c.translate(x + m + p[0] * t, y + m + p[1] * t); c.rotate(g); rect(-2.5, -9, 5, 18, "#ff3b30"); c.restore();
@@ -3904,7 +4215,7 @@ function desenharCorrida() {
     let n = Math.ceil(-t);
     path([W / 2 - 104, 132, W / 2 + 104, 132, W / 2 + 104, 204, W / 2 - 104, 204], "#101b26", ink, 6);
     for (let i = 0; i < 3; i++) dot(W / 2 - 64 + i * 64, 168, 24, 3 - n >= i ? "#ff3b30" : "#3a2328", "#05090d", 4);
-    label(maps[S.map], W / 2, 112, 30, cream, 7);
+    label(maps[S.map] + " • " + clima().nome, W / 2, 112, 28, cream, 7);
     label("Turbo no último instante = largada perfeita", W / 2, 236, 19, gold, 5);
   } else if (t < 1) label("VAI!", W / 2, 200, 96, "#83ee74", 13);
   else if (S.until > t && !(kind == 1 && tatil)) label(S.msg, W / 2, kind == 1 && !tatil ? H / 2 + 8 : 40, 21, gold, 6);
@@ -4034,8 +4345,8 @@ class Rele {
 // Sala da família: até 8 celulares. O celular que cria a sala apita a corrida;
 // cada convidado dirige o próprio carro e manda a posição dele.
 const SITE = "https://ousadiamarketing.com.br/jogos/Kalhambeque/",
-  VERSAO = 6,
-  PREFIXO = "ccm-ousadia-v6-",
+  VERSAO = 7,
+  PREFIXO = "ccm-ousadia-v7-",
   LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ",
   MAXSALA = 8;
 let timer, link, ultimoNet = 0, robos = true, placar = {}, meuPid = -1, prazo = 0, trava = null, corrida = 0, tempSala = true, emEspera = false, abrindo = null;
@@ -4414,7 +4725,7 @@ function lobby() {
       (guest
         ? "<p>" + (eu < 0 ? "Toque no seu nome para entrar." : emEspera ? "Corrida em andamento. Você entra na próxima." : "Tudo pronto. Esperando " + (dono || "o anfitrião") + " largar…") + "</p>"
         : row(B(tempSala ? "Temporada" : "Corrida avulsa", "tempSala=!tempSala;lobby()", "sel") + (tempSala ? B(nTemp + " corridas", "nTemp=nTemp==10?6:nTemp+2;lobby()") : "")) +
-          (tempSala ? "" : row(B("Pista • " + maps[circuito], "circuito=(circuito+1)%maps.length;lobby()", "larga") + B(voltas + " voltas", "voltas=voltas==3?5:voltas==5?2:3;lobby()"))) +
+          (tempSala ? "" : row(B("Pista • " + maps[circuito], "circuito=(circuito+1)%maps.length;lobby()", "larga") + B("Clima • " + (climaEsc < 0 ? "da pista" : CLIMAS[climaEsc].nome), "climaEsc=climaEsc>=CLIMAS.length-1?-1:climaEsc+1;lobby()") + B(voltas + " voltas", "voltas=voltas==3?5:voltas==5?2:3;lobby()"))) +
           row(B(robos ? "Robôs completam 8" : "Sem robôs", "robos=!robos;lobby()") + B("Robôs • " + ["Fácil", "Médio", "Difícil"][level], "level=(level+1)%3;lobby()", "", !robos))) +
       (guest ? "" : '<p>Pode ir ao WhatsApp mandar o código, mas volte para esta tela: a sala só funciona com ela aberta.</p>') +
       B("Sair da sala", "limparEndereco();home()") + "</div></div>",
@@ -4549,7 +4860,7 @@ function oficina() {
     '<div class="oficina"><div class="col"><h3>Oficina do Frank Matador</h3><div class="grana">' + reais(din) + "<small>" + names[id] + "</small></div>" +
       '<div class="pecas">' + Object.entries(PECAS).map(([t, [n, d]]) => { let v = u[t], cheio = v >= 5, da = !cheio && din >= PRECOS[v]; return '<button class="' + (da ? "aqua" : "") + '" onclick="comprar(\'' + t + "')\"" + (da ? "" : " disabled") + "><b>" + n + '</b><i class="nv">' + [0, 1, 2, 3, 4].map((x) => "<u" + (x < v ? ' class="on"' : "") + "></u>").join("") + "</i><small>" + d + "</small><em>" + (cheio ? "No máximo" : reais(PRECOS[v])) + "</em></button>"; }).join("") + "</div>" +
       (!net && kind == 1 ? B("Oficina de " + names[lojaDe == who ? other : who] + " ›", "lojaDe=" + (lojaDe == who ? other : who) + ";oficina()") : "") + "</div>" +
-      '<div class="col"><h3>Corrida ' + (temp.i + 2) + " de " + temp.lista.length + "</h3><p><b>" + maps[prox[0]] + "</b><br>" + prox[1] + " voltas • " + T.solos + (larg ? "<br>Você larga em " + larg + "º" : "") + "</p>" +
+      '<div class="col"><h3>Corrida ' + (temp.i + 2) + " de " + temp.lista.length + "</h3><p><b>" + maps[prox[0]] + "</b> • " + CLIMAS[climaDe(prox[0])].nome + "<br>" + prox[1] + " voltas • " + T.solos + (larg ? "<br>Você larga em " + larg + "º" : "") + "</p>" +
       '<div class="tabela">' + classTemp().map((q, i) => '<p class="lin' + (q.id == id ? " eu" : "") + '"><b>' + (i + 1) + 'º</b><span style="color:' + colors[q.id] + '">' + names[q.id] + (net && prontos.has(q.id) ? " ✓" : "") + "</span><span>" + temp.pts[q.id] + " pts</span></p>").join("") + "</div>" +
       (guest ? B(prontos.has(id) ? "Pronto! Esperando a largada…" : "Estou pronto", "mandar(link,{pr:1})", prontos.has(id) ? "" : "gold", prontos.has(id))
         : (net ? "<small>" + [...prontos].length + " de " + (humanos.length - 1) + " convidados prontos</small>" : "") + B("Próxima corrida", "proximaEtapa()", "red")) +
@@ -4645,6 +4956,7 @@ function home() {
     '<div class="row">' +
     B("Copa", "mode=2;setup(0)") +
     B("Garagem", "gar(0)") +
+    B("Rádio", "radio()") +
     B("Como jogar", "help()") +
     '</div><a class="ousadia" href="/jogos/">Jogos da Ousadia ↗</a></div>';
 }
@@ -4655,9 +4967,12 @@ function help() {
       "<p><b>Corrida</b> • O carro acelera sozinho. Você cuida da curva, do turbo e da mira.</p>" +
       "<p><b>Temporada</b> • De 6 a 10 corridas, cada vez mais difíceis. Você ganha dinheiro pela posição e por carro destruído, e investe em pneu, turbo, motor e arma. Quem vence larga em último na próxima.</p>" +
       "<p><b>Solo</b> • Asfalto segura. Terra, areia e lama escorregam ou freiam. Pneu melhor ajuda.</p>" +
+      "<p><b>Atoleiro, ponte e lago</b> • As placas amarelas avisam. O atoleiro segura muito, mas sempre sobra uma faixa seca de um lado. A ponte de madeira e a água freiam todo mundo: guarde um turbo para a saída.</p>" +
+      "<p><b>Clima</b> • Cada pista tem o seu: amanhecer, sol, entardecer, noite, neblina, chuva e tempestade. Com chuva, a pista escorrega mais.</p>" +
+      "<p><b>Rádio</b> • Uma música para cada pista. Em Minha playlist, você corre ao som dos arquivos do seu aparelho.</p>" +
       "<p><b>Turbo</b> • Larga com 3 e ganha 1 a cada volta. Aperte no último instante da contagem para a largada perfeita.</p>" +
       "<p><b>Drift</b> • Segure na curva e solte quando aparecer SOLTE! para ganhar um miniturbo. Em linha reta, ele freia.</p>" +
-      "<p><b>Caixas e setas</b> • Caixas dão turbo, munição, escudo, conserto ou óleo. As setas no asfalto aceleram. Desvie dos cones.</p>" +
+      "<p><b>Caixas e setas</b> • Caixas dão turbo, munição, escudo, conserto ou óleo. As setas no asfalto aceleram. Desvie dos cones, das pedras e do boi.</p>" +
       "<p><b>Sala da família</b> • Até 8 celulares na mesma corrida. Um cria a sala e os outros entram pelo QR code, pelo link ou pelo código.</p>" +
       "<p><b>Batalha</b> • Atire ou caia em cima do rival. Três rodadas vencidas levam o troféu. <b>Copa</b> • Três corridas e três batalhas, valendo 10, 7, 4 e 1 ponto.</p>" +
       (tatil
@@ -4766,7 +5081,7 @@ function setup(k) {
               B(
                 "Robôs • " + ["Fácil", "Médio", "Difícil"][level],
                 "level=(level+1)%3;setup(" + k + ")",
-              ),
+              ) + (mode == 1 ? B("Clima • " + CLIMAS[climaEsc < 0 ? climaDe(circuito) : climaEsc].nome + (climaEsc < 0 ? " ★" : ""), "climaEsc=climaEsc>=CLIMAS.length-1?-1:climaEsc+1;setup(" + k + ")", "larga") : ""),
           )
         : "") +
       (k == 3
@@ -4836,6 +5151,7 @@ function next() {
       tilt: 0,
     }),
   );
+  S.clima = race ? (mode == 1 && climaEsc >= 0 ? climaEsc : climaDe(S.map)) : 1;
   if (race) prepararCorrida();
   play();
   if (net && !guest) { corrida++; cast({ s: S, n: corrida, pl: placar }); for (let l of peers) if (l.pid < 0) mandar(l, dadosSala()); }
@@ -5010,7 +5326,7 @@ function pauseGame() {
   if (net) {
     // Na sala a corrida não para: o aviso aparece por cima.
     keys.fill(0); teclas.fill(0); apertadas.clear(); touches.clear();
-    ui.innerHTML = '<div class="box col"><h2>Sair da corrida?</h2><p>' + (guest ? "Um robô assume o seu carro." : "Você criou a sala. Se sair, ela fecha para todos.") + "</p>" + B("Continuar correndo", "ui.innerHTML=''", "gold") + row(B(ativo ? "Som ligado" : "Som desligado", "mudarSom();pauseGame()") + B(musAtiva ? "Música ligada" : "Música desligada", "mudarMusica();pauseGame()")) + B("Sair", "limparEndereco();home()") + "</div>";
+    ui.innerHTML = '<div class="box col"><h2>Sair da corrida?</h2><p>' + (guest ? "Um robô assume o seu carro." : "Você criou a sala. Se sair, ela fecha para todos.") + "</p>" + B("Continuar correndo", "ui.innerHTML=''", "gold") + row(B(ativo ? "Som ligado" : "Som desligado", "mudarSom();pauseGame()") + B(rotuloMusica(), "mudarMusica();pauseGame()")) + B("Sair", "limparEndereco();home()") + "</div>";
     return;
   }
   page(
@@ -5019,7 +5335,7 @@ function pauseGame() {
       B("Continuar", "play()", "gold") +
       row(
         B(ativo ? "Som ligado" : "Som desligado", "mudarSom();pauseGame()") +
-          B(musAtiva ? "Música ligada" : "Música desligada", "mudarMusica();pauseGame()"),
+          B(rotuloMusica(), "mudarMusica();pauseGame()"),
       ) +
       row(B("Recomeçar", mode == 3 ? "largarEtapa()" : "begin()") + B("Sair", "home()")),
     null,
@@ -5045,7 +5361,7 @@ function msg(t) {
 function fx(x, y, f) {
   S.fx.push({ x, y, f, t: 0.38 });
 }
-const resist = [0.86, 1.1, 0.97, 0.95, 1.28, 0.82, 1.06]; // dano recebido por carro na batalha, medido em simulação
+const resist = [0.81, 1.06, 1.01, 0.91, 1.27, 0.85, 1.06]; // dano recebido por carro na batalha, medido em simulação
 const DANO = 0.24; // rodadas de 20 a 30 segundos
 function hit(a, b, power, push = 1) {
   if (b.out || b.shield > 0 || b.flash > 0) return;
