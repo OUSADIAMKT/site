@@ -82,6 +82,10 @@ table{width:100%;border-collapse:collapse;font-size:18px;text-align:center;displ
 @media(orientation:landscape){#topo{grid-area:1/2/2/4}#placar{grid-area:1/1/3/2}#palco{grid-area:2/2}#painel{grid-area:2/3}#rank{grid-area:2/2}#props{grid-area:2/2;width:min(360px,100%);justify-self:center}}
 @media(orientation:landscape) and (min-height:600px){#rank{width:230px;height:calc(var(--n)*32px)}#rank div{height:30px;font-size:18px;transform:translateY(calc(var(--p)*32px))}#rank b{min-width:36px}#rank u{font-size:14px;width:14px}}
 @media(orientation:landscape) and (max-height:480px){#rank{width:118px;height:calc(var(--n)*17px)}#rank div{height:16px;font-size:11.5px;transform:translateY(calc(var(--p)*17px))}}
+@media(orientation:portrait){#rank.tira{width:calc(100% - 4px);height:42px;--n:2!important}#rank.tira div{width:calc(25% - 3px);height:20px;font-size:12px;gap:2px;padding-right:2px;transform:translate(calc(var(--x)*(100% + 4px)),calc(var(--y)*22px))}#rank.tira b{min-width:19px}#rank.tira u{display:none}}
+@media(orientation:portrait){.passeio #rank.tira{width:calc(100vw - 16px)}}
+@media(orientation:portrait){#rank.tira s{display:block;width:16px;height:16px;flex:none;background:center/contain no-repeat}#rank.tira span{display:none}#rank.tira i{flex:1;text-align:center}#rank.tira .eu{outline:2px solid #ffcf33}}
+@media(orientation:landscape) and (max-height:480px){#rank,#rank.tira{width:calc(100% - 4px);height:36px}#rank div{width:calc(25% - 3px);transform:translate(calc(var(--x)*(100% + 4px)),calc(var(--y)*18px))}#rank s{display:block;width:13px;height:13px;flex:none;background:center/contain no-repeat}#rank span,#rank u{display:none}#rank i{flex:1;text-align:center}#rank .eu{outline:2px solid #ffcf33}.passeio #rank{width:calc(100vw - 16px)}}
 </style></head><body>
 <canvas id="campo" aria-label="Tabuleiro"></canvas>
 <div id="jogo" hidden><div id="topo"><div id="rodada"></div><button class="ic" data-a="hist" aria-label="O que rolou"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></button><button class="ic" id="bsom" data-a="som" aria-label="Desligar som"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="#1b1730"/><path class="o" d="M17 8c2 2 2 6 0 8"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button><button class="ic" data-a="sair" aria-label="Sair da partida"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
@@ -2999,7 +3003,7 @@ async function correr() {
   }
   animando = false; robT = V.fase == "leilao" ? 0.6 : rnd(0.6, 1.1); if (V.ps[ator(V)]?.vis) robT = 0.4; $("#acao").classList.remove("anima"); focar(); hud(); painel();
 }
-function assumir(E, t) { ger++; E.div ||= []; E.ofs ||= []; E.par ||= 0; E.ps.forEach((p) => (p.ofQ ||= 0)); posRef = null; propostas(E); passeio(false); fila = []; esperas.length = 0; animando = false; rapido = 1; mover = null; D.on = 0; D.u = 1; J = E; V = copia(E); ultN = E.n; resta = limite = t || 0; robT = 1.2; fx.length = 0; fechar(); focar(); hud(); painel(); if (E.fase == "fim") telaFim(); }
+function assumir(E, t) { ger++; E.div ||= []; E.ofs ||= []; E.par ||= 0; E.ps.forEach((p) => (p.ofQ ||= 0)); posRef = null; for (const k in entrou) delete entrou[k]; propostas(E); passeio(false); fila = []; esperas.length = 0; animando = false; rapido = 1; mover = null; D.on = 0; D.u = 1; J = E; V = copia(E); ultN = E.n; resta = limite = t || 0; robT = 1.2; fx.length = 0; fechar(); focar(); hud(); painel(); if (E.fase == "fim") telaFim(); }
 
 // ---- O que cada acontecimento mostra ----
 let pas = 0, pasAlvo = 0;
@@ -3084,7 +3088,7 @@ function reagir(v) { if (tempo - ultRe < 0.8) return; ultRe = tempo; const i = e
 // ---- Desenho ----
 let W = 0, H = 0, dpr = 1;
 function medir() { dpr = min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; }
-const zoomTudo = (r) => min(r.width / 730, r.height / 500);
+const zoomTudo = (r) => min(r.width / 740, r.height / 512);
 function focar() { if (!V) return; const f = V.fase; brilho = f == "carona" && meu(V.vez) ? destinos(V, V.vez) : null; if (f == "comprar" || f == "crescer") olha(V.k); else if (f == "leilao") olha(V.lei.k); else cam.foco = 0; }
 function desenhar(dt) {
   c = ctx; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.fillStyle = "#2cb9d8"; c.fillRect(0, 0, W, H);
@@ -3097,14 +3101,15 @@ function desenhar(dt) {
   c.translate(r.left + r.width / 2, r.top + r.height / 2); c.scale(cam.z, cam.z); c.translate(-cam.x, -cam.y);
   const nit = min(3, Math.ceil((V ? zp : z0) * dpr * 2) / 2); if (nit != nitidez) { nitidez = nit; carimbos.clear(); }
   tabuleiro(E, tempo, brilho, (i) => cor(i)); for (const [x, y, e] of verdes) palmeira(...P(x, y), e, tempo);
+  if (V) fiosEt(E);
   const nas = {}, minha = V ? eu1() : -1; E.ps.forEach((p, i) => { if (mover?.i == i) return; (nas[p.pos] ||= []).push(i); });
   for (const k of ORDEM) {
     const t = CASAS[k].t; const q = E.neg[k], qd = q?.nv == 3 && q.d >= 0 ? floor(tempo * 5) % 4 : 0;
-    if (t == "neg") { const f = () => predio(k, q, qd / 4, q.d >= 0 ? cor(q.d) : "#fff", E.ps[q.d]?.p); q.ass ? predio(k, q, tempo, cor(q.d), E.ps[q.d]?.p) : carimbar([k, q.d, q.d < 0 ? 0 : q.nv, qd, q.hip || 0, q.pv || 0, E.ps[q.d]?.p].join(), k, f); } else if (t == "carta") cartinha(k, tempo); else if (t == "largada" || t == "atolou") carimbar(t, k, () => canto(k, 0)); else canto(k, tempo);
-    if (V && t == "neg" && q.d >= 0 && q.d === minha) { const [x, y] = centro(k); estrela(x - 21, y - [44, 52, 72][q.nv - 1] + sin(tempo * 3 + k) * 2, 9); }
+    if (t == "neg") { const f = () => predio(k, q, qd / 4, q.d >= 0 ? cor(q.d) : "#fff"); q.ass ? predio(k, q, tempo, cor(q.d)) : carimbar([k, q.d, q.d < 0 ? 0 : q.nv, qd, q.hip || 0, q.pv || 0, E.ps[q.d]?.p].join(), k, f); } else if (t == "carta") cartinha(k, tempo); else if (t == "largada" || t == "atolou") carimbar(t, k, () => canto(k, 0)); else canto(k, tempo);
     const l = nas[k]; if (l) l.forEach((i, j) => { const [x, y] = centro(k), n = l.length; peca(E, i, x + (n > 1 ? (j - (n - 1) / 2) * min(20, 62 / n) : 0), y + 15 + (n > 3 ? (j % 2) * 9 - 3 : 0), 0, n > 3 ? 0.55 : 0.68); });
     if (mover?.k == k) peca(E, mover.i, mover.x, mover.y + 15, mover.m, mix(0.8, 1.05, pas));
   }
+  if (V) etiquetas(E, minha);
   if (V && V.fase != "fim" && !mover) { const p = V.ps[V.vez], l = nas[p.pos] || [], j = l.indexOf(V.vez), [x, y] = centro(p.pos), X = x + (l.length > 1 ? (j - (l.length - 1) / 2) * min(20, 62 / l.length) : 0), Y = y - 36 + sin(tempo * 6) * 4; poli([[X - 9, Y - 12], [X + 9, Y - 12], [X, Y]], cor(V.vez), 3); }
   for (const f of fx) { c.globalAlpha = min(1, (f.v - f.t) * 3); bola(f.x, f.y, f.r, f.r, f.c, 1.5); c.globalAlpha = 1; }
   dados(); c.restore();
@@ -3120,6 +3125,37 @@ function peca(E, i, x, y, m, e) {
   const p = E.ps[i]; bola(x, y, 19 * e * 1.25, 8 * e * 1.25, cor(i), 2.5); c.save(); c.translate(x, y - (m ? m.y : 0)); c.scale(e, e);
   if (p.vis) { fantasma(0, sin(tempo * 4 + i) * 4, 1.05, tempo); c.restore(); return; }
   if (m) { const q = m.m || 0; c.translate(0, -q); c.rotate(m.r); c.translate(0, q); if (m.a) c.scale(2 - m.a, m.a); } objeto(p.o, tempo + i, !!m); c.restore();
+}
+// ---- Etiquetas de dono, do lado de fora do tabuleiro ----
+// Atrás ficam mais longe, para passar por cima dos prédios vizinhos; na frente, logo abaixo da beirada.
+const FORA = Q.map(([x, y], k) => { const [a, b] = centro(k); return y == 6 ? [a - 42, b + 58] : x == 0 ? [a - 98, b - 57] : y == 0 ? [a + 98, b - 57] : [a + 42, b + 58]; });
+const raioEt = () => min(24, max(16, 11.5 / cam.z)), nomesEt = () => min(1, max(0, (cam.z - 0.72) * 6)), entrou = {}, rostos = new Map();
+function rostoEt(p, cr) {
+  const ch = p + cr; let s = rostos.get(ch); if (s) return s; s = document.createElement("canvas"); s.width = s.height = 144; const v = c; c = s.getContext("2d"); c.scale(3, 3); c.beginPath(); c.arc(24, 24, 23, 0, 7); c.fillStyle = tom(cr, 0.45); c.fill(); c.clip(); c.translate(24, 46); c.scale(0.47, 0.47); pessoa(p, cr, "ok", 0.35); c = v; rostos.set(ch, s); return s;
+}
+const selos = new Map();
+function carimboEt(ch, w, h, f) { let s = selos.get(ch); if (!s) { s = document.createElement("canvas"); s.width = w * 3; s.height = h * 3; const v = c; c = s.getContext("2d"); c.scale(3, 3); c.translate(w / 2, h / 2); f(); c = v; if (selos.size > 160) selos.clear(); selos.set(ch, s); } return s; }
+const seloRosto = (p, cr, eu2, hip) => carimboEt([p, cr, eu2, hip].join(), 72, 72, () => {
+  const R = 24, b = eu2 ? 4 : 1.5; bola(0, 0, R + b, R + b, eu2 ? "#ffcf33" : cr, 3); c.drawImage(rostoEt(p, cr), -R, -R, R * 2, R * 2);
+  if (hip) { c.globalAlpha = 0.62; bola(0, 0, R, R, "#8d8a9b", 0); c.globalAlpha = 1; linha([[-R * 0.55, R * 0.55], [R * 0.55, -R * 0.55]], "#ff3f6c", 4); }
+});
+const seloNome = (t, cr, ct) => { c.font = '12px "Lilita One"'; const w = Math.ceil(c.measureText(t).width) + 12; return [carimboEt([t, cr, ct].join("|"), w + 6, 23, () => { rr(-w / 2, -8.5, w, 17, 6, cr, 2.5); texto(t, 0, 0.5, 12, ct, 0, 0); }), w + 6]; };
+function fiosEt(E) { // liga cada etiqueta à sua casa; vai por baixo dos prédios
+  for (const k of NEG) { const [x, y] = Q[k], [a, b] = centro(k), f = E.neg[k].d >= 0, s = y == 6 ? [-25, 14] : x == 0 ? [-25, -14] : y == 0 ? [25, -14] : [25, 14]; linha([[a + s[0], b + s[1]], FORA[k]], TINTA, f ? 7 : 4); linha([[a + s[0], b + s[1]], FORA[k]], f ? cor(E.neg[k].d) : "rgba(255,255,255,.7)", f ? 3.5 : 1.5); }
+}
+function etiquetas(E, minha) {
+  const r = raioEt(), n = nomesEt();
+  for (const k of NEG) { const j = PAR[k]; if (k < j && temPar(E, k)) { linha([FORA[k], FORA[j]], TINTA, r * 1.3 + 6); linha([FORA[k], FORA[j]], E.neg[k].d === minha ? "#ffe14a" : cor(E.neg[k].d), r * 1.3); } }
+  for (const k of NEG) {
+    const q = E.neg[k], [x, y] = FORA[k], eu2 = q.d >= 0 && q.d === minha, m = (entrou[k] ||= { d: q.d, t: -9 }); if (m.d != q.d) { m.d = q.d; m.t = tempo; }
+    const u = min(1, (tempo - m.t) / 0.55), e = calmo ? 1 : u < 1 ? 1 + sin(u * PI) * 0.7 : 1; c.save(); c.translate(x, y);
+    if (q.d < 0) { const R = r * 0.72; bola(0, 0, R, R, "rgba(255,255,255,.4)", 0); c.setLineDash([5, 5]); c.beginPath(); c.arc(0, 0, R, 0, 7); c.lineWidth = 2.5; c.strokeStyle = TINTA; c.stroke(); c.setLineDash([]); bola(0, 0, R * 0.36, R * 0.36, GRUPOS[CASAS[k].g].c, 2); if (n) { c.globalAlpha = n; texto("Livre", 0, R + 9, 11); } c.restore(); continue; }
+    const R = r + (eu2 ? 2 : 0), k2 = (R / 24) * 36 * e; c.drawImage(seloRosto(E.ps[q.d].p, cor(q.d), eu2, !!q.hip), -k2, -k2, k2 * 2, k2 * 2);
+    if (eu2) estrela(R * 0.78 * e, -R * 0.82 * e, R * 0.42 * e + sin(tempo * 3 + k) * 0.6);
+    const pl = (t, cr, ct) => { const [im, w] = seloNome(t, cr, ct); c.drawImage(im, -w / 2, R - 1, w, 23); };
+    if (q.pv) { if (n < 1) { c.scale(min(1.5, 0.75 / cam.z), min(1.5, 0.75 / cam.z)); c.translate(0, -R * 0.35); } pl("$" + q.pv, "#ffe14a", "#d92350"); } else if (n) { c.globalAlpha = n; pl(q.hip ? "Hipoteca" : E.ps[q.d].n, eu2 ? "#ffe14a" : "#fff7e0", TINTA); }
+    c.restore();
+  }
 }
 function dados() {
   const pronto = V && !animando && V.fase == "rolar" && !V.ps[V.vez].vis; if (!pronto && !(D.on && animando)) return;
@@ -3153,8 +3189,8 @@ let posRef = null;
 const posicoes = (E) => { const r = {}; ordem(E).forEach((i, x) => (r[i] = x)); return r; };
 function ranking() {
   const k = $("#rank"); if (!V) return; const p = posicoes(V), n = V.ps.length; posRef ||= p;
-  if (k.children.length != n || k.dataset.g != ger) { k.dataset.g = ger; k.innerHTML = V.ps.map((q, i) => `<div style="--c:${cor(i)}"><b></b><s></s><span>${esc(q.n)}</span><i></i><u></u></div>`).join(""); k.style.setProperty("--n", n); }
-  V.ps.forEach((q, i) => { const l = k.children[i], d = posRef[i] - p[i]; l.style.setProperty("--p", p[i]); l.className = (p[i] ? "" : "lider ") + (meu(i) ? "eu" : ""); l.children[0].textContent = p[i] + 1 + "º"; l.children[3].textContent = q.vis ? "Visagem" : "$" + patrimonio(V, i); l.children[4].textContent = d > 0 ? "▲" : d < 0 ? "▼" : ""; l.children[4].className = d > 0 ? "sobe" : "desce"; });
+  if (k.children.length != n || k.dataset.g != ger) { k.dataset.g = ger; k.innerHTML = V.ps.map((q, i) => `<div style="--c:${cor(i)}"><b></b><s></s><span>${esc(q.n)}</span><i></i><u></u></div>`).join(""); k.style.setProperty("--n", n); k.classList.toggle("tira", n > 4); V.ps.forEach((q, i) => (k.children[i].children[1].style.backgroundImage = `url(${rostoEt(q.p, cor(i)).toDataURL()})`)); }
+  V.ps.forEach((q, i) => { const l = k.children[i], d = posRef[i] - p[i]; l.style.setProperty("--p", p[i]); l.style.setProperty("--x", p[i] % 4); l.style.setProperty("--y", floor(p[i] / 4)); l.className = (p[i] ? "" : "lider ") + (meu(i) ? "eu" : ""); l.children[0].textContent = p[i] + 1 + "º"; l.children[3].textContent = q.vis ? "Visagem" : "$" + patrimonio(V, i); l.children[4].textContent = d > 0 ? "▲" : d < 0 ? "▼" : ""; l.children[4].className = d > 0 ? "sobe" : "desce"; });
 }
 // ---- Propostas que chegam sem parar o jogo ----
 function propostas(E) {
@@ -3267,7 +3303,7 @@ const duracao = (n) => { const v = rodadas(n); return `<div class="rodadas"><h3>
 const salvo = () => { const j = ler("jogo", null); return j && Array.isArray(j.ps) && j.neg?.length == 24 && j.fase != "fim" ? j : null; };
 const VITRINE = { neg: CASAS.map((q, k) => (q.t == "neg" ? { d: k % 4 ? k % 8 : -1, nv: 1 + (k % 3), ass: 0 } : null)), ps: OBJETOS.map((_, o) => ({ o, pos: o * 3, vis: false })) };
 // Celular que guardou a página antiga: confere a edição no site e recarrega sozinho.
-const EDICAO = 7;
+const EDICAO = 8;
 async function novidade() {
   if (semRede() || !/^https?:$/.test(location.protocol)) return;
   try { const d = await (await fetch(location.pathname + "versao.json?" + Date.now(), { cache: "no-store" })).json(); if (d.v > EDICAO && !V && !rede && !location.search.includes("v=" + d.v)) location.replace(location.pathname + "?v=" + d.v + location.hash); } catch {}
@@ -3287,7 +3323,7 @@ const TELAS = {
     $("#popup").innerHTML = `<div class="caixa" role="dialog" aria-modal="true" aria-label="${P1 ? "Escolher personagem" : "Escolher objeto"}"><h2>${P1 ? "Escolhe teu personagem" : "Escolhe teu objeto"}</h2><div class="vitrine"><button data-a="gira" data-v="-1" aria-label="Anterior">‹</button><canvas id="grande" width="480" height="360"></canvas><button data-a="gira" data-v="1" aria-label="Próximo">›</button></div><h3 id="qual"></h3><div class="quem">${nomes.map((n, k) => `<button class="tipo" data-a="olhar" data-v="${k}">${P1 ? cara(k, i ?? k) : obj(k)}<span>${n}</span></button>`).join("")}</div><div class="fim">${B("Cancelar", "fpopup", "cl")}${B("Escolher", "escolhi", "am")}</div></div>`;
     $("#popup").hidden = false; caras($("#popup")); olharOpcao(X.v);
   },
-  regras() { abrir("regras", `<div class="caixa"><h2>Como jogar</h2><ol><li><b>Segura o dado</b> para chacoalhar e solta para jogar. Tirou <b>6</b>, joga de novo, uma vez.</li><li>Caiu em negócio livre? <b>Compra</b> ou manda para o <b>leilão</b> de 10 segundos.</li><li>Caiu no negócio dos outros? Paga aluguel.</li><li><b>Fecha a dupla</b> da mesma cor e o aluguel dobra. Com a dupla, dá para crescer um negócio antes de jogar o dado. Caindo no que é teu, também.</li><li><b>Propor:</b> compra ou vende só com dinheiro, ou troca negócio por negócio. A qualquer hora, até 3 por rodada. Contra os robôs e na sala online, a proposta aparece só para quem recebeu, com 30 segundos, e <b>o jogo não para</b>. No mesmo celular, ela espera a resposta.</li><li><b>Vende-se:</b> toca em um negócio teu, põe o preço, e qualquer um leva com um toque.</li><li><b>Ranking:</b> fica no canto e mostra o patrimônio. Toca nele para ver a mesa com os negócios de todos.</li><li>A ordem é sorteada, e quem joga depois começa com um pouco mais de dinheiro.</li><li>Nas <b>3 últimas rodadas</b>, o aluguel sobe 50%.</li><li>Faltou dinheiro para pagar? Tu escolhe: <b>vender</b> à banca por 60% do valor, <b>hipotecar</b> por 50% e continuar dono, ou <b>leiloar</b> para os outros.</li><li><b>Hipotecado</b> não cobra aluguel até tu quitar por 60%. Na tua vez, antes do dado, toca em um negócio teu para hipotecar, quitar ou leiloar (um leilão por vez).</li><li>Acabou tudo, tu vira <b>Visagem</b>: assombra negócios e, com dois sustos, volta à vida.</li><li>O negócio comprado fica da <b>cor do dono</b>, com o rosto dele na placa. A <b>estrela</b> marca os teus.</li></ol><p>No fim, vence o <b>maior patrimônio</b>: dinheiro, negócios e obras.</p><p>Toca em qualquer casa para ver os valores. Toca para pular uma mensagem. O relógio lá em cima mostra tudo o que já rolou.</p><div class="fim">${B("Entendi", "casa", "am")}</div></div>`); },
+  regras() { abrir("regras", `<div class="caixa"><h2>Como jogar</h2><ol><li><b>Segura o dado</b> para chacoalhar e solta para jogar. Tirou <b>6</b>, joga de novo, uma vez.</li><li>Caiu em negócio livre? <b>Compra</b> ou manda para o <b>leilão</b> de 10 segundos.</li><li>Caiu no negócio dos outros? Paga aluguel.</li><li><b>Fecha a dupla</b> da mesma cor e o aluguel dobra. Com a dupla, dá para crescer um negócio antes de jogar o dado. Caindo no que é teu, também.</li><li><b>Propor:</b> compra ou vende só com dinheiro, ou troca negócio por negócio. A qualquer hora, até 3 por rodada. Contra os robôs e na sala online, a proposta aparece só para quem recebeu, com 30 segundos, e <b>o jogo não para</b>. No mesmo celular, ela espera a resposta.</li><li><b>Vende-se:</b> toca em um negócio teu, põe o preço, e qualquer um leva com um toque.</li><li><b>Ranking:</b> fica no canto e mostra o patrimônio. Toca nele para ver a mesa com os negócios de todos.</li><li>A ordem é sorteada, e quem joga depois começa com um pouco mais de dinheiro.</li><li>Nas <b>3 últimas rodadas</b>, o aluguel sobe 50%.</li><li>Faltou dinheiro para pagar? Tu escolhe: <b>vender</b> à banca por 60% do valor, <b>hipotecar</b> por 50% e continuar dono, ou <b>leiloar</b> para os outros.</li><li><b>Hipotecado</b> não cobra aluguel até tu quitar por 60%. Na tua vez, antes do dado, toca em um negócio teu para hipotecar, quitar ou leiloar (um leilão por vez).</li><li>Acabou tudo, tu vira <b>Visagem</b>: assombra negócios e, com dois sustos, volta à vida.</li><li>O negócio comprado fica da <b>cor do dono</b>, e o <b>rosto dele aparece do lado de fora</b> do tabuleiro. Os teus têm borda dourada e <b>estrela</b>; tracejado está livre; faixa ligando dois é dupla fechada.</li></ol><p>No fim, vence o <b>maior patrimônio</b>: dinheiro, negócios e obras.</p><p>Toca em qualquer casa para ver os valores. Toca para pular uma mensagem. O relógio lá em cima mostra tudo o que já rolou.</p><div class="fim">${B("Entendi", "casa", "am")}</div></div>`); },
 };
 let X = null;
 function olharOpcao(k) {
@@ -3378,8 +3414,8 @@ cv.addEventListener("pointerdown", (e) => { toque = [e.clientX, e.clientY]; if (
 const mundo = (e) => { const r = palco.getBoundingClientRect(); return [(e.clientX - r.left - r.width / 2) / cam.z + cam.x, (e.clientY - r.top - r.height / 2) / cam.z + cam.y]; };
 const noDado = (e) => { const [x, y] = mundo(e); return vezDeRolar() && abs(x) < 100 && y > -70 && y < 50; };
 cv.addEventListener("pointerup", (e) => {
-  if (!V || !toque || D.seg || animando || !tela.hidden || Math.hypot(e.clientX - toque[0], e.clientY - toque[1]) > 14) return; const [x, y] = mundo(e); let k = -1;
-  for (const q of [...ORDEM].reverse()) { const [a, b] = centro(q), alto = CASAS[q].t == "neg" ? (V.neg[q].d < 0 ? 42 : [50, 62, 88][V.neg[q].nv - 1]) : 30; if (abs(x - a) / LX + abs(y - b) / LY <= 1 || (abs(x - a) < 24 && y < b && y > b - alto)) { k = q; break; } }
+  if (!V || !toque || D.seg || animando || !tela.hidden || Math.hypot(e.clientX - toque[0], e.clientY - toque[1]) > 14) return; const [x, y] = mundo(e); let k = NEG.find((q) => Math.hypot(FORA[q][0] - x, FORA[q][1] - y) < raioEt() + 6) ?? -1;
+  if (k < 0)  for (const q of [...ORDEM].reverse()) { const [a, b] = centro(q), alto = CASAS[q].t == "neg" ? (V.neg[q].d < 0 ? 42 : [50, 62, 88][V.neg[q].nv - 1]) : 30; if (abs(x - a) / LX + abs(y - b) / LY <= 1 || (abs(x - a) < 24 && y < b && y > b - alto)) { k = q; break; } }
   if (k < 0) return; ligarSom(); if (brilho?.includes(k)) return agora({ t: "ir", k }); telaCasa(k);
 });
 document.addEventListener("contextmenu", (e) => { if (!e.target.closest("#story")) e.preventDefault(); });
