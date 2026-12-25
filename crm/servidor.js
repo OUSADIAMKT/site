@@ -290,7 +290,15 @@ if (ehPrincipal) {
   process.on("unhandledRejection", (e) => console.error("[servidor] promessa rejeitada:", e?.stack || e));
 
   await carregarHandlers();
-  http.createServer(atender).listen(PORTA, ENDERECO, () => {
+  const principal = http.createServer(atender);
+  // As salas dos jogos do site. Se algo falhar aqui, o CRM sobe assim mesmo.
+  try {
+    const { ligarSalaJogo } = await import("./sala-jogo.js");
+    ligarSalaJogo(principal, (host) => HOSTS_DO_PAINEL.has(host));
+  } catch (e) {
+    console.error("[sala-jogo] desligada:", e?.message || e);
+  }
+  principal.listen(PORTA, ENDERECO, () => {
     console.log(`[servidor] CRM em http://${ENDERECO}:${PORTA} (${handlers.size} rotas)`);
   });
   http.createServer(atenderInterno).listen(PORTA_INTERNA, "127.0.0.1", () => {
