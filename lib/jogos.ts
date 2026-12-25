@@ -22,6 +22,13 @@ export const JOGOS: Jogo[] = [
       "Corrida em pistas da Amazônia, com turbo, armas e oficina. Dispute uma temporada inteira contra os robôs ou chame até 8 pessoas.",
     etiquetas: ["Corrida", "1 a 8 pessoas", "Celular e computador"],
   },
+  {
+    nome: "Égua da Tacada!",
+    pasta: "Egua-da-Tacada",
+    descricao:
+      "Golfe maluco na Amazônia. O boto devolve a bola, o macaco rouba e o jacaré cospe longe. Jogue contra os robôs, no mesmo celular ou em sala online.",
+    etiquetas: ["Golfe", "1 a 4 pessoas", "Celular e computador"],
+  },
 ];
 
 export const urlDoJogo = (j: Jogo) => `/jogos/${j.pasta}/`;
