@@ -416,9 +416,13 @@ body:has(.pular) #som { display: none; }
 .losango::before { content: ""; position: absolute; inset: 9%; border-radius: 50%; background: #0b1a2666; border: 2px solid #ffffff1f; }
 .pad.losango button { position: absolute; width: var(--b); height: var(--b); font-size: clamp(9px, calc(var(--b) * 0.17), 18px); border: 3px solid #0b1a26; box-shadow: 0 3px 0 #0b1a26, 0 0 0 2px var(--cor); text-shadow: none; }
 .pad.losango .cima { left: calc(50% - var(--b) / 2); top: 0; background: linear-gradient(#8fdcff, #1f7fe0); color: #04182a; }
-.pad.losango .esq { left: 0; top: calc(50% - var(--b) / 2); background: linear-gradient(#7fe3a0, #1f9f57); color: #04200f; }
+.pad.losango .esq { left: 0; top: calc(50% - var(--b) / 2); background: linear-gradient(#c3cbe0, #6f7a99); color: #0b1424; }
+.pad.losango .esq.vazio { opacity: 0.45; }
 .pad.losango .dir { right: 0; top: calc(50% - var(--b) / 2); background: linear-gradient(#ff8f76, #dd2f1c); color: #fff; }
-.pad.losango .baixo { left: calc(50% - var(--b) / 2); bottom: 0; background: linear-gradient(#ffe27a, #f5a80f); color: #2a1a00; }
+.pad.losango .baixo { left: calc(50% - var(--b) / 2); bottom: 0; background: linear-gradient(#7fe3a0, #1f9f57); color: #04200f; }
+.pad.losango .agora { animation: pisca 0.42s infinite alternate; }
+@keyframes pisca { to { filter: brightness(1.5); box-shadow: 0 0 0 7px #ffca32cc, 0 0 24px #ffca32; } }
+@media (prefers-reduced-motion: reduce) { .pad.losango .agora { animation: none; box-shadow: 0 0 0 6px #ffca32; } }
 .lado { display: flex; flex: 1; justify-content: space-between; align-items: flex-end; min-width: 0; }
 .lado .losango { --b: clamp(46px, 13.4vh, 84px); }
 .lado .seta { width: clamp(48px, 14.5vh, 92px); height: clamp(48px, 14.5vh, 92px); }
@@ -3569,17 +3573,18 @@ const SEG = 200, // comprimento de um segmento
   MEIA = 2000, // meia largura da pista
   VMAX = 9400;
 // [segmentos, curva (+ direita), subida]
+// Até 5 dá para fazer sem drift; de 6 a 8 são esses e chicanes; acima de 8,5 é cotovelo: drift ou freio.
 const layouts = [
-  [[120,0,0],[150,2,0],[120,0,20],[180,-3,0],[120,0,-20],[200,4,0],[150,0,10],[160,-2,0],[140,3,-10],[160,0,0],[140,-4,0],[160,2,0]],
-  [[90,0,0],[110,4,0],[80,0,10],[110,-5,0],[100,0,-10],[130,5,10],[130,-4,0],[90,0,20],[150,3,-30],[110,-5,0],[90,0,0],[120,5,0],[140,-3,0],[150,0,0]],
-  [[130,0,30],[150,2,-30],[150,-3,40],[120,0,-40],[170,4,20],[130,0,-20],[160,-4,30],[140,0,-30],[170,3,40],[150,-2,-40],[180,0,0],[150,3,0]],
-  [[160,0,0],[240,3,0],[140,0,10],[240,-3,-10],[160,2,15],[140,0,-15],[260,-4,0],[160,0,0],[200,3,0]],
-  [[140,0,0],[90,6,0],[130,0,0],[90,-6,0],[130,0,20],[90,6,0],[130,0,-20],[90,6,0],[150,0,0],[90,-5,10],[140,0,0],[100,5,-10],[140,0,0],[100,-6,0],[160,0,0]],
-  [[110,0,20],[130,4,-20],[110,-4,30],[120,0,-30],[140,5,20],[120,-5,-20],[120,0,40],[150,3,-40],[130,-6,0],[120,0,0],[150,4,0],[140,-3,0],[140,0,0]],
-  [[100,0,0],[120,3,0],[110,-4,10],[90,0,-10],[130,4,0],[120,-3,10],[100,0,0],[140,5,-10],[130,-4,0],[110,0,0],[140,3,0],[120,0,0]],
-  [[110,0,30],[130,-3,-20],[140,4,30],[100,0,-40],[130,-5,20],[140,3,-20],[120,0,30],[140,-4,-30],[130,4,0],[150,0,0]],
-  [[120,0,45],[140,3,-45],[120,0,50],[160,-4,-50],[130,2,40],[130,0,-40],[160,4,45],[150,-3,-45],[140,0,0]],
-  [[130,0,0],[90,6,0],[80,0,0],[90,-6,10],[90,5,0],[120,0,15],[100,-6,-25],[110,6,0],[100,0,0],[90,-5,20],[130,4,-20],[110,-6,0],[160,0,0]],
+  [[120,0,0],[120,4,0],[100,0,20],[72,8.5,0],[120,0,0],[120,-4,0],[130,0,-20],[74,-8.5,0],[130,0,10],[62,6,0],[62,-6,-10],[150,0,0],[120,3,0],[90,0,0],[76,9,0],[100,0,0],[110,-4,0],[90,0,0]],
+  [[100,0,0],[70,9.5,0],[100,0,10],[74,-10,0],[120,0,-10],[60,7,5],[56,-7,0],[60,7,0],[125,0,15],[78,-10.5,-20],[120,0,0],[110,4.5,0],[90,0,0],[74,10,0],[110,0,0],[62,-7.5,0],[62,7.5,0],[110,0,0]],
+  [[130,0,30],[74,9,-30],[130,0,20],[80,-9.5,20],[130,0,-40],[130,4,20],[90,0,-20],[78,10,30],[150,0,-30],[64,-7,20],[64,7,20],[140,0,-40],[76,-10,0],[140,0,0],[120,3,0],[120,0,0]],
+  [[150,0,0],[76,9,0],[130,0,10],[62,-6.5,0],[62,6.5,0],[140,0,-10],[84,-9.5,15],[150,0,-15],[150,3.5,0],[110,0,0],[78,9.5,0],[140,0,0],[130,-3.5,0],[100,0,0],[74,-9,0],[130,0,0]],
+  [[120,0,0],[66,10.5,0],[110,0,0],[66,10.5,0],[130,0,20],[66,-10.5,0],[120,0,-20],[56,8,0],[52,-8,0],[56,8,0],[150,0,0],[74,-11,10],[140,0,0],[70,10,-10],[130,0,0],[70,-10.5,0],[130,0,0]],
+  [[110,0,20],[72,9.5,-20],[110,0,30],[74,-10,-30],[130,0,20],[60,7.5,0],[60,-7.5,-20],[140,0,40],[82,10.5,-40],[120,0,0],[110,-4,0],[110,0,0],[74,-10,0],[130,0,0],[70,9,0],[120,0,0]],
+  [[110,0,0],[70,9,0],[100,0,10],[72,-9,-10],[120,0,0],[60,6.5,10],[60,-6.5,0],[120,0,-10],[78,10,0],[130,0,0],[110,-4,0],[100,0,0],[74,-9.5,0],[130,0,0]],
+  [[110,0,30],[74,-9.5,-20],[120,0,30],[76,10,-40],[120,0,20],[58,-7.5,0],[58,7.5,-20],[130,0,30],[80,-10.5,-30],[120,0,0],[110,4,0],[90,0,0],[72,9.5,0],[130,0,0]],
+  [[120,0,45],[76,9.5,-45],[130,0,50],[80,-10,-50],[120,0,40],[110,3.5,-40],[130,0,45],[62,7,0],[62,-7,-45],[130,0,0],[80,10.5,0],[130,0,0],[74,-9.5,0],[130,0,0]],
+  [[120,0,0],[68,11,0],[90,0,0],[56,-8.5,10],[52,8.5,0],[56,-8.5,0],[130,0,15],[78,-11.5,-25],[120,0,0],[68,10.5,0],[120,0,20],[120,4,-20],[100,0,0],[72,-11,0],[130,0,0],[70,11,0],[130,0,0]],
 ];
 // Solos: aderência, velocidade e cores. O pneu da oficina recupera a diferença.
 const SOLOS = [
@@ -3654,7 +3659,7 @@ function pista(m) {
     }
   // Setas avisam as curvas fortes.
   for (let i = 4; i < N; i++)
-    if (Math.abs(curva[i]) > 2.6 && i % 14 == 0) (T.lado[i] ||= []).push([curva[i] > 0 ? "setaD" : "setaE", curva[i] > 0 ? -1.3 : 1.3]);
+    if (Math.abs(curva[i]) > 2.6 && i % (Math.abs(curva[i]) > 6 ? 6 : 14) == 0) (T.lado[i] ||= []).push([curva[i] > 0 ? "setaD" : "setaE", curva[i] > 0 ? -1.3 : 1.3]);
   for (let f of [0.13, 0.34, 0.55, 0.77]) T.caixas.push(Math.round(N * f) * SEG);
   for (let i = 0; i < 4; i++) T.turbos.push({ d: Math.round(N * (0.05 + i * 0.245)) * SEG, x: (sorte(i * 5 + m + 2) - 0.5) * 1.2 });
   // Traçado do minimapa: integra as curvas e fecha o circuito.
@@ -3923,17 +3928,12 @@ function tingir(k, w, h, forca = 1) {
   c.globalCompositeOperation = "source-atop"; c.globalAlpha = t[1] * forca; rect(-w / 2, -h, w, h, t[0]); c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
 }
 
-// Corrida com voltas, vista de trás. Bits: 1 ◀, 2 ▶, 4 derrapar/frear, 8 fogo, 16 nitro, 32 raio, 64 acelerar.
+// Corrida com voltas, vista de trás. Bits: 1 ◀, 2 ▶, 4 derrapar/frear, 8 fogo, 16 nitro, 32 troca de poder. A aceleração é automática.
 const DIST = 165, // segmentos visíveis
   CAMH = 900, FOCO = 0.84, PLANO = 1360,
   tiros = [34, 30, 26, 20, 38, 22, 28], // dano por carro
   ajuste = [1.052, 0.988, 0.984, 0.978, 1.006, 0.985, 1.003], // equilíbrio medido em simulação
   xis = [-0.66, -0.22, 0.22, 0.66];
-// Acelerar sozinho é opção para quem está começando; o padrão é usar o botão.
-let autoAcel = false;
-try { autoAcel = localStorage.getItem("ccmAuto") === "1"; } catch {}
-function mudarAcel() { autoAcel = !autoAcel; try { localStorage.setItem("ccmAuto", autoAcel ? "1" : "0"); } catch {} }
-const rotuloAcel = () => (autoAcel ? "Aceleração automática" : "Aceleração no botão");
 let recordes = {};
 try { recordes = JSON.parse(localStorage.ccmRecordes || "{}"); } catch {}
 const mod = (a, n) => ((a % n) + n) % n;
@@ -3992,6 +3992,8 @@ function pegarPoder(a, t) {
   if (!a.bot && meu(a, S.ps.indexOf(a))) bip(520, 1040, 0.12, 0.16);
   return true;
 }
+// Passa o próximo poder para a frente da fila.
+function trocar(a) { if (a.pod.length > 1) { a.pod.push(a.pod.shift()); if (!a.bot && meu(a, S.ps.indexOf(a))) bip(440, 660, 0.07, 0.14); } }
 // Usa o poder guardado; sem poder, sai o tiro comum.
 function disparar(a) {
   if (a.cool || a.giro || a.choque) return;
@@ -4049,7 +4051,8 @@ function robo(a, T, dt) {
   for (let q of T.rampas) { let g = mod(q.d - a.d, T.L); if (g < 6000 && g > 200 && (a.id * 5 + a.volta * 7 + Math.round(q.d / 1000)) % 10 < [3, 5, 7][level]) alvo = q.x; }
   let key = 0;
   a.mira = clamp((alvo - a.x) * 4 + T.curva[i] * 0.13, -1, 1);
-  if (!(a.qn > 0) && a.nitro > 0.35 && S.time > 3 && Math.abs(k) < 1.5 && Math.random() < dt * [0.2, 0.4, 0.7][level]) a.qn = 0.8 + Math.random() * 1.5;
+  if (Math.abs(T.curva[i]) > 4.5 && Math.abs(a.st) > 0.4 && a.v > VMAX * 0.5 && !a.giro) key |= 4;
+  if (!(a.qn > 0) && a.nitro > 0.35 && S.time > 3 && Math.abs(k) < 1.5 && Math.abs(T.curva[(i + 34) % T.N]) < 5 && Math.random() < dt * [0.2, 0.4, 0.7][level]) a.qn = 0.8 + Math.random() * 1.5;
   if (a.qn > 0) { a.qn -= dt; key |= 16; }
   if (a.pod.length) { if (!a.cool && S.time > 5 && roboPoder(a, dt)) key |= 8; }
   else if (a.bala && !a.cool && S.time > 5) for (let b of S.ps) { let g = rel(a.d, b.d); if (b != a && !b.out && g > 500 && g < 7000 && Math.abs(b.x - a.x) < 0.5 && Math.random() < dt * [0.22, 0.45, 0.9][level]) key |= 8; }
@@ -4148,7 +4151,7 @@ function tickCorrida(dt) {
     if (!meu(a, i)) key = 0;
     if (S.time < 0) {
       // Arrancadão: segurar enche o conta-giros, soltar esvazia. Vale onde o ponteiro estiver no VAI.
-      if (S.time > -SEMAFORO) a.giros = clamp((a.giros || 0) + (key & 80 ? dt * 0.95 : -dt * 0.8), 0, 1);
+      if (S.time > -SEMAFORO) a.giros = clamp((a.giros || 0) + (key & 28 ? dt * 0.95 : -dt * 0.8), 0, 1);
       if (a.bot || a.aus) a.giros = 0.7 + (sorte(a.id * 7 + S.map * 3 + (S.round || 0) + corrida) - 0.5) * [0.95, 0.7, 0.45][level];
       a.prev = key;
       continue;
@@ -4159,7 +4162,7 @@ function tickCorrida(dt) {
       a.saida = ok ? 1.32 : g > VERDE[1] ? 0.72 : g > 0.35 ? 1 : 0.86; a.queima = ok || g > VERDE[1] ? 0.9 : 0;
       if (meu(a, i) && !a.bot) { aviso(a, ok ? "Arrancada perfeita!" : g > VERDE[1] ? "Queimou pneu!" : "Largou!"); if (ok) vibrar(40); }
     }
-    for (let m of ["cool", "boost", "shield", "stun", "flash", "giro", "txtT", "bate", "choque", "afoga", "queima"]) a[m] = Math.max(0, (a[m] || 0) - dt);
+    for (let m of ["cool", "boost", "shield", "stun", "flash", "giro", "txtT", "bate", "choque", "afoga", "queima", "trocaT"]) a[m] = Math.max(0, (a[m] || 0) - dt);
     // Convidado sem dar sinal: um robô segura o volante até ele voltar.
     if (net && !guest && a.rem && !a.bot && S.time > 3 && performance.now() - (a.visto || 0) > 3500) a.aus = true;
     if (!meu(a, i)) {
@@ -4210,8 +4213,8 @@ function tickCorrida(dt) {
     }
     a.vacuo = clamp((a.vacuo || 0) + (atras ? dt * (a.k == 3 ? 3 : 1.6) : -dt * 2.5), 0, 1);
     if (atras) darNitro(a, dt * (a.k == 3 ? 0.1 : 0.05) * a.vacuo);
-    let acel = auto || autoAcel || key & 64 || a.boost > 0;
-    if (key & 8 && !a.cool && !a.giro && !a.choque && (a.pod.length ? !(a.prev & 8) || auto : a.bala > 0)) { a.nf = (a.nf || 0) + 1; disparar(a); }
+        if (key & 8 && !a.cool && !a.giro && !a.choque && (a.pod.length ? !(a.prev & 8) || auto : a.bala > 0)) { a.nf = (a.nf || 0) + 1; disparar(a); }
+    if (key & 32 && !(a.prev & 32) && a.pod.length > 1) { a.nt = (a.nt || 0) + 1; a.trocaT = 0.5; trocar(a); }
     a.prev = key;
     let ar = a.z > 0;
     a.fora = !ar && Math.abs(a.x) > 1.08;
@@ -4223,26 +4226,25 @@ function tickCorrida(dt) {
     let solo = SOLOS[a.solo], rec = clamp(peca(a, "p") * (solo.fixo ? 0.05 : 0.13) + CHAO[a.k][a.solo], -0.7, 0.92), molhado = clima().molhado && a.solo < 3 ? 0.9 : 1, ade = 1 - (1 - solo.ade * molhado) * (1 - rec), vsolo = 1 - (1 - solo.vel) * (1 - rec);
     let max = VMAX * (0.94 + car_[1] * 0.006) * ajuste[a.k] * vsolo * (1 + peca(a, "m") * 0.009);
     if (a.bot) {
-      max *= [0.93, 0.965, 1][level];
+      max *= [0.89, 0.935, 0.985][level] * (1 - clamp(Math.abs(k) - 4, 0, 8) * [0.02, 0.012, 0.005][level]);
       max *= (1 - Math.abs(k) * 0.008) * (1 + (mode == 3 ? (0.04 * temp.i) / (temp.lista.length - 1) : 0));
     }
     if (a.out) max *= 0.7;
     max *= (1 + (a.k == 3 ? 0.055 : 0.03) * a.vacuo) * elastico(a);
     // Curva forte sem drift: o pneu arrasta e o carro perde embalo.
     if (der) max *= 0.985;
-    else if (freio) max *= acel ? 0.42 : 0;
-    else if (!acel) max = 0;
-    else if (!a.z) max *= 1 - clamp(Math.abs(k) - 1.8, 0, 4) * (0.022 + (7 - car_[4]) * 0.0035 + sm * 0.004);
+    else if (freio) max *= 0.42;
+    else if (!a.z) max *= 1 - clamp(Math.abs(k) - 1.8, 0, 8) * (0.022 + (7 - car_[4]) * 0.0025 + sm * 0.004);
     if (a.boost) max *= 1.3 + peca(a, "t") * 0.008;
     if (a.fora) max *= (a.boost ? 0.75 : 0.5) + peca(a, "p") * 0.03;
     if (a.giro || a.stun) max *= 0.45;
     if (a.choque) max *= 0.32;
     if (a.afoga) max *= 0.5;
-    a.v += (max - a.v) * Math.min(1, dt * (a.v > max ? (!acel && !freio ? 0.42 : (freio && !der) || a.fora || a.solo == LAMA_FUNDA || a.solo == LAGO ? 2.6 : a.solo == PONTE ? 1.6 : 0.9) : (0.6 + reto * 0.055 + Math.min(peca(a, "m"), peca(a, "p")) * 0.03) * (1 - Math.min(0.3, sm * 0.055)) * (a.choque ? 3 : 1) * (S.time < 2.2 ? a.saida || 1 : 1) * (a.boost ? 1.9 : 1)));
+    a.v += (max - a.v) * Math.min(1, dt * (a.v > max ? ((freio && !der) || a.fora || a.solo == LAMA_FUNDA || a.solo == LAGO ? 2.6 : a.solo == PONTE ? 1.6 : 0.9) : (0.6 + reto * 0.055 + Math.min(peca(a, "m"), peca(a, "p")) * 0.03) * (1 - Math.min(0.3, sm * 0.055)) * (a.choque ? 3 : 1) * (S.time < 2.2 ? a.saida || 1 : 1) * (a.boost ? 1.9 : 1)));
     sp = a.v / VMAX;
-    let ajuda = a.bot ? 0.7 : [0.68, 0.98, 1.16][level];
+    let ajuda = a.bot ? [0.8, 0.84, 0.86][level] : [0.6, 0.86, 1.04][level];
     if (!a.giro) a.x += (0.55 + ade * 0.45) * a.st * (0.86 + car_[4] * 0.028 - sm * 0.022) * 1.85 * Math.min(1, sp * 1.25) * (der ? 1.5 : 1 - clamp(Math.abs(k) - 2, 0, 4) * 0.05) * (ar ? 0.5 : 1) * dt;
-    a.x -= (k / 6) * 1.75 * sp * sp * ajuda * (1 + (7 - car_[4]) * 0.03 + sm * 0.035 + (1 - ade) * (a.bot ? 0.3 : 0.55) - peca(a, "p") * 0.03) * (ar ? 0.45 : 1) * dt;
+    a.x -= (k / 6) * 1.75 * sp * sp * ajuda * (1 + (7 - car_[4]) * 0.02 + sm * 0.035 + (1 - ade) * (a.bot ? 0.3 : 0.55) - peca(a, "p") * 0.03) * (ar ? 0.45 : 1) * dt;
     a.x = clamp(a.x, -2, 2);
     // A ponte tem guarda-corpo: encosta e volta.
     if (a.solo == PONTE && Math.abs(a.x) > 0.96) { let q = Math.sign(a.x) * 0.96; a.x += clamp(q - a.x, -2.6 * dt, 2.6 * dt); a.v *= 1 - dt * 0.5; a.bate = Math.max(a.bate, 0.12); }
@@ -4442,12 +4444,13 @@ function carroTras(a, p, eu) {
     if (ab > 2) for (let i = 0; i < 3; i++) { let g = Math.floor(S.time * 24) + i * 5, pts = []; for (let j = 0; j <= 6; j++) pts.push((sorte(g + j) - 0.5) * ab * 1.7, -alt * 1.12 * (1 - j / 6)); line(pts, i ? "#8ff0ff" : "#ffffff", Math.max(1.5, larg * (i ? 0.014 : 0.028))); }
   } else if (a.giro) {
     let q = Math.floor(a.giro * 9) % 4, im = q % 2 ? perfil(a.k, a.id) : traseira(a.k, a.id);
-    if (q == 3) c.scale(-1, 1);
-    c.drawImage(im, -larg / 2, -alt, larg, alt);
+    // Só o desenho espelha: o nome em cima do carro continua legível.
+    c.save(); if (q == 3) c.scale(-1, 1);
+    c.drawImage(im, -larg / 2, -alt, larg, alt); c.restore();
   } else {
     let tomba = a.st * (a.k == 5 ? 0.24 : 0.05) + (a.drift ? a.st * 0.1 : 0);
     if (a.boost > 0 && !a.z) for (let i of a.k == 5 ? [0] : [-1, 1]) { let g = larg * (0.2 + 0.09 * sorte(Math.floor(S.time * 40) + i)); path([i * larg * 0.15 - larg * 0.05, -larg * 0.07, i * larg * 0.15, g * 0.9, i * larg * 0.15 + larg * 0.05, -larg * 0.07], "#ff7a1a", null); path([i * larg * 0.15 - larg * 0.026, -larg * 0.07, i * larg * 0.15, g * 0.45, i * larg * 0.15 + larg * 0.026, -larg * 0.07], "#fff3a0", null); }
-    c.save(); c.transform(1, tomba * 0.35, -a.st * 0.1 - (a.drift ? a.st * 0.16 : 0), 1, 0, anda); c.rotate(tomba);
+    c.save(); c.transform(1, tomba * 0.35, -a.st * 0.1 - (a.drift ? a.st * 0.26 : 0), 1, 0, anda); c.rotate(tomba);
     // Na água e no atoleiro o carro afunda um pouco.
     let fundo_ = a.solo == LAGO ? 0.17 : a.solo == LAMA_FUNDA ? 0.1 : 0;
     c.drawImage(traseira(a.k, a.id, a.st > 0.35 ? 1 : a.st < -0.35 ? -1 : 0), 0, 0, 520, 420 * (1 - fundo_), -larg / 2, -alt * (1 - fundo_), larg, alt * (1 - fundo_));
@@ -4484,7 +4487,7 @@ function painel(a, w, h, dupla, T) {
   // Último colocado: o raio está carregando.
   if (!a.bot && !a.out && a.raio > 0.02) { let x = W2 / 2 - 60, y = 76; caixaPainel(x - 6, y - 4, 132, 18); rect(x + 24, y + 2, 92, 7, "#06101a"); rect(x + 24, y + 2, 92 * Math.min(1, a.raio), 7, "#ffe14a"); label("⚡", x + 10, y + 12, 15, "#ffe14a"); }
   if (S.raio?.em == a.id) label((S.raio.de < 0 ? "FUGIU! " : "") + "RAIO EM " + S.raio.t.toFixed(1) + "s" + (S.raio.de < 0 ? "" : " • ESCUDO SEGURA"), W2 / 2, (dupla ? 0.3 : 0.27) * h / z, dupla ? 17 : 25, "#8ff0ff", 6);
-  botaoFogo(a);
+  botaoFogo(a); botaoDrift(a, T);
   // energia
   rect(esq, 121, 126, 11, ink); rect(esq + 2, 123, 1.22 * clamp(a.hp, 0, 100), 7, a.hp > 50 ? "#83ee74" : a.hp > 25 ? gold : "#ff4b3a");
   let dir = W2 - (dupla == 1 && tatil ? 44 : 14 + margem / z);
@@ -4496,7 +4499,16 @@ function painel(a, w, h, dupla, T) {
   classificacao(a, baixa ? (esq + 215) * z : esq * z, y0 + (baixa ? 4 : 142) * z, dupla ? 0.86 * z : 1);
   minimapa(a, T, w - (dupla == 1 && tatil ? 34 : 14 + margem), y0 + 84 * z, dupla ? 104 : 148);
   if (!dupla) label(Math.round((a.v / VMAX) * 165) + " km/h • " + (a.z > 0 ? "No ar!" : a.fora ? "Fora da pista" : SOLOS[a.solo || 0].nome), w / 2, h - 16, 21, cream, 6);
+  if (a.aviK && !a.drift && !(a.txtT > 0)) { let s = Math.sign(a.aviK), y = h * 0.33, u = (S.time * 2.4) % 1, z2 = dupla ? 0.7 : 1; c.save(); c.translate(w / 2, y); c.scale(s * z2, z2); for (let j = 0; j < 3; j++) { c.globalAlpha = 0.35 + 0.65 * (Math.floor(u * 3) == j); path([-52 + j * 34, -20, -34 + j * 34, -20, -14 + j * 34, 0, -34 + j * 34, 20, -52 + j * 34, 20, -32 + j * 34, 0], gold, ink, 4); } c.restore(); label("DRIFT", w / 2, y + 46 * z2, 19 * z2, "#7fe3a0", 5); }
   if (a.txtT > 0) label(a.txt, w / 2, h * 0.36, dupla ? 24 : 34, gold, 7);
+}
+// Curva fechada chegando: o botão DRIFT pisca, com o lado da curva na tela.
+function botaoDrift(a, T) {
+  let i = Math.floor(mod(a.d, T.L) / SEG), k = 0; for (let j = 2; j < 34; j += 4) { let v = T.curva[(i + j) % T.N]; if (Math.abs(v) > Math.abs(k)) k = v; }
+  let forte = Math.abs(k) > 5.5 && S.time > 0 && !a.out, p = '[data-i="' + S.ps.indexOf(a) + '"]', b = pads.querySelector('.losango [data-b="4"]' + p), t = pads.querySelector('.losango [data-b="32"]' + p);
+  if (b) b.classList.toggle("agora", forte && !a.drift);
+  if (t) t.classList.toggle("vazio", (a.pod?.length || 0) < 2);
+  a.aviK = forte ? k : 0;
 }
 // O botão FOGO mostra o poder que vai sair.
 function botaoFogo(a) {
@@ -4697,8 +4709,8 @@ class Rele {
 // cada convidado dirige o próprio carro e manda a posição dele.
 const LONGE = 24000; // até aqui a diferença se corrige andando, sem pulo
 const SITE = "https://ousadiamarketing.com.br/jogos/Kalhambeque/",
-  VERSAO = 10,
-  PREFIXO = "ccm-ousadia-v10-",
+  VERSAO = 11,
+  PREFIXO = "ccm-ousadia-v11-",
   LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ",
   MAXSALA = 8;
 let timer, link, ultimoNet = 0, robos = true, placar = {}, meuPid = -1, prazo = 0, trava = null, corrida = 0, tempSala = true, emEspera = false, abrindo = null;
@@ -4849,7 +4861,7 @@ function ouvirConvidado(l, d) {
     if (correndoAgora()) cast(dadosSala()); else lobby();
     return;
   }
-  // Posição do carro do convidado: [corrida, d, x, v, giro do volante, turbo, drift, tiros, turbos usados]
+  // Posição do carro do convidado: [corrida, d, x, v, giro do volante, turbo, drift, tiros, trocas de poder]
   if (Array.isArray(d.p) && S && d.p[0] == corrida && d.p.every(Number.isFinite)) {
     let a = S.ps.find((v) => v.id == l.pid), p = d.p;
     if (!a || a.bot || a.out) return;
@@ -4860,6 +4872,8 @@ function ouvirConvidado(l, d) {
     if (novo < a.d - LONGE || (a.ultP && p[1] - a.ultP.d > VMAX * 2.2 * passou + 9000)) { if (agora - (a.reenvio || 0) > 1500) { a.reenvio = agora; a.ultP = null; mandar(l, { s: S, n: corrida, pl: placar }); } return; }
     a.ultP = { t: agora, d: p[1] }; a.aus = false;
     a.ad = novo; a.z = Math.max(0, p[10] || 0); a.vz = p[11] || 0;
+    for (let n = p[8] - (a.nt || 0); n > 0 && n < 9; n--) trocar(a);
+    a.nt = Math.max(a.nt || 0, p[8]);
     if (p[12] > (a.moe || 0)) a.moe = p[12];
     a.ax = clamp(p[2] / 1000, -2, 2); a.v = clamp(p[3], 0, VMAX * 1.7); a.st = p[4] / 100; a.boost = p[5] / 10; a.drift = p[6] / 10;
     if (a.nf == null || p[7] > a.nf) { if (p[7] > (a.nf || 0)) a.pediu = true; a.nf = p[7]; }
@@ -5051,7 +5065,7 @@ function aplicar(m) {
     a.moe = Math.max(a.moe || 0, q[25] || 0);
     a.nh = q[16]; a.flash = q[6]; a.shield = q[7]; a.hp = q[8]; a.turbo = q[9]; a.bala = q[10]; a.volta = q[11]; a.out = !!q[12]; a.melhor = q[13]; a.tfim = q[14]; a.bot = !!q[15]; a.ab = q[20] || 0; a.raio = q[23] || 0; a.choque = q[24] || 0;
     // O poder recém-lançado some na hora; a lista da sala confirma em seguida.
-    if (!meu || !(a.cool > 0.25)) a.pod = q[26] ? String(q[26]).split("").map(Number) : [];
+    if (!meu || !(a.cool > 0.25 || a.trocaT > 0)) a.pod = q[26] ? String(q[26]).split("").map(Number) : [];
   });
   for (let k in m.f) S.off[k] = Math.max(S.off[k] || 0, S.time + m.f[k]);
   S.shots = m.h.map(([d, x, from, k, v, life]) => ({ d: d + v * la, x: x / 1000, from, k, v, life }));
@@ -5382,7 +5396,7 @@ function contaGiros(a, x, y, r) {
   c.beginPath(); c.arc(x, y, r * 1.08, Math.PI, 0); c.closePath(); c.fillStyle = "#0b1622ee"; c.fill(); c.lineWidth = 4; c.strokeStyle = ok ? "#4ade80" : "#dfe7ec"; c.stroke();
   arco(0, VERDE[0], "#33506180"); arco(...VERDE, "#4ade80"); arco(VERDE[1], 1, "#ff4b3a");
   let p = ang(g), tr = g > VERDE[1] ? sin(S.time * 80) * 0.02 : 0; line([x, y - 3, x + cos(p + tr) * r * 0.92, y - 3 + sin(p + tr) * r * 0.92], cream, 5); dot(x, y - 3, 8, cream, ink, 3);
-  label(ok ? "SEGURA NO VERDE!" : g > VERDE[1] ? "SOLTA! VAI QUEIMAR PNEU" : (autoAcel ? "NITRO" : "ACELERA") + " ATÉ O VERDE", x, y + 24, kind == 1 ? 15 : 19, ok ? "#4ade80" : g > VERDE[1] ? "#ff8a78" : gold, 5);
+  label(ok ? "SEGURA NO VERDE!" : g > VERDE[1] ? "SOLTA! VAI QUEIMAR PNEU" : "SEGURE NITRO ATÉ O VERDE", x, y + 24, kind == 1 ? 15 : 19, ok ? "#4ade80" : g > VERDE[1] ? "#ff8a78" : gold, 5);
 }
 // ---- Som ----
 function tocarUma(id, f) { if (sonsFeitos.has(id)) return; sonsFeitos.add(id); f(); }
@@ -5411,11 +5425,11 @@ function subida() {
 // Como jogar: cartões com cenas desenhadas pelo próprio jogo.
 let folha = 0;
 const LICOES = [
-  ["Dirigir", "Segure <b>ACELERA</b> para andar. O polegar entre dois botões aperta os dois: acelerar com drift ou com fogo.", "Solte o acelerador antes da curva forte. Se preferir, ligue a aceleração automática abaixo ou na pausa.",
+  ["Dirigir", "O carro <b>acelera sozinho</b>. Você cuida da curva, do drift e dos poderes.", "<b>TROCA</b> passa o próximo poder para a frente e <b>FOGO</b> lança. O polegar entre dois botões aperta os dois.",
     () => cena(0, 0, (a, T) => { por_(a, 200, 0); fila(a, [[1600, -0.45], [3200, 0.4], [5200, -0.1]]); }, () => { botoes(); balao("Curva", 112, 372); balao("4 botões, estilo Super Nintendo", W - 215, 205); balao("Sua posição", 330, 40); })],
-  ["Arrancadão e nitro", "Na contagem, segure e solte <b>ACELERA</b> para deixar o ponteiro no <b>verde</b> na hora do VAI. No vermelho, queima pneu.", "<b>NITRO</b> gasta enquanto você segura. A barra enche com drift, orbes, moedas, voltas, vácuo e passando raspando.",
-    () => cena(3, 1, (a) => { por_(a, 180, 0); a.boost = 1.5; a.nitro = 0.7; fila(a, [[1300, -0.5], [2100, 0.5]]); }, () => { path([W / 2 - 104, 70, W / 2 + 104, 70, W / 2 + 104, 142, W / 2 - 104, 142], "#101b26", ink, 6); for (let i = 0; i < 3; i++) dot(W / 2 - 64 + i * 64, 106, 24, "#ff3b30", "#05090d", 4); bola(W - 80, 420, 44, "#ffca32", "ACELERA", ink); S.time = -0.4; let q = { giros: 0.7 }; contaGiros(q, W / 2, 372, 74); })],
-  ["Drift", "Na curva fechada, segure <b>DRIFT</b> com a direção virada. O carro escorrega, faz a curva e <b>enche o nitro</b>.", "Em linha reta, o mesmo botão serve de freio.",
+  ["Arrancadão e nitro", "Na contagem, segure e solte <b>NITRO</b> para deixar o ponteiro no <b>verde</b> na hora do VAI. No vermelho, queima pneu.", "<b>NITRO</b> gasta enquanto você segura. A barra enche com drift, orbes, moedas, voltas, vácuo e passando raspando.",
+    () => cena(3, 1, (a) => { por_(a, 180, 0); a.boost = 1.5; a.nitro = 0.7; fila(a, [[1300, -0.5], [2100, 0.5]]); }, () => { path([W / 2 - 104, 70, W / 2 + 104, 70, W / 2 + 104, 142, W / 2 - 104, 142], "#101b26", ink, 6); for (let i = 0; i < 3; i++) dot(W / 2 - 64 + i * 64, 106, 24, "#ff3b30", "#05090d", 4); bola(W - 80, 420, 44, "#3aa0ee", "NITRO", "#04182a"); S.time = -0.4; let q = { giros: 0.7 }; contaGiros(q, W / 2, 372, 74); })],
+  ["Drift", "Setas na tela e o botão piscando avisam a <b>curva fechada</b>. Vire e segure <b>DRIFT</b>: o carro contorna e <b>enche o nitro</b>.", "Sem drift, o carro abre a curva, perde embalo e vai parar no mato. Na reta, o mesmo botão freia.",
     () => cena(5, 3, (a, T) => { let i = T.curva.findIndex((v, j) => v > 4 && j > 80 && !T.zona[j]); por_(a, i, 0.25); a.st = 1; a.drift = 0.9; for (let q = 0; q < 14; q++) marcarPneu(Object.assign({}, a, { x: a.x - q * 0.012 }), i + 5 + q); }, () => { bola(W - 190, 430, 38, "#4fc27c", "DRIFT", ink); balao("Segure na curva", W - 330, 430); })],
   ["Poderes", "Passe por cima de um <b>orbe</b> para guardar o poder. Cabem 3, e o <b>FOGO</b> lança o primeiro. Sem poder, o FOGO atira.", "<b>Míssil</b> persegue • <b>Onda</b> derruba em volta • <b>Mina</b> fica para trás • <b>Escudo</b> segura uma pancada • <b>Raio</b> cai no líder • <b>Nitro</b> enche a barra.",
     () => cena(1, 2, (a, T) => { a.d = T.caixas[1] - 3000; a.x = 0; a.pod = [1, 4, 5]; let b = S.ps[1]; b.d = a.d + 1500; b.x = -0.62; b.flash = 0; S.shots = [{ d: a.d + 700, x: -0.4, from: 0, k: 10, v: 0, life: 1 }]; }, () => { [1, 2, 3, 4, 5, 6].forEach((t, i) => { let x = W / 2 + (i - 2.5) * 118; esfera(t, x, 420, 30, 0.5); label(PODERES[t].nome, x, 474, 17, PODERES[t].cor, 5); }); })],
@@ -5434,7 +5448,7 @@ function por_(a, seg, x) { a.d = seg * SEG; a.x = x; }
 function fila(a, l) { l.forEach(([d, x], i) => { let b = S.ps[i + 1]; b.d = a.d + d; b.x = x; b.solo = soloEm(pista(S.map), Math.floor(mod(b.d, pista(S.map).L) / SEG), x); }); }
 function balao(t, x, y) { c.font = "italic 1000 21px Arial,sans-serif"; let w = c.measureText(t).width / 2 + 14; caixaPainel(x - w, y - 18, w * 2, 34, "#ffca32"); label(t, x, y + 7, 21, ink); }
 function bola(x, y, r, cor, t, tx = "#fff") { dot(x, y + 4, r, "#0008", null); dot(x, y, r, cor, ink, 5); label(t, x, y + 7, r * 0.42, tx); }
-function botoes() { bola(62, 430, 42, "#234958", "◀"); bola(158, 430, 42, "#234958", "▶"); let x = W - 118, y = 372, q = 60; dot(x, y, 104, "#0b1a2688", null); bola(x, y - q, 36, "#3aa0ee", "NITRO", "#04182a"); bola(x - q, y, 36, "#4fc27c", "DRIFT", ink); bola(x + q, y, 36, "#ef512c", "FOGO"); bola(x, y + q, 36, "#ffca32", "ACELERA", ink); }
+function botoes() { bola(62, 430, 42, "#234958", "◀"); bola(158, 430, 42, "#234958", "▶"); let x = W - 118, y = 372, q = 60; dot(x, y, 104, "#0b1a2688", null); bola(x, y - q, 36, "#3aa0ee", "NITRO", "#04182a"); bola(x - q, y, 36, "#8a93a8", "TROCA", ink); bola(x + q, y, 36, "#ef512c", "FOGO"); bola(x, y + q, 36, "#4fc27c", "DRIFT", ink); }
 // Monta uma corrida de mentira, desenha uma tela dela e devolve tudo como estava.
 function cena(m, k, ajuste, extra) {
   let g = [S, c, W, H, scale, margem, mode, kind, me, guest, net, clarao], t = document.createElement("canvas");
@@ -5464,8 +5478,7 @@ function help(n = folha) {
   try { fotos[folha] ||= f().toDataURL("image/jpeg", 0.86); } catch (e) { console.warn(e); }
   page("help",
     '<div class="licao"><div class="foto">' + (fotos[folha] ? '<img alt="" src="' + fotos[folha] + '">' : "") + '</div><div class="texto"><small>' + (folha + 1) + " de " + LICOES.length + "</small><h2>" + t + "</h2><p>" + a + "</p><p>" + b + "</p>" +
-      (folha == 0 && !tatil ? "<small>Teclado: setas ou A/D dirigem • ↑ ou W acelera • Shift ou Q nitro • ↓ ou S drift • Espaço fogo e poder • Esc pausa</small>" : "") +
-      (folha == 0 ? B(rotuloAcel(), "mudarAcel();help(0)") : "") +
+      (folha == 0 && !tatil ? "<small>Teclado: setas ou A/D dirigem • ↑, W ou Shift nitro • E troca poder • ↓ ou S drift • Espaço fogo e poder • Esc pausa</small>" : "") +
       row(B("‹ Anterior", "help(folha-1)", "", folha == 0) + (folha == LICOES.length - 1 ? B("Bora!", "folha=0;home()", "gold") : B("Próximo ›", "help(folha+1)", "gold"))) + "</div></div>" +
       '<div class="pontos">' + LICOES.map((q, i) => '<button aria-label="' + q[0] + '" class="' + (i == folha ? "on" : "") + '" onclick="help(' + i + ')"></button>').join("") + "</div>");
 }
@@ -5763,7 +5776,7 @@ function controls() {
     );
   }
   // Como no controle do Super Nintendo: quatro botões em losango.
-  let losango = (i) => '<div class="pad losango">' + [[16, "NITRO", "cima"], [4, "DRIFT", "esq"], [8, "FOGO", "dir"], [64, "ACELERA", "baixo"]].map(([b, t, l]) => '<button class="' + l + '" style="--cor:' + colors[S.ps[i].id] + '" data-i="' + i + '" data-b="' + b + '">' + t + "</button>").join("") + "</div>";
+  let losango = (i) => '<div class="pad losango">' + [[16, "NITRO", "cima"], [32, "TROCA", "esq"], [8, "FOGO", "dir"], [4, "DRIFT", "baixo"]].map(([b, t, l]) => '<button class="' + l + '" style="--cor:' + colors[S.ps[i].id] + '" data-i="' + i + '" data-b="' + b + '">' + t + "</button>").join("") + "</div>";
   let race = S.race,
     dir = [
       [1, "◀"],
@@ -5796,7 +5809,7 @@ function readTouch(i) {
   for (let [j, b] of touches.values()) if (j == i) keys[i] |= b;
 }
 // O dedo desliza de um botão para outro sem sair da tela. No losango, o polegar
-// entre dois vizinhos aperta os dois: acelerar + drift, acelerar + fogo.
+// entre dois vizinhos aperta os dois: drift + fogo, nitro + fogo.
 function botoesPerto(e, grupo) {
   let l = [];
   for (let b of grupo.querySelectorAll("[data-b]")) {
@@ -5847,15 +5860,15 @@ pads.onpointerup =
       }
     };
 // Teclado: P1 usa WASD e espaço. P2 usa setas e Enter. No solo, valem os dois.
-const mapaP1 = { KeyA: 1, KeyD: 2, KeyW: 32, KeyS: 64, Space: 128, KeyQ: 16, ShiftLeft: 16, KeyE: 128 },
-  mapaP2 = { ArrowLeft: 1, ArrowRight: 2, ArrowUp: 32, ArrowDown: 64, Enter: 128, NumpadEnter: 128, ShiftRight: 16, Slash: 128 },
+const mapaP1 = { KeyA: 1, KeyD: 2, KeyW: 32, KeyS: 64, Space: 128, KeyQ: 16, ShiftLeft: 16, KeyE: 256 },
+  mapaP2 = { ArrowLeft: 1, ArrowRight: 2, ArrowUp: 32, ArrowDown: 64, Enter: 128, NumpadEnter: 128, ShiftRight: 16, Slash: 256 },
   apertadas = new Set();
 function lerTeclado() {
   if (!S) return;
   let dois = kind == 1, ler = (mapa) => {
     let k = 0;
     for (let [t, b] of Object.entries(mapa)) if (apertadas.has(t)) {
-      if (b == 32) b = S.race ? 64 : 4;
+      if (b == 32) b = S.race ? 16 : 4;
       else if (b == 64) b = S.race ? 4 : 0;
       else if (b == 256) b = S.race ? 32 : 0;
       else if (b == 128) b = dois && !S.race ? 16 : 8;
@@ -5930,7 +5943,7 @@ function pauseGame() {
   if (net) {
     // Na sala a corrida não para: o aviso aparece por cima.
     keys.fill(0); teclas.fill(0); apertadas.clear(); touches.clear();
-    ui.innerHTML = '<div class="box col"><h2>Sair da corrida?</h2><p>' + (guest ? "Um robô assume o seu carro." : "Você criou a sala. Se sair, ela fecha para todos.") + "</p>" + B("Continuar correndo", "ui.innerHTML=''", "gold") + row(B(ativo ? "Som ligado" : "Som desligado", "mudarSom();pauseGame()") + B(rotuloMusica(), "mudarMusica();pauseGame()")) + (S.race ? B(rotuloAcel(), "mudarAcel();pauseGame()") : "") + B("Sair", "limparEndereco();home()") + "</div>";
+    ui.innerHTML = '<div class="box col"><h2>Sair da corrida?</h2><p>' + (guest ? "Um robô assume o seu carro." : "Você criou a sala. Se sair, ela fecha para todos.") + "</p>" + B("Continuar correndo", "ui.innerHTML=''", "gold") + row(B(ativo ? "Som ligado" : "Som desligado", "mudarSom();pauseGame()") + B(rotuloMusica(), "mudarMusica();pauseGame()")) + B("Sair", "limparEndereco();home()") + "</div>";
     return;
   }
   page(
@@ -5941,7 +5954,6 @@ function pauseGame() {
         B(ativo ? "Som ligado" : "Som desligado", "mudarSom();pauseGame()") +
           B(rotuloMusica(), "mudarMusica();pauseGame()"),
       ) +
-      (S.race ? B(rotuloAcel(), "mudarAcel();pauseGame()") : "") +
       row(B("Recomeçar", mode == 3 ? "largarEtapa()" : "begin()") + B("Sair", "home()")),
     null,
   );
