@@ -445,6 +445,11 @@ body:has(main:not(:empty) .box) #cheia, body:has(#pads:not(:empty)) #cheia { dis
 
 .chao { display: flex; flex-wrap: wrap; gap: 0.2em 1em; margin-top: 0.2em; } .chao .bom { color: #6ee79a; } .chao .ruim { color: #ff9c8a; }
 .aviso { font-size: 0.82em; background: #0b212b; border-radius: 0.8em; padding: 0.45em 0.9em; text-align: left; color: #6ee79a; } .aviso.ruim { color: #ffb4a6; }
+
+.pad.losango .carregado { animation: arma 0.6s infinite alternate; }
+@keyframes arma { to { box-shadow: 0 3px 0 #0b1a26, 0 0 0 6px #fff, 0 0 26px 6px #fff8; } }
+@media (prefers-reduced-motion: reduce) { .pad.losango .carregado { animation: none; box-shadow: 0 0 0 5px #fff; } }
+.versao { position: fixed; left: max(1.2vw, env(safe-area-inset-left)); bottom: 0.6vh; font-size: 0.7em; color: #fff7d6; opacity: 0.75; text-shadow: 0 1px 2px #0a1e29; }
 .ousadia { color: #fff7d6; font-size: 0.85em; text-align: center; padding: 0.35em; min-height: 30px; text-shadow: 0 2px 3px #0a1e29, 0 0 6px #0a1e29; }
 </style></head><body>
 <canvas id="scene"></canvas><button id="som" onclick="mudarSom()">Som ligado</button><button id="cheia" onclick="alternarCheia()"></button><main></main><div id="pads"></div><div id="toast"></div><div id="turn"><div><strong>↻</strong><h2>Vire o celular</h2><br>O Kalhambeque se joga com o celular deitado. Desative o bloqueio de rotação.</div></div>
@@ -3604,9 +3609,9 @@ const SOLOS = [
     [[4, 0.2, 44, 1], [5, 0.45, 90], [4, 0.66, 48, -1], [6, 0.88, 40]],
     [[6, 0.22, 46], [5, 0.45, 80], [6, 0.68, 46]],
     [[5, 0.24, 80], [6, 0.66, 40]],
-    [[6, 0.24, 42], [4, 0.45, 40, -1], [5, 0.67, 70]],
+    [[6, 0.15, 42], [4, 0.45, 40, -1], [5, 0.67, 70]],
     [[4, 0.2, 48, 1], [6, 0.42, 50], [4, 0.66, 48, -1], [5, 0.88, 70]],
-    [[5, 0.23, 80], [4, 0.44, 44, 1], [6, 0.67, 48]],
+    [[5, 0.31, 80], [4, 0.46, 44, 1], [6, 0.67, 48]],
     [[6, 0.44, 52], [5, 0.67, 80]],
     [[4, 0.22, 44, -1], [6, 0.44, 45], [5, 0.66, 80], [4, 0.89, 40, 1]],
   ],
@@ -3660,7 +3665,16 @@ function pista(m) {
   // Setas avisam as curvas fortes.
   for (let i = 4; i < N; i++)
     if (Math.abs(curva[i]) > 2.6 && i % (Math.abs(curva[i]) > 6 ? 6 : 14) == 0) (T.lado[i] ||= []).push([curva[i] > 0 ? "setaD" : "setaE", curva[i] > 0 ? -1.3 : 1.3]);
-  for (let f of [0.13, 0.34, 0.55, 0.77]) T.caixas.push(Math.round(N * f) * SEG);
+  // Pontos de escolha de poder: o trecho mais reto por perto, para dar tempo de escolher.
+  for (let f of [0.07, 0.25, 0.44, 0.63, 0.82]) {
+    let melhor = 1e9, i0 = 0;
+    for (let i = Math.round(N * (f - 0.055)); i < N * (f + 0.055); i += 2) {
+      if (i < 45 || i > N - 30) continue;
+      let ruim = Math.abs(i / N - f) * 40; for (let j = -34; j <= 8; j += 3) ruim += Math.abs(curva[mod(i + j, N)]) * (j > -20 ? 1 : 0.5);
+      if (ruim < melhor) { melhor = ruim; i0 = i; }
+    }
+    T.caixas.push(i0 * SEG);
+  }
   for (let i = 0; i < 4; i++) T.turbos.push({ d: Math.round(N * (0.05 + i * 0.245)) * SEG, x: (sorte(i * 5 + m + 2) - 0.5) * 1.2 });
   // Traçado do minimapa: integra as curvas e fecha o circuito.
   let soma = curva.reduce((a, b) => a + b, 0), g = 0.0032, ang = 0, px = 0, py = 0, pts = [], extra = (Math.PI * 2 - soma * g) / N;
@@ -3683,7 +3697,7 @@ function pista(m) {
     for (let i = Math.round(N * (f - 0.09)); i < N * (f + 0.09); i += 4) {
       if (i < 90 || i + n > N - 60) continue;
       let ruim = Math.abs(i / N - f) * 60;
-      for (let j = 0; j <= n; j += 4) ruim += Math.abs(alt[i + j] - alt[i]) / (tipo == LAGO ? 60 : 220) + Math.abs(curva[i + j]) * (tipo == PONTE ? 0.8 : 0.35);
+      for (let j = 0; j <= n; j += 4) ruim += Math.abs(alt[i + j] - alt[i]) / (tipo == LAGO ? 60 : 220) + Math.abs(curva[i + j]) ** 1.5 * (tipo == PONTE ? 1 : 0.6);
       for (let q of [...T.caixas, ...T.turbos.map((o) => o.d)]) if (q / SEG > i - 16 && q / SEG < i + n + 8) ruim += 900;
       if (T.zonas.some((z) => i < z.i1 + 70 && i + n > z.i0 - 70)) ruim += 5000;
       if (ruim < melhor) { melhor = ruim; i0 = i; }
@@ -3727,16 +3741,6 @@ function pista(m) {
     let i = Math.round(N * (0.04 + g * 0.104 + 0.03 * sorte(g + m * 7))), x0 = (sorte(g * 3 + m) - 0.5) * 1.3, dx = (sorte(g * 5 + m + 1) - 0.5) * 0.22;
     if (T.zona[mod(i, N)]?.tipo == LAMA_FUNDA || !livreEm(i * SEG, 2600)) continue;
     for (let j = 0; j < 5; j++) T.moedas.push({ d: mod((i + j * 4) * SEG, T.L), x: clamp(x0 + dx * j, -0.85, 0.85), z: 0 });
-  }
-  // Mais fileiras de poderes nos espaços livres da volta.
-  for (let f of [0.05, 0.235, 0.445, 0.66, 0.87]) {
-    let melhor = 1e9, d = -1;
-    for (let i = Math.round(N * (f - 0.05)); i < N * (f + 0.05); i += 3) {
-      if (i < 40 || i > N - 30 || !livreEm(i * SEG, 3200)) continue;
-      let ruim = Math.abs(curva[i]) * 4 + Math.abs(i / N - f) * 100; for (let j = -8; j < 8; j++) if (T.zona[mod(i + j, N)]) ruim += 90;
-      if (ruim < melhor) { melhor = ruim; d = i * SEG; }
-    }
-    if (d >= 0 && melhor < 80) T.caixas.push(d);
   }
   T.moedas = T.moedas.filter((o) => o.z || !T.caixas.some((q) => Math.abs(q - o.d) < 700));
   for (let z of T.zonas) T.solos += ", " + SOLOS[z.tipo].nome.toLowerCase();
@@ -3933,7 +3937,7 @@ const DIST = 165, // segmentos visíveis
   CAMH = 900, FOCO = 0.84, PLANO = 1360,
   tiros = [34, 30, 26, 20, 38, 22, 28], // dano por carro
   ajuste = [1.052, 0.988, 0.984, 0.978, 1.006, 0.985, 1.003], // equilíbrio medido em simulação
-  xis = [-0.66, -0.22, 0.22, 0.66];
+  xis = [-0.69, -0.23, 0.23, 0.69]; // as 4 faixas do ponto de escolha
 let recordes = {};
 try { recordes = JSON.parse(localStorage.ccmRecordes || "{}"); } catch {}
 const mod = (a, n) => ((a % n) + n) % n;
@@ -3948,7 +3952,7 @@ function prepararCorrida() {
   // Largada invertida: quem venceu a última sai atrás. Na primeira, os robôs saem na frente.
   let ult = ultimaOrdem, pos = (a) => (ult && ult.includes(a.id) ? -ult.indexOf(a.id) : 1);
   S.ps.slice().sort((a, b) => (ult ? pos(a) - pos(b) : 0) || !!b.bot - !!a.bot).forEach((a, i) =>
-    Object.assign(a, { d: (i + 1) * -GRID, x: i % 2 ? 0.45 : -0.45, giros: 0, saida: 0, v: 0, st: 0, volta: 0, ini: 0, melhor: 0, turbo: 0, tv: 0, nitro: Math.min(1, 0.5 + peca(a, "t") * 0.1), qn: 0, vacuo: 0, raspou: 0, bala: 3 + (peca(a, "a") >> 1), ab: 0, solo: 0, drift: 0, giro: 0, alvo: 0, troca: 0, largada: 0, z: 0, vz: 0, moe: 0, pego: {}, raio: 0, nr: 0, pod: [], afoga: 0, usoB: 0, choque: 0, ultP: null, tfim: 0, fora: false, bate: 0, nh: 0, ug: 0, uv: 1, nf: 0, nt: 0, pediu: false, ad: 0, ax: 0, ult: null }));
+    Object.assign(a, { d: (i + 1) * -GRID, x: i % 2 ? 0.45 : -0.45, giros: 0, saida: 0, v: 0, st: 0, volta: 0, ini: 0, melhor: 0, turbo: 0, tv: 0, nitro: Math.min(1, 0.5 + peca(a, "t") * 0.1), qn: 0, vacuo: 0, raspou: 0, bala: 3 + (peca(a, "a") >> 1), ab: 0, solo: 0, drift: 0, giro: 0, alvo: 0, troca: 0, largada: 0, z: 0, vz: 0, moe: 0, pego: {}, raio: 0, nr: 0, pod: [], np: 0, pt: 0, portao: {}, afoga: 0, usoB: 0, choque: 0, ultP: null, tfim: 0, fora: false, bate: 0, nh: 0, ug: 0, uv: 1, nf: 0, nt: 0, pediu: false, ad: 0, ax: 0, ult: null }));
   S.ps.forEach((a) => { a.ad = a.d; a.ax = a.x; });
 }
 // Quem simula o carro neste aparelho. Na sala, cada convidado dirige o seu.
@@ -3980,16 +3984,16 @@ function aviso(a, t) {
 // Cada orbe da pista mostra o que entrega. Cabem 3 no carro e o FOGO lança o primeiro.
 const CARRO = 430; // comprimento do carro na pista
 const PODERES = [null, { nome: "MÍSSIL", cor: "#ff4040", diz: "Persegue o carro da frente" }, { nome: "ONDA", cor: "#9a6bff", diz: "Derruba quem está em volta" }, { nome: "MINA", cor: "#ff5fb8", diz: "Fica na pista atrás de você" }, { nome: "ESCUDO", cor: "#3bdc80", diz: "Segura uma pancada" }, { nome: "RAIO", cor: "#ffe14a", diz: "Parte o líder ao meio: 3 segundos" }, { nome: "NITRO", cor: "#46c0ff", diz: "Meia barra na hora" }],
-  FILEIRAS = [[1, 6, 3], [4, 1, 2], [6, 5, 1], [2, 6, 4], [1, 3, 6], [5, 1, 2], [4, 6, 1]], ALCANCE = 2700;
-function tipoOrbe(j, n) { let q = FILEIRAS[(j + S.map * 3) % FILEIRAS.length]; return q[(n + Math.floor(sorte(j * 7 + S.map) * 3)) % 3]; }
+  FILEIRAS = [[6, 1, 4, 3], [1, 2, 6, 5], [4, 3, 2, 1], [6, 5, 1, 4], [2, 6, 3, 1]], ALCANCE = 2700;
+// Cada ponto oferece 4 poderes lado a lado, em ordem embaralhada por pista.
+function tipoOrbe(j, n) { return FILEIRAS[(j + S.map * 2) % FILEIRAS.length][(n + Math.floor(sorte(j * 7 + S.map) * 4)) % 4]; }
+const faixaDe = (x) => xis.reduce((m, v, n) => (Math.abs(v - x) < Math.abs(xis[m] - x) ? n : m), 0);
 function pegarPoder(a, t) {
-  let ponta = lider() == a;
-  if (t == 6) { a.turbo += 1.6; aviso(a, "+ nitro"); return true; }
-  if (a.pod.length >= 3) return false;
-  // Na ponta não há quem perseguir: míssil e raio viram mina.
-  if (ponta && (t == 1 || t == 5)) t = 3;
-  a.pod.push(t); aviso(a, PODERES[t].nome + "!");
-  if (!a.bot && meu(a, S.ps.indexOf(a))) bip(520, 1040, 0.12, 0.16);
+  if (t == 6) { if (!guest) a.turbo += 1.6; aviso(a, "+ NITRO"); return true; }
+  // Com 3 guardados, a escolha nova toma o lugar da última da fila.
+  if (a.pod.length >= 3) a.pod.length = 2;
+  a.pod.push(t);
+  if (!a.bot && meu(a, S.ps.indexOf(a))) { bip(520, 1040, 0.12, 0.2); vibrar(25); aviso(a, PODERES[t].nome + "! APERTE FOGO"); }
   return true;
 }
 // Passa o próximo poder para a frente da fila.
@@ -4010,7 +4014,7 @@ function disparar(a) {
   else if (t == 5) lancarRaio(a, true);
 }
 function roboPoder(a, dt) {
-  let t = a.pod[0], v = [0.18, 0.36, 0.7][level], perto = (x, y) => S.ps.some((b) => { let g = rel(a.d, b.d); return b != a && !b.out && g > x && g < y; });
+  let t = a.pod[0], v = [0.12, 0.23, 0.5][level], perto = (x, y) => S.ps.some((b) => { let g = rel(a.d, b.d); return b != a && !b.out && g > x && g < y; });
   let quer = t == 1 ? perto(700, 9000) : t == 2 ? perto(-2300, 2300) : t == 3 ? perto(-5000, -500) : t == 4 ? S.shots.some((h) => h.k == 10 && h.from != a.id && rel(h.d, a.d) > 0 && rel(h.d, a.d) < 6000) || Math.random() < 0.05 : t == 5 ? lider()?.d - a.d > 1500 : false;
   return quer && Math.random() < dt * v;
 }
@@ -4040,7 +4044,7 @@ function robo(a, T, dt) {
   a.troca -= dt;
   if (a.troca < 0) { a.troca = 1.4 + Math.random() * 2.4; a.alvo = (Math.random() - 0.5) * 1.3; }
   let alvo = clamp(a.alvo + k * 0.07, -0.8, 0.8), zf = T.zona[(i + 26) % T.N] || T.zona[(i + 12) % T.N] || T.zona[i];
-  for (let q of T.caixas) { let g = mod(q - a.d, T.L); if (g < 9000 && g > 300) alvo = xis.reduce((m, x) => (Math.abs(x - a.alvo) < Math.abs(m - a.alvo) ? x : m)); }
+  T.caixas.forEach((q, j) => { let g = mod(q - a.d, T.L); if (g > 9000 || g < 200) return; let p = posicao(a), gosto = p == 1 ? [4, 3, 6, 2, 1, 5] : p > 5 ? [5, 1, 6, 2, 3, 4] : [1, 2, 6, 3, 4, 5], v = [0, 1, 2, 3].sort((x, y) => gosto.indexOf(tipoOrbe(j, x)) - gosto.indexOf(tipoOrbe(j, y))); alvo = xis[v[(a.id * 3 + a.volta + j) % 5 % 3]]; });
   if (Math.random() < [0.5, 0.8, 0.97][level] || a.desvio)
     for (let o of [...obstaculos(T).filter((_, j) => !(S.off["c" + j] > S.time)), ...S.oleo]) { let g = mod(o.d - a.d, T.L), x = o.tipo ? obsX(o) : o.x, l = 0.18 + (TIPOS[o.tipo]?.larg || 0.33); if (g < 5200 && Math.abs(x - alvo) < l) alvo = x + (x > 0 ? -l - 0.12 : l + 0.12); }
   // Carro mais lento à frente: abre para ultrapassar em vez de bater atrás.
@@ -4112,9 +4116,10 @@ function eventos(a, antes, T, fim) {
   let car_ = cars[a.k];
   if (a.out) return;
       let passou = (q, folga = 60) => mod(q - antes + folga, T.L) <= a.d - antes + folga * 2;
-      T.caixas.forEach((q, j) => { if (passou(q)) xis.forEach((x, n) => { let id = "b" + j + n; if (Math.abs(a.x - x) < 0.25 && !(S.off[id] > S.time)) { if (guest) return; if (pegarPoder(a, tipoOrbe(j, n))) S.off[id] = S.time + (tipoOrbe(j, n) == 5 ? 9 : 4); } }); });
       if (meu(a, S.ps.indexOf(a))) {
         for (let r of T.rampas) if (!a.z && passou(r.d) && Math.abs(a.x - r.x) < RAMPA) { a.vz = 900 + a.v * 0.217; a.z = 1; a.drift = 0; if (!a.bot) { vibrar(25); bip(220, 520, 0.18, 0.18); } }
+        // Ponto de escolha: vale a faixa em que o carro está. Cada um pega o seu, nada some para os outros.
+        T.caixas.forEach((q, j) => { if (Math.abs(a.x) < 1.05 && passou(q) && !(a.portao[j] > S.time)) { a.portao[j] = S.time + 8; let t = tipoOrbe(j, faixaDe(a.x)); a.np = (a.np || 0) + 1; a.pt = t; a.trocaT = 0.7; pegarPoder(a, t); } });
         T.moedas.forEach((m, j) => { if (passou(m.d) && Math.abs(a.x - m.x) < 0.24 && Math.abs(a.z - m.z) < 330 && !(a.pego[j] > S.time)) { a.pego[j] = S.time + 6; pegarMoeda(a); } });
       }
       if (a.z < 130) obstaculos(T).forEach((o, j) => {
@@ -4381,7 +4386,23 @@ function telaCorrida(a, X, Y, w, h, dupla) {
   let lista = Array.from({ length: DIST }, () => []);
   let por = (d, fx) => { let z = mod(d - camD, T.L), n = Math.floor(z / SEG + frac); if (n >= 0 && n < DIST - 1) lista[n].push({ z, f: fx }); };
   obstaculos(T).forEach((o, j) => { if (!(S.off["c" + j] > S.time) || TIPOS[o.tipo].fixo) por(o.d, (p) => estampa(o.tipo, p, obsX(o))); });
-  T.caixas.forEach((d, j) => xis.forEach((v, n) => { if (!(S.off["b" + j + n] > S.time)) por(d, (p) => { let t = tipoOrbe(j, n), r = 250 * p.s, px = p.x + p.s * MEIA * v; if (r < 1.5) return; dot(px, p.y, r * 0.9, PODERES[t].cor + "44", null, 0, r * 0.22); esfera(t, px, p.y - (300 + 40 * sin(S.time * 3 + n * 2)) * p.s, r, 0.5 + 0.5 * sin(S.time * 5 + n)); }); }));
+  T.caixas.forEach((d, j) => {
+    let g = mod(d - a.d, T.L), minha = faixaDe(a.x), perto = g < 7500 && !a.out, usado = a.portao?.[j] > S.time;
+    if (usado && g > T.L / 2) return;
+    // Pórtico e faixas coloridas no chão: dá para ver de longe onde escolher.
+    por(d + 30, (p) => { let r = p.s * MEIA * 1.06, t = Math.max(1, r * 0.035), y = p.y - r * 0.82; if (r < 8) return; rect(p.x - r - t, y, t * 1.6, r * 0.82, ink); rect(p.x + r - t * 0.6, y, t * 1.6, r * 0.82, ink); rect(p.x - r - t, y - r * 0.15, r * 2 + t * 2, r * 0.16, ink); if (r > 60) label("ESCOLHA SEU PODER", p.x, y - r * 0.025, r * 0.115, gold); });
+    xis.forEach((v, n) => {
+      let t = tipoOrbe(j, n), sel = perto && n == minha && Math.abs(a.x) < 1.05;
+      for (let q = 0; q < 5; q++) por(mod(d - 500 - q * 420, T.L), (p) => { let l = p.s * MEIA * 0.17, x = p.x + p.s * MEIA * v; if (l < 2) return; let h2 = l * 0.5; c.globalAlpha *= sel ? 0.95 : 0.5; path([x - l, p.y, x, p.y - h2, x + l, p.y, x + l, p.y - h2 * 0.5, x, p.y - h2 * 1.5, x - l, p.y - h2 * 0.5], PODERES[t].cor, null); c.globalAlpha /= sel ? 0.95 : 0.5; });
+      por(d, (p) => {
+        let r = (sel ? 370 : 300) * p.s, px = p.x + p.s * MEIA * v, y = p.y - (sel ? 580 : 500) * p.s; if (r < 1.5) return;
+        dot(px, p.y, r * 0.9, PODERES[t].cor + "55", null, 0, r * 0.22);
+        esfera(t, px, y, r, 0.6 + 0.4 * sin(S.time * 5 + n));
+        if (sel) dot(px, y, r * 1.2, null, "#ffffff", Math.max(2, r * 0.1));
+        if (r > 13) label(PODERES[t].nome, px, y - r * 1.3, clamp(r * 0.5, 11, 24), sel ? "#ffffff" : PODERES[t].cor, 5);
+      });
+    });
+  });
   for (let o of T.rampas) por(o.d, (p) => { if (p.s < (FOCO / (PLANO - 260)) * U) estampa("rampa", p, o.x); });
   T.moedas.forEach((o, j) => { if (!(a.pego?.[j] > S.time)) por(o.d, (p) => { let t = objeto("moeda"), l = 330 * p.s, lx = l * Math.max(0.12, Math.abs(cos(S.time * 4 + j * 0.5))), y = p.y - (110 + o.z + 30 * sin(S.time * 3 + j)) * p.s; if (l > 2) { if (!o.z) dot(p.x + p.s * MEIA * o.x, p.y, l * 0.35, "#0b152444", null, 0, l * 0.08); c.drawImage(t, p.x + p.s * MEIA * o.x - lx / 2, y - l, lx, l); } }); });
   for (let o of S.oleo) por(o.d, (p) => { let r = 170 * p.s, px = p.x + p.s * MEIA * o.x, pisca = Math.floor(S.time * 6) % 2; if (r < 1) return; dot(px, p.y, r * (1.5 + 0.2 * sin(S.time * 8)), "#ff5fb833", "#ff5fb8", Math.max(1, r * 0.07), r * 0.42); dot(px, p.y - r * 0.35, r * 0.72, "#2a1626", "#ff5fb8", Math.max(1.5, r * 0.12), r * 0.5); dot(px, p.y - r * 0.62, r * 0.24, pisca ? "#ffffff" : "#ff2f8f", null); });
@@ -4500,6 +4521,8 @@ function painel(a, w, h, dupla, T) {
   minimapa(a, T, w - (dupla == 1 && tatil ? 34 : 14 + margem), y0 + 84 * z, dupla ? 104 : 148);
   if (!dupla) label(Math.round((a.v / VMAX) * 165) + " km/h • " + (a.z > 0 ? "No ar!" : a.fora ? "Fora da pista" : SOLOS[a.solo || 0].nome), w / 2, h - 16, 21, cream, 6);
   if (a.aviK && !a.drift && !(a.txtT > 0)) { let s = Math.sign(a.aviK), y = h * 0.33, u = (S.time * 2.4) % 1, z2 = dupla ? 0.7 : 1; c.save(); c.translate(w / 2, y); c.scale(s * z2, z2); for (let j = 0; j < 3; j++) { c.globalAlpha = 0.35 + 0.65 * (Math.floor(u * 3) == j); path([-52 + j * 34, -20, -34 + j * 34, -20, -14 + j * 34, 0, -34 + j * 34, 20, -52 + j * 34, 20, -32 + j * 34, 0], gold, ink, 4); } c.restore(); label("DRIFT", w / 2, y + 46 * z2, 19 * z2, "#7fe3a0", 5); }
+  // Escolha chegando: mostra o nome do que está na faixa do carro.
+  if (!a.out && S.time > 0 && !S.semDica) { let j = T.caixas.findIndex((d, i) => { let g = mod(d - a.d, T.L); return g < 6500 && !(a.portao?.[i] > S.time && g > T.L / 2); }); if (j >= 0) { let t = tipoOrbe(j, faixaDe(a.x)), z3 = dupla ? 0.62 : 1, b3 = dupla ? h * 0.25 + 60 : h; caixaPainel(w / 2 - 175 * z3, b3 - 92 * z3, 350 * z3, 46 * z3, "#0b1a26d8"); esfera(t, w / 2 - 145 * z3, b3 - 69 * z3, 17 * z3, 0.6); label(PODERES[t].nome, w / 2 - 118 * z3, b3 - 73 * z3, 18 * z3, PODERES[t].cor, 0, "left"); label(PODERES[t].diz, w / 2 - 118 * z3, b3 - 55 * z3, 13.5 * z3, cream, 0, "left"); } }
   if (a.txtT > 0) label(a.txt, w / 2, h * 0.36, dupla ? 24 : 34, gold, 7);
 }
 // Curva fechada chegando: o botão DRIFT pisca, com o lado da curva na tela.
@@ -4514,7 +4537,7 @@ function botaoDrift(a, T) {
 function botaoFogo(a) {
   let b = pads.querySelector('.losango [data-b="8"][data-i="' + S.ps.indexOf(a) + '"]'); if (!b) return;
   let q = PODERES[a.pod?.[0]], t = q ? q.nome : "FOGO"; if (b.dataset.t == t) return;
-  b.dataset.t = t; b.textContent = t; b.style.background = q ? q.cor : ""; b.style.color = q ? "#0b1420" : "";
+  b.dataset.t = t; b.textContent = t; b.classList.toggle("carregado", !!q); b.style.background = q ? q.cor : ""; b.style.color = q ? "#0b1420" : "";
 }
 // Caixa translúcida de cantos redondos, para o painel não brigar com a pista.
 function caixaPainel(x, y, w, h, cor = "#0b1a26b8") {
@@ -4709,8 +4732,8 @@ class Rele {
 // cada convidado dirige o próprio carro e manda a posição dele.
 const LONGE = 24000; // até aqui a diferença se corrige andando, sem pulo
 const SITE = "https://ousadiamarketing.com.br/jogos/Kalhambeque/",
-  VERSAO = 11,
-  PREFIXO = "ccm-ousadia-v11-",
+  VERSAO = 12,
+  PREFIXO = "ccm-ousadia-v12-",
   LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ",
   MAXSALA = 8;
 let timer, link, ultimoNet = 0, robos = true, placar = {}, meuPid = -1, prazo = 0, trava = null, corrida = 0, tempSala = true, emEspera = false, abrindo = null;
@@ -4872,6 +4895,8 @@ function ouvirConvidado(l, d) {
     if (novo < a.d - LONGE || (a.ultP && p[1] - a.ultP.d > VMAX * 2.2 * passou + 9000)) { if (agora - (a.reenvio || 0) > 1500) { a.reenvio = agora; a.ultP = null; mandar(l, { s: S, n: corrida, pl: placar }); } return; }
     a.ultP = { t: agora, d: p[1] }; a.aus = false;
     a.ad = novo; a.z = Math.max(0, p[10] || 0); a.vz = p[11] || 0;
+    // Poder escolhido no aparelho do convidado: ele sabe em que faixa passou.
+    if (p[13] > (a.np || 0)) { a.np = p[13]; if (p[14] >= 1 && p[14] <= 6 && Number.isInteger(p[14])) pegarPoder(a, p[14]); }
     for (let n = p[8] - (a.nt || 0); n > 0 && n < 9; n--) trocar(a);
     a.nt = Math.max(a.nt || 0, p[8]);
     if (p[12] > (a.moe || 0)) a.moe = p[12];
@@ -4909,7 +4934,7 @@ function sincronizar(t) {
     if (!link || !S || t - ultimoEnvio < (link.rele ? 90 : 50)) return;
     ultimoEnvio = t;
     let a = S.ps[me];
-    send(link, { p: [corrida, a.d | 0, (a.x * 1000) | 0, a.v | 0, (a.st * 100) | 0, (a.boost * 10) | 0, (a.drift * 10) | 0, a.nf || 0, a.nt || 0, (S.time * 1000) | 0, a.z | 0, a.vz | 0, a.moe || 0, a.nr || 0] });
+    send(link, { p: [corrida, a.d | 0, (a.x * 1000) | 0, a.v | 0, (a.st * 100) | 0, (a.boost * 10) | 0, (a.drift * 10) | 0, a.nf || 0, a.nt || 0, (S.time * 1000) | 0, a.z | 0, a.vz | 0, a.moe || 0, a.np || 0, a.pt || 0] });
   } else {
     if (t - ultimoEnvio < (peers.some((l) => l.rele) ? 90 : 66)) return;
     ultimoEnvio = t;
@@ -5037,7 +5062,7 @@ function ouvirAnfitriao(d) {
     if (i < 0) return;
     // Mesma corrida: o carro deste aparelho continua onde está, sem pulo.
     let meuCarro = S && screen == "play" && corrida == d.n && !d.s.done && S.ps[me];
-    if (meuCarro && Math.abs(meuCarro.d - d.s.ps[i].d) < LONGE) for (let k of ["d", "x", "v", "st", "z", "vz", "boost", "drift", "pego", "moe", "nt", "nf", "nr", "nh", "giro", "nitro", "tv", "saida", "largada", "quei", "vacuo", "raspou"]) d.s.ps[i][k] = meuCarro[k];
+    if (meuCarro && Math.abs(meuCarro.d - d.s.ps[i].d) < LONGE) for (let k of ["d", "x", "v", "st", "z", "vz", "boost", "drift", "pego", "moe", "nt", "nf", "nr", "nh", "giro", "nitro", "tv", "saida", "largada", "np", "pt", "portao", "quei", "vacuo", "raspou"]) d.s.ps[i][k] = meuCarro[k];
     let seguia = !!meuCarro;
     S = d.s; me = i; relogio = null; meuPid = S.ps[i].id; corrida = d.n; placar = d.pl || {}; mode = S.mode; circuito = S.map; temp = S.temp || null; prontos = new Set(); if (S.done) ultimaOrdem = S.order;
     for (let a of S.ps) { a.ad = a.d; a.ax = a.x; }
@@ -5431,8 +5456,8 @@ const LICOES = [
     () => cena(3, 1, (a) => { por_(a, 180, 0); a.boost = 1.5; a.nitro = 0.7; fila(a, [[1300, -0.5], [2100, 0.5]]); }, () => { path([W / 2 - 104, 70, W / 2 + 104, 70, W / 2 + 104, 142, W / 2 - 104, 142], "#101b26", ink, 6); for (let i = 0; i < 3; i++) dot(W / 2 - 64 + i * 64, 106, 24, "#ff3b30", "#05090d", 4); bola(W - 80, 420, 44, "#3aa0ee", "NITRO", "#04182a"); S.time = -0.4; let q = { giros: 0.7 }; contaGiros(q, W / 2, 372, 74); })],
   ["Drift", "Setas na tela e o botão piscando avisam a <b>curva fechada</b>. Vire e segure <b>DRIFT</b>: o carro contorna e <b>enche o nitro</b>.", "Sem drift, o carro abre a curva, perde embalo e vai parar no mato. Na reta, o mesmo botão freia.",
     () => cena(5, 3, (a, T) => { let i = T.curva.findIndex((v, j) => v > 4 && j > 80 && !T.zona[j]); por_(a, i, 0.25); a.st = 1; a.drift = 0.9; for (let q = 0; q < 14; q++) marcarPneu(Object.assign({}, a, { x: a.x - q * 0.012 }), i + 5 + q); }, () => { bola(W - 190, 430, 38, "#4fc27c", "DRIFT", ink); balao("Segure na curva", W - 330, 430); })],
-  ["Poderes", "Passe por cima de um <b>orbe</b> para guardar o poder. Cabem 3, e o <b>FOGO</b> lança o primeiro. Sem poder, o FOGO atira.", "<b>Míssil</b> persegue • <b>Onda</b> derruba em volta • <b>Mina</b> fica para trás • <b>Escudo</b> segura uma pancada • <b>Raio</b> cai no líder • <b>Nitro</b> enche a barra.",
-    () => cena(1, 2, (a, T) => { a.d = T.caixas[1] - 3000; a.x = 0; a.pod = [1, 4, 5]; let b = S.ps[1]; b.d = a.d + 1500; b.x = -0.62; b.flash = 0; S.shots = [{ d: a.d + 700, x: -0.4, from: 0, k: 10, v: 0, life: 1 }]; }, () => { [1, 2, 3, 4, 5, 6].forEach((t, i) => { let x = W / 2 + (i - 2.5) * 118; esfera(t, x, 420, 30, 0.5); label(PODERES[t].nome, x, 474, 17, PODERES[t].cor, 5); }); })],
+  ["Poderes", "No pórtico <b>ESCOLHA SEU PODER</b> há 4 ícones: passe em cima do que você quer. Cabem 3, e o <b>FOGO</b> lança o primeiro.", "<b>Míssil</b> persegue • <b>Onda</b> derruba em volta • <b>Mina</b> fica para trás • <b>Escudo</b> segura uma pancada • <b>Raio</b> cai no líder • <b>Nitro</b> enche a barra.",
+    () => cena(1, 2, (a, T) => { a.d = T.caixas[1] - 2300; a.x = 0.23; S.semDica = true; a.pod = [1, 4, 5]; let b = S.ps[1]; b.d = a.d + 5000; b.x = -0.62; b.flash = 0; }, () => { [1, 2, 3, 4, 5, 6].forEach((t, i) => { let x = W / 2 + (i - 2.5) * 118; esfera(t, x, 420, 30, 0.5); label(PODERES[t].nome, x, 474, 17, PODERES[t].cor, 5); }); })],
   ["Rampas e moedas", "Suba na <b>rampa</b> para voar por cima da lama, da água e dos obstáculos. Quanto mais rápido, mais longe.", "Cada <b>moeda</b> enche um pouco o nitro. Na Temporada, também vale R$&nbsp;40.",
     () => tres([() => cena(3, 1, (a, T) => { let r = T.rampas[0]; a.d = r.d - 2300; a.x = r.x; S.ps[1].d = r.d + 9000; }), () => cena(3, 1, (a, T) => { let r = T.rampas[0]; a.d = r.d + 1500; a.x = r.x; a.z = 560; a.vz = 400; S.ps[1].d = r.d + 9000; })], ["Suba", "Voe"])],
   ["Lama, ponte e água", "As placas amarelas avisam. O <b>atoleiro</b> segura muito, mas sempre sobra uma faixa seca.", "A <b>ponte de madeira</b> e a <b>água</b> freiam todo mundo. Guarde nitro para a saída.",
@@ -5573,6 +5598,7 @@ function home() {
     B("Rádio", "radio()") +
     B("Como jogar", "help(0)") +
     '</div><a class="ousadia" href="/jogos/">Jogos da Ousadia ↗</a></div>';
+  ui.insertAdjacentHTML?.("beforeend", '<small class="versao">versão ' + VERSAO + "</small>");
 }
 function row(s) {
   return '<div class="row">' + s + "</div>";
