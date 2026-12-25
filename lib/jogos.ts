@@ -26,7 +26,7 @@ export const JOGOS: Jogo[] = [
     nome: "Égua da Tacada!",
     pasta: "Egua-da-Tacada",
     descricao:
-      "Golfe maluco na Amazônia. Tem vento, chuva, boto, macaco e até a boiúna mexendo na sua bola. São 3 ou 10 fases, contra os robôs, no mesmo celular ou em sala online.",
+      "Golfe maluco na Amazônia. Três tacos, vento, chuva e bichos da Amazônia pelo caminho. São 3 ou 10 fases, contra os robôs, no mesmo celular ou em sala online.",
     etiquetas: ["Golfe", "1 a 4 pessoas", "Celular e computador"],
   },
 ];
