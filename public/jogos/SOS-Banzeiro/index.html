@@ -85,7 +85,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #foto{position:fixed;right:max(16px,env(safe-area-inset-right));top:calc(186px + max(0px,env(safe-area-inset-top)));width:52px;height:48px;background:var(--creme);border:3px solid var(--tinta);border-radius:12px;padding:7px}
 #foto svg{width:100%;height:100%;fill:none;stroke:var(--tinta);stroke-width:3}
 #turbo{bottom:max(28px,env(safe-area-inset-bottom))}
-#conta{left:0;right:0;text-align:center;top:calc(236px + max(0px,env(safe-area-inset-top)));bottom:auto}
+#conta{left:0;right:0;text-align:center;top:calc(292px + max(0px,env(safe-area-inset-top)));bottom:auto}
 #quem{justify-content:center;gap:16px;background:#0b3a40d9;color:#fff;text-align:center}
 #quem h2{margin:0;font:400 clamp(30px,8.5vw,46px)/1.05 "Alfa Slab One",serif;color:var(--sol);-webkit-text-stroke:6px var(--tinta);paint-order:stroke fill}
 #quem>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px;width:min(760px,100%)}
@@ -108,7 +108,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #logo{position:absolute;top:max(5%,env(safe-area-inset-top));left:0;right:0;margin:auto;width:min(92%,560px);height:auto}
 @media(max-height:480px){#acao{bottom:16px}#stick{width:112px;height:112px}#mapa{width:92px;height:92px}#foto{top:164px}#grana{top:10px;right:66px}#meta{top:62px;left:210px;right:130px}}
 @media(max-height:480px){#conta{top:142px}#toast{top:46%}}
-#brg{position:fixed;left:12px;top:calc(214px + max(0px,env(safe-area-inset-top)));display:flex;gap:6px;align-items:center;min-height:46px;padding:4px 13px 4px 8px;background:var(--creme);border:3px solid var(--tinta);border-radius:12px;font:400 16px/1.1 "Alfa Slab One",serif}
+#brg{position:fixed;left:12px;top:calc(238px + max(0px,env(safe-area-inset-top)));display:flex;gap:6px;align-items:center;min-height:46px;padding:4px 13px 4px 8px;background:var(--creme);border:3px solid var(--tinta);border-radius:12px;font:400 16px/1.1 "Alfa Slab One",serif}
 #brg svg{width:26px;height:26px;fill:var(--coral);stroke:var(--tinta);stroke-width:2.5}#brg.al{background:var(--coral);color:#fff;animation:pul 1s infinite}#brg.al svg{fill:var(--sol)}@keyframes pul{50%{transform:scale(1.06)}}
 #salvo{position:fixed;left:50%;transform:translateX(-50%);bottom:max(8px,env(safe-area-inset-bottom));background:var(--tinta);color:var(--creme);border-radius:9px;padding:3px 12px;font-size:14px;pointer-events:none}
 #brig,#menu{background:#0b3a40e8;color:#fff}#brig>div,#menu>div{width:min(620px,100%);margin:auto;display:grid;gap:12px}#brig h2,#menu h2{margin:0;text-align:center;font:400 clamp(26px,7vw,38px)/1.05 "Alfa Slab One",serif;color:var(--sol);-webkit-text-stroke:6px var(--tinta);paint-order:stroke fill}#brig p,#menu p{margin:0;text-align:center}
@@ -121,6 +121,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @keyframes dF{0%{transform:translateY(20px)}70%,100%{transform:translateY(-46px)}}@keyframes dL{0%,100%{transform:translate(-44px,-18px)}50%{transform:translate(44px,-18px)}}@keyframes dT{50%{transform:scale(.6)}}
 @media(max-height:480px){#brig .fo{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}#brig .fo h3{grid-column:1/-1}#brig>div{width:min(740px,100%);gap:8px}#brig .big{min-height:50px;padding:9px}#menu>div{grid-template-columns:1fr 1fr;width:min(620px,100%)}#menu h2,#menu .big,#menu p{grid-column:1/-1}#menu .big{min-height:48px;padding:8px}#brg{top:114px}#dica{width:112px;height:112px}#mini p{font-size:15px}.mops{grid-auto-flow:column;grid-auto-columns:1fr;width:min(740px,calc(100% - 24px))}.mops button{font-size:14px}}
 @media(prefers-reduced-motion:reduce){#brg.al{animation:none}}
+#mapg{position:fixed;inset:0;background:#4fae5c}#mapg canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#mapg .topo{position:absolute;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none}#mapg .topo b{background:var(--tinta);color:var(--creme);border-radius:10px;padding:8px 13px;font-size:16px}#mapg button{pointer-events:auto;background:var(--creme);color:var(--tinta);border:3px solid var(--tinta);border-radius:12px;min-height:48px;min-width:48px;padding:6px 15px;font:400 18px/1.1 "Alfa Slab One",serif}#mapg .zz{position:absolute;right:max(12px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);display:grid;gap:8px}#mapg .zz button{padding:6px;font-size:26px}#mapg .zz svg{width:28px;height:28px;fill:#ffc93c;stroke:var(--tinta);stroke-width:3;stroke-linejoin:round}#mapg .pe{position:absolute;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));background:var(--creme);border:3px solid var(--tinta);border-radius:14px;padding:9px 13px;display:flex;gap:12px;align-items:center;justify-content:space-between;max-width:620px;margin:auto}#mapg .pe button{background:var(--coral);color:#fff;font-size:16px;flex:none}
+@media(max-height:480px){#mapg .zz{top:62%}#mapg .zz button{min-height:40px;min-width:44px;font-size:20px;padding:3px}}
 </style></head><body>
 <canvas id="c" role="img" aria-label="Cena do jogo no rio Xingu"></canvas>
 <div id="hud" hidden><div id="rede"><small>Rede</small> 0</div><div id="bars"></div><div id="grana">R$ 0</div><button id="pausa" aria-label="Pausar e ajustar"><svg viewBox="0 0 32 32"><path d="M11 7v18M21 7v18"/></svg></button></div>
@@ -135,16 +137,17 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="stick" hidden><i></i></div><button id="acao" hidden></button>
 <section id="fala" hidden><header><canvas width="168" height="168"></canvas><div><div id="nome"></div><div id="papel"></div></div></header><p id="txt"></p><div id="ops"></div></section>
 <section id="cap" class="tela" hidden><h2></h2><p></p></section>
-<section id="ini" class="tela"><canvas id="logo" width="1120" height="520" role="img" aria-label="SOS Banzeiro"></canvas><p>A gente só colhe o que planta.</p><button class="big" id="jogar" disabled>Carregando o rio...</button><button class="sec" id="cont" hidden>Continuar de onde parei</button><small>Mundo aberto, capítulo do Xingu. Dois personagens, duas histórias. Salva sozinho. História e pessoas de ficção. Versão de teste 3.</small></section>
+<section id="ini" class="tela"><canvas id="logo" width="1120" height="520" role="img" aria-label="SOS Banzeiro"></canvas><p>A gente só colhe o que planta.</p><button class="big" id="jogar" disabled>Carregando o rio...</button><button class="sec" id="cont" hidden>Continuar de onde parei</button><small>Mundo aberto, capítulo do Xingu. Dois personagens, duas histórias. Salva sozinho. História e pessoas de ficção. Versão de teste 4.</small></section>
 <section id="quem" class="tela" hidden><h2>Quem tu vai ser?</h2><div><button data-h="Jaci"><canvas width="168" height="168"></canvas><span><b>Jaci</b>Piloto ribeirinha. Começa no Porto da Volta, no meio do rio.<em>Tentação: o jet ski</em></span></button><button data-h="Cauã"><canvas width="168" height="168"></canvas><span><b>Cauã</b>Comunicador e entregador de bike. Começa em Altamira, na cidade.<em>Tentação: viralizar</em></span></button></div><p>O mesmo fogo, dois lados. Quem tu não escolher aparece na história do outro.</p></section>
 <section id="album" class="tela" hidden></section>
+<section id="mapg" hidden><canvas></canvas><div class="topo"><b></b><button id="mfec">Fechar</button></div><div class="zz"><button id="mmais" aria-label="Aproximar">+</button><button id="mmenos" aria-label="Afastar">−</button><button id="meu" aria-label="Onde eu tô"><svg viewBox="0 0 32 32"><path d="M16 4l9 23-9-6-9 6z"/></svg></button></div><div class="pe"><span></span><button hidden></button></div></section>
 <section id="brig" class="tela" hidden></section>
 <section id="mini" hidden><canvas></canvas><header><h2></h2><p></p></header><div class="mops"></div></section>
 <section id="menu" class="tela" hidden></section>
 <section id="fim" class="tela" hidden></section>
-<script src="three.min.js?v=3"></script><script src="arte.js?v=3"></script><script src="som.js?v=3"></script><script>
+<script src="three.min.js?v=4"></script><script src="arte.js?v=4"></script><script src="som.js?v=4"></script><script>
 {const vai=(l)=>l.length&&new Promise(r=>{const s=document.createElement('script');s.src=l[0];s.onload=()=>r(vai(l.slice(1)));document.body.append(s)});
 const f=Promise.all(['400 60px "Alfa Slab One"','600 17px Barlow','700 17px Barlow'].map(x=>document.fonts.load(x))).catch(()=>{});
-Promise.race([f,new Promise(r=>setTimeout(r,4000))]).then(()=>{letra(document.querySelector('#logo').getContext('2d'),'SOS',560,120,132);letra(document.querySelector('#logo').getContext('2d'),'BANZEIRO',560,310,172);setTimeout(()=>vai(['mundo.js?v=3','cidade.js?v=3','mini.js?v=3','jogo.js?v=3']),40)})}
+Promise.race([f,new Promise(r=>setTimeout(r,4000))]).then(()=>{letra(document.querySelector('#logo').getContext('2d'),'SOS',560,120,132);letra(document.querySelector('#logo').getContext('2d'),'BANZEIRO',560,310,172);setTimeout(()=>vai(['mundo.js?v=4','cidade.js?v=4','mini.js?v=4','jogo.js?v=4']),40)})}
 </script>
 </body></html>

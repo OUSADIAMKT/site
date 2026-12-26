@@ -25,6 +25,7 @@ const Som=(()=>{let A,mst,mus,sfxG,on=true,est=0,ir=false,prox=0,pas=0,tenso=fal
   mudo(){on=!on;if(A)mst.gain.setTargetAtTime(on?.75:0,A.currentTime,.03);return on},
   motor(v,f=1){if(A){mot.g.gain.setTargetAtTime(v,A.currentTime,.1);mot.frequency.setTargetAtTime(55*f,A.currentTime,.1)}},
   musica(v){mOn=v;if(A)musG.gain.setTargetAtTime(v?1:0,A.currentTime,.05)},
+  mugido(){if(!A||A.state!='running')return;const t=A.currentTime,o=nota(150,t,1.1,.11,'sawtooth',sfxG);o.frequency.linearRampToValueAtTime(175,t+.3);o.frequency.linearRampToValueAtTime(118,t+1)},
   chiado(v){if(!A||A.state!='running')return;if(!ch){if(v<=0)return;const b=A.createBuffer(1,A.sampleRate,A.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const n=A.createBufferSource(),f=A.createBiquadFilter();ch=A.createGain();ch.gain.value=0;n.buffer=b;n.loop=true;f.type='bandpass';f.frequency.value=2400;n.connect(f).connect(ch).connect(mst);n.start()}ch.gain.setTargetAtTime(v,A.currentTime,.04)},
   get on(){return on},
   pausa(p){if(A)p?A.suspend():A.resume()},
