@@ -36,6 +36,13 @@ export const JOGOS: Jogo[] = [
       "O banco da sustentabilidade: tabuleiro de negócios na Amazônia. Compre, dispute leilões, negocie e transforme a banca em point. Contra os robôs, no mesmo celular ou em sala online.",
     etiquetas: ["Tabuleiro", "1 a 8 pessoas", "Celular e computador"],
   },
+  {
+    nome: "SOS Banzeiro",
+    pasta: "SOS-Banzeiro",
+    descricao:
+      "Aventura em mundo aberto no Xingu. Pilote o barco com a Jaci ou pedale por Altamira com o Cauã, faça escolhas e enfrente a seca e a fumaça. A gente só colhe o que planta. Versão de teste.",
+    etiquetas: ["Aventura", "1 pessoa", "Celular e computador"],
+  },
 ];
 
 export const urlDoJogo = (j: Jogo) => `/jogos/${j.pasta}/`;
