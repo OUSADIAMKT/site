@@ -30,10 +30,10 @@ export const JOGOS: Jogo[] = [
     etiquetas: ["Golfe", "1 a 4 pessoas", "Celular e computador"],
   },
   {
-    nome: "Bora Faturar!",
-    pasta: "Bora-Faturar",
+    nome: "Banco Verde",
+    pasta: "Banco-Verde",
     descricao:
-      "Tabuleiro de negócios na Amazônia. Compre, dispute leilões, negocie e transforme a banca em point. Contra os robôs, no mesmo celular ou em sala online.",
+      "O banco da sustentabilidade: tabuleiro de negócios na Amazônia. Compre, dispute leilões, negocie e transforme a banca em point. Contra os robôs, no mesmo celular ou em sala online.",
     etiquetas: ["Tabuleiro", "1 a 8 pessoas", "Celular e computador"],
   },
 ];
