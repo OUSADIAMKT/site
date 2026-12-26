@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"><title>Égua da Tacada!</title>
-<meta name="claude:search" content="Jogo de golfe cartoon em 2D ambientado na Amazônia, de 1 a 4 jogadores. A pessoa trava o ângulo com um toque, segura para dar força, solta para bater e toca de novo para frear a bola no ar, com vento constante, passando por rio, areia, lama, vitória-régia, macaco, jacaré, urubu e boiúna em partidas de 3 ou 10 fases com dificuldade crescente. Joga contra robôs, no mesmo celular ou em sala online. Minigolfe, party game.">
+<meta name="claude:search" content="Jogo de golfe cartoon em 2D ambientado na Amazônia, de 1 a 4 jogadores. A pessoa trava o ângulo com um toque, segura para dar força, solta para bater e toca de novo para frear a bola no ar, com vento constante, passando por rio, areia, lama, vitória-régia, macaco, jacaré, urubu e boiúna em partidas de 3, 6 ou 9 campos nos rios Tapajós, Xingu e Amazonas, na mistura dos três ou no jogo completo de 27. Joga contra robôs, no mesmo celular ou em sala online. Minigolfe, party game.">
 <meta name="description" content="Golfe maluco na Amazônia, de 1 a 4 jogadores: boto, macaco e jacaré mexem na sua bola.">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#39bfe0">
 <link rel="canonical" href="https://ousadiamarketing.com.br/jogos/Egua-da-Tacada/">
@@ -24,16 +24,18 @@ nav{display:grid;gap:14px;width:min(330px,86vw)}
 .caixa{width:min(560px,100%);background:#fff7e0;border:5px solid var(--t);border-radius:24px;padding:18px 18px 22px;box-shadow:0 8px 0 var(--t)}
 h2{margin:0 0 12px;font-weight:400;font-size:30px;line-height:1.05;text-align:center}h2 em{font-style:normal;color:#d92350;letter-spacing:.12em}h3{font-weight:400;font-size:21px;margin:16px 0 8px}
 .caixa p,.caixa li,small,.pods p{font-family:Nunito,system-ui,sans-serif;font-weight:700;font-size:16px}.caixa p{text-align:center;margin:8px 0}small{display:block;text-align:center;font-size:14px;margin-top:10px}ol,ul{margin:8px 0;padding-left:22px}li{margin:5px 0}
-.ex{margin:-6px 0 4px;text-align:right}.quem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.quem h3{grid-column:1/-1;margin:6px 0 0}.tipo{padding:4px 2px 8px;border:4px solid transparent;border-radius:16px;background:#f1e2b8;font-size:clamp(10px,2.75vw,16px);white-space:nowrap}.tipo canvas,.pessoa canvas{width:100%;display:block}.tipo.on{border-color:var(--t);background:#8fe3ff}
+.ex{margin:-6px 0 4px;text-align:right}.quem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.tipo{padding:4px 2px 8px;border:4px solid transparent;border-radius:16px;background:#f1e2b8;font-size:clamp(10px,2.75vw,16px);white-space:nowrap}.tipo canvas,.pessoa canvas{width:100%;display:block}.tipo.on{border-color:var(--t);background:#8fe3ff}
 .campo{display:block;margin:12px 0;font-size:17px}input{width:100%;min-height:48px;margin-top:4px;padding:8px 14px;border:4px solid var(--t);border-radius:14px;background:#fff;color:var(--t);font:inherit;font-size:19px}input::placeholder{color:#8d87a0}
 .opc{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;font-size:18px}.opc div{display:flex;border:4px solid var(--t);border-radius:14px;overflow:hidden}.opc button{border:0;background:#fff;min-width:50px;min-height:44px;padding:6px 13px}.opc button+button{border-left:3px solid var(--t)}.opc .on{background:#ffcf33}
 .caixa>.fim:last-child{position:sticky;bottom:-16px;background:#fff7e0;margin:10px -6px -22px;padding:10px 0 18px;z-index:1;border-radius:0 0 18px 18px}.fim{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}.entrar{display:flex;gap:10px;margin-top:18px}.entrar input{margin:0;text-transform:uppercase;letter-spacing:.2em;text-align:center}
+.tam{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 12px}.tam button,.rios button{border:4px solid var(--t);border-radius:16px;background:#fff;padding:7px 4px 9px;font-size:14px;line-height:1.15}.tam button:last-child{grid-column:1/-1;display:flex;gap:10px;align-items:baseline;justify-content:center}.rio3{table-layout:fixed}.rio3 thead th{font-size:13px}.rio3 thead th:first-child{width:30%}.rio3 tbody th{font-size:14px;overflow:hidden;white-space:nowrap;-webkit-text-stroke-width:3px}.rios.um.todos{grid-template-columns:minmax(0,340px)}.tam b{display:block;font-weight:400;font-size:21px}.tam .on,.rios .on{background:#ffcf33}
+.rios{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}.rios button{padding:0 0 8px;overflow:hidden;color:var(--t)}.rios canvas{display:block;width:100%;border-bottom:4px solid var(--t);margin-bottom:5px}.rios b{display:block;font-weight:400;font-size:clamp(16px,4.6vw,20px)}.rios span{display:block;font:700 12.5px/1.25 Nunito,sans-serif;padding:0 6px}.rios i{font-style:normal;display:inline-block;border-radius:7px;padding:0 7px;margin:2px 0;background:#8be07a}.rios .d1{background:#ffe14d}.rios .d2{background:#ff9d8a}.rios .dmix{background:#cdb5ff}.rios .on{box-shadow:0 0 0 3px #ffcf33}@media(min-width:700px){#tela[data-t=campo] .tam{grid-template-columns:repeat(4,1fr)}#tela[data-t=campo] .tam button:last-child{grid-column:auto;display:block}#tela[data-t=campo] .rios.todos{grid-template-columns:minmax(0,300px)}#tela[data-t=campo] .caixa{width:min(760px,100%);padding-top:12px}#tela[data-t=campo] .rios:not(.um){grid-template-columns:repeat(4,1fr)}#tela[data-t=campo] h2{margin-bottom:6px}#tela[data-t=campo] .tam{margin-bottom:8px}#tela[data-t=campo] .tam button{padding:3px 4px 5px}}.rios.um{grid-template-columns:minmax(0,260px);justify-content:center;margin:12px 0 4px}
 .lista{display:grid;gap:8px;flex:1}.pessoa{display:flex;align-items:center;gap:10px;background:#f1e2b8;border-left:10px solid var(--c);border-radius:12px;padding:4px 10px;min-height:54px;font-size:18px}.pessoa canvas{width:58px;height:58px;flex:none}.pessoa button{border:3px solid var(--t);border-radius:12px;background:#fff;padding:0 2px}.pessoa input{margin:0}.vaga{border-left-color:#c9b98a;color:#6d6040}
 .lob{display:flex;gap:14px;align-items:center}.qr{width:150px;border-radius:12px;image-rendering:pixelated}@media(max-width:460px){.lob{flex-direction:column;align-items:stretch}.qr{align-self:center}}
 .pods{display:grid;gap:8px}.pods div,#poderes button{display:flex;align-items:center;gap:10px;text-align:left}.pods p{margin:0;text-align:left}.pods b,#poderes b{display:block;font:400 18px "Lilita One",sans-serif}.pods i,#poderes i{flex:none;width:48px;height:48px;padding:5px;border:4px solid var(--t);border-radius:14px;background:var(--c)}svg{display:block;width:100%;height:100%;stroke:#1b1730;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
-table{width:100%;border-collapse:collapse;font-size:20px;text-align:center}thead th{font-weight:400;font-size:15px}td,th{padding:7px 4px;font-weight:400}tbody th{text-align:left;-webkit-text-stroke:4px var(--t);paint-order:stroke fill;font-size:19px}tbody tr{border-top:3px dashed #d9c68e}.top{background:#ffe88a;border-radius:10px}td b{font-weight:400;font-size:26px}.longa{font-size:16px;table-layout:fixed}.longa thead th{font-size:12px}.longa td,.longa th{padding:6px 0}.longa thead th:first-child{width:25%}.longa thead th:last-child{width:13%;font-size:12px}.longa tbody th{font-size:14px;overflow:hidden;white-space:nowrap;-webkit-text-stroke-width:3px}.longa td b{font-size:19px}
+table{width:100%;border-collapse:collapse;font-size:20px;text-align:center}thead th{font-weight:400;font-size:15px}td,th{padding:7px 4px;font-weight:400}tbody th{text-align:left;-webkit-text-stroke:4px var(--t);paint-order:stroke fill;font-size:19px}tbody tr{border-top:3px dashed #d9c68e}.top{background:#ffe88a;border-radius:10px}td b{font-weight:400;font-size:26px}.longa{font-size:16px;table-layout:fixed}.longa thead th{font-size:12px}.longa td,.longa th{padding:6px 0}.longa thead th:first-child{width:27%}.longa thead th:last-child{width:13%;font-size:12px}.longa tbody th{font-size:13px;overflow:hidden;white-space:nowrap;-webkit-text-stroke-width:3px}.longa td b{font-size:19px}
 .passa{text-align:center;background:#fff7e0;border:5px solid var(--t);border-radius:28px;padding:10px 34px 26px;box-shadow:0 8px 0 var(--t)}.passa canvas{width:min(170px,34vh)}.passa p{margin:0;font-size:20px}.passa h2{font-size:42px;-webkit-text-stroke:8px var(--t);paint-order:stroke fill}
-.podio{display:flex;justify-content:center;margin-top:-8px}.podio canvas{width:min(100%,88vh,520px)}
+.podio{display:flex;justify-content:center;margin-top:-8px}.podio canvas{width:min(150px,28vh)}
 #topo{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:8px;pointer-events:none;z-index:6}#topo button{pointer-events:auto}#topo>div:last-child{display:flex;gap:5px;flex:none}
 #placares{display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100vw - 116px)}@media(orientation:landscape){#placares{display:grid;max-width:31vw}}
 .chip{display:flex;align-items:center;gap:7px;border:3px solid var(--t);border-radius:12px;background:#fff;padding:0 0 0 9px;font-size:15px;overflow:hidden;opacity:.85}.chip b{font-weight:400;flex:1;max-width:118px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.chip i{font-style:normal;background:var(--c);padding:4px 9px;border-left:3px solid var(--t);min-width:32px;text-align:center}.chip.vez{opacity:1;box-shadow:0 0 0 3px #fff}
@@ -2477,12 +2479,66 @@ const BURACOS = [
     urubus: [{ x: 2150, y: -370, a: 230, w: 1.1 }], boiunas: [{ x: 1520, y: 74, H: 280, w: 0.8 }],
   },
 ];
-// Ordem das partidas: da fase mais mansa à mais braba.
-const PARTIDAS = { 3: [0, 1, 2], 10: [0, 3, 1, 4, 2, 5, 8, 7, 6, 9] };
-for (const h of BURACOS) for (const k of ["quedas", "barcos", "urubus", "boiunas"]) h[k] ||= [];
+// Fases novas, em trechos: g é chão (comprimento, altura, tipo), r é rio, q é queda-d'água.
+// O trecho final, de 480, é sempre a chegada com o gramado.
+function criarFase(o, y0, trechos, yT) {
+  const h = { vento: 0, par: 4, tipos: [], rios: [], regias: [], quedas: [], arvores: [], tocos: [], macacos: [], jacares: [], pts: [[-600, y0 - 120], [-300, y0 - 30], [-80, y0], [150, y0]], ...o }; let x = 150, y = y0;
+  for (const [t, n, a, b] of trechos) {
+    if (t == "g") { y = a ?? y; if (b) h.tipos.push([x, x + n, b]); h.pts.push([x + n, y]); }
+    if (t == "r") {
+      h.pts.push([x + 20, y + 30], [x + 65, y + 90], [x + 160, y + 190], [x + n - 150, y + 200], [x + n - 60, y + 90], [x + n - 18, y + 30], [x + n, y + 16]);
+      h.rios.push({ x0: x + 42, x1: x + n - 40, y: y + 74, ...(a?.rio || {}) }); for (const [dx, w, tipo] of a?.ilhas || []) h.regias.push({ x: x + dx, w, tipo }); y += 16;
+    }
+    if (t == "q") {
+      h.pts.push([x + 30, y + 16], [x + 60, a + 60], [x + 140, a + 200], [x + n - 130, a + 200], [x + n - 50, a + 80], [x + n, a + 40]);
+      h.rios.push({ x0: x + 52, x1: x + n - 35, y: a + 74 }); h.quedas.push({ x0: x + 36, x1: x + 112, y0: y + 14, y1: a + 74 }); y = a + 40;
+    }
+    x += n;
+  }
+  const T = (h.taca = x + 480); h.L = T + 400; h.pts.push([T, yT], [T + 340, yT - 20], [T + 460, yT - 110], [T + 900, yT - 280]); BURACOS.push(h);
+}
+// Tapajós: praia branca, água verde-azulada, mata alta.
+criarFase({ nome: "Ilha do Amor", tema: "tapajos" }, 0, [["g", 230], ["r", 330], ["g", 150, 20, "areia"], ["g", 170, -10, "areia"], ["r", 330], ["g", 250, 0, "areia"]], -6);
+criarFase({ nome: "Lago Verde", tema: "tapajos", cores: { agua: ["#3ccf8e", "#14805f"], mar: "#4fd39b" }, arvores: [{ x: 1300, h: 105, w: 30 }] }, 0, [["g", 260], ["r", 760, { ilhas: [[215, 56], [545, 56]] }], ["g", 260, -20]], -10);
+criarFase({ nome: "Ponta do Cururu", tema: "tapajos", cores: { ceu: ["#4a4fb0", "#ff9a6b", "#ffe39a"], mar: "#e79a86", agua: ["#4bb7b8", "#27708f"] } }, 0, [["g", 300], ["g", 260, -120, "areia"], ["g", 240, 10, "areia"], ["r", 420, { ilhas: [[210, 52]] }], ["g", 240, -10]], -6);
+criarFase({ nome: "Sombra da Samaúma", tema: "igapo", arvores: [{ x: 900, h: 270, w: 74 }] }, 0, [["g", 420, -10], ["g", 300, 0], ["g", 260, 20, "lama"], ["g", 300, -20]], -10);
+criarFase({ nome: "Serra da Piraoca", tema: "tapajos", serra: 1 }, 0, [["g", 250], ["r", 380], ["g", 180, 0, "areia"], ["g", 260, -150], ["g", 200, -170, "pedra"], ["g", 260, -310]], -320);
+// Xingu: pedral, corredeira e ilha.
+criarFase({ nome: "Orla de Altamira", tema: "xingu", cidade: 1, barcos: [{ x: 820, a: 90, w: 0.8, y: 124 }] }, 0, [["g", 330, -6, "pedra"], ["g", 60, 50, "pedra"], ["r", 560], ["g", 320, 0, "areia"]], -4);
+criarFase({ nome: "Pedral do Acari", tema: "xingu", tocos: [{ x: 750, h: 42, w: 70, t: "pedra" }, { x: 1250, h: 52, w: 80, t: "pedra" }] }, 0, [["g", 200], ["r", 240], ["g", 260, -10, "pedra"], ["r", 240], ["g", 260, -30, "pedra"], ["g", 160, 0]], -6);
+criarFase({ nome: "Praia do Tracajá", tema: "xingu", tocos: [{ x: 530, h: 26, w: 64, t: "tracaja" }, { x: 690, h: 26, w: 64, t: "tracaja" }, { x: 1410, h: 26, w: 64, t: "tracaja" }] }, 0, [["g", 240], ["g", 420, 10, "areia"], ["r", 420, { ilhas: [[210, 54]] }], ["g", 320, 0, "areia"]], -6);
+criarFase({ nome: "Volta Grande", tema: "xingu", arvores: [{ x: 1060, h: 95, w: 30 }] }, 0, [["g", 220], ["r", 420], ["g", 300, -60], ["g", 160, 0], ["r", 420, { ilhas: [[210, 52]] }], ["g", 260, -20]], -10);
+criarFase({ nome: "Corredeira Braba", tema: "cachoeira", tocos: [{ x: 960, h: 38, w: 70, t: "pedra" }] }, -330, [["g", 260], ["q", 420, -190], ["g", 240, -160, "pedra"], ["q", 420, 0], ["g", 280, 0, "pedra"]], -6);
+// Amazonas: água barrenta, várzea e barranco.
+criarFase({ nome: "Trapiche da Várzea", tema: "amazonas" }, 0, [["g", 240], ["r", 700, { ilhas: [[350, 95, "trapiche"]] }], ["g", 200, 10, "lama"], ["g", 240, -20]], -6);
+criarFase({ nome: "Jardim de Vitória-Régia", tema: "amazonas", cores: { agua: ["#8f8a4a", "#54582f"] } }, 0, [["g", 230], ["r", 1040, { ilhas: [[190, 60], [420, 56], [650, 56], [860, 56]] }], ["g", 260, -10]], -6);
+criarFase({ nome: "Terra Caída", tema: "amazonas" }, 0, [["g", 240], ["r", 420], ["g", 170, 20, "areia"], ["g", 45, -190], ["g", 330, -200]], -200);
+criarFase({ nome: "Campo dos Búfalos", tema: "amazonas", tocos: [{ x: 870, h: 66, w: 116, t: "bufalo" }, { x: 1370, h: 66, w: 116, t: "bufalo" }] }, 0, [["g", 300], ["g", 240, 10, "lama"], ["g", 330, 0], ["g", 200, 10, "lama"], ["g", 260, -20], ["r", 300], ["g", 200, 0]], -6);
+criarFase({ nome: "Lago do Pirarucu", tema: "amazonas", cores: { ceu: ["#e0775a", "#ffb673", "#ffe6a8"] }, boiunas: [{ x: 810, y: 74, H: 270, w: 1.15, t: "pirarucu" }] }, 0, [["g", 250], ["r", 820, { ilhas: [[165, 52], [660, 52]] }], ["g", 300, -20]], -8);
+criarFase({ nome: "Encontro das Águas", tema: "amazonas", barcos: [{ x: 965, a: 120, w: 0.75, y: 74 }] }, 0, [["g", 240], ["r", 1150, { rio: { duas: 1 }, ilhas: [[330, 60], [820, 60]] }], ["g", 240, 0, "areia"]], -6);
+criarFase({ nome: "Pororoca", tema: "amazonas", raio: true, cores: { ceu: ["#3d4466", "#7d8296", "#d9c5a0"], mar: "#8d6a48" }, ondas: [{ x0: 470, x1: 1260, y: 74, H: 190, v: 260 }] }, 0, [["g", 260], ["r", 900, { ilhas: [[250, 60], [650, 60]] }], ["g", 280, 0, "areia"]], -6);
+// Rio de cada fase, da mais mansa à mais braba.
+const RIOS = [
+  { n: "Rio Tapajós", d: "Fácil", t: "Praia branca e mata", l: [0, 10, 4, 11, 1, 12, 7, 13, 14] },
+  { n: "Rio Xingu", d: "Médio", t: "Pedral e cachoeira", l: [3, 15, 5, 16, 17, 2, 18, 8, 19] },
+  { n: "Rio Amazonas", d: "Difícil", t: "Várzea e barranco", l: [20, 21, 6, 22, 23, 24, 25, 26, 9] },
+];
+const TAMANHOS = { 3: [0, 4, 8], 6: [0, 1, 3, 5, 7, 8], 9: [0, 1, 2, 3, 4, 5, 6, 7, 8], 27: [] }; // 27 é o jogo completo: os três rios em sequência
+RIOS.forEach((v, i) => v.l.forEach((k, d) => Object.assign(BURACOS[k], { rio: i, d, nv: Math.round(d * 0.55 + i * 1.6) })));
+// A Mistura sorteia o mesmo tanto de cada rio e vai do mais manso ao mais brabo.
+function percurso(rio, n) {
+  if (n == 27) return RIOS.flatMap((v) => v.l);
+  n = TAMANHOS[n] ? n : 3; if (RIOS[rio]) return TAMANHOS[n].map((d) => RIOS[rio].l[d]);
+  const l = []; for (const v of RIOS) l.push(...v.l.map((k) => [Math.random(), k]).sort((a, b) => a[0] - b[0]).slice(0, n / 3).map((q) => q[1]));
+  return l.sort((a, b) => BURACOS[a].nv + BURACOS[a].d / 9 - BURACOS[b].nv - BURACOS[b].d / 9);
+}
+const vestir = (l, tema, cores) => l.forEach((k) => { if (tema) BURACOS[k].tema = tema; BURACOS[k].cores = { ...cores, ...BURACOS[k].cores }; });
+vestir([0, 4], "tapajos"); vestir([1, 7, 13], 0, { agua: ["#38ad8f", "#186457"] }); vestir([5], "xingu", { mar: "#c9648c" }); vestir([3], 0, { agua: ["#3a9fa8", "#1b5f6c"] }); vestir([6], 0, { agua: ["#a97f48", "#6e4a28"] }); vestir([9], 0, { agua: ["#7d5b4c", "#3d2c3c"] });
+for (const h of BURACOS) for (const k of ["quedas", "barcos", "urubus", "boiunas", "ondas"]) h[k] ||= [];
 // Quem se mexe segue o relógio da jogada, que vai junto com a tacada na sala online.
 const xBarco = (v, t) => v.x + v.a * Math.sin(t * v.w);
 const pUrubu = (v, t) => [v.x + v.a * Math.sin(t * v.w), v.y + 16 * Math.sin(t * 2.3)];
+const xOnda = (v, t) => v.x1 - ((t * v.v) % (v.x1 - v.x0 + 700)); // a pororoca sobe o rio, some e volta
 const altBoiuna = (v, t) => v.H * Math.max(0, Math.sin(t * v.w)) ** 0.7;
 // Água, como no golfe: a bola volta para a margem por onde entrou.
 function margem(h, r, b) {
@@ -2509,6 +2565,10 @@ const FRUTAS = [
   [[680, 110, "acai"], [1500, 180, "castanha"]],
   [[850, 110, "castanha"], [1250, 170, "acai"]],
   [[880, 110, "castanha"], [1180, 120, "tucupi"]],
+  [[870, 130, "acai"]], [[790, 110, "castanha"]], [[580, 90, "tucupi"], [1160, 90, "acai"]], [[900, 380, "castanha"]], [[590, 120, "acai"], [1300, 90, "castanha"]],
+  [[820, 170, "acai"]], [[510, 100, "castanha"], [1010, 120, "tucupi"]], [[610, 80, "castanha"], [1020, 90, "acai"]], [[580, 130, "acai"], [1460, 90, "castanha"]], [[640, 120, "castanha"], [1300, 120, "acai"]],
+  [[560, 120, "castanha"], [740, 90, "acai"]], [[570, 80, "acai"], [1130, 80, "castanha"]], [[600, 110, "castanha"], [1090, 90, "acai"]], [[870, 150, "acai"], [1620, 100, "tucupi"]], [[570, 90, "castanha"], [1050, 90, "tucupi"]],
+  [[720, 90, "castanha"], [1210, 90, "acai"]], [[660, 100, "tucupi"], [1060, 90, "castanha"]],
 ];
 // Regras Raiz: cipó fecha o alto (pede tacada baixa) e paredão fecha o baixo (pede tacada alta).
 const RAIZ_EXTRA = [
@@ -2522,20 +2582,24 @@ const RAIZ_EXTRA = [
   { muros: [[1240, 60, 46]] },
   { tetos: [[230, 540, -845]] },
   { muros: [[1990, 60, 46]] },
+  { muros: [[320, 80, 46]] }, { tetos: [[200, 390, -190]] }, { muros: [[360, 90, 46]] }, { tetos: [[1240, 1420, -260]] }, { muros: [[870, 90, 46]] },
+  { muros: [[1210, 80, 46]] }, { tetos: [[170, 330, -230]] }, { muros: [[320, 80, 46]] }, { tetos: [[850, 1010, -330]] }, { muros: [[1650, 70, 46]] },
+  { muros: [[1210, 70, 46]] }, { muros: [[310, 90, 50]] }, { tetos: [[180, 360, -230]] }, { muros: [[340, 100, 50]] }, { muros: [[310, 90, 46]] },
+  { muros: [[1650, 80, 46]] }, { tetos: [[220, 390, -210]] },
 ];
 for (const [k, h] of BURACOS.entries()) Object.assign(h, { k, tetos: [], muros: [], frutas: FRUTAS[k], vcopo: 600 });
 // Chuva: 1 é chuva, 2 é temporal. Chão molhado escorrega mais e quica menos; areia molhada segura menos.
-for (const [k, n] of [[1, 1], [2, 2], [7, 1], [8, 2]]) BURACOS[k].chuva = n;
+for (const [k, n] of [[2, 1], [8, 2], [18, 1], [6, 1], [22, 1], [26, 2]]) BURACOS[k].chuva = n;
 const MOLHADO = { grama: { e: 0.38, at: 175, tg: 0.9 }, green: { e: 0.26, at: 155, tg: 0.84 }, areia: { e: 0.12, at: 900, tg: 0.5 }, pedra: { e: 0.66, at: 95, tg: 0.96 }, lama: TERRA.lama };
 // Um bicho por fase. A cachoeira dobrada já tem as quedas, então fica sem.
-const BICHO = ["", "macacos", "jacares", "", "barcos", "urubus", "jacares", "macacos", "", "boiunas"];
+const BICHO = ["", "macacos", "jacares", "", "barcos", "urubus", "jacares", "macacos", "", "boiunas", "", "", "", "", "", "barcos", "", "", "", "", "", "", "", "", "boiunas", "barcos", ""];
 for (const h of BURACOS) for (const k of ["macacos", "jacares", "barcos", "urubus", "boiunas"]) if (BICHO[h.k] != k) h[k] = [];
 BURACOS[5].urubus.length = 1;
 BURACOS[8].arvores.shift();
 BURACOS[7].arvores = [{ x: 420, h: 110, w: 32 }, { x: 1150, h: 85, w: 30 }, { x: 1850, h: 90, w: 30 }]; BURACOS[7].macacos = [{ x: 468, h: 82 }, { x: 1198, h: 62 }, { x: 1898, h: 66 }]; BURACOS[6].arvores.shift(); BURACOS[9].arvores = [];
 // Chegada: zona de aproximação, obstáculo na frente, gramado plano e areia atrás.
 // O longo não para no gramado; quem segura ali é o curto.
-const FRENTE = ["areia", "agua", "areia", "lama", "areia", "agua", "areia", "agua", "lama", "agua"];
+const FRENTE = ["areia", "agua", "areia", "lama", "areia", "agua", "areia", "agua", "lama", "agua", "areia", "areia", "areia", "lama", "areia", "areia", "agua", "areia", "areia", "agua", "lama", "agua", "areia", "lama", "agua", "areia", "agua"];
 for (const h of BURACOS) {
   const T = h.taca, a = T - 480, f = FRENTE[h.k], i = h.pts.findIndex((p) => p[0] >= a), [x0, y0] = h.pts[i - 1], [x1, y1] = h.pts[i], u = (a - x0) / (x1 - x0), yT = h.pts.find((p) => p[0] == T)[1];
   const novo = [[a, y0 + (y1 - y0) * u * u * (3 - 2 * u)], [T - 300, yT + 6], ...(f == "agua" ? [[T - 222, yT + 96]] : [[T - 222, yT + 24]]), [T - 156, yT], [T, yT], [T + 156, yT], [T + 225, yT + 20], [T + 300, yT - 4]];
@@ -2548,8 +2612,12 @@ for (const h of BURACOS) {
 const VERDES = [
   { hw: 0, g: [0, 0] }, { hw: -30, g: [12, -14] }, { hw: -20, g: [20, 6], m: [40, 30, 50, 60] }, { hw: 25, g: [0, 11] }, { hw: 38, g: [-10, 18] },
   { hw: 42, g: [-15, -25] }, { hw: -36, g: [10, -32], m: [-50, 10, 60, 60] }, { hw: 30, g: [-26, 15], m: [55, -20, 60, 65] }, { hw: -42, g: [20, 22], m: [-40, 20, 55, 60] }, { hw: 10, g: [24, 28], m: [50, 45, 70, 65] },
+  { hw: 20, g: [6, -8] }, { hw: -28, g: [-8, 12] }, { hw: 34, g: [12, -10] }, { hw: -10, g: [0, 14], m: [40, -30, 45, 55] }, { hw: 24, g: [-22, 0], m: [-50, 0, 45, 55] },
+  { hw: -30, g: [10, 12] }, { hw: 18, g: [-14, -12] }, { hw: -38, g: [8, 18] }, { hw: 36, g: [18, -16], m: [-40, 0, 50, 60] }, { hw: -20, g: [22, 16], m: [50, 20, 55, 60] },
+  { hw: 14, g: [-18, 18] }, { hw: 40, g: [16, -22] }, { hw: -40, g: [-24, 16], m: [45, 0, 55, 60] }, { hw: 26, g: [20, 24] }, { hw: -24, g: [-22, -22], m: [-45, 30, 60, 60] },
+  { hw: 42, g: [24, -24], m: [40, 10, 60, 60] }, { hw: -34, g: [-26, 26], m: [-40, -20, 65, 65] },
 ];
-[4, 4, 4, 4, 4, 4, 4, 4, 3, 5].forEach((p, k) => (BURACOS[k].par = p));
+for (const h of BURACOS) h.par = [3, 8, 12, 13, 20, 24].includes(h.k) ? 3 : [9, 18].includes(h.k) ? 5 : 4;
 const VA = 172, VB = 118; // meio comprimento e meia largura do gramado
 const RAIZ = BURACOS.map((h, k) => {
   const n = JSON.parse(JSON.stringify(h)), e = RAIZ_EXTRA[k];
@@ -2602,7 +2670,7 @@ const sugerir = (h, b) => (b.vd ? 2 : distancia(h, b) < 450 ? 1 : 0);
 function pisouNoGramado(W, b) {
   const h = W.h, hw = VERDES[h.k].hw; if (tipoEm(h, b.x) != "green" || rioEm(h, b.x)) return;
   b.vd = 1; b.u = Math.max(-150, Math.min(150, b.x - h.taca)); b.w = Math.max(-74, Math.min(74, W.v.y * 0.7)) * Math.sqrt(1 - (b.u / VA) ** 2);
-  const mn = 60 + PARTIDAS[10].indexOf(h.k) * 4; // a primeira tacada no gramado nunca é de graça
+  const mn = 60 + (h.d * 3 + h.rio * 6); // a primeira tacada no gramado nunca é de graça
   if (Math.hypot(b.u, b.w - hw) < mn) b.w = hw + (b.w >= hw ? 1 : -1) * Math.sqrt(mn * mn - Math.min(mn - 1, Math.abs(b.u)) ** 2);
   W.ev.push({ k: "gramado", i: W.tq, x: b.x, y: b.y, f: 0, q: 0 });
 }
@@ -2684,13 +2752,15 @@ function passo(W) {
       }
       if (!fogo) caixa(b, a.x, a.w / 2, topo, g, E, "tronco");
     }
-    if (!fogo) for (const a of h.tocos) caixa(b, a.x, a.w / 2, chao(h, a.x) - a.h, chao(h, a.x) + 20, E, "tronco");
+    if (!fogo) for (const a of h.tocos) caixa(b, a.x, a.w / 2, chao(h, a.x) - a.h, chao(h, a.x) + 20, E, a.t || "tronco");
     if (!fogo) {
       if (dela && !b.mole) {
         const pega = (m, tt, k, x, y) => { b.ja.bicho = 1; b.m = m; b.tt = tt; b.quem = k; b.x = x; b.y = y; b.vx = b.vy = 0; if (m != "macaco") { b.rio = rioEm(h, x); b.pen++; } E(m, b); };
         for (const [k, a] of h.macacos.entries()) if (!b.ja.bicho && Math.hypot(b.x - a.x, b.y - (chao(h, a.x) - a.h)) < 40 + b.r) pega("macaco", 1.1, k, a.x + 6, chao(h, a.x) - a.h - 26);
         for (const [k, a] of h.jacares.entries()) if (!b.ja.bicho && Math.hypot(b.x - a.x, (b.y - (a.y - 22)) * 1.1) < 44 + b.r) pega("jacare", 1.5, k, a.x, a.y - 16);
         for (const [k, v] of h.boiunas.entries()) { const a = altBoiuna(v, R); if (a >= 30 && !b.ja.bicho && Math.hypot(b.x - v.x, b.y - (v.y - a)) < 46 + b.r) pega("boiuna", 1.5, k, v.x, v.y - a); else if (a >= 30 && b.m == "livre") caixa(b, v.x, 24, v.y - a, v.y + 20, E, "couro"); }
+        // pororoca: pegou na onda, vale como cair no rio. Quem já está na ilha se salva.
+        for (const v of h.ondas) if (!b.pen && !b.ja.regia && Math.abs(b.x - xOnda(v, R)) < 48 && b.y > v.y - v.H && rioEm(h, b.x)) { b.m = "boto"; b.tt = 1.9; b.rio = rioEm(h, b.x); b.pen++; b.y = v.y + 26; b.vx = b.vy = 0; E("onda", b); E("boto", b); }
         // urubu não carrega mais: é trombada, a bola perde o embalo e cai
         for (const [k, v] of h.urubus.entries()) { const [x, y] = pUrubu(v, R); if (!b.ja.bicho && Math.hypot(b.x - x, b.y - y) < 30 + b.r) { b.ja.bicho = 1; b.quem = k; b.vx *= 0.35; b.vy = Math.max(b.vy, 0) * 0.3 + 40; E("urubu", b); } }
       }
@@ -2838,170 +2908,6 @@ function texto(t, x, y, tam, cor = "#fff", borda = TINTA, lw = 0, al = "center")
   c.lineWidth = lw || tam * 0.26; c.strokeStyle = borda; c.strokeText(t, x, y); c.fillStyle = cor; c.fillText(t, x, y);
 }
 
-// ---------- Turma da Ousadia: o mesmo desenho do Bora Faturar!. Gerado; mude lá e gere de novo. ----------
-const TURMA = (() => {
-const { abs, sin, cos, PI, round } = Math, TINTA = "#1b1730"; let c;
-const PESSOAS = [
-  { n: "Jackson", pele: "#b87246", cab: "#17110f", tipo: "aba", festa: "Bora faturar!", chora: "Isso é lag!" },
-  { n: "Juliana", pele: "#dca67c", cab: "#271b1b", tipo: "preso", festa: "Mana, arrasei!", chora: "Mana do céu…" },
-  { n: "Heitor", pele: "#f2c8a6", cab: "#3b2a22", tipo: "guri", festa: "Tá na mão!", chora: "Não valeu!" },
-  { n: "Beatriz", pele: "#e8b184", cab: "#5a3220", tipo: "rabo", festa: "Te mete comigo!", chora: "Ah, não!" },
-  { n: "Daniel", pele: "#f0c49e", cab: "#ecc35c", tipo: "liso", festa: "Olha o pai!", chora: "Logo eu?" },
-  { n: "Diego", pele: "#e6b68e", cab: "#4b464c", tipo: "grisalho", festa: "Fechou negócio!", chora: "Me quebrou…" },
-  { n: "Thayane", pele: "#f3cbae", cab: "#33211c", tipo: "diva", festa: "Égua, é meu!", chora: "Que facada!" },
-  { n: "Jakellyne", pele: "#8f5836", cab: "#1c1417", tipo: "longo", festa: "Paga, mana!", chora: "Vou chorar…" },
-];
-function forma(cor, lw = 3) { if (cor) { c.fillStyle = cor; c.fill(); } if (lw) { c.lineWidth = lw; c.strokeStyle = TINTA; c.lineJoin = c.lineCap = "round"; c.stroke(); } }
-function bola(x, y, rx, ry, cor, lw = 3, g = 0) { c.beginPath(); c.ellipse(x, y, rx, ry ?? rx, g, 0, 7); forma(cor, lw); }
-function rr(x, y, w, h, r, cor, lw = 3) { c.beginPath(); c.roundRect(x, y, w, h, r); forma(cor, lw); }
-function poli(ps, cor, lw = 3) { c.beginPath(); ps.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.closePath(); forma(cor, lw); }
-function linha(ps, cor, lw) { c.beginPath(); ps.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.lineWidth = lw; c.strokeStyle = cor; c.lineJoin = c.lineCap = "round"; c.stroke(); }
-function membro(x0, y0, x1, y1, lw, cor) { linha([[x0, y0], [x1, y1]], TINTA, lw + 5); linha([[x0, y0], [x1, y1]], cor, lw); }
-function curva(d, cor, lw = 3) { const p = new Path2D(d); if (cor) { c.fillStyle = cor; c.fill(p); } if (lw) { c.lineWidth = lw; c.strokeStyle = TINTA; c.lineJoin = c.lineCap = "round"; c.stroke(p); } }
-function tom(h, f) { const n = parseInt(h.slice(1), 16), g = (s) => { const v = (n >> s) & 255; return round(f < 0 ? v * (1 + f) : v + (255 - v) * f); }; return `rgb(${g(16)},${g(8)},${g(0)})`; }
-function pessoa(q, cor, h = "ok", t = 0, so = "") { // so: "tras" (cabelo de trás), "cabeca" ou tudo
-  const p = PESSOAS[q], T = p.tipo, s = p.pele, b = p.cab, pulo = h == "festa" ? -abs(sin(t * 9)) * 8 : 0, dy = h == "triste" ? 5 : sin(t * 2.4) * 0.8;
-  c.save(); if (!so) c.translate(0, pulo);
-  if (so != "cabeca") {
-  if (T == "ondas") curva("M-32-66C-52-40-40-10-34 2H34C42-10 52-40 32-66Z", b);
-  if (T == "rabo") { // xuxinha pequena, de cabelo ralo e meio crespo
-    c.save(); c.translate(24, -80); c.rotate(sin(t * 3) * 0.12); curva("M0 2C3-7 11-10 15-6C20-7 23-2 21 3C24 7 20 12 15 11C11 14 5 11 2 7Z", b, 2.6); for (const [x, y] of [[9, 0], [16, 3]]) { c.beginPath(); c.arc(x, y, 3, PI * 0.8, PI * 2); c.lineWidth = 1.7; c.strokeStyle = "#8a5a3c"; c.stroke(); } c.restore();
-  }
-  if (T == "preso") { // rabo de cavalo baixo, caindo de lado, com as pontas mais claras
-    c.save(); c.translate(24, -42); c.rotate(sin(t * 2.4) * 0.05); curva("M-6-14C14-18 26-4 24 12C23 24 30 28 22 38C8 40-2 30 0 16C1 6-6 0-6-14Z", b); linha([[16, 14], [16, 24], [21, 33]], "#8f5c36", 3.5); linha([[8, 12], [8, 24], [13, 33]], "#8f5c36", 3); c.restore();
-  }
-  if (T == "longo") { // cabelo preto, liso e comprido
-    curva("M-33-70C-48-46-46-14-42 8C-34 14-26 12-20 8H20C26 12 34 14 42 8C46-14 48-46 33-70Z", b);
-    for (const l of [[[-39, -40], [-39, -20], [-36, 2]], [[39, -40], [39, -20], [36, 2]]]) linha(l, "#4a3a44", 2.5);
-  }
-  if (T == "diva") { // cabelo solto até o ombro, com mechas claras nas pontas
-    curva("M-33-68C-46-46-46-22-38-8C-30-4-24-8-20-14H22C26-6 34-4 40-8C48-24 46-46 33-68Z", b);
-    for (const l of [[[-39, -40], [-38, -26], [-34, -13]], [[-33, -36], [-31, -22], [-28, -13]], [[40, -42], [40, -27], [36, -13]], [[34, -36], [33, -22], [30, -12]]]) linha(l, "#b27a45", 3);
-  }
-  if (T == "franja") curva("M-35-66C-42-40-40-26-34-16H34C40-26 42-40 35-66Z", b);
-  }
-  if (so == "tras") return c.restore();
-  if (!so) {
-  if (h == "festa") { const l = T == "diva" || T == "longo" ? 52 : 42; membro(-26, -10, -l, -48, 10, s); membro(26, -10, l, -50, 10, s); }
-  curva("M-34 12C-36-14-20-24 0-24S36-14 34 12Z", cor); curva("M-11-25C-8-12 8-12 11-25Z", s);
-  if (T == "guri") { // camiseta listrada
-    c.save(); c.clip(new Path2D("M-34 12C-36-14-20-24 0-24S36-14 34 12Z")); for (const y of [-9, -1, 7]) linha([[-36, y + 1.5], [0, y], [36, y + 1.5]], "rgba(255,255,255,.75)", 2.6); c.restore();
-    curva("M-34 12C-36-14-20-24 0-24S36-14 34 12Z", 0); curva("M-11-25C-8-12 8-12 11-25Z", s);
-  }
-  if (T == "longo") { c.beginPath(); c.moveTo(-12, -23); c.quadraticCurveTo(0, -4, 12, -23); c.lineWidth = 2; c.strokeStyle = "#eef2f7"; c.stroke(); bola(0, -12, 2.4, 2.4, "#fff", 1.5); }
-  if (T == "preso") { bola(-17, -7, 4.5, 4.5, "#2b2735", 2); bola(-17, -7, 1.6, 1.6, "#fff", 0); }
-  if (T == "diva") { c.beginPath(); c.moveTo(-13, -23); c.quadraticCurveTo(0, -5, 13, -23); c.lineWidth = 4.5; c.strokeStyle = TINTA; c.stroke(); c.lineWidth = 2; c.strokeStyle = "#eef2f7"; c.stroke(); bola(0, -11, 3.2, 3.8, "#ffb3c4", 2); }
-  }
-  c.translate(0, -54 + dy); c.rotate(h == "triste" ? 0.1 : sin(t * 1.7 + q) * 0.03);
-  bola(-32, 3, 6, 8, s); bola(32, 3, 6, 8, s);
-  if (T == "coque") { bola(0, -40, 15, 13, b); bola(-33, 14, 4, 5, "#ffcf33", 2.5); bola(33, 14, 4, 5, "#ffcf33", 2.5); }
-  if (T == "cachos") for (const [x, y] of [[-30, -10], [-26, -26], [-12, -35], [6, -36], [22, -28], [30, -12]]) bola(x, y, 12, 12, b);
-  curva("M-32-2C-32-26-18-34 0-34S32-26 32-2C32 20 18 30 0 30S-32 20-32-2Z", s);
-  // rosto
-  const pisca = sin(t * 1.3 + q * 2) > 0.985, tr = h == "triste";
-  if (T == "barba") curva("M-32 0C-32 24-16 32 0 32S32 24 32 0C24 10 12 8 0 8S-24 10-32 0Z", b);
-  if (T == "grisalho") { // barba rala: sombra, pelinhos e bigode fino
-    c.save(); c.globalAlpha = 0.62; curva("M-31 3C-31 22-16 30 0 30S31 22 31 3C28 11 25 15 19 16C13 9 7 8.5 0 10C-7 8.5-13 9-19 16C-25 15-28 11-31 3Z", b, 0); c.restore();
-    for (const [x, y] of [[-27, 11], [-24, 17], [-19, 21], [-14, 25], [-8, 27], [-2, 25], [4, 27], [9, 26], [15, 24], [20, 20], [24, 16], [27, 10], [-12, 20], [12, 20], [0, 28], [-21, 14], [21, 14], [-29, 6], [29, 6], [-16, 17], [16, 17], [-10, 23], [10, 22], [-5, 29], [7, 29], [-22, 22], [22, 22]]) linha([[x, y], [x + 0.6, y - 2.8]], (x * 7 + y) % 3 ? b : "#a9a4aa", 1.7);
-    curva("M-15 16C-10 7.5-3 7.5 0 9.5C3 7.5 10 7.5 15 16C8 13 3 13 0 13.5C-3 13-8 13-15 16Z", b, 0);
-  }
-  if (pisca) { linha([[-17, -2], [-7, -2]], TINTA, 3); linha([[7, -2], [17, -2]], TINTA, 3); }
-  else if (T == "rabo") for (const l of [-1, 1]) { // olhos amendoados
-    const d = new Path2D(l < 0 ? "M-22-2.5C-18-10-8-9.5-3.5 1C-7.5 6.5-17 6.5-22-2.5Z" : "M22-2.5C18-10 8-9.5 3.5 1C7.5 6.5 17 6.5 22-2.5Z"), y = tr ? 0 : -1.4;
-    c.fillStyle = "#fff"; c.fill(d); c.save(); c.clip(d); bola(l * 12 + 0.6, y, 5.6, 6.4, "#2a1a16", 0); bola(l * 12 + 2.6, y - 2.2, 2, 2, "#fff", 0); bola(l * 12 - 1.4, y + 2.4, 1, 1, "#fff", 0); c.restore(); c.lineWidth = 2.6; c.lineJoin = "round"; c.strokeStyle = TINTA; c.stroke(d);
-  }
-  else { bola(-12, -2, 7, 8, "#fff", 2.5); bola(12, -2, 7, 8, "#fff", 2.5); bola(-10, tr ? 1 : -1, 3.4, 4.2, TINTA, 0); bola(14 - 4, tr ? 1 : -1, 3.4, 4.2, TINTA, 0); }
-  const gs = T == "preso" || T == "aba" ? 6 : T == "rabo" ? 2.8 : 4;
-  if (T == "preso") { const f = h == "festa" ? 1 : 0; for (const l of [-1, 1]) linha([[l * 21, -17 - f], [l * 6, -9 - f]], b, 6.5); if (tr) for (const l of [-1, 1]) { const u = (t * 1.4 + (l > 0 ? 0.5 : 0)) % 1; c.globalAlpha = 1 - u; bola(l * (38 + u * 12), -18 - u * 16, 5 + u * 4, 4 + u * 3, "#fff", 2); c.globalAlpha = 1; } }
-  else if (tr) { linha([[-20, -12], [-8, -16]], TINTA, 3.5); linha([[20, -12], [8, -16]], TINTA, 3.5); bola(-20, 10 + ((t * 14) % 12), 3.4, 5, "#6fdcff", 2); }
-  else { linha([[-19, -15], [-8, -15 - (h == "festa") * 3]], T == "liso" ? tom(b, -0.35) : b, gs); linha([[19, -15], [8, -15 - (h == "festa") * 3]], T == "liso" ? tom(b, -0.35) : b, gs); }
-  if (T == "grisalho" && h == "ok" && !pisca) for (const x of [-12, 12]) { // olhar desconfiado, de canto
-    bola(x, -2, 7, 8, "#fff", 2.5); bola(x + 3.4, -0.5, 3.4, 4.2, TINTA, 0); c.beginPath(); c.ellipse(x, -2, 8, 9, 0, PI * 1.02, PI * 1.98); c.closePath(); c.fillStyle = s; c.fill(); linha([[x - 8, -3], [x + 8, -3]], TINTA, 3); }
-  if (T != "barba" && T != "grisalho") { if (T == "rabo") for (const x of [-21, 21]) bola(x, 11, 7, 4.5, "rgba(255,95,95,.3)", 0); bola(-21, 9, 5, 3, "rgba(255,90,90,.28)", 0); bola(21, 9, 5, 3, "rgba(255,90,90,.28)", 0); }
-  if (T == "preso") { // aparelho nos dentes
-    const d = new Path2D(h == "festa" ? "M-12 10C-5 12.5 5 12.5 12 10C11 20 6 23 0 23S-11 20-12 10Z" : tr ? "M-13 23C-12 12-6 9.5 0 9.5S12 12 13 23C6 20.5-6 20.5-13 23Z" : "M-11 21C-10 13-5 11 0 11S10 13 11 21C5 19-5 19-11 21Z"), y = h == "festa" ? 15.5 : tr ? 15.5 : 15.6;
-    c.fillStyle = "#fff"; c.fill(d); c.save(); c.clip(d); linha([[-14, y], [14, y]], "#8d99ad", 1.6); for (const x of [-8, -3, 3, 8]) { c.fillStyle = "#6f7c92"; c.fillRect(x - 1.5, y - 1.7, 3, 3.4); } c.restore(); c.lineWidth = 3; c.strokeStyle = "#b5525c"; c.lineJoin = "round"; c.stroke(d);
-  } else if (h == "festa") { c.beginPath(); c.arc(0, 11, 10, 0, PI); c.closePath(); forma("#8f1f33"); if (T == "diva") { c.lineWidth = 2.5; c.strokeStyle = "#c2414f"; c.stroke(); } } else if (T == "grisalho") { if (tr) { c.beginPath(); c.arc(0, 23, 6, PI, 0); c.lineWidth = 3.5; c.strokeStyle = TINTA; c.stroke(); } else curva("M-9 16C-5 13.5 5 13.5 10 15.5C6 20.5-5 20.5-9 16Z", "#d98079", 2.5); } else if (T == "longo" && !tr) { curva("M-14 10C-7 12.5 7 12.5 14 10C12 21 6 24 0 24S-12 21-14 10Z", "#fff", 2.5); c.lineWidth = 3; c.strokeStyle = "#d02840"; c.stroke(new Path2D("M-14 10C-7 12.5 7 12.5 14 10C12 21 6 24 0 24S-12 21-14 10Z")); } else if (T == "guri" && !tr) { curva("M-11 11C-5 13 5 13 11 11C9 19 5 21.5 0 21.5S-9 19-11 11Z", "#fff", 2.5); linha([[0, 13], [0, 16]], "#c9c3cf", 1.3); } else if (T == "aba" && !tr) { curva("M-15 9C-8 12 8 12 15 9C14 22 7 26 0 26S-14 22-15 9Z", "#fff", 3); linha([[-12, 16.5], [0, 18.5], [12, 16.5]], "#c9c3cf", 1.5); } else if (T == "diva") { curva(tr ? "M-9 22C-6 17-2 16 0 18C2 16 6 17 9 22C4 21-4 21-9 22Z" : "M-10 14C-6 11-3 11 0 13C3 11 7 10 11 12C7 21-5 22-10 14Z", "#c2414f", 2.5); if (!tr) linha([[-6, 15], [0, 16], [7, 14]], "#7d2230", 1.8); } else if (tr) { c.beginPath(); c.arc(0, 20, 7, PI, 0); forma(0, 3.5); } else { c.beginPath(); c.arc(0, 10, 8, 0.15, PI - 0.15); forma(T == "barba" ? "#fff" : 0, 3.5); }
-  // cabelo e acessórios
-  if (T == "fone") { curva("M-33-6C-34-32-18-40 0-40S34-32 33-6C22-12 24-20 8-20S-22-20-33-6Z", b); c.beginPath(); c.arc(0, -4, 37, PI * 1.03, PI * 1.97); c.lineWidth = 10; c.strokeStyle = TINTA; c.stroke(); c.lineWidth = 5; c.strokeStyle = "#ffcf33"; c.stroke(); rr(-43, -10, 13, 24, 6, "#ffcf33"); rr(30, -10, 13, 24, 6, "#ffcf33"); linha([[-36, 14], [-24, 22], [-14, 21]], TINTA, 4); }
-  if (T == "ondas") { curva("M-34 4C-40-32-16-42 2-40S40-30 34 4C30-12 16-18 4-24C-6-14-26-12-34 4Z", b); for (let i = 0; i < 5; i++) bola(24 + cos(i * 1.257) * 7, -26 + sin(i * 1.257) * 7, 5, 5, "#ff6fa5", 2); bola(24, -26, 4, 4, "#ffcf33", 2); }
-  if (T == "bone") { curva("M-33-8C-34-34-16-42 0-42S34-34 33-8Z", "#2f9bf0"); curva("M-34-9C-46-10-52-4-50 0C-40-2-30-6-20-9Z", "#1f6fc4"); bola(0, -41, 4, 3, "#fff"); curva("M8-9C12-2 24-2 32-8Z", b, 0); }
-  if (T == "rabo") { // cabelo baixinho, puxado para a xuxinha, com uns fiozinhos crespos soltos
-    curva("M-33-6C-35-26-20-37 0-37S35-26 33-6C31-15 27-22 18-26C8-29-8-29-18-26C-27-22-31-15-33-6Z", b, 2.8);
-    for (const [x, y] of [[-20, -29], [-10, -32], [1, -33], [12, -31]]) { c.beginPath(); c.arc(x, y, 2.6, PI * 0.9, PI * 2.05); c.lineWidth = 1.6; c.lineCap = "round"; c.strokeStyle = "#8a5a3c"; c.stroke(); }
-    for (const d of ["M-32-9C-37-8-36-3-32-4", "M32-9C37-8 36-3 32-4", "M-9-28C-10-24-5-23-6-26", "M-2-36C-4-41 2-43 2-39"]) { c.lineWidth = 2; c.lineCap = "round"; c.strokeStyle = b; c.stroke(new Path2D(d)); }
-    bola(25, -28, 5.5, 5.5, "#a95cf2", 2.5); bola(23.5, -29.5, 1.5, 1.5, "#dcbcff", 0);
-  }
-  if (T == "cachos") { bola(0, -29, 27, 7, b, 0); for (const x of [-12, 8]) { c.beginPath(); c.arc(x, -30, 5, PI * 1.1, PI * 1.9); c.lineWidth = 2; c.lineCap = "round"; c.strokeStyle = tom(p.cab, -0.22); c.stroke(); } }
-  if (T == "cachos") for (const [x, y] of [[-22, -24], [-8, -29], [8, -29], [22, -23]]) bola(x, y, 9, 8, b, 0);
-  if (T == "barba") { curva("M-33-6C-32-36-12-42 6-40C24-40 36-26 33-6C24-18 12-18-2-20C-14-20-26-16-33-6Z", b); rr(-24, -11, 21, 15, 6, "rgba(20,20,40,.9)"); rr(3, -11, 21, 15, 6, "rgba(20,20,40,.9)"); linha([[-3, -6], [3, -6]], TINTA, 3); linha([[-19, -7], [-14, -7]], "#fff", 2.5); linha([[8, -7], [13, -7]], "#fff", 2.5); }
-  if (T == "coque") { curva("M-33-4C-34-32-16-40 0-40S34-32 33-4C24-22 10-28 0-28S-24-22-33-4Z", b); linha([[-26, -25], [0, -33], [26, -25]], "#ff5a3d", 5); }
-  if (T == "aba") { // boné bege, com a aba para a frente
-    curva("M-33 2C-36-10-34-18-30-22L-25-20C-28-14-28-6-29 2Z", b, 2.5); curva("M33 2C36-10 34-18 30-22L25-20C28-14 28-6 29 2Z", b, 2.5);
-    curva("M-34-17C-36-40-18-49 0-49S36-40 34-17C24-27-24-27-34-17Z", "#cdb393"); linha([[0, -48], [0, -30]], "#a58c6e", 2); bola(0, -49, 4, 2.6, "#cdb393", 2.5); curva("M-38-13C-32-33 32-33 38-13C26-22-26-22-38-13Z", "#b89d7c");
-  }
-  if (T == "grisalho") { // cabelo baixinho e grisalho, com a careca no coco da cabeça
-    curva("M-33 0C-36-14-34-27-25-33C-17-38-9-38 0-38S17-38 25-33C34-27 36-14 33 0C31-8 30-14 27-19C16-24-16-24-27-19C-30-14-31-8-33 0Z", b);
-    curva("M-12.5-36C-9-42 9-42 12.5-36C8-31.5-8-31.5-12.5-36Z", s, 2.6); linha([[-4, -37.3], [1, -37.8]], "rgba(255,255,255,.85)", 2); bola(5, -37, 1.1, 0.9, "rgba(255,255,255,.85)", 0);
-    for (const [x, y] of [[-26, -25], [-19, -25], [-11, -25], [-3, -25.5], [5, -25], [13, -25.5], [20, -25], [26, -24], [-30, -15], [30, -15], [-20, -31], [20, -31], [-8, -29], [8, -29], [0, -29]]) linha([[x, y], [x + 1.5, y - 2.5]], "#a9a4aa", 1.8);
-  }
-  if (T == "preso") { // cabelo puxado para trás e sardas
-    curva("M-34-1C-38-30-18-42 1-42S38-30 34-1C32-14 24-27 3-30C-20-27-31-14-34-1Z", b); linha([[-22, -28], [-8, -36]], "#4d3833", 2.5); linha([[10, -36], [24, -27]], "#4d3833", 2.5);
-    for (const [x, y] of [[-19, 7], [-14, 10], [-23, 11], [15, 8], [20, 11], [24, 7]]) bola(x, y, 1.1, 1.1, "#a8683f", 0); bola(34, 13, 2.4, 2.4, "#eef2f7", 1.5);
-  }
-  if (T == "longo") { // risca no meio, óculos dourados grandes e brincos compridos
-    curva("M-36 14C-43-22-26-43 0-43S43-22 36 14C31 4 31-10 25-20C17-24 6-29 0-36C-6-29-17-24-25-20C-31-10-31 4-36 14Z", b); linha([[-31, -14], [-25, -27], [-13, -36]], "#4a3a44", 2.5); linha([[31, -14], [25, -27], [13, -36]], "#4a3a44", 2.5);
-    for (const l of [-1, 1]) { const d = new Path2D(l < 0 ? "M-28-12.5L-5-11.5C-3-7-3 4-7 8C-13 11-21 9-24 5C-27 0-29-7-28-12.5Z" : "M28-12.5L5-11.5C3-7 3 4 7 8C13 11 21 9 24 5C27 0 29-7 28-12.5Z"); c.fillStyle = "rgba(255,255,255,.04)"; c.fill(d); c.lineJoin = "round"; c.lineWidth = 4.2; c.strokeStyle = TINTA; c.stroke(d); c.lineWidth = 2; c.strokeStyle = "#f4c95a"; c.stroke(d); linha([[l * 33, 12], [l * 33, 24]], TINTA, 3.5); linha([[l * 33, 12], [l * 33, 24]], "#f4c95a", 1.6); bola(l * 33, 25, 2, 2.6, "#f4c95a", 1.5); }
-    linha([[-4, -7], [4, -7]], TINTA, 4.2); linha([[-4, -7], [4, -7]], "#f4c95a", 2);
-  }
-  if (T == "liso") { // cabelo liso repartido ao meio-lado, com as mechas caindo no rosto
-    curva("M-7-36C-13-45-28-42-34-28C-38-18-38-4-33 5C-29 3-28-5-27-10C-22-14-12-20-7-36Z", b);
-    curva("M-9-35C-5-47 20-48 31-34C40-22 39-4 33 6C29 3 29-6 27-12C16-15-2-22-9-35Z", b);
-    const m = tom(b, -0.24), cl = tom(b, 0.45); for (const l of [[[-15, -35], [-25, -24], [-31, -8]], [[2, -36], [16, -26], [30, -14]]]) linha(l, m, 2.2); linha([[-21, -35], [-30, -23]], cl, 2.6); linha([[10, -40], [22, -34], [31, -22]], cl, 2.8);
-  }
-  if (T == "guri") { // cabelo curto, óculos pretos com friso dourado
-    curva("M-33 0C-37-20-32-42-4-43C24-46 38-24 33 0C31-7 30-13 27-19C18-22 6-20-6-25C-12-21-20-19-27-18C-30-13-31-7-33 0Z", b); linha([[-20, -29], [-8, -36], [6, -37]], "#6b5145", 2.5); linha([[12, -31], [22, -28]], "#6b5145", 2.5);
-    for (const l of [-1, 1]) { c.beginPath(); c.roundRect(l < 0 ? -26 : 3, -11, 23, 19, [4, 4, 8, 8]); c.fillStyle = "rgba(160,190,255,.05)"; c.fill(); c.lineWidth = 3.8; c.strokeStyle = TINTA; c.stroke(); linha([[l * 5, -13], [l * 24, -13]], "#f0b95a", 2); linha([[l * 26, -7], [l * 32, -8]], TINTA, 3.5); } linha([[-3, -5], [3, -5]], TINTA, 3.5);
-  }
-  if (T == "diva") { // risca de lado e óculos escuros grandes; na tristeza, eles escorregam
-    curva("M-36 10C-42-24-24-43 2-42C30-42 42-22 36 10C32 2 30-10 24-18C14-20 2-26-6-35C-10-24-24-14-29-6C-31 0-33 6-36 10Z", b); linha([[-31, -14], [-25, -26], [-13, -35]], "#b27a45", 2.5); linha([[33, -8], [28, -22], [14, -33]], "#b27a45", 2.5);
-    const g = tr ? 9 : 0; for (const l of [-1, 1]) { linha([[l * 25, -7 + g], [l * 33, -5 + g]], TINTA, 4.5); c.beginPath(); c.roundRect(l < 0 ? -28 : 3, -13 + g, 25, 20, [5, 5, 9, 9]); forma("#2b2430", 4); linha([[l < 0 ? -23 : 8, -4 + g], [l < 0 ? -17 : 14, -9 + g]], "rgba(255,255,255,.75)", 2.5); } linha([[-4, -7 + g], [4, -7 + g]], TINTA, 4.5);
-  }
-  if (T == "franja") { curva("M-35 0C-38-32-18-42 0-42S38-32 35 0L28-13H-28Z", b); c.beginPath(); c.arc(-12, -2, 11, 0, 7); forma(0, 3); c.beginPath(); c.arc(12, -2, 11, 0, 7); forma(0, 3); }
-  c.restore();
-}
-const prontos = new Map();
-function cabeca(ctx, q, x, y, r, h = "ok") { // só a cabeça, já guardada, no tamanho pedido
-  const ch = "c" + q + h; let k = prontos.get(ch);
-  if (!k) { k = document.createElement("canvas"); k.width = k.height = 260; const g = k.getContext("2d"); desenhar(g, q, "#fff", h, 0.35, "tras", 130, 130 + 108, 2); desenhar(g, q, "#fff", h, 0.35, "cabeca", 130, 130 + 108, 2); prontos.set(ch, k); }
-  const e = r / 64; ctx.drawImage(k, x - 130 * e, y - 130 * e, 260 * e, 260 * e);
-}
-function busto(q, cor, h = "ok") { // figura para menus, como endereço de imagem
-  const ch = "b" + q + cor + h; let u = prontos.get(ch); if (u) return u; const k = document.createElement("canvas"); k.width = k.height = 180; desenhar(k.getContext("2d"), q, cor, h, 0.35, "", 90, 164, 1.45); u = k.toDataURL(); prontos.set(ch, u); return u;
-}
-function costas(ctx, q, x, y, r) { // vista de trás, guardada
-  const ch = "v" + q; let k = prontos.get(ch);
-  if (!k) {
-    k = document.createElement("canvas"); k.width = k.height = 260; const v = c; c = k.getContext("2d"); c.translate(130, 130); c.scale(2, 2);
-    const p = PESSOAS[q], T = p.tipo, s = p.pele, b = p.cab, cl = tom(b, 0.3);
-    if (T == "rabo") { curva("M22-30C27-40 40-40 42-31C48-27 45-16 37-17C31-13 23-18 22-24Z", b); }
-    bola(-32, 3, 6, 8, s); bola(32, 3, 6, 8, s); curva("M-32-2C-32-26-18-34 0-34S32-26 32-2C32 20 18 30 0 30S-32 20-32-2Z", s);
-    if (T == "aba") { curva("M-32 4C-30 16-22 20 0 20S30 16 32 4Z", b); curva("M-34 8C-37-36-18-49 0-49S37-36 34 8C20 14-20 14-34 8Z", "#cdb393"); curva("M-12 11C-10-1 10-1 12 11Z", b, 2.5); linha([[-13, 9], [13, 9]], "#a58c6e", 4); linha([[0, -48], [0, -2]], "#a58c6e", 2); bola(0, -49, 4, 2.6, "#cdb393", 2.5); }
-    else if (T == "longo" || T == "diva") { curva("M-36-4C-40-30-20-44 0-44S40-30 36-4C42 14 42 32 34 42C20 48-20 48-34 42C-42 32-42 14-36-4Z", b); for (const l of [-22, -8, 8, 22]) linha([[l * 0.8, -26], [l, 8], [l * 1.1, 34]], T == "diva" ? "#b27a45" : "#4a3a44", 3); }
-    else if (T == "preso") { curva("M-34 6C-38-30-18-42 0-42S38-30 34 6C26 20-26 20-34 6Z", b); bola(0, 2, 7, 6, "#ff6fa5", 2.5); curva("M-7 6C-14 18-13 34-4 46C4 48 13 38 11 24C11 16 9 10 7 6Z", b); linha([[-2, 12], [-3, 26], [2, 40]], "#8f5c36", 3); }
-    else if (T == "grisalho") { curva("M-33 6C-36-26-18-38 0-38S36-26 33 6C24 18-24 18-33 6Z", b); bola(0, -20, 14, 12, s, 2.6); linha([[-5, -25], [1, -27]], "rgba(255,255,255,.85)", 2.4); for (const [a, d] of [[-24, -8], [-20, 4], [-10, 8], [0, 6], [10, 9], [20, 4], [24, -9], [-18, -22], [18, -22]]) linha([[a, d], [a + 1.5, d - 3]], "#a9a4aa", 2); }
-    else { curva("M-34 6C-38-30-18-43 0-43S38-30 34 6C27 20-27 20-34 6Z", b); for (const l of [-16, 0, 16]) linha([[l * 0.6, -32], [l, -8], [l, 8]], T == "liso" ? tom(b, -0.22) : cl, 2.6); if (T == "rabo") bola(24, -26, 6, 6, "#a95cf2", 2.5); }
-    c = v; prontos.set(ch, k);
-  }
-  const e = r / 64; ctx.drawImage(k, x - 130 * e, y - 130 * e, 260 * e, 260 * e);
-}
-function desenhar(ctx, q, cor, h, t, so = "", x = 0, y = 0, e = 1) { const v = c; c = ctx; c.save(); c.translate(x, y); c.scale(e, e); pessoa(q, cor, h, t, so); c.restore(); c = v; }
-return { PESSOAS, desenhar, cabeca, costas, busto };
-})();
-// A turma entra depois dos 12 bonecos da casa: p 12 a 19.
-const PRIMEIRO = TIPOS.length; TURMA.PESSOAS.forEach((q) => { TIPOS.push({ nome: q.n, frase: q.festa }); PELE.push(q.pele); });
-CALCA.push("#3a3350", "#2c4a7a", "#8d6b43", "#ff9d2e", "#3f6b4a", "#4a4a5c", "#2b2735", "#7a3b5e"); PE.push("#fff", "#ff6fa5", "#2a7de0", "#a95cf2", "#fff", "#4a2f22", "#ff3f6c", "#ffcf33");
-const NA_ORDEM = TIPOS.map((_, i) => (i + PRIMEIRO) % TIPOS.length); // a turma aparece primeiro na escolha
 // p: tipo, cor: camisa, taco: ângulo do taco, h: "ok" | "festa" | "triste", t: tempo
 function boneco(p, cor, taco, h, t) {
   const pele = PELE[p], sobe = h == "festa" ? -Math.abs(Math.sin(t * 9)) * 26 : 0, resp = Math.sin(t * 3) * 1.2;
@@ -3013,8 +2919,6 @@ function boneco(p, cor, taco, h, t) {
   if (p == 10) for (let i = -3; i < 4; i++) { c.save(); c.translate(-8, -48); c.rotate(-0.35 + i * 0.36 + Math.sin(t * 3 + i) * 0.04); c.beginPath(); c.ellipse(0, -38, 7, 27, 0, 0, 7); forma(i % 2 ? "#ffcf33" : cor, 3.5); bola2(0, -54, 3.5, 5, i % 2 ? cor : "#fff", 0); c.restore(); }
   membro(-8, -24, -10, -7, 10, curta ? pele : calca); membro(8, -24, 10, -7, 10, curta ? pele : calca); if (curta && p != 3) { membro(-8, -25, -9, -18, 13, calca); membro(8, -25, 9, -18, 13, calca); }
   rr(-20, -9, 20, 10, 5, PE[p] || pele); rr(2, -9, 20, 10, 5, PE[p] || pele);
-  const turma = (so) => TURMA.desenhar(c, p - PRIMEIRO, cor, h, t, so, 3, -76 + 54 * 0.74 + resp * 1.5, 0.74);
-  if (p >= PRIMEIRO) turma("tras");
   const mx = 14 + Math.cos(taco) * 4, my = -36 + Math.sin(taco) * 6;
   if (h != "festa") membro(-13, -46, mx, my, 8, pele);
   // tronco
@@ -3037,11 +2941,9 @@ function boneco(p, cor, taco, h, t) {
   if (p == 0) { c.beginPath(); c.moveTo(-15, -30); c.lineTo(-20, -15); c.lineTo(20, -15); c.lineTo(15, -30); c.closePath(); forma(cor); for (let i = -1; i < 2; i++) bola2(i * 10, -24, 2.5, 2.5, "#fff", 0); }
   if (p == 1) { c.save(); c.beginPath(); c.moveTo(-14, -56); c.quadraticCurveTo(-20, -36, -15, -21); c.lineTo(15, -21); c.quadraticCurveTo(22, -36, 14, -56); c.clip(); for (let i = 0; i < 3; i++) { c.fillStyle = "#fff"; c.fillRect(-24, -50 + i * 11, 50, 4); } c.restore(); }
   if (p == 3) { rr(-13, -47, 27, 27, 6, "#fff", 3); texto("CHEF", 1, -35, 8, "#d33", "#fff", 1); }
-  if (p == PRIMEIRO + 2) { c.save(); c.beginPath(); c.moveTo(-13, -54); c.quadraticCurveTo(-19, -36, -13, -23); c.lineTo(13, -23); c.quadraticCurveTo(20, -36, 12, -54); c.clip(); for (let i = 0; i < 3; i++) { c.fillStyle = "rgba(255,255,255,.8)"; c.fillRect(-24, -48 + i * 9, 50, 3); } c.restore(); }
   // braços e taco
   if (h == "festa") { membro(-13, -50, -28, -72, 8, pele); membro(13, -50, 28, -74, 8, pele); }
   c.save(); if (h == "festa") { c.translate(28, -76); c.rotate(-1.9 + Math.sin(t * 9) * 0.3); } else { c.translate(mx, my); c.rotate(taco); }
-  if (p >= PRIMEIRO) { membro(-6, 0, 30, 0, 3.5, "#dfe5ee"); linha([[-6, 0], [4, 0]], cor, 5); c.beginPath(); c.roundRect(27, -8, 15, 20, [4, 9, 9, 4]); forma(cor); linha([[34, -3], [34, 7]], "#fff", 2.5); }
   if (p == 1 || p == 0 || p == 9) { membro(-6, 0, 28, 0, 4, "#c98a45"); c.beginPath(); c.ellipse(37, 0, 13, 8, 0, 0, 7); forma(p == 1 ? "#e9b567" : p ? "#c2552f" : "#ff8f3a"); if (p != 1) linha([[29, 0], [46, 0]], "#fff", 2.5); }
   if (p == 4) { membro(-6, 0, 28, 0, 4, "#c98a45"); for (const q of [-0.5, 0, 0.5]) { c.save(); c.translate(27, 0); c.rotate(q + Math.sin(t * 5 + q) * 0.12); c.beginPath(); c.ellipse(12, 0, 13, 5, 0, 0, 7); forma(["#ff4f7a", "#ffcf33", "#2fbf71"][q * 2 + 1], 3); c.restore(); } }
   if (p == 5) { membro(-6, 0, 28, 0, 4, "#8a5a36"); bola2(36, 0, 12, 10, "#c98a45"); linha([[31, -6], [31, 6]], "#fff", 2.5); linha([[39, -7], [39, 7]], "#e23b3b", 2.5); }
@@ -3055,7 +2957,6 @@ function boneco(p, cor, taco, h, t) {
   c.restore();
   if (h != "festa") membro(12, -48, mx + 2, my, 8, pele);
   // cabeça
-  if (p >= PRIMEIRO) { turma("cabeca"); c.restore(); return; }
   c.translate(3, -76 + resp * 1.5 + (h == "triste" ? 5 : 0)); c.rotate(h == "triste" ? 0.16 : Math.sin(t * 2) * 0.02);
   if (p == 0) { c.beginPath(); c.moveTo(-20, -6); c.quadraticCurveTo(-34, 14, -24, 34); c.quadraticCurveTo(-10, 34, -9, 10); c.closePath(); forma("#211a26"); }
   if (p == 4) { c.beginPath(); c.moveTo(-18, -10); c.quadraticCurveTo(-36, 0, -27, 24); c.quadraticCurveTo(-14, 26, -10, 8); c.closePath(); forma("#2a1a1c"); }
@@ -3193,11 +3094,50 @@ function arvore(x, y, h, w, t, tremor) {
   for (let i = 0; i < 5; i++) bola2(-50 + i * 25, -h - 12 - azar(i + x) * 44, 6, 6, i % 2 ? "#ffcf33" : "#ff7a3d", 3);
   c.restore();
 }
-function toco(x, y, h, w) {
+function toco(x, y, h, w, tipo) {
+  if (tipo == "pedra") { // pedra do pedral, com um acari grudado
+    c.beginPath(); c.moveTo(x - w / 2 - 6, y + 14); c.quadraticCurveTo(x - w / 2 - 2, y - h, x - w / 6, y - h); c.lineTo(x + w / 4, y - h); c.quadraticCurveTo(x + w / 2 + 4, y - h * 0.8, x + w / 2 + 6, y + 14); c.closePath(); forma("#7b7484", 5); linha([[x - w * 0.3, y - h * 0.72], [x + w * 0.12, y - h * 0.84]], "#b3adbd", 5); linha([[x + w * 0.1, y - h * 0.4], [x + w * 0.3, y - h * 0.3]], "#5c5666", 4);
+    c.save(); c.translate(x - 4, y - h * 0.36); c.rotate(-0.5); poli([[-13, 0], [-25, -8], [-25, 8]], "#fff", 3); c.beginPath(); c.ellipse(0, 0, 16, 9, 0, 0, 7); forma("#fff", 3.5); for (const q of [-7, 0, 7]) linha([[q, -7], [q + 1, 7]], TINTA, 3); bola2(11, -3, 2, 2, TINTA, 0); c.restore(); return;
+  }
+  if (tipo == "tracaja") {
+    for (const q of [-20, 16]) rr(x + q, y - 8, 11, 12, 5, "#8a9a4a", 3.5); bola2(x + w / 2 + 5, y - 14, 10, 8, "#8a9a4a", 4); bola2(x + w / 2 + 8, y - 16, 2.4, 3, TINTA, 0); bola2(x + w / 2 + 1, y - 20, 3, 2.5, "#ffd23f", 0);
+    c.beginPath(); c.moveTo(x - w / 2, y - 4); c.quadraticCurveTo(x - w / 2 + 2, y - h - 6, x, y - h - 6); c.quadraticCurveTo(x + w / 2 - 2, y - h - 6, x + w / 2, y - 4); c.closePath(); forma("#5d6b3a", 5); for (const q of [-15, 0, 15]) bola2(x + q, y - h * 0.55 - (q ? 0 : 3), 6, 5, "#8a9a4a", 0); return;
+  }
+  if (tipo == "bufalo") {
+    const p = "#4a434f"; for (const q of [-38, -22, 20, 36]) rr(x + q - 6, y - 26, 13, 28, 4, p, 4); c.beginPath(); c.ellipse(x - 2, y - 40, w / 2, h / 2 - 5, 0, 0, 7); forma(p, 5); linha([[x - w / 2, y - 44], [x - w / 2 - 9, y - 22]], TINTA, 5);
+    c.beginPath(); c.ellipse(x + w / 2 - 4, y - 48, 22, 20, 0, 0, 7); forma("#5a5260", 5); bola2(x + w / 2 + 6, y - 38, 13, 9, "#8d8391", 3.5); for (const q of [2, 10]) bola2(x + w / 2 + q, y - 38, 2, 2.5, TINTA, 0); for (const q of [-6, 6]) { bola2(x + w / 2 - 2 + q, y - 53, 4, 4.5, "#fff", 2.5); bola2(x + w / 2 - 1 + q, y - 53, 1.8, 2, TINTA, 0); }
+    for (const s of [-1, 1]) { c.beginPath(); c.moveTo(x + w / 2 - 4 + s * 10, y - 64); c.quadraticCurveTo(x + w / 2 - 4 + s * 36, y - 62, x + w / 2 - 4 + s * 30, y - 84); c.quadraticCurveTo(x + w / 2 - 4 + s * 24, y - 70, x + w / 2 - 4 + s * 6, y - 68); c.closePath(); forma("#d8cdb8", 3.5); }
+    bola2(x - 22, y - h - 8, 8, 6, "#fff", 3); bola2(x - 13, y - h - 15, 5, 5, "#fff", 3); poli([[x - 9, y - h - 16], [x, y - h - 14], [x - 9, y - h - 12]], "#ffb347", 2); return; // garça de carona
+  }
   rr(x - w / 2, y - h, w, h + 16, 6, "#9a6a40", 5); bola2(x, y - h, w / 2, 8, "#e2b77d", 5); bola2(x, y - h, w / 4, 4, 0, 2.5);
   bola2(x + w / 2 + 2, y - 10, 9, 5, "#ff6a4d", 3);
 }
-function regia(x, y, w, aperto) {
+function pirarucu(x, y, alt, t, boca) { // salta da água no compasso
+  if (alt < 20) { for (let i = 0; i < 3; i++) bola2(x - 16 + i * 16, y - 3 - ((t * 30 + i * 9) % 16), 5, 5, "rgba(255,255,255,.7)", 2); return; }
+  c.save(); c.beginPath(); c.rect(x - 200, y - 700, 400, 712); c.clip(); c.translate(x, y - alt); c.rotate(Math.sin(t * 5) * 0.06);
+  c.beginPath(); c.moveTo(-22, 190); c.lineTo(-50, 236); c.lineTo(50, 236); c.lineTo(22, 190); c.closePath(); forma("#e2453a", 5);
+  c.beginPath(); c.moveTo(0, -44); c.bezierCurveTo(46, -30, 44, 90, 24, 196); c.lineTo(-24, 196); c.bezierCurveTo(-44, 90, -46, -30, 0, -44); c.closePath(); forma("#7f8f6a", 5);
+  for (let j = 0; j < 6; j++) for (let i = -1; i < 2; i++) { const k = 50 + j * 24; c.beginPath(); c.arc(i * 19 + (j % 2 ? 8 : 0), k, 10, 0.2, 2.9); c.lineWidth = 4; c.strokeStyle = j > 1 ? "#e2453a" : "#5f6e4e"; c.stroke(); }
+  for (const s of [-1, 1]) { poli([[s * 36, 40], [s * 66, 62], [s * 34, 74]], "#e2453a", 4); bola2(s * 19, -4, 8, 9, "#fff", 3.5); bola2(s * 19, -6, 3.5, 4, TINTA, 0); }
+  c.beginPath(); c.ellipse(0, -26, 16, 5 + boca * 12, 0, 0, 7); forma("#c22745", 4); c.restore();
+  for (let i = 0; i < 5; i++) bola2(x - 40 + i * 20, y + 2 + Math.sin(t * 7 + i) * 4, 13, 7, "rgba(255,255,255,.75)", 0);
+}
+function onda(x, y, H, t) { // pororoca
+  c.save(); c.translate(x, y + 8);
+  c.beginPath(); c.moveTo(190, 0); c.quadraticCurveTo(70, -H * 0.55, -6, -H); c.quadraticCurveTo(-74, -H * 0.98, -66, -H * 0.55); c.quadraticCurveTo(-44, -H * 0.72, -26, -H * 0.62); c.quadraticCurveTo(-34, -H * 0.2, -70, 0); c.closePath(); forma("#a9764a", 5);
+  for (let i = 0; i < 4; i++) linha([[150 - i * 34, -8], [40 - i * 14, -H * (0.42 + i * 0.1)]], "rgba(255,240,215,.5)", 5);
+  for (let i = 0; i < 9; i++) bola2(-64 + Math.sin(i * 1.7) * 9 + i * 8, -H * (i < 4 ? 0.58 + i * 0.12 : 1.02 - (i - 4) * 0.05) + Math.sin(t * 9 + i) * 4, 14, 12, "#fff6e6", i % 2 ? 0 : 3.5);
+  for (let i = 0; i < 6; i++) bola2(-86 + i * 13, -4 - Math.abs(Math.sin(t * 8 + i)) * 13, 13, 10, "#fff6e6", 0); c.restore();
+}
+function navio(x, y, t) { // gaiola de linha, com as redes armadas
+  c.save(); c.translate(x, y + Math.sin(t + x) * 2); rr(-120, -96, 210, 34, 4, "#fff", 3.5); rr(-134, -56, 240, 34, 4, "#fff", 3.5); rr(-70, -124, 90, 24, 4, "#fff", 3.5); rr(-128, -102, 226, 9, 4, "#e2453a", 3); rr(-142, -62, 256, 9, 4, "#e2453a", 3); rr(30, -140, 16, 36, 3, "#2f7de0", 3);
+  for (let i = 0; i < 8; i++) { c.beginPath(); c.arc(-116 + i * 29, -48, 11, 0, 3.14); c.lineWidth = 5; c.strokeStyle = ["#ff7ab0", "#ffcf33", "#2fbf71", "#5cc6e8"][i % 4]; c.stroke(); } for (let i = 0; i < 6; i++) rr(-108 + i * 32, -88, 16, 14, 3, "#5cc6e8", 2.5);
+  c.beginPath(); c.moveTo(-158, -26); c.lineTo(150, -32); c.quadraticCurveTo(132, 14, 100, 16); c.lineTo(-136, 16); c.closePath(); forma("#2f7de0", 3.5); linha([[-150, -10], [136, -13]], "#fff", 5); c.restore();
+}
+function barraca(x, y) { for (const q of [-52, 52]) membro(x + q, y + 20, x + q, y - 62, 5, "#b97f4b"); poli([[x - 82, y - 54], [x, y - 112], [x + 82, y - 54]], "#e0b865", 4.5); for (let i = -4; i < 5; i++) linha([[x + i * 4, y - 102], [x + i * 17, y - 57]], "#b98d3d", 3); rr(x - 34, y - 16, 68, 10, 3, "#ff7d5c", 3.5); linha([[x - 24, y - 6], [x - 24, y + 14]], TINTA, 4); linha([[x + 24, y - 6], [x + 24, y + 14]], TINTA, 4); }
+function pedrao(x, y, k, i) { for (const [a, b, w, h] of [[-46, 4, 54, 34], [40, 8, 60, 26], [0, 0, 46, 48]]) { c.beginPath(); c.ellipse(x + a * k, y + b, w * k, h * k * (0.8 + azar(i + a) * 0.4), 0, Math.PI, 0); c.closePath(); forma(a ? "#6f6878" : "#837b8d", 4); } linha([[x - 18 * k, y - 28 * k], [x + 8 * k, y - 33 * k]], "#b3adbd", 4); }
+function regia(x, y, w, aperto, tipo) {
+  if (tipo == "trapiche") { for (const q of [-0.85, -0.3, 0.3, 0.85]) membro(x + q * w, y + 90, x + q * w, y + 6, 6, "#7b4f31"); rr(x - w, y - 3, w * 2, 15, 3, "#c98a45", 5); for (let i = -4; i < 5; i++) linha([[x + (i * w) / 4.6, y], [x + (i * w) / 4.6, y + 9]], "#8a5a36", 2.5); membro(x + w - 12, y - 2, x + w - 12, y - 24, 5, "#7b4f31"); return; }
   c.save(); c.translate(x, y + aperto * 12);
   c.beginPath(); c.ellipse(0, 2, w, 11, 0, 0, 7); forma("#4fbf5b", 4.5); c.beginPath(); c.ellipse(0, -2, w - 6, 7, 0, 0, 7); forma("#8be07a", 0);
   for (let i = -2; i < 3; i++) linha([[0, -2], [i * w * 0.38, 3 - Math.abs(i)]], "#4fbf5b", 2);
@@ -3259,6 +3199,9 @@ function chuvarada(h, a, b, cam, al, t, vx) {
 
 // ---- Cenários ----
 const TEMAS = {
+  tapajos: { ceu: ["#2fb0ea", "#9be4ef", "#fdf6d0"], solo: "#d6ae7a", solo2: "#b78d5a", agua: ["#20c9c0", "#0d8f9f"], mar: "#35cfc8", areia: ["#fbeab8", "#fffbea"], grama: "#63c544", grama2: "#8ee05a", tufo: "#3c9a3a" },
+  xingu: { ceu: ["#3a8fd6", "#a5d8ec", "#ffe2ad"], solo: "#9b6a55", solo2: "#7a4f44", agua: ["#37a3b4", "#1a627c"], mar: "#4aaec0", grama: "#5dbb4a", grama2: "#8ad765", tufo: "#2f8640" },
+  amazonas: { ceu: ["#5f9fc6", "#cadcd4", "#ffe0a0"], solo: "#8a5a38", solo2: "#6b4229", agua: ["#bd8950", "#80532c"], mar: "#c4935c", grama: "#58b545", grama2: "#8bd65c", tufo: "#2f8038" },
   praia: { ceu: ["#39bfe0", "#a9ecdf", "#fff0b5"], solo: "#c98548", solo2: "#a9683a", agua: ["#22b3c4", "#0f7f9b"], grama: "#63c544", grama2: "#8ee05a", tufo: "#3c9a3a" },
   igapo: { ceu: ["#0f6b5b", "#3fae78", "#c9ec9a"], solo: "#7c5334", solo2: "#603d28", agua: ["#4a8f5a", "#245a45"], grama: "#46ad43", grama2: "#79d455", tufo: "#267a36" },
   noite: { ceu: ["#0d1440", "#28357a", "#5b6fc0"], solo: "#4a3f63", solo2: "#38304f", agua: ["#3560a8", "#1c2f6b"], grama: "#2f9a6a", grama2: "#5fd08f", tufo: "#1c6650" },
@@ -3271,7 +3214,27 @@ function fundo(h, cam, W, H, t, clarao) {
   const camada = (f, des) => { c.save(); c.translate(W / 2 - cam.x * f * z, H * cam.k - (cam.y * f + (h.base || 0) * (1 - f)) * z); c.scale(z, z); const vw = W / z / 2 + 260, vh = H / z; des(cam.x * f - vw, cam.x * f + vw, vh); c.restore(); };
   const rep = (a, b, p, fn) => { for (let i = Math.floor(a / p); i <= b / p; i++) fn(i * p, i); };
   const mata = (a, b, y, cor, p, r, s) => { c.fillStyle = cor; c.beginPath(); c.moveTo(a, y + 1500); rep(a, b, p, (x, i) => { const q = r * (0.7 + azar(i + s) * 0.7); c.lineTo(x - q, y); c.arc(x, y - azar(i * 3 + s) * r * 0.7, q, Math.PI, 0); }); c.lineTo(b + p, y + 1500); c.fill(); };
-  if (h.tema == "praia") {
+  if (T.mar) { // os três rios
+    const q = h.tema, claro = (x) => "rgba(255,255,255," + x + ")";
+    camada(0.03, () => { bola2(230, -230, 92, 92, "rgba(255,246,190,.4)", 0); bola2(230, -230, 62, 62, "#fff3a6", 0); });
+    camada(0.08, (a, b) => rep(a, b, q == "amazonas" ? 330 : 440, (x, i) => { const y = -340 + azar(i) * 140, k = q == "amazonas" ? 1.4 : 1; c.fillStyle = h.chuva ? "#8f98ab" : claro(0.85); c.beginPath(); c.ellipse(x, y, 74 * k, 20 * k, 0, 0, 7); c.ellipse(x - 26, y - 17 * k, 34 * k, 24 * k, 0, 0, 7); c.ellipse(x + 20, y - 24 * k, 40 * k, 32 * k, 0, 0, 7); c.fill(); }));
+    if (clarao > 0) { c.fillStyle = claro(clarao * 0.6); c.fillRect(0, 0, W, H); }
+    if (h.serra) camada(0.07, (a, b) => rep(a, b, 700, (x) => { c.fillStyle = "#7cc9a6"; c.beginPath(); c.moveTo(x - 360, 200); c.quadraticCurveTo(x - 90, -120, x, -250); c.quadraticCurveTo(x + 120, -110, x + 380, 200); c.fill(); }));
+    camada(0.12, (a, b) => mata(a, b, q == "amazonas" ? -78 : -64, q == "xingu" ? "#5fae8a" : q == "tapajos" ? "#66c49a" : "#7fae86", q == "amazonas" ? 40 : 70, q == "amazonas" ? 17 : 44, 1));
+    if (h.cidade) camada(0.16, (a, b) => rep(a, b, 92, (x, i) => { const H = 40 + azar(i) * 80, w = 56 + azar(i + 4) * 24; rr(x, -60 - H, w, H + 10, 3, ["#ffd9a0", "#f7a98a", "#a9d8e8", "#fff2d6", "#c9e6b0"][((i % 5) + 5) % 5], 3); for (let u = 0; u < 2; u++) for (let v = 0; v < (H - 18) / 24; v++) { c.fillStyle = "#4b6b8f"; c.fillRect(x + 10 + u * (w - 34), -50 - H + v * 24, 13, 13); } }));
+    camada(0.2, (a, b) => {
+      c.fillStyle = T.mar; c.fillRect(a, -66, b - a, 1500); rep(a, b, 130, (x, i) => { c.fillStyle = claro(0.4); c.fillRect(x + Math.sin(t + i) * 12, -54 + azar(i) * 70, 50, 3.5); });
+      if (q == "xingu") rep(a, b, 340, (x, i) => pedrao(x + azar(i) * 130, -30 + azar(i + 2) * 26, 0.62 + azar(i + 1) * 0.4, i));
+      if (q == "amazonas") rep(a, b, 1150, (x, i) => navio(x + 260 + Math.sin(t * 0.08 + i) * 70, -26, t)); else rep(a, b, 900, (x, i) => barco(x + 200 + Math.sin(t * 0.1 + i) * 60, -22, t, i % 2 ? "#ff6a3d" : "#2f7de0"));
+    });
+    camada(0.45, (a, b) => {
+      c.fillStyle = { tapajos: "#fff1c9", xingu: "#8a8193", amazonas: "#6fae4e" }[q]; c.beginPath(); c.moveTo(a, 1500); rep(a, b, 40, (x) => c.lineTo(x, 8 + Math.sin(x * 0.006) * 18)); c.lineTo(b, 1500); c.fill();
+      if (q == "tapajos") rep(a, b, 520, (x) => barraca(x + 90, 8));
+      if (q == "xingu") h.cidade ? rep(a, b, 210, (x) => { membro(x, 20, x, -110, 4, "#4b5a6b"); bola2(x, -118, 11, 11, "#fff3a6", 4); rr(x + 50, -22, 74, 9, 3, "#c98a45", 3.5); linha([[x + 60, -13], [x + 60, 12]], TINTA, 5); linha([[x + 114, -13], [x + 114, 12]], TINTA, 5); }) : rep(a, b, 300, (x, i) => pedrao(x + azar(i) * 80, 18, 1.1 + azar(i + 1) * 0.5, i + 3));
+      if (q == "amazonas") rep(a, b, 560, (x, i) => palafita(x + 90, 6, ["#ff9f5a", "#6fd0c6", "#ffd45e"][((i % 3) + 3) % 3]));
+      rep(a, b, 210, (x, i) => azar(i) > 0.35 && acai(x + azar(i + 5) * 90 + 250, 20, 150 + azar(i + 2) * 110, t, ["#94694a", "#3fae58", "#2c8f4c"], 3));
+    });
+  } else if (h.tema == "praia") {
     camada(0.03, () => { bola2(230, -230, 92, 92, "rgba(255,246,190,.4)", 0); bola2(230, -230, 62, 62, "#fff3a6", 0); });
     camada(0.08, (a, b) => rep(a, b, 420, (x, i) => { const y = -330 + azar(i) * 130; c.fillStyle = "rgba(255,255,255,.85)"; c.beginPath(); c.ellipse(x, y, 74, 20, 0, 0, 7); c.ellipse(x - 26, y - 17, 34, 24, 0, 0, 7); c.ellipse(x + 20, y - 24, 40, 32, 0, 0, 7); c.fill(); }));
     camada(0.12, (a, b) => { mata(a, b, -64, "#6cc9a0", 70, 44, 1); });
@@ -3309,7 +3272,7 @@ function terreno(h, a, b, t, yMax, ap) {
   caminho(64); c.fillStyle = T.solo2; c.fill();
   for (let i = Math.floor(a / 90); i <= b / 90; i++) { const x = i * 90 + azar(i) * 60, y = chao(h, x) + 44 + azar(i + 9) * 130; bola2(x, y, 7 + azar(i + 4) * 13, 5 + azar(i + 4) * 9, "rgba(0,0,0,.13)", 0); }
   // faixa da superfície por tipo de chão
-  const faixa = { grama: [T.grama, T.grama2], green: ["#86e04c", "#c1f573"], areia: ["#f4d67d", "#fff0b0"], pedra: ["#a59bb5", "#cfc7da"], lama: ["#6b4128", "#8d5a38"] };
+  const faixa = { grama: [T.grama, T.grama2], green: ["#86e04c", "#c1f573"], areia: T.areia || ["#f4d67d", "#fff0b0"], pedra: ["#a59bb5", "#cfc7da"], lama: ["#6b4128", "#8d5a38"] };
   let i = x0;
   while (i < b) {
     const tp = tipoEm(h, i); let j = i; while (j < b + p && tipoEm(h, j) == tp) j += p;
@@ -3324,7 +3287,7 @@ function terreno(h, a, b, t, yMax, ap) {
   // cachoeira
   for (const q of h.quedas) {
     c.beginPath(); c.moveTo(q.x0 - 70, q.y0 - 14); c.quadraticCurveTo(q.x1 - 12, q.y0 - 20, q.x1, q.y0 + 60); c.lineTo(q.x1 + 6, q.y1 + 14); c.lineTo(q.x0 - 4, q.y1 + 14); c.lineTo(q.x0 - 8, q.y0 + 16); c.closePath(); forma("rgba(150,215,255,.88)", 4);
-    for (let k = 0; k < 9; k++) { const x = q.x0 + 4 + k * 8, d = (t * 520 + k * 137) % 420; linha([[x, q.y0 + 26 + d * 0.9], [x, Math.min(q.y1, q.y0 + 76 + d * 0.9)]], "rgba(255,255,255,.8)", 4); }
+    for (let k = 0; k < 9; k++) { const x = q.x0 + 4 + k * 8, d = (t * 520 + k * 137) % 420; if (q.y0 + 30 + d * 0.9 < q.y1) linha([[x, q.y0 + 26 + d * 0.9], [x, Math.min(q.y1, q.y0 + 76 + d * 0.9)]], "rgba(255,255,255,.8)", 4); }
     for (let k = 0; k < 7; k++) bola2(q.x0 + k * 16 - 10, q.y1 + 6 - Math.abs(Math.sin(t * 5 + k)) * 14, 15, 13, "rgba(255,255,255,.85)", 0);
   }
   for (const r of h.rios) {
@@ -3332,10 +3295,10 @@ function terreno(h, a, b, t, yMax, ap) {
     const s = (x) => r.y + Math.sin(x * 0.045 + t * 2.4) * 2.5;
     c.beginPath(); let abre = false; for (let x = r.x0 - 40; x <= r.x1 + 40; x += p) if (chao(h, x) > r.y - 3) { abre ? c.lineTo(x, s(x)) : c.moveTo(x, s(x)); abre = true; }
     for (let x = r.x1 + 40; x >= r.x0 - 40; x -= p) if (chao(h, x) > r.y - 3) c.lineTo(x, chao(h, x) + 3);
-    c.closePath(); const g = c.createLinearGradient(0, r.y, 0, r.y + 130); g.addColorStop(0, T.agua[0]); g.addColorStop(1, T.agua[1]); c.globalAlpha = 0.92; c.fillStyle = g; c.fill(); c.globalAlpha = 1;
+    c.closePath(); const m = (r.x0 + r.x1) / 2 + Math.sin(t * 0.7) * 14, g = r.duas ? c.createLinearGradient(m - 26, r.y, m + 26, r.y + 24) : c.createLinearGradient(0, r.y, 0, r.y + 130); g.addColorStop(r.duas ? 0.42 : 0, r.duas ? "#2a7f93" : T.agua[0]); g.addColorStop(r.duas ? 0.58 : 1, r.duas ? "#b98650" : T.agua[1]); c.globalAlpha = 0.92; c.fillStyle = g; c.fill(); c.globalAlpha = 1;
     c.beginPath(); abre = false; for (let x = r.x0 - 40; x <= r.x1 + 40; x += p) if (chao(h, x) > r.y - 3) { abre ? c.lineTo(x, s(x)) : c.moveTo(x, s(x)); abre = true; } c.lineWidth = 5; c.strokeStyle = "#fff"; c.stroke();
     for (let k = 0; k < 9; k++) { const x = r.x0 + 40 + azar(k + r.x0) * (r.x1 - r.x0 - 110); linha([[x + Math.sin(t + k) * 9, r.y + 22 + azar(k) * 44], [x + 26 + Math.sin(t + k) * 9, r.y + 22 + azar(k) * 44]], "rgba(255,255,255,.35)", 4); }
-    h.regias.forEach((v, k) => v.x > r.x0 && v.x < r.x1 && regia(v.x, r.y - 2 + Math.sin(t * 2 + k) * 2, v.w, ap[k] || 0));
+    h.regias.forEach((v, k) => v.x > r.x0 && v.x < r.x1 && regia(v.x, r.y - 2 + Math.sin(t * 2 + k) * 2, v.w, ap[k] || 0, v.tipo));
   }
 }
 function enfeites(h, a, b, t) {
@@ -3346,6 +3309,15 @@ function enfeites(h, a, b, t) {
     if (k < 0.6) { for (let j = -1; j < 2; j++) { c.beginPath(); c.moveTo(x + j * 5 - 3, g + 2); c.quadraticCurveTo(x + j * 8, g - 9, x + j * 11, g - 15 - azar(i) * 7); c.quadraticCurveTo(x + j * 7 + 4, g - 7, x + j * 5 + 4, g + 2); c.closePath(); forma(T.tufo, 2.5); } }
     else if (k < 0.74) { linha([[x, g], [x, g - 16]], TINTA, 5); for (let j = 0; j < 5; j++) bola2(x + Math.cos(j * 1.26) * 5, g - 20 + Math.sin(j * 1.26) * 5, 4, 4, ["#ff7ab0", "#ffe14d", "#ff8a3d"][i & 1 ? 0 : j % 1 + 1], 2); bola2(x, g - 20, 3, 3, "#fff", 0); }
   }
+}
+// Retrato de um rio, para o cartão da escolha.
+const RETRATO = [[10, 640, 0], [2, 700, -330], [20, 640, 0]];
+function retrato(k, r) {
+  if (!k) return; const v = c, W = k.width, H = k.height, um = (q) => { const [f, x, y] = RETRATO[q], h = BURACOS[f], cam = { x, y, z: W / 780, k: 0.62 }; h.base = 30; fundo(h, cam, W, H, 1, 0); c.save(); c.translate(W / 2, H * cam.k); c.scale(cam.z, cam.z); c.translate(-cam.x, -cam.y); terreno(h, x - 420, x + 420, 1, y + 500, []); c.restore(); };
+  c = k.getContext("2d"); c.setTransform(1, 0, 0, 1, 0, 0);
+  if (r == "mix") for (let q = 0; q < 3; q++) { const a = (q * W) / 3, b = ((q + 1) * W) / 3; c.save(); c.beginPath(); c.moveTo(a + (q ? 14 : 0), 0); c.lineTo(b + (q < 2 ? 14 : 0), 0); c.lineTo(b - (q < 2 ? 14 : 0), H); c.lineTo(a - (q ? 14 : 0), H); c.closePath(); c.clip(); c.translate(a + W / 6 - W / 2, 0); um(q); c.restore(); if (q) linha([[a + 14, 0], [a - 14, H]], TINTA, 6); }
+  else um(r);
+  c = v;
 }
 function placa(x, y, a, b) { membro(x, y, x, y - 44, 6, "#8a5a36"); rr(x - 52, y - 82, 104, 42, 7, "#e2b06a"); texto(a, x, y - 69, 13, TINTA, "#e2b06a", 1); texto(b, x, y - 53, 13, "#b3261e", "#e2b06a", 1); }
 
@@ -3384,6 +3356,7 @@ const SONS = {
   urubu: () => [0, 1].forEach((i) => setTimeout(() => nota(520, 300, 0.16, 0.4, "sawtooth"), i * 170)), urubuSolta: () => nota(700, 400, 0.2, 0.3, "sawtooth"),
   barco: (f) => [0, 1, 2].forEach((i) => setTimeout(() => nota(150, 80, 0.07, 0.6, "square"), i * 80)), couro: () => nota(210, 90, 0.16, 0.7, "triangle"),
   boiuna: () => { chiado(0.8, 0.6, 3800, "highpass"); nota(120, 45, 0.7, 0.8, "sawtooth"); }, boiunaVolta: () => { nota(70, 200, 0.4, 0.9, "sawtooth"); chiado(0.4, 0.6, 500); },
+  onda: () => chiado(1.1, 0.8, 500), pedra: () => { nota(420, 200, 0.07, 0.7, "square"); chiado(0.05, 0.4, 2000); }, tracaja: () => nota(300, 180, 0.12, 0.5, "triangle"), bufalo: () => nota(150, 85, 0.6, 0.7, "sawtooth"),
   freio: () => { nota(900, 240, 0.16, 0.45, "square"); chiado(0.12, 0.35, 2600); }, fruta: () => [784, 988, 1319].forEach((f, i) => setTimeout(() => nota(f, f, 0.12, 0.4, "triangle"), i * 60)),
   cipo: () => { chiado(0.35, 0.5, 3000); nota(260, 130, 0.2, 0.3, "triangle"); }, muro: () => { nota(170, 90, 0.12, 0.8, "square"); chiado(0.06, 0.5, 1500); }, vermelho: () => nota(420, 760, 0.25, 0.35, "sawtooth"),
   raio: () => { chiado(0.9, 1, 500, "lowpass"); nota(1800, 100, 0.25, 0.4, "square"); },
@@ -3428,7 +3401,7 @@ const icone = (k) => `<svg viewBox="0 0 40 40" aria-hidden="true">${{
 }[k]}</svg>`;
 let J = null, W = null, h = BURACOS[0], tipo = "menu", fase = "menu", tf = 0, T = 0, acum = 0, tiro = null, ang = 0.7, pot = 0, segura = false, pod = "", espera = null, passou = 0, robo = null, prazoVez = 0, clarao = 0, treme = 0, sel = null, avisoT = 0;
 let parts = [], pops = [], falas = [], aperto = [], tremor = [], bocaT = {}, macT = {}, festa = null, golpe = -1, rastro = [];
-const campoAtual = () => campo(J.l[J.b], J.m), fases = () => J.l.length, nivelFase = () => (J ? J.b : 0);
+const campoAtual = () => campo(J.l[J.b], J.m), fases = () => J.l.length, nivelFase = () => (J ? campoAtual().nv : 0);
 let club = 0; // taco na mão
 const grau = Math.PI / 180;
 let rel = 0; // relógio de barco, urubu e boiúna
@@ -3439,9 +3412,9 @@ const vez = () => J?.ps[J.vez], ehMeu = (p) => p && !p.bot && (tipo == "local" |
 // Poderes que dá para usar agora: os da sacola e, no Passeio, mais um livre por fase.
 const livre = (p) => J.m != "raiz" && !p.usou[J.b], podeUsar = (p, k) => !!PODERES[k] && (p.inv.includes(k) || livre(p));
 const ganhar = (i, k, por) => { const p = J.ps[i]; if (p.inv.length >= 3) return; p.inv.push(k); J.av = [...(J.av || []), `${p.n} ${por} ${PODERES[k].n}`]; };
-function novaPartida(ps, t, n = cfg.fas, modo = cfg.modo) {
+function novaPartida(ps, t, n = cfg.fas, modo = cfg.modo, rio = cfg.rio) {
   tipo = t; pod = "";
-  J = { ver: 6, n0: (Math.random() * 1e9) | 0, m: modo, fr: [], n: 1, b: 0, l: PARTIDAS[n] || PARTIDAS[3], ps: ps.map((p) => ({ ...p, tac: [], usou: [], inv: [] })), vez: 0, bolas: [], vento: 0, fase: "vez" };
+  J = { ver: 7, rio, n0: (Math.random() * 1e9) | 0, m: modo, fr: [], n: 1, b: 0, l: percurso(rio, n), ps: ps.map((p) => ({ ...p, tac: [], usou: [], inv: [] })), vez: 0, bolas: [], vento: 0, fase: "vez" };
   montarBuraco(0); mudarJ();
 }
 function montarBuraco(b) {
@@ -3451,7 +3424,7 @@ function montarBuraco(b) {
 }
 // O vento sopra sempre, muda a cada tacada e cresce de fase em fase.
 function soprar() {
-  const k = J.b * (fases() == 3 ? 2 : 1), F = Math.max(35, Math.min(160, (42 + 9 * k) * (J.m == "raiz" ? 1.25 : 0.8) * (0.75 + Math.random() * 0.5)));
+  const k = nivelFase(), F = Math.max(35, Math.min(160, (42 + 9 * k) * (J.m == "raiz" ? 1.25 : 0.8) * (0.75 + Math.random() * 0.5)));
   let a; do a = Math.random() * Math.PI * 2; while (J.va != null && Math.cos(a - J.va) > 0.6);
   J.va = a; J.vento = { x: Math.round(Math.cos(a) * F), y: Math.round(Math.sin(a) * F * 0.75) };
 
@@ -3463,7 +3436,7 @@ function mudarJ() {
   h = campoAtual(); W = null; tiro = null; pod = ""; robo = null; segura = false; hud(); $("#poderes").hidden = true;
   if (J.fase == "placar" || J.fase == "fim") { fase = J.fase; tf = 0; return J.fase == "fim" ? telaFim() : telaPlacar(); }
   fechar(); if (J.av?.length) dizer(J.av.join(" · "));
-  if (J.ab) { limparFx(); if (tipo != "guest") { J.ab = 0; } fase = "intro"; tf = 0; cam.x = h.taca; cam.y = chao(h, h.taca); som("clique"); rel = 0; faixa(`Fase ${J.b + 1} de ${fases()}`, `${h.nome} · meta ${h.par}`); if (h.chuva) setTimeout(() => h.chuva && J && dizer(h.chuva > 1 ? "Temporal! Chão molhado escorrega." : um(["Lá vem chuva! Chão molhado escorrega.", "Égua da chuva! O chão escorrega."])), 900); }
+  if (J.ab) { limparFx(); if (tipo != "guest") { J.ab = 0; } fase = "intro"; tf = 0; cam.x = h.taca; cam.y = chao(h, h.taca); som("clique"); rel = 0; faixa(`${RIOS[h.rio].n} · ${J.b + 1} de ${fases()}`, `${h.nome} · meta ${h.par}`); if (h.chuva) setTimeout(() => h.chuva && J && dizer(h.chuva > 1 ? "Temporal! Chão molhado escorrega." : um(["Lá vem chuva! Chão molhado escorrega.", "Égua da chuva! O chão escorrega."])), 900); }
   else iniciarVez();
 }
 function limparFx() { parts = []; pops = []; falas = []; aperto = []; tremor = []; festa = null; rastro = []; bocaT = {}; macT = {}; }
@@ -3567,10 +3540,14 @@ function reagir(e) {
 
     barco: () => { pop(um(["POPOPÔ!", "OLHA O BARCO!", "SAI DA PROA!"]), x, y - 50, "#ffe14d"); solta(8, x, y, "#ff5a3d", 200, 5); },
     couro: () => { pop("COURO DURO!", x, y - 50, "#c9f0a0"); },
-    boiuna: () => { treme = 12; pop("GLUP!", x, y - 110, "#c9f0a0"); setTimeout(() => fala(x + 30, y - 90, um(["Tem gosto de tacacá", "Quem me acordou?", "Aperitivo!"])), 350); },
+    boiuna: () => { treme = 12; pop("GLUP!", x, y - 110, "#c9f0a0"); setTimeout(() => fala(x + 30, y - 90, um(["Tem gosto de tacacá", h.boiunas[0].t ? "Hoje não tem piracuí!" : "Quem me acordou?", "Aperitivo!"])), 350); },
     boiunaVolta: () => { bocaT.b = 0.6; treme = 12; pop("+1 TACADA", x, y - 110, "#ff9dbd"); solta(26, x, y, ["#8fe6f2", "#c9f0a0", "#fff"], 460, 8); pop("CUSPIU LONGE!", f, piso(h, f) - 150, "#c9f0a0"); },
 
     queda: () => { solta(24, x, y, ["#fff", "#bfe6ff"], 300, 8); fala(x, y - 40, "Glub glub!"); },
+    onda: () => { treme = 12; pop("POROROCA!", x, y - 190, "#ffe9c0"); solta(26, x, y - 30, ["#fff6e6", "#c4935c"], 460, 9); },
+    pedra: () => { pop(um(["TÓIM!", "DEU NA PEDRA!"]), x, y - 50, "#dcd3f0"); solta(6, x, y, "#7b7484", 200, 5); },
+    tracaja: () => { pop("LICENÇA!", x, y - 50, "#d5e39a"); fala(x, y - 60, um(["Tô botando ovo!", "Devagar, mano!", "Olha o casco!"])); },
+    bufalo: () => { pop("MUUU!", x, y - 60, "#e8dcc8"); treme = 5; },
     quase: () => { pop("PASSOU DIRETO!", x, y - 130, "#ffd0d8"); },
     bate: () => { pop(um(["SAI DAÍ!", "TÓIM!", "LICENÇA!"]), x, y - 50, "#ffe14d"); solta(10, x, y, "#ffe14d", 260, 5); },
     gol: () => {
@@ -3637,7 +3614,7 @@ function desenhar() {
   c = cv.getContext("2d"); c.setTransform(d, 0, 0, d, 0, 0);
   const v = emVerde(); if (v != eraVerde) { eraVerde = v; iris = 0; parts = []; pops = []; falas = []; if (v && avisoV != J.n0 + "/" + J.b) { avisoV = J.n0 + "/" + J.b; dizer("Visão do urubu! Agora é o taco rasteiro."); } }
   if (v) { desenharVerde(w, al); return desIris(w, al); }
-  fundo(h, cam, w, al, T, clarao); if (h.chuva == 1) { c.fillStyle = "rgba(24,38,72,.26)"; c.fillRect(0, 0, w, al); }
+  fundo(h, cam, w, al, T, clarao); if (h.chuva == 1 || (h.chuva && h.tema == "amazonas")) { c.fillStyle = "rgba(24,38,72,.26)"; c.fillRect(0, 0, w, al); }
   c.save();
   c.translate(w / 2 + (Math.random() - 0.5) * treme, al * cam.k + (Math.random() - 0.5) * treme); c.scale(cam.z, cam.z); c.translate(-cam.x, -cam.y);
   const a = cam.x - w / 2 / cam.z - 60, b = cam.x + w / 2 / cam.z + 60, yM = cam.y + (al * (1 - cam.k)) / cam.z + 40, no = (x, m = 160) => x > a - m && x < b + m;
@@ -3649,10 +3626,11 @@ function desenhar() {
   h.muros.forEach((v, i) => no(v.x) && muro(v.x, chao(h, v.x), v.h, v.w, i)); h.tetos.forEach((v) => no((v.x0 + v.x1) / 2, 400) && teto(v, Math.min(v.y - 700, cam.y - 900), T));
   h.frutas.forEach((q, k) => { if ((W ? W.fr : J?.fr || []).includes(k) || !no(q[0])) return; const [x, y] = pFruta(h, q); fruta(x, y, q[2], T); });
   if (J) ventania(a, b, al);
+  h.ondas.forEach((v) => { const x = xOnda(v, rel); if (rioEm(h, x)) onda(x, v.y, v.H, T); });
   h.barcos.forEach((v) => popopo(xBarco(v, rel), v.y, T, Math.cos(rel * v.w) >= 0 ? 1 : -1));
-  h.boiunas.forEach((v) => { const come = W?.b.some((b) => b.m == "boiuna"), al = altBoiuna(v, rel); boiuna(v.x, v.y, come ? Math.max(70, al) : al, T, bocaT.b > 0 ? 1 : come ? 0 : 0.35 + 0.3 * Math.sin(T * 3)); for (let i = 0; i < 4; i++) bola2(v.x - 60 + i * 40, v.y + 2 + Math.sin(T * 5 + i) * 3, 13, 6, "rgba(255,255,255,.6)", 0); });
+  h.boiunas.forEach((v) => { const come = W?.b.some((b) => b.m == "boiuna"), al = altBoiuna(v, rel); (v.t == "pirarucu" ? pirarucu : boiuna)(v.x, v.y, come ? Math.max(70, al) : al, T, bocaT.b > 0 ? 1 : come ? 0 : 0.35 + 0.3 * Math.sin(T * 3)); for (let i = 0; i < 4; i++) bola2(v.x - 60 + i * 40, v.y + 2 + Math.sin(T * 5 + i) * 3, 13, 6, "rgba(255,255,255,.6)", 0); });
   enfeites(h, a, b, T);
-  h.arvores.forEach((v, k) => no(v.x) && arvore(v.x, chao(h, v.x), v.h, v.w, T, tremor[k] || 0)); h.tocos.forEach((v) => toco(v.x, chao(h, v.x), v.h, v.w));
+  h.arvores.forEach((v, k) => no(v.x) && arvore(v.x, chao(h, v.x), v.h, v.w, T, tremor[k] || 0)); h.tocos.forEach((v) => toco(v.x, chao(h, v.x), v.h, v.w, v.t));
   h.macacos.forEach((v, k) => { if (!no(v.x)) return; const y = chao(h, v.x) - v.h, s = W?.b.some((b) => b.m == "macaco" && b.quem == k); c.beginPath(); c.moveTo(v.x - 60, y + 26); c.quadraticCurveTo(v.x, y + 40, v.x + 44, y + 26); c.lineWidth = 15; c.strokeStyle = TINTA; c.lineCap = "round"; c.stroke(); c.lineWidth = 8; c.strokeStyle = "#8a5a36"; c.stroke(); macaco(v.x, y, T, s ? 1 : macT[k] > 0 ? 2 : 0); });
   if (no(-190)) placa(-190, chao(h, -190), "FASE " + (J ? J.b + 1 : 1), "META " + h.par);
   rr(-24, chao(h, 0) - 4, 48, 9, 4, "#fff", 4);
@@ -3701,7 +3679,7 @@ function jogadores() {
     if (o.y + o.r < g - 6 && !rioEm(h, o.x)) bola2(o.x, g + 1, Math.max(4, 13 - (g - o.y) * 0.02), 3.5, "rgba(20,15,40,.28)", 0);
     if (fundoAreia) { c.save(); c.beginPath(); c.rect(o.x - 40, o.y - 40, 80, 40 + o.r - fundoAreia); c.clip(); }
     desBola(o, CORES[k], o.x, o.y + fundoAreia * 0.4);
-    if (fundoAreia) { c.restore(); bola2(o.x, g - 1, 20, 6, "#f4d67d", 3); }
+    if (fundoAreia) { c.restore(); bola2(o.x, g - 1, 20, 6, TEMAS[h.tema].areia?.[0] || "#f4d67d", 3); }
     if (J.ps.length > 1 && k != i && o.m == "parado") texto(J.ps[k].n, o.x, o.y - 26, 15, CORES[k]);
   });
   if (!bs[i].on && !W) desBola(b, CORES[i], b.x, b.y);
@@ -3751,7 +3729,7 @@ function desenharVerde(w, al) {
   for (let k = 0; k < 130; k++) { const x = (azar(k) - 0.5) * X * 1.2, y = (azar(k + 200) - 0.5) * Y * 1.2; linha([[x - 5, y - 6], [x, y], [x + 5, y - 7]], tm.grama, 3); }
   // o que cerca o gramado: obstáculo da frente e areia de trás
   const mancha = (u, cor, borda) => { const [x, y] = P(u, 0); c.save(); c.translate(x, y); for (const [m, k] of [[6, TINTA], [0, borda], [-8, cor]]) { c.beginPath(); for (let q = 0; q <= 24; q++) { const a = (q / 24) * 6.283, ond = 1 + 0.08 * Math.sin(a * 3 + u), A = (emPe ? 150 : 40) * ond + m, B = (emPe ? 40 : 150) * ond + m; c.lineTo(Math.cos(a) * A, Math.sin(a) * B); } c.closePath(); c.fillStyle = k; c.fill(); } c.restore(); };
-  const fr = FRENTE[h.k], cf = { areia: ["#f4d67d", "#fff0b0"], lama: ["#6b4128", "#8d5a38"], agua: [tm.agua[0], "#fff"] };
+  const fr = FRENTE[h.k], cf = { areia: tm.areia || ["#f4d67d", "#fff0b0"], lama: ["#6b4128", "#8d5a38"], agua: [tm.agua[0], "#fff"] };
   mancha(-VA - 88, ...cf[fr]); mancha(VA + 88, ...cf.areia);
   for (let k = 0; k < 26; k++) { const a = k * 0.2417 + 0.1, x = Math.cos(a) * (emPe ? VB : VA) * (1.62 + azar(k) * 0.5), y = Math.sin(a) * (emPe ? VA : VB) * (1.62 + azar(k) * 0.5); if (Math.abs(emPe ? x : y) < 95 && Math.abs(emPe ? y : x) > VA) continue; copaDeCima(x, y, 26 + azar(k + 9) * 16, k); }
   elipse(37, "#2b7a36", 5); elipse(33, tm.grama); elipse(3, TINTA); elipse(0, "#86e04c");
@@ -3811,12 +3789,13 @@ function dica() {
   $("#dica").innerHTML = x; $("#dica").hidden = !x;
 }
 function cara(k, p, i) { if (!k) return; const v = c, fs = k.width / 130; c = k.getContext("2d"); c.clearRect(0, 0, k.width, k.height); c.save(); c.scale(fs, fs); c.translate(60, 122); boneco(p, CORES[i], 0.9, "ok", 1); c.restore(); c = v; }
-let eu = ler("eu", { n: "", p: 0 }), cfg = { rob: 1, niv: 0, gente: 2, fas: 3, modo: "passeio", nomes: ["", "", "", ""], tipos: [0, 1, 2, 3], ...ler("cfg", {}) }; mudo = ler("mudo", false);
+let eu = ler("eu", { n: "", p: 0 }), cfg = { rob: 1, niv: 0, gente: 2, fas: 3, rio: 0, modo: "passeio", nomes: ["", "", "", ""], tipos: [0, 1, 2, 3], ...ler("cfg", {}) }; if (!TAMANHOS[cfg.fas]) cfg.fas = cfg.fas > 6 ? 9 : 3; mudo = ler("mudo", false);
 const nomeEu = () => (eu.n || TIPOS[eu.p].nome).slice(0, 12);
-const quem = () => `<div class="quem">${NA_ORDEM.map((i) => [TIPOS[i], i]).map(([t, i]) => `${i == PRIMEIRO ? "<h3>Turma da Ousadia</h3>" : i == 0 ? "<h3>Gente da Amazônia</h3>" : ""}<button class="tipo ${i == eu.p ? "on" : ""}" data-a="tipo" data-v="${i}" aria-pressed="${i == eu.p}"><canvas width="200" height="200" data-p="${i}"></canvas><span>${t.nome}</span></button>`).join("")}</div><label class="campo">Seu apelido<input id="apelido" maxlength="12" autocomplete="off" value="${esc(eu.n)}" placeholder="${TIPOS[eu.p].nome}"></label>`;
-const caras = () => tela.querySelectorAll("canvas[data-p]").forEach((k) => cara(k, +k.dataset.p, +(k.dataset.c ?? k.dataset.p % 4)));
+const quem = () => `<div class="quem">${TIPOS.map((t, i) => `<button class="tipo ${i == eu.p ? "on" : ""}" data-a="tipo" data-v="${i}" aria-pressed="${i == eu.p}"><canvas width="200" height="200" data-p="${i}"></canvas><span>${t.nome}</span></button>`).join("")}</div><label class="campo">Seu apelido<input id="apelido" maxlength="12" autocomplete="off" value="${esc(eu.n)}" placeholder="${TIPOS[eu.p].nome}"></label>`;
+const caras = () => { tela.querySelectorAll("canvas[data-r]").forEach((k) => retrato(k, k.dataset.r == "mix" ? "mix" : +k.dataset.r)); rostos(); };
+const rostos = () => tela.querySelectorAll("canvas[data-p]").forEach((k) => cara(k, +k.dataset.p, +(k.dataset.c ?? k.dataset.p % 4)));
 const opc = (nome, acao, vals, atual) => `<div class="opc"><span>${nome}</span><div>${vals.map(([v, t]) => `<button class="${v == atual ? "on" : ""}" data-a="${acao}" data-v="${v}" aria-pressed="${v == atual}">${t}</button>`).join("")}</div></div>`;
-const salvo = () => { const j = ler("jogo", null); return j && j.ver == 6 && Array.isArray(j.l) && j.l.every((k) => BURACOS[k]) && Array.isArray(j.ps) && j.ps.length && (j.b > 0 || j.n > 1) ? j : null; };
+const salvo = () => { const j = ler("jogo", null); return j && j.ver == 7 && Array.isArray(j.l) && j.l.every((k) => BURACOS[k]) && Array.isArray(j.ps) && j.ps.length && (j.b > 0 || j.n > 1) ? j : null; };
 // Tela cheia. O iPhone não deixa a página pedir: lá, o caminho é o atalho na Tela de Início.
 const raizTela = document.documentElement, naCheia = () => document.fullscreenElement || document.webkitFullscreenElement;
 const atalho = () => navigator.standalone || matchMedia("(display-mode: standalone)").matches || (matchMedia("(display-mode: fullscreen)").matches && !naCheia());
@@ -3828,57 +3807,51 @@ function telaCheia() {
 }
 for (const e of ["fullscreenchange", "webkitfullscreenchange"]) document.addEventListener(e, () => raizTela.classList.toggle("cheia", !!naCheia()));
 raizTela.classList.toggle("semcheia", !!atalho());
-function casa() { sairSala(); J = null; W = null; tipo = "menu"; fase = "menu"; h = BURACOS[0]; limparFx(); $("#dica").hidden = true; abrir("casa", `<button class="ic tc" data-a="cheia" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path class="ent" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="sai" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button><div class="logo"><h1><span>Égua da</span> Tacada!</h1><p>Golfe maluco na Amazônia</p></div><nav>${salvo() ? B("Continuar partida", "continuar", "am") : ""}${B("Contra o robô", "solo", salvo() ? "cl" : "am")}${B("Mesmo celular", "celular", "vd")}${B("Sala online", "sala", "az")}${B("Como jogar", "regras", "cl")}</nav>`); }
-const opFases = () => opc("Regras", "modo", [["passeio", "Passeio"], ["raiz", "Raiz"]], cfg.modo) + `<small class="ex">${cfg.modo == "raiz" ? "Raiz: buraco menor, cipó, paredão e no vermelho a bola sobe demais." : "Passeio: mais fácil, bom para começar e para as crianças."}</small>` + opc("Fases", "fas", [[3, "3 rápidas"], [10, "10 completas"]], cfg.fas);
+function casa() { sairSala(); J = null; W = null; tipo = "menu"; fase = "menu"; h = BURACOS[0]; limparFx(); $("#dica").hidden = true; abrir("casa", `<button class="ic tc" data-a="cheia" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path class="ent" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="sai" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button><div class="logo"><h1><span>Égua da</span> Tacada!</h1><p>Golfe maluco na Amazônia</p></div><nav>${salvo() ? B(`Continuar (${salvo().b + 1} de ${salvo().l.length})`, "continuar", "am") : ""}${B("Contra o robô", "solo", salvo() ? "cl" : "am")}${B("Mesmo celular", "celular", "vd")}${B("Sala online", "sala", "az")}${B("Como jogar", "regras", "cl")}</nav>`); }
+const TAM = { 3: "Curto", 6: "Normal", 9: "Longo", 27: "Completo" }, nomeRio = (r) => RIOS[r]?.n || "Mistura dos rios";
+const opRegras = () => opc("Regras", "modo", [["passeio", "Passeio"], ["raiz", "Raiz"]], cfg.modo) + `<small class="ex">${cfg.modo == "raiz" ? "Raiz: buraco menor, cipó, paredão e no vermelho a bola sobe demais." : "Passeio: mais fácil, bom para começar e para as crianças."}</small>`;
+const opFases = () => `<div class="tam">${Object.entries(TAM).map(([v, t]) => `<button class="${v == cfg.fas ? "on" : ""}" data-a="fas" data-v="${v}" aria-pressed="${v == cfg.fas}"><b>${t}</b>${v} campos</button>`).join("")}</div>${cfg.fas == 27 ? `<div class="rios um todos"><button class="on" disabled><canvas width="640" height="260" data-r="mix"></canvas><b>Os três rios em sequência</b><span>Tapajós, Xingu e Amazonas, com um placar só. Leva de 20 a 40 minutos ou mais.</span></button></div>` : `<div class="rios">${[...RIOS.map((v, i) => [i, v.n, v.d, v.t]), ["mix", "Mistura", "Surpresa", "Um pouco de cada rio"]].map(([v, n, d, t]) => `<button class="${v === cfg.rio ? "on" : ""}" data-a="rio" data-v="${v}" aria-pressed="${v === cfg.rio}"><canvas width="360" height="200" data-r="${v}"></canvas><b>${n}</b><span><i class="d${v}">${d}</i> ${t}</span></button>`).join("")}</div>`}${opRegras()}`;
+let ida = "irsolo"; // para onde o Jogar da escolha de campo leva
 const TELAS = {
   casa,
-  solo() { abrir("solo", `<div class="caixa"><h2>Contra o robô</h2>${quem()}${opc("Robôs", "rob", [[1, "1"], [2, "2"], [3, "3"]], cfg.rob)}${opc("Nível", "niv", [[0, "Fácil"], [1, "Normal"], [2, "Difícil"]], cfg.niv)}${opFases()}<div class="fim">${B("Voltar", "casa", "cl")}${B("Jogar", "irsolo", "am")}</div></div>`); caras(); },
-  celular() { abrir("celular", `<div class="caixa"><h2>Mesmo celular</h2>${opc("Pessoas", "gente", [[2, "2"], [3, "3"], [4, "4"]], cfg.gente)}${opFases()}<div class="lista">${Array.from({ length: cfg.gente }, (_, i) => `<div class="pessoa" style="--c:${CORES[i]}"><button data-a="girar" data-v="${i}" aria-label="Trocar personagem"><canvas width="150" height="150" data-p="${cfg.tipos[i]}" data-c="${i}"></canvas></button><input id="nome${i}" maxlength="12" autocomplete="off" aria-label="Nome da pessoa ${i + 1}" value="${esc(cfg.nomes[i])}" placeholder="${TIPOS[cfg.tipos[i]].nome}"></div>`).join("")}</div><small>Toque no boneco para trocar.</small><div class="fim">${B("Voltar", "casa", "cl")}${B("Jogar", "ircelular", "am")}</div></div>`); caras(); },
+  solo() { abrir("solo", `<div class="caixa"><h2>Contra o robô</h2>${quem()}${opc("Robôs", "rob", [[1, "1"], [2, "2"], [3, "3"]], cfg.rob)}${opc("Nível", "niv", [[0, "Fácil"], [1, "Normal"], [2, "Difícil"]], cfg.niv)}<div class="fim">${B("Voltar", "casa", "cl")}${B("Escolher campo", "campo", "am", "irsolo")}</div></div>`); caras(); },
+  celular() { abrir("celular", `<div class="caixa"><h2>Mesmo celular</h2>${opc("Pessoas", "gente", [[2, "2"], [3, "3"], [4, "4"]], cfg.gente)}<div class="lista">${Array.from({ length: cfg.gente }, (_, i) => `<div class="pessoa" style="--c:${CORES[i]}"><button data-a="girar" data-v="${i}" aria-label="Trocar personagem"><canvas width="150" height="150" data-p="${cfg.tipos[i]}" data-c="${i}"></canvas></button><input id="nome${i}" maxlength="12" autocomplete="off" aria-label="Nome da pessoa ${i + 1}" value="${esc(cfg.nomes[i])}" placeholder="${TIPOS[cfg.tipos[i]].nome}"></div>`).join("")}</div><small>Toque no boneco para trocar.</small><div class="fim">${B("Voltar", "casa", "cl")}${B("Escolher campo", "campo", "am", "ircelular")}</div></div>`); caras(); },
+  campo() { abrir("campo", `<div class="caixa"><h2>Escolha o campo</h2>${opFases()}<div class="fim">${B("Voltar", ida == "irsolo" ? "solo" : "celular", "cl")}${B("Jogar", ida, "am")}</div></div>`); caras(); },
   sala() { abrir("sala", `<div class="caixa"><h2>Sala online</h2>${quem()}<div class="fim">${B("Criar sala", "criar", "am")}</div><div class="entrar"><input id="codigo" maxlength="4" placeholder="Código" autocomplete="off" autocapitalize="characters" aria-label="Código da sala">${B("Entrar", "entrar", "az")}</div><small>Até 4 pessoas, cada uma no próprio celular. Quem cria a sala precisa deixar o jogo aberto na tela.</small><div class="fim">${B("Voltar", "casa", "cl")}</div></div>`); caras(); if (convite) $("#codigo").value = convite; },
-  regras() { abrir("regras", `<div class="caixa"><h2>Como jogar</h2><ol><li><b>Toque</b> para travar a seta no ângulo que quiser.</li><li><b>Segure</b> para encher a força e <b>solte</b> para bater.</li><li><b>Toque no ar</b> uma vez para a bola frear e cair.</li><li>Joga primeiro quem está <b>mais longe do buraco</b>. No fim, <b>menos tacadas</b> vence.</li></ol><h3>Tacos</h3><ul><li><b>Longo:</b> vai longe, por baixo ou por cima.</li><li><b>Curto:</b> sobe e para onde cai. É ele que segura a bola no gramado; o longo chega quente e passa.</li><li><b>Rasteiro:</b> no gramado, a câmera sobe e você joga visto de cima. As setinhas mostram a descida.</li></ul><p>O jogo sugere longo ou curto; toque no botão para trocar.</p><h3>Campo</h3><ul><li><b>Vento:</b> sopra sempre e muda a cada tacada. A seta redonda mostra para onde ele leva a bola.</li><li><b>Chuva:</b> o chão molhado faz a bola quicar menos e escorregar mais.</li><li><b>Rio:</b> custa 1 tacada, e a bola volta para a margem por onde entrou. Jacaré e boiúna valem como rio.</li><li><b>Vitória-régia:</b> é ilha. A bola para e você joga dali.</li><li><b>Areia e lama:</b> a próxima tacada sai mais fraca.</li><li><b>Macaco:</b> pega a bola e larga no pé da árvore. <b>Urubu:</b> se trombar, a bola cai.</li><li><b>Bola do rival:</b> se for tocada, volta para o lugar.</li><li><b>Limite:</b> 8 a 10 tacadas por fase, conforme a meta.</li><li><b>Regras Raiz:</b> cipó pede tacada baixa, paredão pede tacada alta e força no vermelho sobe mais e pega mais vento.</li></ul><h3>Poderes</h3><p>Pegue as frutas com a bola. Cabem 3 na sacola. No Passeio, você ainda usa 1 livre por fase.</p><div class="pods">${Object.entries(PODERES).map(([k, p]) => `<div style="--c:${p.cor}"><i>${icone(k)}</i><p><b>${p.n}</b>${p.d}</p></div>`).join("")}</div><small>No computador: barra de espaço para travar, segurar e soltar.</small><div class="fim">${B("Voltar", "casa", "am")}</div></div>`); },
+  regras() { abrir("regras", `<div class="caixa"><h2>Como jogar</h2><ol><li><b>Toque</b> para travar a seta no ângulo que quiser.</li><li><b>Segure</b> para encher a força e <b>solte</b> para bater.</li><li><b>Toque no ar</b> uma vez para a bola frear e cair.</li><li>Joga primeiro quem está <b>mais longe do buraco</b>. No fim, <b>menos tacadas</b> vence.</li></ol><h3>Tacos</h3><ul><li><b>Longo:</b> vai longe, por baixo ou por cima.</li><li><b>Curto:</b> sobe e para onde cai. É ele que segura a bola no gramado; o longo chega quente e passa.</li><li><b>Rasteiro:</b> no gramado, a câmera sobe e você joga visto de cima. As setinhas mostram a descida.</li></ul><p>O jogo sugere longo ou curto; toque no botão para trocar.</p><h3>Campo</h3><ul><li><b>Rios:</b> Tapajós é o mais manso, Xingu tem pedra e queda-d'água, Amazonas é o mais brabo. A Mistura sorteia campos dos três.</li><li><b>Vento:</b> sopra sempre e muda a cada tacada. A seta redonda mostra para onde ele leva a bola.</li><li><b>Chuva:</b> o chão molhado faz a bola quicar menos e escorregar mais.</li><li><b>Rio:</b> custa 1 tacada, e a bola volta para a margem por onde entrou. Jacaré, boiúna, pirarucu e pororoca valem como rio.</li><li><b>Vitória-régia e trapiche:</b> são ilhas. A bola para e você joga dali.</li><li><b>Areia e lama:</b> a próxima tacada sai mais fraca.</li><li><b>Macaco:</b> pega a bola e larga no pé da árvore. <b>Urubu:</b> se trombar, a bola cai.</li><li><b>Bola do rival:</b> se for tocada, volta para o lugar.</li><li><b>Limite:</b> 8 a 10 tacadas por fase, conforme a meta.</li><li><b>Regras Raiz:</b> cipó pede tacada baixa, paredão pede tacada alta e força no vermelho sobe mais e pega mais vento.</li></ul><h3>Poderes</h3><p>Pegue as frutas com a bola. Cabem 3 na sacola. No Passeio, você ainda usa 1 livre por fase.</p><div class="pods">${Object.entries(PODERES).map(([k, p]) => `<div style="--c:${p.cor}"><i>${icone(k)}</i><p><b>${p.n}</b>${p.d}</p></div>`).join("")}</div><small>No computador: barra de espaço para travar, segurar e soltar.</small><div class="fim">${B("Voltar", "casa", "am")}</div></div>`); },
 };
-function tabela() {
-  const o = J.ps.map((p, i) => ({ p, i, t: total(p) })).sort((a, b) => a.t - b.t);
-  return `<table class="${fases() > 5 ? "longa" : ""}"><thead><tr><th></th>${J.l.map((_, k) => `<th>${k + 1}</th>`).join("")}<th>Total</th></tr></thead><tbody>${o.map(({ p, i, t }) => `<tr><th style="color:${CORES[i]}">${esc(p.n)}</th>${J.l.map((_, k) => { const v = p.tac[k], m = k <= J.b && Math.min(...J.ps.map((q) => q.tac[k])); return `<td class="${v != null && v === m && k <= J.b ? "top" : ""}">${v ?? "–"}</td>`; }).join("")}<td><b>${t}</b></td></tr>`).join("")}</tbody></table>`;
+// No jogo completo, as colunas são os 9 campos do rio atual; na virada de rio e no fim, os três rios.
+function tabela(porRio) {
+  const o = J.ps.map((p, i) => ({ p, i, t: total(p) })).sort((a, b) => a.t - b.t), todos = fases() == 27, r0 = todos ? Math.floor(J.b / 9) * 9 : 0;
+  const cols = porRio ? RIOS.map((v, r) => ({ n: v.n.replace("Rio ", ""), v: (p) => (r * 9 > J.b ? null : p.tac.slice(r * 9, r * 9 + 9).reduce((a, b) => a + (b || 0), 0)) })) : (todos ? J.l.slice(r0, r0 + 9) : J.l).map((_, k) => ({ n: r0 + k + 1, v: (p) => (r0 + k > J.b ? null : p.tac[r0 + k]) }));
+  return `<table class="${porRio ? "rio3" : cols.length > 5 ? "longa" : ""}"><thead><tr><th></th>${cols.map((q) => `<th>${q.n}</th>`).join("")}<th>Total</th></tr></thead><tbody>${o.map(({ p, i, t }) => `<tr><th style="color:${CORES[i]}">${esc(cols.length > 5 || porRio ? p.n.replace(/^Robô /, "") : p.n)}</th>${cols.map((q) => { const v = q.v(p), m = Math.min(...J.ps.map((x) => q.v(x) ?? 1e9)); return `<td class="${v != null && v === m ? "top" : ""}">${v ?? "–"}</td>`; }).join("")}<td><b>${t}</b></td></tr>`).join("")}</tbody></table>`;
 }
 function telaPlacar() {
-  const m = Math.min(...J.ps.map((p) => p.tac[J.b])), v = J.ps.filter((p) => p.tac[J.b] == m), ult = J.b + 1 == fases();
+  const m = Math.min(...J.ps.map((p) => p.tac[J.b])), v = J.ps.filter((p) => p.tac[J.b] == m), ult = J.b + 1 == fases(), virada = fases() == 27 && !ult && (J.b + 1) % 9 == 0;
   const t = v.length == 1 ? `${esc(v[0].n)} levou a fase!` : v.length == J.ps.length ? "Todo mundo empatado!" : "Empate na fase!";
-  $("#dica").hidden = true; abrir("placar", `<div class="caixa"><h2>${t}</h2>${tabela()}<div class="fim">${tipo == "guest" ? "<p>Quem criou a sala chama o próximo.</p>" : B(ult ? "Ver quem ganhou" : "Próxima fase", "proximo", "am")}</div></div>`);
-}
-// Pódio: os três primeiros, grandes e comemorando.
-function podio() {
-  const k = $("#pod"); if (!k || !J || tela.dataset.t != "fim") return; const v = c; c = k.getContext("2d"); c.clearRect(0, 0, 720, 460);
-  const tot = J.ps.map(total), o = J.ps.map((_, i) => i).sort((a, b) => tot[a] - tot[b]).slice(0, 3), pos = (i) => 1 + tot.filter((x) => x < tot[i]).length, t = performance.now() / 1000;
-  c.save(); c.translate(360, 210); c.rotate(t * 0.15); for (let i = 0; i < 12; i++) { c.rotate(Math.PI / 6); c.beginPath(); c.moveTo(0, 0); c.lineTo(-34, -420); c.lineTo(34, -420); c.closePath(); c.fillStyle = "rgba(255,207,51,.28)"; c.fill(); } c.restore();
-  for (const j of [2, 1, 0]) {
-    const i = o[j]; if (i == null) continue; const n = pos(i), alt = n == 1 ? 118 : n == 2 ? 78 : 52, x = [360, 132, 588][j], y = 456 - alt, e = n == 1 ? 1.95 : 1.55;
-    rr(x - 108, y, 216, alt + 20, 12, ["#ffcf33", "#d3dbe6", "#d99a5a"][n - 1] || "#d99a5a", 6); texto(n + "º", x, y + Math.min(alt / 2, 44), n == 1 ? 58 : 40);
-    c.save(); c.translate(x, y + 3); c.scale(e, e); boneco(J.ps[i].p, CORES[i], 0, n == 1 || J.ps[i].p == PRIMEIRO + 1 ? "festa" : "ok", t + i); c.restore();
-  }
-  c = v; requestAnimationFrame(podio);
+  $("#dica").hidden = true; abrir("placar", `<div class="caixa"><h2>${virada ? "Fim do " + RIOS[h.rio].n + "!" : t}</h2>${virada ? tabela(1) + `<p>Agora é o ${RIOS[h.rio + 1].n}.</p>` : tabela()}<div class="fim">${tipo == "guest" ? "<p>Quem criou a sala chama o próximo.</p>" : B(ult ? "Ver quem ganhou" : "Próxima fase", "proximo", "am")}</div></div>`);
 }
 function telaFim() {
   const m = Math.min(...J.ps.map(total)), v = J.ps.map((p, i) => ({ ...p, i })).filter((p) => total(p) == m); som("gol"); $("#dica").hidden = true;
   solta(70, h.taca, chao(h, h.taca) - 200, CORES.concat("#fff"), 600, 8, 400);
-  abrir("fim", `<div class="caixa vence"><div class="podio"><canvas id="pod" width="720" height="460" role="img" aria-label="Pódio"></canvas></div><h2>${v.length > 1 ? "Empate! " + v.map((p) => esc(p.n)).join(" e ") : esc(v[0].n) + " venceu!"}</h2>${tabela()}<div class="fim">${B(online() ? "Sair" : "Menu", "casa", "cl")}${tipo == "guest" ? "" : B(tipo == "host" ? "Voltar à sala" : "Jogar de novo", "denovo", "am")}</div></div>`); podio();
+  abrir("fim", `<div class="caixa vence"><div class="podio">${v.slice(0, 4).map((p) => `<canvas width="240" height="240" data-p="${p.p}" data-c="${p.i}"></canvas>`).join("")}</div><h2>${v.length > 1 ? "Empate! " + v.map((p) => esc(p.n)).join(" e ") : esc(v[0].n) + " venceu!"}</h2>${tabela(fases() == 27)}<div class="fim">${B(online() ? "Sair" : "Menu", "casa", "cl")}${tipo == "guest" ? "" : B(tipo == "host" ? "Voltar à sala" : "Jogar de novo", "denovo", "am")}</div></div>`); caras();
 }
 const salvar = () => { guardar("eu", eu); guardar("cfg", cfg); };
 const ACOES = {
-  casa, solo: TELAS.solo, celular: TELAS.celular, sala: TELAS.sala, regras: TELAS.regras, proximo,
-  tipo(v) { eu.p = +v; salvar(); TELAS[tela.dataset.t]?.(); }, rob(v) { cfg.rob = +v; salvar(); TELAS.solo(); }, niv(v) { cfg.niv = +v; salvar(); TELAS.solo(); }, modo(v) { cfg.modo = v; ACOES.fas(cfg.fas); }, fas(v) { cfg.fas = +v; salvar(); tela.dataset.t == "lobby" ? lobby() : TELAS[tela.dataset.t]?.(); }, gente(v) { cfg.gente = +v; salvar(); TELAS.celular(); },
-  girar(v) { cfg.tipos[v] = NA_ORDEM[(NA_ORDEM.indexOf(cfg.tipos[v]) + 1) % TIPOS.length]; salvar(); TELAS.celular(); },
+  casa, solo: TELAS.solo, celular: TELAS.celular, sala: TELAS.sala, regras: TELAS.regras, proximo, campo(v) { ida = v || ida; TELAS.campo(); },
+  tipo(v) { eu.p = +v; salvar(); TELAS[tela.dataset.t]?.(); }, rob(v) { cfg.rob = +v; salvar(); TELAS.solo(); }, niv(v) { cfg.niv = +v; salvar(); TELAS.solo(); }, modo(v) { cfg.modo = v; ACOES.fas(cfg.fas); }, fas(v) { cfg.fas = +v; salvar(); tela.dataset.t == "lobby" ? lobby() : TELAS[tela.dataset.t]?.(); }, rio(v) { cfg.rio = v == "mix" ? v : +v; ACOES.fas(cfg.fas); }, gente(v) { cfg.gente = +v; salvar(); TELAS.celular(); },
+  girar(v) { cfg.tipos[v] = (cfg.tipos[v] + 1) % TIPOS.length; salvar(); TELAS.celular(); },
   irsolo() { const l = [{ n: nomeEu(), p: eu.p }], r = TIPOS.map((_, p) => p).filter((p) => p != eu.p).sort(() => Math.random() - 0.5); for (let i = 0; i < cfg.rob; i++) l.push({ n: "Robô " + TIPOS[r[i]].nome, p: r[i], bot: true, niv: cfg.niv }); novaPartida(l, "local"); },
   ircelular() { novaPartida(Array.from({ length: cfg.gente }, (_, i) => ({ n: cfg.nomes[i] || TIPOS[cfg.tipos[i]].nome + (cfg.tipos.slice(0, i).includes(cfg.tipos[i]) ? " " + (i + 1) : ""), p: cfg.tipos[i] })), "local"); },
   continuar() { const j = salvo(); if (!j) return casa(); tipo = "local"; J = j; limparFx(); rel = 0; const b = bolaVez(); cam.x = b.x; cam.y = b.y; mudarJ(); },
   pronto() { fechar(); mirar(); hud(); dica(); },
   taco() { if (!ehMeu(vez()) || !(fase == "angulo" || (fase == "forca" && !segura))) return; if (club == 2) return; club = 1 - club; mirar(); hud(); dica(); },
-  denovo() { if (tipo == "host") return voltarSala(); novaPartida(J.ps.map(({ n, p, bot, niv }) => ({ n, p, bot, niv })), "local", fases(), J.m); },
+  denovo() { if (tipo == "host") return voltarSala(); novaPartida(J.ps.map(({ n, p, bot, niv }) => ({ n, p, bot, niv })), "local", fases(), J.m, J.rio); },
   poder() { const c = $("#poderes"); c.hidden = !c.hidden; c.innerHTML = Object.entries(PODERES).filter(([k]) => podeUsar(vez(), k)).map(([k, p]) => `<button data-a="usar" data-v="${k}" class="${pod == k ? "on" : ""}" style="--c:${p.cor}"><i>${icone(k)}</i><span><b>${p.n}</b>${p.d}</span></button>`).join(""); },
   usar(v) { pod = pod == v ? "" : v; $("#poderes").hidden = true; hud(); },
   cheia() { telaCheia(); },
   som() { trocarMudo(); $("#bsom").classList.toggle("off", mudo); $("#bsom").setAttribute("aria-label", mudo ? "Ligar som" : "Desligar som"); },
-  sair() { if (tela.dataset.t == "sair") return ACOES.ficar(); if (!tela.hidden && tela.dataset.t != "passa") return; abrir("sair", `<div class="caixa"><h2>Sair da partida?</h2><div class="fim">${B("Continuar", "ficar", "am")}${B("Sair", "casa", "cl")}</div></div>`); },
+  sair() { if (tela.dataset.t == "sair") return ACOES.ficar(); if (!tela.hidden && tela.dataset.t != "passa") return; abrir("sair", `<div class="caixa"><h2>Sair da partida?</h2>${tipo == "local" ? "<p>Ela fica salva neste aparelho até você começar outra.</p>" : ""}<div class="fim">${B("Continuar", "ficar", "am")}${B("Sair", "casa", "cl")}</div></div>`); },
   ficar() { fechar(); if (fase == "passa") iniciarVez(); else if (J.fase != "vez") mudarJ(); },
   criar: () => criarSala(), entrar: () => entrarSala($("#codigo").value), comecar: () => comecarSala(), robos: () => { salaRobos = !salaRobos; lobby(); }, copiar: () => copiarLink(),
 };
@@ -4024,7 +3997,7 @@ class Rele {
 // ---------- Sala online ----------
 // O celular de quem cria a sala é o juiz: recebe as tacadas, sorteia e avisa todos.
 const PASTA = "Egua-da-Tacada", SITE = "https://ousadiamarketing.com.br/jogos/" + PASTA + "/", VERSAO = 7, PREFIXO = "egua-ousadia-v2-", LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ";
-let rede = null, link = null, pares = [], meuPid = 0, sala = "", membros = [], salaRobos = false, salaFases = 3, salaModo = "passeio", relogio = 0, expira = 0, ultPid = 0, trava = null, convite = "", ultimo = 0, pulso = 0;
+let rede = null, link = null, pares = [], meuPid = 0, sala = "", membros = [], salaRobos = false, salaFases = 3, salaRio = 0, salaModo = "passeio", relogio = 0, expira = 0, ultPid = 0, trava = null, convite = "", ultimo = 0, pulso = 0;
 // `rede` reúne os dois caminhos: ligação direta (p2p) e servidores de passagem (reles).
 const ficha = (() => { try { let v = sessionStorage.getItem("egua:tk"); if (!v) sessionStorage.setItem("egua:tk", (v = Math.random().toString(36).slice(2))); return v; } catch { return Math.random().toString(36).slice(2); } })();
 function mandar(l, m) { try { if (l?.open) l.send(m); } catch {} }
@@ -4099,7 +4072,7 @@ function ouvir(l, d) {
     valendo({ n: J.n, i: J.vez, c: [0, 1, 2].includes(t.c) ? t.c : 0, a: t.c == 2 ? Math.max(-9, Math.min(9, t.a)) : Math.max(0.05, Math.min(1.45, t.a)), f: Math.max(0, Math.min(1, t.f)), r: Number.isFinite(t.r) ? Math.max(0, Math.min(1e5, t.r)) : 0, q: podeUsar(vez(), t.q) ? t.q : "" });
 }
 // Reenvia o estado inteiro para quem perdeu alguma coisa.
-function emDia(l) { mandar(l, { eu: l.pid }); if (J) mandar(l, { J, voo: /golpe|voo/.test(fase) }); else mandar(l, { sala: membros.map(({ pid, n, p }) => ({ pid, n, p })), rb: salaRobos, fs: tipo == "host" ? cfg.fas : salaFases, md: cfg.modo }); }
+function emDia(l) { mandar(l, { eu: l.pid }); if (J) mandar(l, { J, voo: /golpe|voo/.test(fase) }); else mandar(l, { sala: membros.map(({ pid, n, p }) => ({ pid, n, p })), rb: salaRobos, fs: tipo == "host" ? cfg.fas : salaFases, md: cfg.modo, ri: cfg.rio }); }
 function saiu(l) {
   if (!pares.includes(l)) return; pares = pares.filter((q) => q != l);
   if (!J) { membros = membros.filter((m) => m.pid != l.pid); return lobby(); }
@@ -4115,10 +4088,10 @@ function comecarSala() {
 }
 function voltarSala() { J = null; W = null; fase = "menu"; h = BURACOS[0]; const vivos = new Set([0, ...pares.map((l) => l.pid)]); membros = membros.filter((m) => vivos.has(m.pid)); lobby(); }
 function lobby() {
-  if (tipo == "host") cast({ sala: membros.map(({ pid, n, p }) => ({ pid, n, p })), rb: salaRobos, fs: tipo == "host" ? cfg.fas : salaFases, md: cfg.modo });
+  if (tipo == "host") cast({ sala: membros.map(({ pid, n, p }) => ({ pid, n, p })), rb: salaRobos, fs: tipo == "host" ? cfg.fas : salaFases, md: cfg.modo, ri: cfg.rio });
   const host = tipo == "host", url = (location.protocol.startsWith("http") ? location.origin + location.pathname : SITE) + "#sala-" + sala; let qr = "";
   try { const q = qrcode(0, "M"); q.addData(url); q.make(); qr = `<img class="qr" alt="QR code para entrar na sala" src="${q.createDataURL(5, 10)}">`; } catch {}
-  abrir("lobby", `<div class="caixa"><h2>Sala <em>${sala}</em></h2><div class="lob">${qr}<div class="lista">${[0, 1, 2, 3].map((i) => { const m = membros[i]; return m ? `<div class="pessoa" style="--c:${CORES[i]}"><canvas width="150" height="150" data-p="${m.p}" data-c="${i}"></canvas><b>${esc(m.n)}${m.pid === meuPid ? " (você)" : ""}</b></div>` : `<div class="pessoa vaga">${salaRobos ? "Robô" : "Vaga"}</div>`; }).join("")}</div></div>${host ? opFases() : `<p>Partida de ${salaFases} fases, regras ${salaModo == "raiz" ? "Raiz" : "Passeio"}</p>`}<div class="fim">${B("Copiar link", "copiar", "az")}${host ? B("Robôs nas vagas: " + (salaRobos ? "sim" : "não"), "robos", "vd") : ""}</div><div class="fim">${B("Sair", "casa", "cl")}${host ? B("Começar", "comecar", "am") : "<p>Esperando quem criou a sala começar…</p>"}</div></div>`); caras();
+  abrir("lobby", `<div class="caixa"><h2>Sala <em>${sala}</em></h2><div class="lob">${qr}<div class="lista">${[0, 1, 2, 3].map((i) => { const m = membros[i]; return m ? `<div class="pessoa" style="--c:${CORES[i]}"><canvas width="150" height="150" data-p="${m.p}" data-c="${i}"></canvas><b>${esc(m.n)}${m.pid === meuPid ? " (você)" : ""}</b></div>` : `<div class="pessoa vaga">${salaRobos ? "Robô" : "Vaga"}</div>`; }).join("")}</div></div>${host ? opFases() : `<div class="rios um"><button class="on" disabled><canvas width="360" height="200" data-r="${salaFases == 27 ? "mix" : salaRio}"></canvas><b>${salaFases == 27 ? "Os três rios" : nomeRio(salaRio)}</b></button></div><p>Jogo ${TAM[salaFases].toLowerCase()}, ${salaFases} campos, regras ${salaModo == "raiz" ? "Raiz" : "Passeio"}</p>`}<div class="fim">${B("Copiar link", "copiar", "az")}${host ? B("Robôs nas vagas: " + (salaRobos ? "sim" : "não"), "robos", "vd") : ""}</div><div class="fim">${B("Sair", "casa", "cl")}${host ? B("Começar", "comecar", "am") : "<p>Esperando quem criou a sala começar…</p>"}</div></div>`); caras();
 }
 function copiarLink() { const u = (location.protocol.startsWith("http") ? location.origin + location.pathname : SITE) + "#sala-" + sala, t = "Bora jogar Égua da Tacada! Entra na minha sala: " + u; if (navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)) navigator.share({ text: t }).catch(() => {}); else navigator.clipboard?.writeText(t).then(() => dizer("Link copiado!"), () => dizer(u)); }
 // ---- Convidado ----
@@ -4169,13 +4142,13 @@ function receber(d) {
   if (d.freio) return void receberFreio(d.freio);
   if (d.err) return falha(d.err);
   if (d.eu != null) { meuPid = d.eu; return; }
-  if (d.sala) { membros = d.sala; salaRobos = d.rb; salaFases = d.fs; salaModo = d.md; J = null; W = null; fase = "menu"; h = BURACOS[0]; $("#dica").hidden = true; return lobby(); }
+  if (d.sala) { membros = d.sala; salaRobos = d.rb; salaFases = d.fs; salaModo = d.md; salaRio = d.ri; J = null; W = null; fase = "menu"; h = BURACOS[0]; $("#dica").hidden = true; return lobby(); }
   if (d.quem && J) { d.quem.forEach((b, i) => J.ps[i] && (J.ps[i].bot = b)); if (fase == "remoto" || fase == "robo") { fase = vez().bot ? "robo" : ehMeu(vez()) ? "angulo" : "remoto"; hud(); dica(); } return; }
   if (d.J) {
     if (J && d.J.n < J.n) return;
     if (J && /golpe|voo/.test(fase) && d.J.n == J.n) return;
     if (J && /golpe|voo/.test(fase) && !d.voo && d.J.n > J.n) { espera = d.J; return; }
-    J = d.J; espera = null; if (d.voo) { h = BURACOS[J.b]; W = null; fechar(); fase = "espera"; tf = 0; return hud(); }
+    J = d.J; espera = null; if (d.voo) { h = campoAtual(); W = null; fechar(); fase = "espera"; tf = 0; return hud(); }
     return mudarJ();
   }
   if (d.tiro && J && d.tiro.n == J.n) executar(d.tiro);
