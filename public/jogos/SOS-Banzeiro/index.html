@@ -98,13 +98,17 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #grana{position:fixed;right:max(12px,env(safe-area-inset-right));top:calc(244px + max(0px,env(safe-area-inset-top)));background:#fff6df;font:700 15px/1.3 Barlow,sans-serif;padding:4px 9px}
 #meta{display:flex;gap:9px;align-items:center}#meta canvas{width:50px;height:50px;border-radius:9px;border:2px solid var(--tinta);flex:none}#meta span{font-size:14px}
 #mapa{cursor:pointer}
+#pino{position:fixed;left:0;top:0;pointer-events:none;display:grid;justify-items:center;gap:0}#pino svg{width:42px;height:42px;fill:var(--coral);stroke:#fff6df;stroke-width:4;stroke-linejoin:round;filter:drop-shadow(0 2px 0 var(--tinta))}#pino b{font:400 17px/1 "Alfa Slab One",serif;color:#fff;-webkit-text-stroke:5px var(--tinta);paint-order:stroke fill}
+#ar{position:fixed;right:max(12px,env(safe-area-inset-right));top:calc(286px + max(0px,env(safe-area-inset-top)));background:#fff6df;border:3px solid var(--tinta);border-radius:10px;font:700 14px/1.3 Barlow,sans-serif;padding:3px 9px;display:flex;gap:6px;align-items:center;pointer-events:none}#ar i{width:12px;height:12px;border-radius:50%;border:2px solid var(--tinta)}
+#cap.cine{background:linear-gradient(#0008,#0000 45%,#0009);justify-content:flex-end;padding-bottom:14vh}
+@media(max-height:480px){#ar{top:52px;right:66px}}
 #album{justify-content:center;gap:14px;background:#0b3a40f2;color:#fff;text-align:center}
 #album img{max-width:88%;max-height:70%;min-height:0;flex:0 1 auto;border:10px solid #fff;border-bottom-width:44px;border-radius:4px;-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
 #album button,#ini .sec{background:var(--creme);color:var(--tinta);border:4px solid var(--tinta);border-radius:14px;min-height:50px;padding:8px 22px}
 #ini{background:linear-gradient(#0000 55%,#0b3a40cc)}
 #logo{position:absolute;top:max(5%,env(safe-area-inset-top));left:0;right:0;margin:auto;width:min(92%,560px);height:auto}
 @media(max-height:480px){#acao{bottom:16px}#stick{width:112px;height:112px}#mapa{width:92px;height:92px}#foto{top:164px}#grana{top:10px;right:66px}#meta{top:62px;left:210px;right:130px}}
-@media(max-height:480px){#conta{top:122px}#toast{top:46%}}
+@media(max-height:480px){#conta{top:142px}#toast{top:46%}}
 </style></head><body>
 <canvas id="c" role="img" aria-label="Cena do jogo no rio Xingu"></canvas>
 <div id="hud" hidden><div id="rede"><small>Rede</small> 0</div><div id="bars"></div><div id="grana">R$ 0</div><button id="som" aria-label="Ligar ou desligar o som"><svg viewBox="0 0 32 32"><path d="M4 12v8h6l8 7V5l-8 7zM23 11c3 3 3 7 0 10"/></svg></button></div>
@@ -114,16 +118,17 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <button id="turbo" hidden><span>TURBO</span></button>
 <div id="meta" hidden><canvas width="168" height="168" hidden></canvas><div><b></b><span></span></div></div><canvas id="mapa" width="224" height="224" hidden aria-label="Mapa do rio"></canvas>
 <button id="foto" hidden aria-label="Tirar foto"><svg viewBox="0 0 34 28"><path d="M2 7h7l3-4h10l3 4h7v18H2z"/><circle cx="17" cy="15" r="6"/></svg></button>
+<div id="pino" hidden><svg viewBox="0 0 40 40"><path d="M20 4l14 26-14-7-14 7z"/></svg><b></b></div><div id="ar" hidden><i></i><span></span></div>
 <div id="stick" hidden><i></i></div><button id="acao" hidden></button>
 <section id="fala" hidden><header><canvas width="168" height="168"></canvas><div><div id="nome"></div><div id="papel"></div></div></header><p id="txt"></p><div id="ops"></div></section>
 <section id="cap" class="tela" hidden><h2></h2><p></p></section>
-<section id="ini" class="tela"><canvas id="logo" width="1120" height="520" role="img" aria-label="SOS Banzeiro"></canvas><p>A gente só colhe o que planta.</p><button class="big" id="jogar" disabled>Carregando o rio...</button><button class="sec" id="cont" hidden>Continuar de onde parei</button><small>Mundo aberto, capítulo do Xingu. Dois personagens, uns 15 minutos cada. História e pessoas de ficção. Versão de teste 1.</small></section>
+<section id="ini" class="tela"><canvas id="logo" width="1120" height="520" role="img" aria-label="SOS Banzeiro"></canvas><p>A gente só colhe o que planta.</p><button class="big" id="jogar" disabled>Carregando o rio...</button><button class="sec" id="cont" hidden>Continuar de onde parei</button><small>Mundo aberto, capítulo do Xingu. Dois personagens, uns 20 minutos cada. História e pessoas de ficção. Versão de teste 2.</small></section>
 <section id="quem" class="tela" hidden><h2>Quem tu vai ser?</h2><div><button data-h="Jaci"><canvas width="168" height="168"></canvas><span><b>Jaci</b>Piloto ribeirinha. Começa no Porto da Volta, no meio do rio.<em>Tentação: o jet ski</em></span></button><button data-h="Cauã"><canvas width="168" height="168"></canvas><span><b>Cauã</b>Comunicador e entregador de bike. Começa em Altamira, na cidade.<em>Tentação: viralizar</em></span></button></div><p>O mesmo fogo, dois lados. Quem tu não escolher aparece na história do outro.</p></section>
 <section id="album" class="tela" hidden></section>
 <section id="fim" class="tela" hidden></section>
-<script src="three.min.js?v=1"></script><script src="arte.js?v=1"></script><script src="som.js?v=1"></script><script>
+<script src="three.min.js?v=2"></script><script src="arte.js?v=2"></script><script src="som.js?v=2"></script><script>
 {const vai=(l)=>l.length&&new Promise(r=>{const s=document.createElement('script');s.src=l[0];s.onload=()=>r(vai(l.slice(1)));document.body.append(s)});
 const f=Promise.all(['400 60px "Alfa Slab One"','600 17px Barlow','700 17px Barlow'].map(x=>document.fonts.load(x))).catch(()=>{});
-Promise.race([f,new Promise(r=>setTimeout(r,4000))]).then(()=>{letra(document.querySelector('#logo').getContext('2d'),'SOS',560,120,132);letra(document.querySelector('#logo').getContext('2d'),'BANZEIRO',560,310,172);setTimeout(()=>vai(['mundo.js?v=1','jogo.js?v=1']),40)})}
+Promise.race([f,new Promise(r=>setTimeout(r,4000))]).then(()=>{letra(document.querySelector('#logo').getContext('2d'),'SOS',560,120,132);letra(document.querySelector('#logo').getContext('2d'),'BANZEIRO',560,310,172);setTimeout(()=>vai(['mundo.js?v=2','cidade.js?v=2','jogo.js?v=2']),40)})}
 </script>
 </body></html>
