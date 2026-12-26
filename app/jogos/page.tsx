@@ -7,7 +7,7 @@ import { JOGOS, urlDoJogo } from "@/lib/jogos";
 
 /**
  * Vitrine dos jogos. Os cards saem de `lib/jogos.ts`.
- * Fora do menu, do sitemap e do Google por enquanto.
+ * No menu como "Gamer" (26/12/2026). Fora do sitemap e do Google por enquanto.
  */
 export const metadata: Metadata = {
   title: "Jogos",

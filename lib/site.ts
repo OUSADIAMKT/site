@@ -585,6 +585,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Agência", href: "/agencia" },
   { label: "Comunidade", href: PLATAFORMA_URL },
   { label: "Blog", href: "/conteudo" },
+  { label: "Gamer", href: "/jogos" },
   {
     // Um teste por área (pedido de 18/10/2026).
     label: "Diagnóstico",
