@@ -3004,7 +3004,7 @@ function retrato(k, p) {
   if (retratos[id]) return retratos[id];
   let old = c, t = document.createElement("canvas");
   t.width = 560; t.height = 270; c = t.getContext("2d");
-  car(k, 280, 258, 3.25, 0, 1, p);
+  car(k, 280, 258, k == 5 ? 2.55 : 3.25, 0, 1, p); // a moto é alta: menor, para caber a cabeça
   c = old;
   return (retratos[id] = t.toDataURL());
 }
@@ -3115,8 +3115,8 @@ function cover(t) {
     label(txt, 0, y + 8, n, ink, 15);
     label(txt, 0, y, n, f, 11);
   }
-  path([-160, 216, 161, 216, 147, 251, -151, 251], "#d93d28", ink, 4);
-  label("Um domingo em família", 0, 241, 23, "white");
+  path([-160, 206, 161, 206, 147, 241, -151, 241], "#d93d28", ink, 4);
+  label("Um domingo em família", 0, 231, 23, "white");
   c.restore();
   for (let i = 0; i < 14; i++)
     dot(x - 130 - i * 12, 390 + 20 * sin(i + t * 0.008), 12 + i * 2, "#ffe2a7");
@@ -3124,9 +3124,9 @@ function cover(t) {
   car(
     0,
     x,
-    408 + sin(t * 0.006) * 4,
-    Math.min(2.38, W / 356),
-    -0.14,
+    420 + sin(t * 0.006) * 4,
+    Math.min(2.1, W / 400),
+    -0.1,
     1,
     0,
     t * 0.008,
@@ -3326,23 +3326,34 @@ function car(k, x, y, z = 1, rot = 0, dir = 1, p = 0, spin = 0) {
     svg("M-46 -35 Q-34 -49 -18 -51 L-13 -51 L-11 -35Z", vidro(-52, -34), ink, 1.8); svg("M-7 -35 L-8 -51 L4 -51 Q17 -48 27 -35Z", vidro(-52, -34), ink, 1.8); cabeca(9, -42, 7, p); svg("M-1 -49 L-5 -37", null, "#ffffffaa", 2);
     svg("M-76 -13 Q-78 -31 -70 -36 L-50 -35 L36 -35 Q62 -34 74 -28 Q78 -20 75 -12 L64 -10 Q62 -31 48 -31 Q34 -31 32 -10 L-32 -10 Q-34 -31 -48 -31 Q-62 -31 -64 -10Z", lata(f, -37, -8), ink, L);
     svg("M-73 -25 L75 -23 L75 -19 L-74 -20Z", pintura[p] == 3 || pintura[p] == 5 ? "#1c2430" : dg(-25, -19, "#ffe78a", "#f0a51c"), null); svg("M-28 -32 L-28 -13 M18 -32 Q21 -20 18 -12", null, t.fundo, 1.6); svg("M-23 -28 L-15 -28", null, "#f1f5f7", 2.2);
-    svg("M34 -35 L38 -44 L58 -43 L62 -33Z", cromo(-45, -33), ink, 2); for (let i = 0; i < 3; i++) svg(`M${41 + i * 6} -42 L${43 + i * 6} -36`, null, "#3a4550", 2);
-    svg("M-76 -36 L-83 -46 L-60 -45 L-58 -37Z", lata(f, -47, -36), ink, 2); svg("M-30 -9 L32 -9", null, "#9fb0bb", 4); svg("M-30 -8 L32 -8", null, "#59656f", 1.5);
-    dot(71, -26, 4, dg(-30, -22, "#fffbe0", "#ffd76a"), ink, 1.6); svg("M-77 -31 L-71 -31 L-71 -25 L-77 -25Z", "#ff3b30", ink, 1.4); svg("M-68 -34 Q-20 -37 34 -33", null, "#ffffff88", 1.6);
+    // motor saltando do capô, com a boca de ar virada para a frente
+    svg("M30 -34 L33 -46 L57 -45 L61 -32Z", cromo(-47, -32), ink, 2); for (let i = 0; i < 4; i++) svg(`M${37 + i * 5.4} -44 L${38 + i * 5.8} -35`, null, "#3a4550", 2);
+    svg("M31 -46 Q30 -60 42 -62 L62 -61 L58 -46Z", dg(-62, -46, "#4a5462", "#171d27"), ink, 2.2); svg("M55 -59 L63 -60 L59 -47 L52 -47Z", "#ff3b22", ink, 1.6); svg("M36 -57 L50 -58", null, "#ffffff66", 1.6);
+    // aerofólio alto, em dois pés
+    svg("M-70 -36 L-74 -52 M-60 -36 L-63 -52", null, ink, 5); svg("M-81 -62 L-79 -50 L-50 -51 L-54 -57Z", lata(f, -62, -49), ink, 2.2); svg("M-78 -58 L-57 -55", null, "#ffffff88", 1.4);
+    // para-lamas abertos, escapes laterais e saia preta
+    svg("M-69 -11 Q-68 -39 -48 -39 Q-28 -39 -27 -11 M30 -11 Q31 -34 48 -34 Q65 -34 66 -11", null, ink, 6); svg("M-69 -11 Q-68 -39 -48 -39 Q-28 -39 -27 -11 M30 -11 Q31 -34 48 -34 Q65 -34 66 -11", null, "#2a323d", 3);
+    svg("M-27 -8 L31 -8", null, ink, 7); for (let i = 0; i < 4; i++) { svg(`M${27 - i * 6} -17 Q${22 - i * 6} -10 ${10 - i * 9} -8`, null, ink, 5); svg(`M${27 - i * 6} -17 Q${22 - i * 6} -10 ${10 - i * 9} -8`, null, "#dfe7ec", 2.6); }
+    svg("M-27 -7.5 L6 -7.5", null, "#dfe7ec", 4); dot(-27, -7.5, 2.6, "#0b0f15", "#ff8a3c", 1.4);
+    // entrada de ar atrás da porta
+    svg("M-26 -31 L-34 -28 L-31 -23 L-25 -25Z", "#121821", ink, 1.4);
+    // frente: grade preta, queixo baixo e farol de mau
+    svg("M65 -25 L77 -23 L77 -13 L66 -12Z", "#121821", ink, 1.8); for (let i = 0; i < 3; i++) svg(`M${68 + i * 3} -22 L${68 + i * 3} -14`, null, "#8d9ba5", 1.2); svg("M61 -11 L80 -12 L79 -5 L63 -6Z", "#1c2430", ink, 1.8);
+    svg("M58 -31 L76 -25 L73 -21 L61 -25Z", dg(-31, -21, "#fff3b0", "#ffb52e"), ink, 1.6); svg("M55 -34 L77 -26", null, ink, 4); svg("M-77 -31 L-71 -31 L-71 -25 L-77 -25Z", "#ff3b30", ink, 1.4); svg("M-68 -34 Q-20 -37 34 -33", null, "#ffffff88", 1.6);
   } else if (k == 1 || k == 2) {
     let alto = k == 1, tubo = alto ? "#c9d3da" : "#eef2f4";
     svg(alto ? "M-50 -26 L-34 -62 L4 -62 L32 -25 M-46 -27 L-2 -61 M-34 -62 L-20 -27 M4 -62 L-6 -27" : "M-46 -30 L-32 -60 L2 -60 L26 -30 M-32 -60 L-22 -30", null, ink, 7); svg(alto ? "M-50 -26 L-34 -62 L4 -62 L32 -25 M-46 -27 L-2 -61 M-34 -62 L-20 -27 M4 -62 L-6 -27" : "M-46 -30 L-32 -60 L2 -60 L26 -30 M-32 -60 L-22 -30", null, tubo, 3.4);
     if (alto) for (let i = 0; i < 4; i++) dot(-28 + i * 9, -67, 4.6, dg(-72, -62, "#fffbe0", "#ffcf52"), ink, 1.8);
-    svg("M-70 -30 L-60 -46 L-40 -46 L-36 -28 L-66 -24Z", cromo(-46, -24), ink, 2); for (let i = 0; i < 4; i++) svg(`M${-60 + i * 6} -43 L${-62 + i * 7} -29`, null, "#4a5661", 2); svg("M-64 -44 Q-76 -48 -80 -40", null, ink, 6); svg("M-64 -44 Q-76 -48 -80 -40", null, "#dfe7ec", 3);
+    c.save(); if (alto) c.translate(-3, -17);
+    svg("M-70 -30 L-60 -46 L-40 -46 L-36 -28 L-66 -24Z", cromo(-46, -24), ink, 2); for (let i = 0; i < 4; i++) svg(`M${-60 + i * 6} -43 L${-62 + i * 7} -29`, null, "#4a5661", 2); svg("M-64 -44 Q-76 -48 -80 -40", null, ink, 6); svg("M-64 -44 Q-76 -48 -80 -40", null, "#dfe7ec", 3); c.restore();
     cabeca(-6, -45, 10, p); svg("M-18 -30 Q-20 -46 -12 -36", t.fundo, ink, 2);
     svg(alto ? "M-62 -20 Q-56 -36 -30 -34 L-16 -27 L16 -27 L34 -38 Q58 -36 70 -23 L58 -13 L-56 -13Z" : "M-66 -20 Q-66 -36 -46 -36 L-22 -33 Q-6 -24 12 -26 Q28 -40 48 -37 Q68 -33 74 -20 L62 -12 L-58 -12Z", lata(f, -40, -10), ink, L);
     svg(alto ? "M-50 -30 L-30 -30 M36 -33 L56 -29" : "M-58 -31 Q-46 -34 -30 -31 M26 -33 Q46 -38 62 -28", null, "#ffffffb0", 2); svg("M-48 -18 L54 -18", null, t.fundo, 3); if (!alto) svg("M-30 -26 L0 -20 L28 -28", null, "#ffffff", 2.4);
     svg("M-48 -20 L-48 -8 M48 -20 L48 -8", null, ink, 6); for (let x of [-40, 40]) for (let i = 0; i < 4; i++) svg(`M${x - 4} ${-26 + i * 4} L${x + 4} ${-24 + i * 4}`, null, "#ffca32", 2);
     dot(66, -27, 5, dg(-32, -22, "#fffbe0", "#ffd76a"), ink, 2);
   } else if (k == 3) {
-    // Black: só o assoalho, dois bancos, motor à mostra e a grade em cima.
+    // Black: só o assoalho, dois bancos, motor à mostra e a faróis num arco baixo.
     let ferro = dg(-30, -8, "#6d747d", "#3a4048", "#1b2026"), cano = (d, l = 6) => { svg(d, null, ink, l + 2); svg(d, null, f, l - 2); };
-    cano("M-34 -22 L-26 -64 M34 -22 L20 -64", 5); 
     // bancos: o de trás vazio, o da frente com o piloto
     for (let x of [-31, -5]) { svg(`M${x} -20 L${x - 8} -46 Q${x - 7} -52 ${x - 1} -50 L${x + 7} -27 L${x + 20} -26 L${x + 20} -19Z`, dg(-52, -18, "#8a5a34", "#4d2e18"), ink, 2.2); svg(`M${x - 4} -44 L${x + 4} -25 M${x + 8} -23 L${x + 17} -23`, null, "#c58a55", 1.5); }
     cabeca(1, -51, 8.4, p); svg("M-4 -42 L8 -36 L12 -27", null, ink, 8); svg("M-4 -42 L8 -36 L12 -27", null, colors[p], 4.4); svg("M22 -25 L17 -39 M13 -37 L21 -41", null, ink, 3.4);
@@ -3352,8 +3363,8 @@ function car(k, x, y, z = 1, rot = 0, dir = 1, p = 0, spin = 0) {
     // assoalho com solda, rebite e ferrugem
     svg("M-70 -15 L-60 -24 L30 -24 L44 -30 L62 -27 L72 -17 L60 -10 L-58 -10Z", ferro, ink, L); svg("M-56 -20 L28 -20 M36 -24 L62 -23", null, "#a2adb6", 1.5); svg("M-20 -14 L-6 -13 L4 -16 M42 -16 L54 -17", null, "#a5562a", 3); for (let i = 0; i < 9; i++) dot(-50 + i * 11, -13.5, 1.2, "#cfd8de", null);
     svg("M-48 -20 L-48 -9 M48 -20 L48 -9", null, ink, 6);
-    // grade do teto e barra dianteira com espinhos
-    svg("M-34 -66 L26 -66 L22 -60 L-31 -60Z", "#12161c", ink, 2.4); for (let i = 0; i < 9; i++) svg(`M${-31 + i * 6.6} -66 L${-29 + i * 6.2} -60`, null, "#aeb8c0", 1.6); cano("M-36 -67 L28 -67", 5.4); cano("M20 -64 L40 -30", 5);
+    // sem teto: só um arco baixo com os faróis e a barra dianteira com espinhos
+    cano("M34 -24 L42 -38 L58 -34", 5);
     svg("M66 -26 L78 -28 L66 -20 M68 -18 L80 -16 L64 -12", "#c9d2d8", ink, 1.8); for (let x of [44, 54]) dot(x, -36, 5, dg(-41, -31, "#fffbe0", "#ffcf52"), ink, 2);
   } else if (k == 4) {
     svg("M-14 -33 L-11 -62 Q10 -66 22 -61 Q34 -50 42 -33Z", lata(f, -64, -32), ink, L); svg("M-7 -36 L-5 -56 L13 -57 L14 -36Z", vidro(-58, -35), ink, 1.8); svg("M18 -36 L17 -57 Q28 -50 35 -36Z", vidro(-58, -35), ink, 1.8); cabeca(4, -46, 7.6, p); svg("M22 -53 L20 -40", null, "#ffffffaa", 2);
@@ -3383,7 +3394,8 @@ function car(k, x, y, z = 1, rot = 0, dir = 1, p = 0, spin = 0) {
     svg("M-70 -27 Q0 -24 70 -25", null, "#7a8492", 3.4); svg("M-27 -37 L-28 -13 M10 -37 L12 -13", null, "#0a0e14", 1.6); svg("M-20 -32 L-12 -32 M16 -32 L24 -32", null, "#dfe7ec", 2.4); svg("M-60 -38 Q0 -43 38 -35", null, "#ffffff55", 1.8);
     svg("M50 -34 L69 -27 L62 -22 Q52 -24 50 -34Z", "#fffbe0", ink, 1.6); svg("M-73 -52 L-66 -54 L-67 -30 L-74 -30Z", "#ff3b30", ink, 1.5); svg("M-70 -44 L-68 -44", null, "#ffd0c4", 3); svg("M-52 -66 L-60 -76", null, ink, 1.8);
   }
-  for (let i of [-1, 1]) roda(a * i, r, spin * 1.2, k == 3 ? "#8a4b22" : k == 7 ? "#dfe5ea" : k == 6 ? "#aeb8c2" : f, k == 1 || k == 2 || k == 3 ? 1 : k == 5 ? 2 : 0);
+  // Coiote e Maverick têm a roda de trás maior.
+  for (let i of [-1, 1]) roda(i < 0 && k == 1 ? -50 : a * i, i < 0 ? [20, 29][k] || r : r, spin * 1.2, k == 3 ? "#8a4b22" : k == 7 ? "#dfe5ea" : k == 6 ? "#aeb8c2" : f, k == 1 || k == 2 || k == 3 ? 1 : k == 5 ? 2 : 0);
   c.restore();
 }
 const LANTERNAS = [[[-66, -58], [66, -58]], [[-54, -66], [54, -66]], [[-58, -60], [58, -60]], [[-70, -50], [70, -50]], [[-86, -70], [86, -70]], [[0, -80]], [[-80, -92], [80, -92]], [[-76, -74], [76, -74]]];
@@ -3416,20 +3428,25 @@ function desenharTraseira(k, p, g = 0) {
     label(cars[k] ? "125" : "", 0, -108, 17, "#e8edf0"); cabeca(s * 0.4, -182, 25, p, true); c.restore();
     return;
   }
-  let w = [102, 98, 96, 98, 100, 0, 92, 96][k], alto = k == 1 ? 84 : k == 2 ? 72 : k == 3 ? 70 : 58, lar = k == 1 ? 48 : k == 2 ? 46 : k == 3 ? 42 : k == 0 ? 42 : 36;
+  let w = [107, 106, 96, 98, 100, 0, 92, 96][k], alto = k == 1 ? 108 : k == 0 ? 66 : k == 2 ? 72 : k == 3 ? 70 : 58, lar = k == 1 ? 58 : k == 2 ? 46 : k == 3 ? 42 : k == 0 ? 52 : 36;
   pneuTras(-w + lar / 2 - 4, lar, alto, -1); pneuTras(w - lar / 2 + 4, lar, alto, 1);
   if (k == 0) {
-    c.save(); c.translate(s, 0); cabeca(0, -112, 20, p, true);
+    c.save(); c.translate(s, 0);
+    svg("M-24 -122 L-20 -152 L20 -152 L24 -122Z", dg(-152, -122, "#4a5462", "#171d27"), ink, 4); svg("M-18 -146 L18 -146", null, "#ff3b22", 5); // boca de ar do motor, por cima do teto
+    cabeca(0, -112, 20, p, true);
     svg("M-66 -78 Q-54 -122 -38 -128 L38 -128 Q54 -122 66 -78Z", lata(f, -132, -74), ink, 5); svg("M-52 -82 Q-42 -116 -32 -120 L32 -120 Q42 -116 52 -82Z", vidro(-122, -80), ink, 3.4); cabeca(0, -100, 15, p, true);
     for (let i = 0; i < 4; i++) svg(`M${-37 - i * 4} ${-112 + i * 9} L${37 + i * 4} ${-112 + i * 9}`, null, "#101a26cc", 4); svg("M-28 -118 L-40 -84 M-20 -118 L-30 -84", null, "#ffffff66", 3); c.restore();
     lateral("M88 -76 L112 -70 L112 -26 L92 -22Z");
     svg("M-98 -24 Q-106 -52 -98 -70 Q-90 -84 -74 -86 L74 -86 Q90 -84 98 -70 Q106 -52 98 -24Z", lata(f, -88, -18), ink, 5);
     svg(`M-17 -86 L${-15} -28 L-4 -28 L-5 -86Z M5 -86 L4 -28 L15 -28 L17 -86Z`, clara ? "#1c2430" : dg(-86, -28, "#ffe78a", "#e8960f"), null);
-    svg("M-104 -100 Q0 -112 104 -100 L100 -88 Q0 -98 -100 -88Z", lata(f, -110, -86), ink, 4.5); svg("M-92 -99 Q0 -109 92 -99", null, "#ffffffa0", 2.6); svg("M-62 -91 L-60 -82 M62 -91 L60 -82", null, ink, 7);
-    svg("M-92 -72 L-20 -72 L-20 -46 L-90 -46Z M20 -72 L92 -72 L90 -46 L20 -46Z", "#141b26", ink, 3.4);
-    for (let l of [-1, 1]) for (let i = 0; i < 3; i++) luzTras(l * (34 + i * 21), -59, 17, 18);
-    svg("M-92 -40 L92 -40 L90 -26 L-90 -26Z", cromo(-41, -25), ink, 4); placaTras(-36); svg("M-66 -26 L66 -26 L56 -13 L-56 -13Z", "#141b26", ink, 3); for (let x of [-46, -32, 32, 46]) ponteira(x, -14);
-    label("V8", 80, -76, 13, "#fff3c4", 3);
+    svg("M-66 -104 L-60 -84 M66 -104 L60 -84", null, ink, 10); svg("M-112 -118 Q0 -128 112 -118 L108 -102 Q0 -112 -108 -102Z", lata(f, -126, -100), ink, 4.5); svg("M-98 -116 Q0 -126 98 -116", null, "#ffffffa0", 2.6); for (let l of [-1, 1]) svg(`M${l * 106} -126 L${l * 117} -124 L${l * 113} -92 L${l * 103} -94Z`, "#1c2430", ink, 3.4);
+    for (let l of [-1, 1]) { let d = `M${l * 98} -22 Q${l * 114} -50 ${l * 100} -78`; svg(d, null, ink, 11); svg(d, null, "#2a323d", 6); }
+    for (let l of [-1, 1]) { // lanternas em cunha, com cara de poucos amigos
+      svg(`M${l * 18} -58 L${l * 96} -80 L${l * 94} -48 L${l * 22} -44Z`, "#0f151e", ink, 3.4);
+      for (let i = 0; i < 3; i++) { let a = 26 + i * 22, y = (q) => -60.5 - (q - 18) * 0.24; svg(`M${l * a} ${y(a) + 7} L${l * (a + 17)} ${y(a + 17) + 7} L${l * (a + 16)} -52 L${l * (a + 1)} -49.5Z`, dg(-76, -48, "#ff8a70", "#ff2419", "#96090b"), ink, 2.4); svg(`M${l * (a + 4)} ${y(a) + 10} L${l * (a + 13)} ${y(a + 13) + 10}`, null, "#ffe3da", 2); }
+    }
+    svg("M-92 -40 L92 -40 L90 -26 L-90 -26Z", cromo(-41, -25), ink, 4); placaTras(-36); svg("M-76 -26 L76 -26 L64 -8 L-64 -8Z", "#10161f", ink, 3); for (let x of [-18, -6, 6, 18]) svg(`M${x} -24 L${x * 1.25} -8`, null, "#4a5663", 3); for (let x of [-52, -34, 34, 52]) ponteira(x, -15, 8.5);
+    label("V8", 84, -89, 13, "#fff3c4", 3);
   } else if (k == 4) {
     c.save(); c.translate(s, 0);
     svg("M-74 -90 Q-64 -146 -50 -150 L50 -150 Q64 -146 74 -90Z", lata(f, -154, -86), ink, 5); svg("M-60 -94 Q-52 -136 -44 -140 L44 -140 Q52 -136 60 -94Z", vidro(-142, -92), ink, 3.4); cabeca(0, -110, 19, p, true); svg("M-34 -138 L-48 -98 M-24 -138 L-36 -98", null, "#ffffff66", 3.4); svg("M-22 -151 L22 -151", null, "#ff3b30", 4);
@@ -3452,13 +3469,10 @@ function desenharTraseira(k, p, g = 0) {
     let cano = (d, l = 12) => { svg(d, null, ink, l); svg(d, null, f, l * 0.5); svg(d, null, "#ffffff44", l * 0.14); };
     for (let l of [-1, 1]) { svg(`M${l * 26} -44 L${l * 74} -34 M${l * 28} -60 L${l * 72} -46`, null, ink, 11); svg(`M${l * 26} -44 L${l * 74} -34 M${l * 28} -60 L${l * 72} -46`, null, "#7d8892", 6); }
     c.save(); c.translate(s, 0);
-    cano("M-58 -60 L-48 -150 M58 -60 L48 -150");
     // dois bancos de couro, piloto no da esquerda
     cabeca(-23, -122, 20, p, true);
     for (let x of [-24, 24]) { svg(`M${x - 20} -60 L${x - 19} -104 Q${x} -116 ${x + 19} -104 L${x + 20} -60Z`, dg(-114, -60, "#a06c40", "#6d4322", "#3f2512"), ink, 4); svg(`M${x - 9} -106 L${x - 9} -66 M${x + 9} -106 L${x + 9} -66`, null, "#c58a55", 2.4); }
-    // grade do teto
-    svg("M-52 -150 L52 -150 L40 -172 L-40 -172Z", "#0f1318ee", ink, 5); for (let i = 1; i < 10; i++) svg(`M${-52 + i * 10.4} -150 L${-40 + i * 8} -172`, null, "#aeb8c0", 2.6); for (let y of [-157, -165]) svg(`M${-48} ${y} L${48} ${y}`, null, "#aeb8c0", 2.6);
-    cano("M-56 -150 L56 -150"); cano("M-42 -173 L42 -173", 8); for (let x of [-34, 34]) dot(x, -184, 9, dg(-193, -175, "#fffdf0", "#ffcf52"), ink, 3); c.restore();
+    c.save(); c.translate(0, 8); cano("M-58 -66 L-52 -88 L52 -88 L58 -66", 11); c.restore(); c.restore();
     lateral("M60 -58 L84 -52 L80 -32 L56 -26Z", "#4a5159");
     // assoalho e travessa
     svg("M-70 -26 L-74 -48 L-62 -62 L62 -62 L74 -48 L70 -26Z", dg(-64, -22, "#747c85", "#3d444c", "#1a1f25"), ink, 5); svg("M-62 -54 L62 -54", null, "#aab4bc", 2.4); svg("M-60 -34 L-44 -31 L-40 -40 M48 -32 L62 -38", null, "#a5562a", 5); for (let l of [-1, 1]) for (let i = 0; i < 3; i++) dot(l * (44 + i * 10), -47, 2.6, "#d5dde3", ink, 1);
@@ -3493,7 +3507,7 @@ const FICHAS = [
   ["Muscle car", "O mais veloz no asfalto, e só no asfalto. Trava na curva e na lama, e afoga depois de pancada ou de água.", "Retas e empurrão", "Pesado: empurra todo mundo"],
   ["Gaiola 4x4", "Todo-terreno de verdade. Na terra, na lama e no atoleiro ninguém acompanha.", "Terrenos difíceis", "Tração 4x4 na lama e na terra"],
   ["Buggy de praia", "Na areia, anda quase como no asfalto. Faz a curva escorregando e sai dela com nitro.", "Curvas e drift", "Drift enche 50% mais nitro"],
-  ["Chassi pelado", "Só assoalho, dois bancos e uma grade em cima. Leve, cola na traseira de quem está na frente e passa. Sem lataria, tudo dói.", "Ultrapassagem", "Vácuo vale em dobro"],
+  ["Chassi pelado", "Só assoalho, dois bancos e motor. Nem teto tem. Leve, cola na traseira de quem está na frente e passa. Sem lataria, tudo dói.", "Ultrapassagem", "Vácuo vale em dobro"],
   ["Picape", "A mais resistente do jogo. Atravessa a água sem afogar e aguenta tiro, mina e desaforo.", "Resistência", "Escudo dura quase o dobro"],
   ["Moto", "Fina e ágil. Levanta na hora depois de um tombo, mas qualquer tiro derruba.", "Agilidade e retomada", "Volta da pancada na metade do tempo"],
   ["Hatch", "Não é o mais rápido, mas tem o maior nitro do jogo e passa bem pela água.", "Nitro", "Tanque de nitro gigante"],
@@ -6092,7 +6106,7 @@ function home() {
     B("Rádio", "radio()") +
     B("Como jogar", "help(0)") +
     '</div><a class="ousadia" href="/jogos/">Jogos da Ousadia ↗</a></div>';
-  ui.insertAdjacentHTML?.("beforeend", '<small class="versao">versão ' + VERSAO + ".1</small>");
+  ui.insertAdjacentHTML?.("beforeend", '<small class="versao">versão ' + VERSAO + ".2</small>");
 }
 function row(s) {
   return '<div class="row">' + s + "</div>";
