@@ -2952,6 +2952,7 @@ const names = ["Jackson", "Heitor", "Beatriz", "Daniel", "Juliana", "Diego", "Th
 const RETOMADA = [4, 7, 9, 9, 6, 10, 6, 7], TANQUE = [5, 6, 7, 7, 6, 6, 10, 7],
   // Quanto cada um se dá em [asfalto, terra, areia, lama, atoleiro, ponte, água]: + perde menos, - perde mais.
   CHAO = [[0, -0.1, -0.1, -0.02, -0.04, 0, -0.1], [0, 0.38, 0.12, 0.42, 0.25, 0, 0.1], [0, 0.15, 0.36, -0.1, 0, 0, -0.05], [0, 0.3, 0.1, 0.15, 0.1, 0, -0.1], [0, 0.2, -0.1, 0.25, 0.25, 0, 0.5], [0, 0.1, -0.25, -0.25, -0.1, 0, -0.2], [0, 0.04, -0.05, 0.06, 0, 0, 0.6], [0, 0.1, 0.1, 0.1, 0.1, 0, 0.1]];
+CHAO.forEach((l) => l.push(0, l[6] * 0.5, 0)); // passarela, água rasa e pororoca
 function path(a, f, s = ink, l = 3, close = true) {
   c.beginPath();
   for (let i = 0; i < a.length; i += 2) c.lineTo(a[i], a[i + 1]);
@@ -3664,10 +3665,21 @@ const TRILHAS = [
     A: ["4.4.7..4.2.4....", "3.3.6..3.1.3....", "2.2.5..7.5.2....", "1.4.6..4.3.1...."], B: ["7..9..7.b..9.7..", "6..8..6.a..8.6..", "5..7..9.c..9.7..", "8..6..4.6..8...."] },
   { nome: "Rio Cheio", estilo: "Toada elétrica", bpm: 136, raiz: 31, esc: MENOR, prog: [0, 3, 6, 0], baixo: "r...r.f.r...o.f.", bat: "toada", base: "guitarra", solo: "flauta",
     A: ["7...9.7.4...2...", "a...9.7.5...7...", "8...a.8.6...4...", "7.4.2.4.7......."], B: ["b..b.c.b.9..7...", "a..a.b.a.7..5...", "d..b.a.8.6..8...", "9.7.b.9.7......."] },
+  { nome: "Tábua Solta", estilo: "Guitarrada elétrica", bpm: 152, raiz: 35, esc: MAIOR, prog: [0, 3, 4, 0], baixo: "r..f..o.r..f..r.", bat: "lambada", base: "corte", solo: "guitarrada",
+    A: ["4.7.4..2.4.7.9..", "5.7.5..3.5.7.a..", "6.8.6..4.6.8.b..", "7.4.2..4.7......"], B: ["b..9.b.c..b.9...", "a..9.a.c..a.7...", "b..a.b.d..b.8...", "9..7.4.2..4....."] },
+  { nome: "Barranco Abaixo", estilo: "Rock pesado", bpm: 146, raiz: 29, esc: MENOR, prog: [0, 5, 6, 4], baixo: "r.rr..r.r.rr..o.", bat: "rock", base: "guitarra", solo: "guitarra",
+    A: ["7.7.6.7.4.....2.", "5.5.7.9.7.....5.", "6.6.8.a.8.....6.", "8.7.6.4.3.....1."], B: ["9...b...e...c...", "9...7...c...9...", "8...a...d...b...", "b...8...6...4..."] },
+  { nome: "Estouro da Manada", estilo: "Carimbó", bpm: 156, raiz: 33, esc: [0, 2, 4, 5, 7, 9, 10], prog: [0, 0, 6, 3], baixo: "r..f..r.o..f..r.", bat: "carimbo", base: "corte", solo: "flauta",
+    A: ["7.9.7.4..4.7....", "9.b.9.7..7.4....", "8.a.8.6..6.8....", "7.a.7.5..3.5...."], B: ["b.b.9.b.c.b.9...", "b.b.9.b.e.b.9...", "a.a.8.a.b.a.8...", "a.c.a.7.5......."] },
+  { nome: "Duas Cores", estilo: "Tecnobrega", bpm: 138, raiz: 31, esc: MENOR, prog: [0, 2, 5, 6], baixo: "r..r..o.r..r..f.", bat: "melody", base: "pad", solo: "synth",
+    A: ["4..7..9.7...4...", "6..9..b.9...6...", "5..7..9.c...9...", "8..6..4.6......."], B: ["b...c.b.9...7...", "d...b.9.b.......", "c...b.9.7...5...", "a...8.6.8......."] },
+  { nome: "Pororoca", estilo: "Toada elétrica", bpm: 168, raiz: 28, esc: HARM, prog: [0, 5, 6, 4], baixo: "r.r.f.r.r.r.f.o.", bat: "toada", base: "guitarra", solo: "guitarra",
+    A: ["7.9.b.9.7...4...", "9.c.b.9.7...5...", "8.a.d.b.a...8...", "b.a.8.6.8...4..."], B: ["e...e.d.b...9...", "e...c.b.9...7...", "d...d.b.a...8...", "b.d.b.a.8......."] },
 ];
+const musicaDe = (m) => { let b = baseDe(m); return b >= 30 ? b - 18 : b; };
 // Forma de 32 compassos: entrada, A A, B B, respiro, A em terças, B em terças.
 const FORMA = ["", "A", "A", "B", "B", "-", "A2", "B2"];
-const VOLUME = [1.1, 1.02, 0.98, 1.11, 0.94, 0.99, 1.08, 0.92, 1.04, 0.86, 1.15, 0.84]; // nivela as músicas entre si
+const VOLUME = [1.1, 1.02, 0.98, 1.11, 0.94, 0.99, 1.08, 0.92, 1.04, 0.86, 1.15, 0.84, 1, 1, 1, 1, 1]; // nivela as músicas entre si
 function distorcer(q) { let a = new Float32Array(513); for (let i = 0; i < 513; i++) { let x = i / 256 - 1; a[i] = Math.tanh(x * q); } return a; }
 function ruido(ctx) { let b = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; }
 function montarMusica(ctx, saida, qual) {
@@ -3802,7 +3814,7 @@ function radio() {
       minhas.map((f, i) => '<div class="row minhas">' + B((previa == 99 && vezMinha == i ? "■ " : "▶ ") + f.nome.replace(/[<>&"]/g, ""), "ouvirMinha(" + i + ")", previa == 99 && vezMinha == i ? "aqua larga" : "larga") + B("Tirar", "tirarMinha(" + i + ")") + "</div>").join("") +
       B("+ Adicionar músicas do aparelho", "$('#arq').click()", "gold", minhas.length >= 15) +
       "<small>Até 15 arquivos de áudio. Eles ficam só neste aparelho e não são enviados para ninguém.</small>" +
-      '<div class="faixas">' + TRILHAS.map((t, i) => '<button class="' + (previa == i ? "aqua" : "") + '" onclick="ouvir(' + i + ')"><b>' + (previa == i ? "■ " : "▶ ") + t.nome + "</b><small>" + t.estilo + " • " + maps[i] + "</small></button>").join("") + "</div>",
+      '<div class="faixas">' + TRILHAS.map((t, i) => '<button class="' + (previa == i ? "aqua" : "") + '" onclick="ouvir(' + i + ')"><b>' + (previa == i ? "■ " : "▶ ") + t.nome + "</b><small>" + t.estilo + " • " + maps[i > 11 ? i + 18 : i] + "</small></button>").join("") + "</div>",
     "previa=-1;home()");
   $(".box").scrollTop = topo;
 }
@@ -3810,7 +3822,7 @@ function atualizarTrilha() {
   if (!contexto || contexto.state != "running") { if (!ativo) tocarMinha(false); return; }
   let rodando = ativo && screen == "play" && S && !espera, calada = naTensao(); // silêncio da trilha durante o semáforo
   let noRadio = screen == "radio" && ativo && previa >= 0, daMinha = noRadio ? previa == 99 : rodando && !calada && musAtiva && usarMinha && !!minhas.length,
-    qual = noRadio ? (previa == 99 ? -1 : previa) : rodando && !calada && musAtiva && !daMinha ? baseDe(S.map) : -1;
+    qual = noRadio ? (previa == 99 ? -1 : previa) : rodando && !calada && musAtiva && !daMinha ? musicaDe(S.map) : -1;
   tocarMinha(daMinha);
   // Trocou de pista ou de estação: solta a anterior e começa do início.
   if (calada && mus) pararTrilha();
@@ -3867,6 +3879,9 @@ const SOLOS = [
   { nome: "Atoleiro", ade: 0.5, vel: 0.56, cor: ["#4a2f1c", "#3f2716"], po: "#3a2414ee" },
   { nome: "Ponte de madeira", ade: 0.94, vel: 0.8, cor: ["#a8713f", "#8f5c31"], po: "#c9a27566", fixo: true },
   { nome: "Dentro d'água", ade: 0.66, vel: 0.64, cor: ["#2ba6b8", "#35b3c3"], po: "#d6f8f6dd" },
+  { nome: "Passarela", ade: 0.92, vel: 0.97, cor: ["#a8713f", "#8f5c31"], po: "#c9a27566", fixo: true },
+  { nome: "Água rasa", ade: 0.78, vel: 0.88, cor: ["#2f4a4c", "#2a4345"], po: "#d6f8f6dd" },
+  { nome: "Pororoca", ade: 0.8, vel: 0.95, cor: ["#a07a4c", "#947045"], po: "#e8d9b8cc" },
 ],
   LAMA_FUNDA = 4, PONTE = 5, LAGO = 6,
   // Trechos especiais: [tipo, posição na volta, segmentos, lado do atoleiro]
@@ -3906,19 +3921,47 @@ const temas = [
   { ceu: ["#3e9fd0", "#f8e6bc"], chao: ["#6f8a3a", "#668134"], via: ["#c0673a", "#b35d33"], zebra: ["#a34f28", "#d58a55"], morro: ["#4f8a63", "#235c3c"], sol: "#fff4c8", lado: ["cerca", "castanheira", "cerca", "casaTabua", "porteira", "mata", "babacu"], faixa: null, mataLonge: true },
   { ceu: ["#4d8aa8", "#f3dcae"], chao: ["#2d6b3c", "#286236"], via: ["#6d4b31", "#62432b"], zebra: ["#5a3d28", "#8d6a48"], morro: ["#3d7a62", "#154a38"], sol: "#fff4c8", lado: ["mata", "acai", "castanheira", "mata", "babacu", "acai", "palafita"], agua: 1, faixa: null, mataLonge: true },
 ];
+// ---- Rio Amazonas: pistas 30 a 34 (e 35 a 39 no anti-horário) ----
+const LODO = ["#a67c4c", "#b48755"], LODO_FUNDO = ["#7d5a35", "#87633c"];
+const AMAZONAS = [
+  { // Trapiche da Várzea: passarelas de madeira por cima do rio.
+    l: [[130,0,0],[74,9.5,0],[110,0,0],[62,-7,0],[62,7,0],[130,0,0],[76,-10,0],[130,0,0],[110,4,0],[74,10,0],[130,0,0],[60,7.5,0],[60,-7.5,0],[120,0,0],[74,-10,0],[140,0,0]],
+    e: [[6, 0.24, 44], [6, 0.68, 48]], s: [[7, 240], [1, 70]],
+    t: { chao: ["#5d7f3c", "#557637"], via: ["#a8713f", "#8f5c31"], zebra: ["#6b4022", "#8f5c31"], morro: ["#4f8a63", "#1f5637"], lado: ["palafita"], agua: -1, aguas: true, margem: 1.2, corMar: ["#5f7a4a", "#688453"], corFunda: ["#465c37", "#4e653e"], corMad: ["#c6ab84", "#97805f", "#b59a74"], rioObj: ["palafita", "vitoria", "palafita", "caiaque", "vitoria", "navio", "acai", "palafita", "vitoria"] } },
+  { // Terra Caída: a beira da estrada desmorona no rio.
+    l: [[120,0,40],[74,-9.5,-30],[120,0,40],[110,4.5,-45],[76,10.5,0],[130,0,50],[62,-7.5,-25],[62,7.5,-30],[130,0,40],[78,-10.5,-40],[110,0,35],[100,4,-35],[74,10,0],[130,0,0],[72,-9.5,0],[120,0,0]],
+    e: [[4, 0.16, 50, 1], [4, 0.42, 54, 1], [4, 0.68, 54, 1], [5, 0.88, 70]], s: [[0, 110], [1, 150], [3, 80]],
+    t: { chao: ["#4c7a35", "#44702f"], via: ["#5e5a58", "#55514f"], zebra: ["#7a3d20", "#c07a4c"], morro: ["#4f8a5a", "#1d5030"], lado: ["mata", "castanheira", "babacu", "casaTabua", "mata"], agua: 1, margem: 1.45, barranco: true, rioObj: ["troncoRio", "navio", null, "vitoria", null, "caiaque", null] } },
+  { // Campo dos Búfalos: retas largas de capim alagado e a manada atravessando.
+    l: [[160,0,0],[76,9,0],[160,0,10],[120,-4,-10],[74,-9.5,0],[170,0,0],[62,6.5,0],[62,-6.5,0],[160,0,0],[78,10,0],[150,0,0],[110,3.5,0],[74,-9.5,0],[150,0,0]],
+    e: [[4, 0.25, 44, -1], [6, 0.5, 50], [4, 0.76, 46, 1]], s: [[3, 150], [1, 210]],
+    t: { chao: ["#8fae45", "#86a53f"], via: ["#8a6238", "#7d5831"], zebra: ["#6b4a28", "#b08a55"], morro: ["#6fa05c", "#2f6b38"], lado: ["bufalo", "cerca", "garca", "babacu", "poca", "garca", "bufalo", "casaTabua"], agua: 0, manada: true } },
+  { // Encontro das Águas: metade barrenta e pesada, metade escura e rasa.
+    l: [[140,0,0],[120,4,0],[74,-9.5,0],[130,0,0],[76,10,0],[140,0,0],[120,-4.5,0],[62,7,0],[62,-7,0],[140,0,0],[76,-10.5,0],[130,0,0],[74,9.5,0],[140,0,0]],
+    e: [[6, 0.18, 64], [6, 0.46, 70], [6, 0.76, 66]], s: [[2, 180], [1, 160]],
+    t: { chao: ["#d9b877", "#cfad6b"], via: ["#a8713f", "#9a6537"], zebra: ["#f0dcae", "#a5834f"], morro: ["#5a9a7a", "#1f5a40"], lado: ["acai"], agua: 1, aguas: true, margem: 1.9, duas: 1, rioObj: ["navio", "acai", "vitoria", "caiaque", "palafita", "acai", null, null] } },
+  { // Pororoca: a onda cruza a pista em ritmo certo.
+    l: [[130,0,0],[72,10,0],[130,0,0],[74,-10.5,0],[140,0,0],[58,8,0],[56,-8,0],[58,8,0],[140,0,0],[78,-11,0],[140,0,0],[110,4.5,0],[72,10.5,0],[130,0,0],[70,-10,0],[130,0,0]],
+    e: [[9, 0.17, 58], [9, 0.45, 64], [6, 0.65, 40], [9, 0.86, 58]], s: [[0, 100], [1, 130], [3, 120], [2, 60]],
+    t: { chao: ["#7c8a48", "#738042"], via: ["#5a5a5c", "#515153"], zebra: ["#5d4429", "#b39566"], morro: ["#4a6f62", "#1d4438"], lado: ["mata", "acai", "castanheira", "palafita", "babacu"], agua: 1, margem: 1.7, rioObj: ["troncoRio", null, "vitoria", "navio", null, "acai"] } },
+];
+AMAZONAS.forEach(({ l, e, s, t }, j) => { layouts[30 + j] = l; especiais[30 + j] = e; terreno[30 + j] = s; temas[30 + j] = { ceu: ["#4d8aa8", "#f3dcae"], sol: "#fff4c8", faixa: null, varzea: true, corMar: LODO, corFunda: LODO_FUNDO, ...t }; });
 // ---- 30 pistas: 0 a 11 de ida, 12 a 23 as mesmas no sentido anti-horário, 24 a 29 emendadas ----
 const BASES = 12, EMENDAS = [[0, 10], [3, 8], [7, 5], [2, 11], [6, 1], [4, 9]];
-for (let m = 0; m < BASES; m++) {
-  layouts.push(layouts[m].map(([n, k, h]) => [n, -k, -h]).reverse());
-  terreno.push(terreno[m].slice().reverse());
-  temas.push({ ...temas[m], agua: temas[m].agua && -temas[m].agua, volta: true });
+// A volta de cada pista: +12 nas primeiras, +5 nas do Amazonas.
+const IDAS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 30, 31, 32, 33, 34], deVolta = (m) => (m >= 30 ? m + 5 : m + BASES);
+for (let m of IDAS) {
+  let v = deVolta(m);
+  layouts[v] = layouts[m].map(([n, k, h]) => [n, -k, -h]).reverse();
+  terreno[v] = terreno[m].slice().reverse();
+  temas[v] = { ...temas[m], agua: temas[m].agua && -temas[m].agua, duas: -temas[m].duas || 0, volta: true };
 }
-const emendada = (m) => m >= BASES * 2, baseDe = (m) => (emendada(m) ? EMENDAS[m - BASES * 2][0] : m % BASES), partesDe = (m) => (emendada(m) ? EMENDAS[m - BASES * 2] : [m]);
+const emendada = (m) => m >= BASES * 2 && m < 30, baseDe = (m) => (emendada(m) ? EMENDAS[m - BASES * 2][0] : m >= 35 ? m - 5 : m >= 30 ? m : m % BASES), partesDe = (m) => (emendada(m) ? EMENDAS[m - BASES * 2] : [m]);
 // Uma volta da emendada vale por duas: menos voltas para a corrida durar o mesmo.
 const voltasDe = (m, v) => (emendada(m) ? { 2: 1, 3: 2, 5: 3 }[v] || 1 : v), txtVoltas = (n) => n + (n == 1 ? " volta" : " voltas");
 // Escolha da pista em dois botões: o nome e o sentido.
-const SENTIDOS = ["Sentido horário", "Anti-horário", "Emendadas"], sentidoDe = (m) => Math.min(2, Math.floor(m / BASES));
-const proximaPista = (m) => { let g = sentidoDe(m); return g == 2 ? 24 + ((m - 23) % 6) : g * BASES + ((m + 1) % BASES); }, trocaSentido = (m) => [m + BASES, 24 + (m % 6), m - 24][sentidoDe(m)];
+const SENTIDOS = ["Sentido horário", "Anti-horário", "Emendadas"], sentidoDe = (m) => (m >= 35 ? 1 : m >= 30 ? 0 : Math.min(2, Math.floor(m / BASES)));
+const proximaPista = (m) => { let g = sentidoDe(m), l = g ? IDAS.map(deVolta) : IDAS; return g == 2 ? 24 + ((m - 23) % 6) : l[(l.indexOf(m) + 1) % l.length]; }, trocaSentido = (m) => [() => deVolta(m), () => 24 + (baseDe(m) % 6), () => m - 24][sentidoDe(m)]();
 const suave = (t) => (1 - cos(clamp(t, 0, 1) * Math.PI)) / 2,
   feitas = [];
 function sorte(n) {
@@ -3962,10 +4005,12 @@ function emendar(m) {
   T.zonas = [...A.zonas, ...B.zonas.map((z) => ({ ...z, i0: z.i0 + n, i1: z.i1 + n }))]; T.zona = Array(T.N).fill(null);
   for (let z of T.zonas) for (let i = z.i0; i < z.i1; i++) T.zona[i] = z;
   T.curvas = [...A.curvas, ...B.curvas.map((q) => ({ ...q, i0: q.i0 + n, i1: q.i1 + n, meio: q.meio + n }))];
+  T.muro = [...A.muro, ...B.muro]; montarTraco(T);
   T.solos = [...new Set((A.solos + ", " + B.solos).split(", "))].join(", ");
   tracarMapa(T, 1);
   return (feitas[m] = T);
 }
+const aviso_ = (tipo, tema) => (tipo == 9 ? "avisoOnda" : tipo == LAMA_FUNDA && tema.barranco ? "avisoBarranco" : tipo == LAGO && tema.duas ? "avisoDuas" : ["avisoLama", "avisoPonte", "avisoLago"][tipo - 4]);
 function pista(m) {
   if (feitas[m]) return feitas[m];
   if (emendada(m)) return emendar(m);
@@ -3984,17 +4029,18 @@ function pista(m) {
   let tema = temas[m];
   T.volta = !!tema.volta;
   if (tema.orla) montarOrla(T);
-  else for (let i = 8; i < N; i += b == 2 || b == 11 ? 4 : 6)
+  else for (let i = 8; i < N; i += b == 2 || b == 11 || b > 29 ? 4 : 6)
     for (let s of [-1, 1]) {
       let r = sorte(i * s + m * 99);
       if (r < 0.24) continue;
-      let nome = tema.lado[Math.floor(r * 97) % tema.lado.length], fora = tema.agua == s;
+      let nome = tema.lado[Math.floor(r * 97) % tema.lado.length], fora = tema.aguas || tema.agua == s;
+      if (tema.rioObj && fora) { let n = tema.rioObj[Math.floor(r * 97) % tema.rioObj.length]; if (n) (T.lado[i] ||= []).push([n, s * ((n == "navio" ? 4.4 : n == "acai" ? 2.1 : 2.5) + r * 2.6)]); continue; }
       if (fora && b == 11) nome = r > 0.86 ? "caiaque" : r > 0.76 ? "palafita" : r > 0.4 ? "acai" : null;
       else if (fora) nome = r > 0.8 ? "barco" : r > 0.5 ? "palmeira" : null;
       else if (nome == "barco") nome = "palmeira";
       if (nome) (T.lado[i] ||= []).push([nome, s * (nome == "barco" || nome == "caiaque" || nome == "palafita" && fora ? 3.4 + r * 3 : nome == "poste" ? 1.35 : 1.75 + r * 1.7)]);
     }
-  if (b > 9) for (let f of [0.02, 0.6]) (T.lado[Math.round(N * f)] ||= []).push([b == 10 ? "placaTravessao" : "placaRamal", f < 0.1 ? 1.75 : -1.75]);
+  if (b > 9) for (let f of [0.02, 0.6]) (T.lado[Math.round(N * f)] ||= []).push([b > 29 ? "placaRio" + b : b == 10 ? "placaTravessao" : "placaRamal", f < 0.1 ? 1.75 : -1.75]);
   // Setas avisam as curvas fortes.
   for (let i = 4; i < N; i++)
     if (Math.abs(curva[i]) > 2.6 && i % (Math.abs(curva[i]) > 6 ? 6 : 14) == 0) (T.lado[i] ||= []).push([curva[i] > 0 ? "setaD" : "setaE", curva[i] > 0 ? -1.3 : 1.3]);
@@ -4023,24 +4069,26 @@ function pista(m) {
     for (let i = Math.round(N * (f - 0.09)); i < N * (f + 0.09); i += 4) {
       if (i < 90 || i + n > N - 60) continue;
       let ruim = Math.abs(i / N - f) * 60;
-      for (let j = 0; j <= n; j += 4) ruim += Math.abs(alt[i + j] - alt[i]) / (tipo == LAGO ? 60 : 220) + Math.abs(curva[i + j]) ** 1.5 * (tipo == PONTE ? 1 : 0.6);
+      for (let j = 0; j <= n; j += 4) ruim += Math.abs(alt[i + j] - alt[i]) / (tipo == LAGO || tipo == 9 ? 60 : 220) + Math.abs(curva[i + j]) ** 1.5 * (tipo == PONTE ? 1 : 0.6);
       for (let q of [...T.caixas, ...T.turbos.map((o) => o.d)]) if (q / SEG > i - 16 && q / SEG < i + n + 8) ruim += 900;
       if (T.zonas.some((z) => i < z.i1 + 70 && i + n > z.i0 - 70)) ruim += 5000;
       if (ruim < melhor) { melhor = ruim; i0 = i; }
     }
-    if (tipo == LAGO) { // água não sobe ladeira: nivela o trecho e emenda as pontas
+    if (tipo == LAGO || tipo == 9) { // água não sobe ladeira: nivela o trecho e emenda as pontas
       let a0 = alt[i0], a1 = alt[i0 + n], nivel = (a0 + a1) / 2;
       for (let j = -24; j <= n + 24; j++) { let q = i0 + j, t = j < 0 ? suave(1 + j / 24) : j > n ? suave(1 - (j - n) / 24) : 1; alt[q] += (nivel - 40 - alt[q]) * t; }
     }
     let z = { tipo, i0, i1: i0 + n, x0: tipo == LAMA_FUNDA ? (l < 0 ? -1.1 : -0.22) : -9, x1: tipo == LAMA_FUNDA ? (l < 0 ? 0.22 : 1.1) : 9, livre: l < 0 ? 0.62 : -0.62 };
+    if (tipo == LAGO && tema.duas) { z.duas = tema.duas; z.livre = 0.55 * tema.duas; }
+    if (tipo == 9) z.lado = tema.agua || 1;
     T.zonas.push(z);
     for (let i = i0; i < z.i1; i++) {
       T.zona[i] = z;
-      if (tipo != LAMA_FUNDA) T.lado[i] = tipo == PONTE ? ((i - i0) % 5 ? undefined : [["corrimao", -1.12], ["corrimao", 1.12]]) : undefined;
+      if (tipo != LAMA_FUNDA) T.lado[i] = tipo == PONTE ? ((i - i0) % 5 ? undefined : [["corrimao", -1.12], ["corrimao", 1.12]]) : tipo == 9 && (i - i0) % 8 == 0 ? [["estaca", -1.16], ["estaca", 1.16]] : undefined;
       else if (T.lado[i]) T.lado[i] = T.lado[i].filter((o) => Math.abs(o[1]) > 1.5);
     }
     let av = i0 - 46;
-    (T.lado[av] ||= []).push([["avisoLama", "avisoPonte", "avisoLago"][tipo - 4], -1.42], [["avisoLama", "avisoPonte", "avisoLago"][tipo - 4], 1.42]);
+    (T.lado[av] ||= []).push([aviso_(tipo, tema), -1.42], [aviso_(tipo, tema), 1.42]);
   }
   // Rampas: uma antes de cada atoleiro (pula a lama) ou da primeira água, e outras nas retas.
   T.rampas = []; T.moedas = [];
@@ -4078,17 +4126,19 @@ function pista(m) {
     let nivel = pico > 8.2 ? 3 : pico > 5 ? 2 : pico > 2.8 ? 1 : 0;
     if (nivel) T.curvas.push({ i0, i1: i, meio: (i0 + i) >> 1, s, nivel });
   }
+  montarTraco(T); montarCorredor(T, b);
   // Placas de estrada nos dois lados, bem antes da curva.
   for (let q of T.curvas) if (q.nivel > 1) for (let antes of [78, 40]) {
     let i = q.i0 - antes; if (i < 6 || T.zona[i]?.tipo > LAMA_FUNDA || T.curvas.some((o) => o != q && i >= o.i0 && i < o.meio)) continue;
     for (let l of [-1.42, 1.42]) (T.lado[i] ||= []).push(["avisoC" + q.nivel + (q.s > 0 ? "D" : "E"), l]);
   }
-  for (let z of T.zonas) T.solos += ", " + SOLOS[z.tipo].nome.toLowerCase();
+  for (let z of T.zonas) T.solos += ", " + (tema.barranco && z.tipo == LAMA_FUNDA ? "barranco" : tema.duas && z.tipo == LAGO ? "águas de duas cores" : SOLOS[z.tipo].nome.toLowerCase());
+  T.barranco = !!tema.barranco;
   T.solos = [...new Set(T.solos.split(", "))].join(", ");
   return (feitas[m] = T);
 }
 // Solo sob o carro: o trecho especial vale mais que o chão comum.
-function soloEm(T, seg, x) { let z = T.zona[seg]; return z && x >= z.x0 && x <= z.x1 ? z.tipo : T.solo[seg] || 0; }
+function soloEm(T, seg, x) { let z = T.zona[seg]; return z && x >= z.x0 && x <= z.x1 && z.tipo != 9 ? (z.duas && x * z.duas > 0 ? 8 : z.tipo) : T.solo[seg] || 0; }
 // Obstáculos: mais numerosos e mais pesados conforme o nível da corrida.
 // O sorteio é fixo por pista e nível, então todos os celulares veem o mesmo.
 const TIPOS = {
@@ -4096,13 +4146,15 @@ const TIPOS = {
   tronco: { larg: 0.44, fator: 0.45, dano: 10 }, barreira: { larg: 0.4, fator: 0.4, dano: 14 }, rolo: { larg: 0.3, fator: 0.5, dano: 10 },
   pedra: { larg: 0.34, fator: 0.45, dano: 9, fixo: true }, caixote: { larg: 0.33, fator: 0.68, dano: 3 },
   boi: { larg: 0.36, fator: 0.42, dano: 8, fixo: true }, jacare: { larg: 0.4, fator: 0.5, dano: 9, fixo: true },
+  bufalo: { larg: 0.34, fator: 0.4, dano: 10, fixo: true },
 },
   // O que aparece em cada pista além dos cones.
   daPista = [
     ["caixote", "buraco", "pedra"], ["caixote", "barreira", "rolo", "pedra"], ["boi", "tronco", "buraco", "pedra"], ["caixote", "pedra", "tronco"], ["buraco", "barreira", "caixote", "rolo"],
     ["boi", "caixote", "rolo", "tronco"], ["tronco", "boi", "pedra", "buraco"], ["boi", "caixote", "tronco", "pedra"], ["pedra", "caixote", "tronco"], ["barreira", "rolo", "caixote", "pedra"], ["boi", "buraco", "pedra", "tronco"], ["tronco", "pedra", "tronco", "boi"],
   ],
-  LENTO = { boi: 0.28, jacare: 0.42 };
+  LENTO = { boi: 0.28, jacare: 0.42, bufalo: 0.34 };
+  Object.assign(daPista, { 30: ["caixote", "tronco"], 31: ["pedra", "tronco", "buraco"], 32: ["bufalo", "tronco", "buraco"], 33: ["tronco", "caixote", "pedra"], 34: ["tronco", "pedra", "buraco"] });
 function obstaculos(T) {
   let nv = clamp(S.nivel || 0, 0, 10);
   if (T.obs && T.obsN == nv) return T.obs;
@@ -4116,6 +4168,13 @@ function obstaculos(T) {
     for (let q of T.rampas) if (d > q.d - 3000 && d < q.d + 1500) d = q.d + 11500;
     for (let z of T.zonas) if (d > (z.i0 - 14) * SEG && d < (z.i1 + 10) * SEG) d = (z.i1 + 16) * SEG;
     lista.push({ d: mod(d, T.L), x: (sorte(i * 3 + nv + 1) - 0.5) * 1.5, tipo, mov: tipo == "rolo" ? 0.9 + sorte(i) * 0.7 : LENTO[tipo] || 0, f: i });
+  }
+  // Manada: três búfalos em fila, atravessando devagar. Sempre sobra um lado da pista.
+  if (baseDe(S.map) == 32) for (let f of [0.13, 0.38, 0.63, 0.9]) {
+    let d = Math.round(T.N * f) * SEG;
+    if (T.caixas.some((q) => Math.abs(q - d) < 3000)) d += 4600;
+    for (let z of T.zonas) if (d > (z.i0 - 24) * SEG && d < (z.i1 + 10) * SEG) d = (z.i1 + 18) * SEG;
+    for (let j = 0; j < 3; j++) lista.push({ d: mod(d + j * 620, T.L), x: 0, tipo: "bufalo", mov: 0.34, f: f * 40 + j * 0.42 });
   }
   if (nv > 1) T.zonas.forEach((z, i) => z.tipo == LAGO && lista.push({ d: Math.round((z.i0 + z.i1) / 2) * SEG, x: 0, tipo: "jacare", mov: LENTO.jacare, f: i }));
   T.obsN = nv;
@@ -4159,7 +4218,48 @@ function casa(w, h, parede, telha, o = {}) {
   if (o.caixa) { rect(o.caixa - 15, -h - t - 26, 30, 28, "#2f7fc4"); c.strokeStyle = ink; c.lineWidth = 4; c.strokeRect(o.caixa - 15, -h - t - 26, 30, 28); }
 }
 const telhaB = "#c9552f", telhaV = "#a8432a";
+// Placa de entrada das pistas do Amazonas.
+const placaRio = (a, b2) => [1500, 250, 200, () => { rect(-76, -92, 10, 92, "#4a2f1c"); rect(66, -92, 10, 92, "#4a2f1c"); path([-116, -188, 112, -192, 116, -88, -112, -84], "#7a4a24", ink, 6); path([-104, -178, 102, -182, 105, -98, -101, -95], null, "#c98f58", 3); label(a, 0, -146, a.length > 9 ? 22 : 28, cream); label(b2, 0, -108, b2.length > 9 ? 27 : 34, gold); }];
+const placaAviso = (f) => [820, 130, 170, () => { line([0, 0, 0, -60], ink, 9); path([0, -166, 60, -106, 0, -46, -60, -106], "#ffc83a", ink, 7); f(); }];
+// Prédio de apartamentos com sacada; g = varal e ar-condicionado.
+const predioAlto = (parede, faixa_, janela) => [2700, 260, 430, () => {
+  rect(-118, -424, 236, 424, ink); rect(-112, -418, 224, 418, parede); rect(-112, -418, 224, 14, faixa_);
+  for (let j = 0; j < 7; j++) { let y = -392 + j * 52; rect(-112, y + 40, 224, 5, faixa_); for (let i = 0; i < 4; i++) { let x = -98 + i * 52; rect(x, y, 38, 34, sorte(i * 7 + j * 3) > 0.7 ? "#ffd98a" : janela); rect(x + 18, y, 3, 34, parede); if ((i + j) % 3 == 0) { rect(x - 3, y + 20, 44, 16, faixa_); for (let q = 0; q < 5; q++) rect(x + q * 9, y + 21, 2, 14, parede); } else if ((i * j) % 4 == 1) { rect(x + 6, y + 36, 24, 13, "#dfe5e8"); dot(x + 18, y + 42, 4.5, "#8b979d", null); } } }
+  rect(-112, -30, 224, 30, faixa_); rect(-20, -44, 40, 44, "#26323a");
+}];
 const objetos = {
+  apto: predioAlto("#e8d5b4", "#b5633c", "#5d8ea3"), apto2: predioAlto("#9fc0c4", "#3d6b78", "#365a69"),
+  galpao: [2700, 260, 300, () => { path([-120, 0, -120, -220, 0, -292, 120, -220, 120, 0], "#7b8790", ink, 7); for (let x = -104; x < 116; x += 16) line([x, -8, x, -214 - 60 * (1 - Math.abs(x) / 120)], "#69757e", 4); rect(-62, -150, 124, 150, "#3a444c"); for (let y = -140; y < 0; y += 16) line([-60, y, 60, y], "#515d66", 4); rect(-100, -204, 200, 34, "#b8432f"); label("OFICINA", 0, -178, 27, cream); }],
+  armazem: [2700, 260, 280, () => { rect(-118, -200, 236, 200, ink); rect(-112, -196, 224, 196, "#8f5c31"); for (let y = -190; y < 0; y += 18) line([-112, y, 112, y], "#744824", 4); path([-128, -194, -84, -268, 84, -268, 128, -194], "#a24a34", ink, 6); rect(-40, -110, 80, 110, "#4a2f1c"); rect(-94, -150, 38, 40, "#26323a"); rect(56, -150, 38, 40, "#26323a"); }],
+  sobradoPau: [2500, 260, 330, () => { rect(-108, -262, 216, 262, ink); rect(-102, -258, 204, 258, "#5f9fb8"); for (let y = -250; y < 0; y += 16) line([-102, y, 102, y], "#4f8aa2", 3); path([-120, -256, -80, -322, 80, -322, 120, -256], "#b9562f", ink, 6); for (let x of [-78, -18, 42]) { rect(x, -222, 38, 46, "#fbf0d0"); rect(x, -92, 38, 62, "#fbf0d0"); rect(x + 4, -218, 30, 38, "#2c4a57"); rect(x + 4, -88, 30, 58, "#2c4a57"); } rect(-112, -152, 224, 12, "#fbf0d0"); for (let x = -106; x < 110; x += 14) line([x, -142, x, -116], "#fbf0d0", 4); }],
+  paredao: [2300, 260, 330, () => { path([-126, 0, -120, -214, -92, -262, -40, -250, 6, -282, 62, -256, 104, -270, 124, -206, 128, 0], dg(-280, 0, "#b5653a", "#8c4626", "#5e2c18"), ink, 6); svg("M-112 -170 L-60 -186 L-10 -168 L48 -190 L118 -172 M-116 -96 L-40 -116 L30 -94 L120 -112", null, "#6f361d", 6); for (let x = -110; x < 120; x += 27) { dot(x, -262 - 22 * sorte(x + 7), 30, "#2d6b3c", ink, 4); } for (let x = -100; x < 116; x += 31) dot(x, -276 - 18 * sorte(x), 19, "#4a8f4e", null); }],
+  defensa: [420, 130, 90, () => { rect(-66, -64, 132, 64, ink); rect(-66, -60, 132, 56, "#e9e4d6"); path([-66, -60, -30, -60, -52, -4, -66, -4], "#d8412f", null); path([10, -60, 48, -60, 26, -4, -12, -4], "#d8412f", null); rect(-66, -60, 132, 6, "#fffdf4"); }],
+  placaRio30: placaRio("TRAPICHE", "DA VÁRZEA"), placaRio31: placaRio("CUIDADO", "TERRA CAÍDA"), placaRio32: placaRio("CAMPO DOS", "BÚFALOS"), placaRio33: placaRio("ENCONTRO", "DAS ÁGUAS"), placaRio34: placaRio("LÁ VEM A", "POROROCA"),
+  avisoOnda: placaAviso(() => { svg("M-36 -86 Q-30 -124 0 -124 Q22 -122 18 -104 Q8 -112 2 -102 Q0 -88 34 -86Z", "#14607a", ink, 3); }),
+  avisoBarranco: placaAviso(() => { path([-38, -110, 4, -110, 10, -98, 2, -92, 10, -80, -38, -80], "#7a3d20", ink, 4); for (let [x, y] of [[20, -100], [28, -88], [18, -84]]) dot(x, y, 5, "#7a3d20", ink, 2); }),
+  avisoDuas: placaAviso(() => { path([-40, -104, 0, -104, 0, -84, -28, -84], "#a67c4c", ink, 3); path([0, -104, 40, -104, 28, -84, 0, -84], "#1c2c2e", ink, 3); line([-14, -118, -14, -132], ink, 5); line([14, -118, 14, -132], ink, 5); }),
+  estaca: [300, 50, 150, () => { line([0, 0, 0, -140], ink, 15); line([0, 0, 0, -140], "#c98f58", 9); for (let y of [-128, -96, -64]) line([-5, y, 5, y], "#ff4a3d", 11); }],
+  onda: [1500, 260, 210, () => {
+    svg("M-128 0 Q-120 -70 -78 -118 Q-30 -178 38 -176 Q92 -170 96 -128 Q70 -150 44 -128 Q22 -96 60 -52 Q88 -20 126 0Z", dg(-176, 0, "#e9d6ae", "#b98f5c", "#7d5a35"), ink, 6);
+    svg("M-104 -10 Q-92 -70 -52 -108 M-70 -8 Q-60 -56 -22 -92 M-30 -6 Q-22 -40 6 -62", null, "#e9d6ae", 6);
+    for (let [x, y, q] of [[40, -178, 17], [68, -172, 19], [94, -152, 17], [100, -128, 14], [18, -172, 14], [78, -142, 13], [-6, -166, 12]]) dot(x, y, q, "#fffaf0", ink, 3);
+    for (let i = 0; i < 9; i++) dot(-120 + i * 30, -5, 15, "#fff6e2", null, 0, 9);
+  }],
+  vitoria: [1500, 250, 70, () => { for (let [x, y, q] of [[-70, -14, 44], [10, -20, 50], [82, -12, 38], [-20, -6, 30]]) { dot(x, y, q, "#2f7a3a", ink, 4, q * 0.3); dot(x, y - 3, q * 0.86, "#58a84a", null, 0, q * 0.22); line([x, y - 3, x + q * 0.8, y - 2], "#2f7a3a", 3); } dot(36, -40, 13, "#fff6fb", ink, 3, 10); dot(36, -42, 7, "#ff9ac4", null, 0, 5); }],
+  troncoRio: [1500, 260, 60, () => { path([-116, -20, -96, -34, 96, -30, 112, -18, 96, -6, -100, -6], "#6b4a2e", ink, 5); line([-84, -24, 80, -20], "#8f6a45", 4); line([20, -30, 44, -56], "#6b4a2e", 8); line([-128, -4, 124, -4], "#ecdcb8", 5); }],
+  garca: [560, 90, 150, () => { line([-4, 0, -2, -58], ink, 5); line([8, 0, 6, -58], ink, 5); svg("M-34 -66 Q-20 -92 10 -88 Q26 -82 20 -66 Q0 -50 -34 -66Z", "#ffffff", ink, 4); svg("M12 -82 Q30 -100 18 -120 Q14 -132 22 -138", null, ink, 13); svg("M12 -82 Q30 -100 18 -120 Q14 -132 22 -138", null, "#ffffff", 7); dot(24, -138, 8, "#ffffff", ink, 3); path([30, -141, 44, -136, 30, -133], "#ffb52e", ink, 2.4); dot(26, -140, 1.8, ink, null); }],
+  poca: [1300, 220, 40, () => { dot(0, -10, 100, "#a67c4c", "#7d5a35", 4, 9); dot(-20, -12, 54, "#c9a273", null, 0, 4); for (let x of [-88, -76, 70, 84]) line([x, -8, x + 3, -36], "#3f7a35", 4); }],
+  bufalo: [1650, 250, 170, () => {
+    for (let x of [-66, -44, 44, 66]) { line([x, -46, x, -2], ink, 19); line([x, -46, x, -6], "#23262c", 12); }
+    svg("M-94 -96 Q-100 -44 -70 -40 L70 -40 Q96 -46 90 -92 Q64 -122 10 -116 Q-60 -124 -94 -96Z", dg(-120, -40, "#4a4f58", "#2a2d34", "#17191e"), ink, 6); svg("M-92 -92 Q-112 -78 -104 -50", null, ink, 7);
+    svg("M66 -96 Q70 -124 96 -124 Q118 -118 116 -92 Q114 -72 98 -66 Q78 -66 66 -96Z", "#363a42", ink, 5); dot(106, -76, 11, "#6d727c", ink, 3, 8); dot(98, -98, 4.4, "#ffffff", ink, 2.4);
+    svg("M84 -118 Q56 -128 48 -152 Q66 -138 92 -130Z", "#d9d2c2", ink, 4); svg("M100 -122 Q122 -132 122 -158 Q104 -142 90 -132Z", "#d9d2c2", ink, 4); svg("M-60 -106 Q0 -116 60 -104", null, "#6d727c", 4);
+  }],
+  navio: [5200, 290, 200, () => {
+    path([-138, -46, 132, -52, 112, -8, -122, -8], dg(-50, -8, "#ffffff", "#cdd8dc"), ink, 6); path([-134, -28, 122, -32, 112, -8, -122, -8], "#c8362c", ink, 4);
+    for (let [y, a, d] of [[-92, -122, 104], [-134, -112, 84]]) { rect(a, y, d - a, 44, "#f4efe2"); c.strokeStyle = ink; c.lineWidth = 5; c.strokeRect(a, y, d - a, 44); for (let x = a + 14; x < d - 18; x += 32) svg(`M${x} ${y + 12} Q${x + 11} ${y + 32} ${x + 22} ${y + 12}`, null, ["#ff7a3c", "#35b0c9", "#ffca32", "#4fb35a"][Math.abs(Math.round(x / 32 + y)) % 4], 7); rect(a - 6, y - 6, d - a + 12, 8, "#1f7fa8"); }
+    path([84, -140, 84, -176, 60, -176, 46, -140], "#f4efe2", ink, 5); rect(58, -168, 20, 14, "#6fb6c9"); line([20, -140, 20, -186], ink, 5); path([20, -186, 46, -178, 20, -170], "#4fb35a", ink, 3); line([-146, -4, 142, -4], "#ecdcb8", 7);
+  }],
   castanheira: [3000, 260, 390, () => { path([-17, 0, -10, -60, -8, -262, 8, -262, 11, -60, 19, 0], dg(-262, 0, "#a08a70", "#6b5744"), ink, 5); line([0, -250, -46, -296], "#7b6651", 9); line([0, -250, 48, -300], "#7b6651", 9); for (let [x, y, a, h, k] of [[-62, -304, 58, 30, "#1f5c34"], [62, -306, 58, 30, "#1f5c34"], [0, -326, 78, 38, "#2a7442"], [-24, -346, 48, 24, "#3a8d50"], [36, -340, 40, 20, "#3a8d50"]]) dot(x, y, a, k, "#123a22", 5, h); }],
   babacu: [2300, 260, 290, () => { path([-12, 0, -9, -150, 9, -150, 12, 0], "#7d6a52", ink, 5); for (let y = -20; y > -146; y -= 16) line([-10, y, 10, y - 5], "#54452f", 3); for (let [x, y, d] of [[-112, -150, -60], [-104, -216, -62], [-56, -274, -34], [0, -284, -6], [56, -274, 34], [104, -216, 62], [112, -150, 60]]) { svg(`M0 -150 Q${d} ${y - 34} ${x} ${y}`, null, "#1b4726", 20); svg(`M0 -150 Q${d} ${y - 34} ${x} ${y}`, null, "#4c8f3a", 13); svg(`M0 -152 Q${d} ${y - 38} ${x * 0.9} ${y - 4}`, null, "#8fc45a", 3); } }],
   acai: [2100, 230, 340, () => { for (let [b, t, h] of [[-26, -52, -236], [22, 48, -262], [0, -4, -296]]) { svg(`M${b} 0 Q${b} ${h * 0.6} ${t} ${h}`, null, ink, 13); svg(`M${b} 0 Q${b} ${h * 0.6} ${t} ${h}`, null, "#a59a80", 7); for (let [x, y] of [[-56, 14], [-46, -26], [-16, -42], [18, -42], [46, -26], [56, 14]]) { svg(`M${t} ${h} Q${t + x * 0.5} ${h + y - 24} ${t + x} ${h + y}`, null, "#143f22", 12); svg(`M${t} ${h} Q${t + x * 0.5} ${h + y - 24} ${t + x} ${h + y}`, null, "#3f9448", 7); } dot(t + 10, h + 20, 9, "#3a1550", ink, 3, 14); } }],
@@ -4304,7 +4404,7 @@ function fundo(m) {
     }
     let nn = C.chuva ? 16 : 9;
     for (let i = 0; i < nn; i++) { let x = 60 + (i * (FW - 90)) / nn, y = (C.chuva ? 40 : 70) + sorte(i + m) * 130, z = C.chuva ? 1.7 : 1; for (let j = -1; j <= 1; j++) dot(x + j * 36 * z, y, 46 * z, C.nuvem, null, 0, (j ? 10 : 20) * z); }
-    if (q.orla) fundoOrla(q, C);
+    if (q.orla) fundoOrla(q, C); else if (q.varzea) fundoVarzea(q, C);
     else for (let i = 0; i < 2; i++) {
       let pts = [0, FH];
       for (let x = 0; x <= FW; x += 16) { let t = (x / FW) * Math.PI * 2; pts.push(x, FH - (i ? 38 : 82) - 26 * sin(t * (i ? 4 : 3) + i) - 13 * sin(t * (i ? 11 : 7) + m)); }
@@ -4328,7 +4428,7 @@ const CLIMAS = [
   { nome: "Tempestade", ceu: ["#12141d", "#514a62"], tinta: ["#0b0f20", 0.5], nuvem: "#2a2c3add", chuva: 80, molhado: true, raio: true, farol: 0.9 },
   { nome: "Neblina", ceu: ["#a4b8bc", "#e2eae4"], sol: "#ffffff", y: 170, r: 40, tinta: ["#c9d6d3", 0.24], nuvem: "#ffffff77", neblina: true },
 ],
-  CLIMA_PISTA = [0, 2, 7, 1, 4, 3, 5, 0, 1, 6, 1, 0, /* anti-horário */ 2, 5, 1, 2, 5, 0, 6, 7, 3, 4, 2, 5, /* emendadas */ 0, 1, 3, 5, 6, 4];
+  CLIMA_PISTA = [0, 2, 7, 1, 4, 3, 5, 0, 1, 6, 1, 0, /* anti-horário */ 2, 5, 1, 2, 5, 0, 6, 7, 3, 4, 2, 5, /* emendadas */ 0, 1, 3, 5, 6, 4, /* Amazonas */ 0, 5, 2, 1, 6, /* anti-horário */ 1, 1, 0, 7, 4];
 let climaEsc = -1; // -1: o clima da pista
 const climaDe = (m) => CLIMA_PISTA[m], clima = () => CLIMAS[S?.clima ?? 1];
 function rgb(h) { h = h.slice(1); if (h.length < 6) h = [...h].map((x) => x + x).join(""); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); }
@@ -4342,7 +4442,7 @@ function visual(m, k) {
   for (let g in guardados) if (g.includes("|") && !g.endsWith("|" + k)) delete guardados[g];
   let q = temas[m], C = CLIMAS[k], T = (h, f = 1) => (h && C.tinta ? misturar(h, C.tinta[0], C.tinta[1] * f) : h);
   return (visuais[id] = { ...q, ceu: C.ceu, chao: q.chao.map((h) => T(h)), via: q.via.map((h) => T(h)), zebra: q.zebra.map((h) => T(h, 0.8)), morro: q.morro.map((h, i) => misturar(T(h, 1.2), C.ceu[1], i ? 0.12 : 0.3)), faixa: T(q.faixa, 0.5),
-    solo: SOLOS.map((s) => s.cor?.map((h) => T(h))), mar: ["#2ba6b8", "#35b3c3"].map((h) => T(h)), funda: ["#1f7f96", "#26899f"].map((h) => T(h)), brilho: T("#c9f4f2", 0.7), ...(q.rio ? { rio0: T(q.rio[0]), mar: q.rio.map((h) => T(h)), areia: ["#e2b877", "#d9ae6c"].map((h) => T(h)), calcada: ["#d8d0bf", "#c6bda9"].map((h) => T(h)), tinta0: C.tinta?.[0] || "#ffffff", forca0: C.tinta ? C.tinta[1] : 0 } : {}), madeira: ["#a8713f", "#8f5c31", "#9c6638"].map((h) => T(h)), luz: C });
+    solo: SOLOS.map((s) => s.cor?.map((h) => T(h))), mar: (q.corMar || ["#2ba6b8", "#35b3c3"]).map((h) => T(h)), funda: (q.corFunda || ["#1f7f96", "#26899f"]).map((h) => T(h)), mar2: ["#26383a", "#2c4042"].map((h) => T(h)), funda2: ["#1d2c2e", "#223335"].map((h) => T(h)), brilho: T("#c9f4f2", 0.7), ...(q.rio ? { rio0: T(q.rio[0]), mar: q.rio.map((h) => T(h)), areia: ["#e2b877", "#d9ae6c"].map((h) => T(h)), calcada: ["#d8d0bf", "#c6bda9"].map((h) => T(h)), tinta0: C.tinta?.[0] || "#ffffff", forca0: C.tinta ? C.tinta[1] : 0 } : {}), madeira: (q.corMad || ["#a8713f", "#8f5c31", "#9c6638"]).map((h) => T(h)), luz: C });
 }
 // Escurece ou doura um desenho pronto, sem mexer no que tem luz própria.
 function tingir(k, w, h, forca = 1) {
@@ -4350,11 +4450,115 @@ function tingir(k, w, h, forca = 1) {
   c.globalCompositeOperation = "source-atop"; c.globalAlpha = t[1] * forca; rect(-w / 2, -h, w, h, t[0]); c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
 }
 
+// ---- Rio Amazonas: a pororoca e o fundo de várzea ----
+const POROROCA = 9, PERIODO_ONDA = 7.5, DURA_ONDA = 2.6;
+// A onda sai do rio, cruza a pista de lado a lado e volta sempre no mesmo ritmo. Só depende do relógio da corrida, então é igual em todos os celulares.
+function onda(z, t = S.time) {
+  let u = mod(t + z.i0 * 0.37, PERIODO_ONDA), n = Math.floor((t + z.i0 * 0.37) / PERIODO_ONDA);
+  return u > DURA_ONDA ? { falta: PERIODO_ONDA - u, n } : { x: z.lado * (3.4 - (6.8 * u) / DURA_ONDA), n, falta: 0 };
+}
+function cuidarOnda(a, T, dt) {
+  if (a.arrasto > 0) { a.arrasto -= dt; a.x += a.puxa * dt; }
+  let i = Math.floor(mod(a.d, T.L) / SEG), z = T.zona[i]; if (z?.tipo != POROROCA || a.out) return;
+  let o = onda(z); if (o.falta || a.z > 170 || Math.abs(o.x - a.x) > 0.26) return;
+  let id = z.i0 + "|" + o.n; if (a.ondaN === id) return; a.ondaN = id;
+  if (a.shield > 0) return aviso(a, "O escudo furou a onda!");
+  if (a.bot && Math.random() < [0.15, 0.35, 0.55][nivelDe(a)] + (a.chefe ? 0.2 : 0)) return;
+  a.v *= a.boost > 0 ? 0.74 : 0.5; a.bate = 0.45; a.arrasto = 0.45; a.puxa = -z.lado * 1.3; a.drift = 0;
+  aviso(a, a.boost > 0 ? "Furou a onda no nitro!" : "A POROROCA PEGOU!"); if (!a.bot) { vibrar(70); bip(120, 40, 0.5, 0.6, "sawtooth"); }
+}
+// Vai dar para passar? Compara a hora da chegada com o ritmo da onda.
+function previsaoOnda(a, T) {
+  let d = mod(a.d, T.L), z = T.zonas.find((q) => q.tipo == POROROCA && ((g) => g > -1 && g < 15000)(q.i0 * SEG - d)); if (!z) return null;
+  let v = Math.max(3500, a.v), g = z.i0 * SEG - d, pega = false;
+  for (let u = 0; u <= 1; u += 0.05) { let o = onda(z, S.time + (g + u * (z.i1 - z.i0) * SEG) / v); if (!o.falta && Math.abs(o.x - a.x) < 0.34) pega = true; }
+  return { pega, g };
+}
+function avisoOnda(a, T, w) {
+  let q = previsaoOnda(a, T); if (!q || a.out) return;
+  let tx = q.pega ? "A ONDA VEM! MUDE O RITMO" : "CAMINHO LIVRE", cor = q.pega ? (Math.floor(S.time * 6) % 2 ? "#ff5a48" : "#ffb08a") : "#4ade80", y = 82;
+  caixaPainel(w / 2 - 158, y - 24, 316, 34, "#0b1a26d8"); label(tx, w / 2, y, 19, cor, 0);
+}
+// Horizonte de várzea: rio barrento e largo, navio longe e mata baixa.
+function fundoVarzea(q, C) {
+  let mata = (y, r, f, s) => { for (let x = -r; x < FW + r; x += r * 0.8) dot(x, y, r * (0.8 + 0.3 * sorte(x + s)), f, null, 0, r * (0.7 + 0.7 * sorte(x * 3 + s))); };
+  mata(FH - 52, 13, misturar(q.morro[0], C.ceu[1], 0.35), 1); rect(0, FH - 52, FW, 52, misturar(q.mar[0], C.ceu[1], 0.32));
+  let g = c.createLinearGradient(0, FH - 50, 0, FH); g.addColorStop(0, q.mar[0] + "00"); g.addColorStop(1, q.mar[0]); try { rect(0, FH - 50, FW, 50, g); } catch {}
+  if (q.duas) rect(FW * 0.5, FH - 44, FW * 0.5, 44, misturar(q.mar2[0], C.ceu[1], 0.2));
+  for (let i = 0; i < 80; i++) rect(sorte(i + 80) * FW, FH - 46 + sorte(i + 12) * 42, 14 + sorte(i) * 50, 1.6, misturar(q.mar[0], "#ffffff", 0.45));
+  for (let x of [300, 940, 1340]) { let e = 0.32; c.save(); c.translate(x, FH - 30); c.scale(e, e); objetos.navio[3](); c.restore(); }
+  mata(FH - 3, 15, q.morro[1], 5);
+}
+
+// ---- Traçado: entrar aberto, encostar no meio e sair aberto ----
+// Metade da largura de cada carro, medida no desenho. Vale para tiro, mina e lataria.
+const CORPO = [0.242, 0.227, 0.207, 0.211, 0.215, 0.148, 0.199, 0.207], TIRO_R = [0.06, 0.09], ALTURA_TIRO = 420;
+const corpo = (a) => CORPO[a.k] || 0.21;
+// Onde passa a linha boa em cada segmento: fora na entrada, dentro no meio, fora na saída.
+function montarTraco(T) {
+  T.traco = Array(T.N).fill(null); T.naCurva = Array(T.N).fill(-1);
+  T.curvas.forEach((q, j) => {
+    for (let i = q.i0; i < q.i1; i++) T.naCurva[mod(i, T.N)] = j;
+    if (q.nivel < 2) return;
+    let fora = -q.s * 0.62, dentro = q.s * 0.56, sai = -q.s * 0.36, mix = (a, b, t) => a + (b - a) * suave(t);
+    for (let i = q.i0 - 30; i < q.i1 + 8; i++) {
+      let n = mod(i, T.N); if (i < q.i0 && T.naCurva[n] >= 0) continue; // a curva anterior ainda manda
+      T.traco[n] = { x: i < q.i0 + 3 ? fora : i < q.meio ? mix(fora, dentro, (i - q.i0 - 3) / Math.max(1, q.meio - q.i0 - 3)) : mix(dentro, sai, (i - q.meio) / Math.max(1, q.i1 + 8 - q.meio)), q, antes: i < q.i0 };
+    }
+  });
+}
+// Quanto a trajetória abre ou fecha a curva. Devolve o multiplicador da curva para este carro.
+function cuidarTraco(a, T, seg) {
+  let j = T.naCurva[seg];
+  if (j != (a.cv ?? -1)) {
+    let velha = T.curvas[a.cv];
+    if (velha && velha.nivel > 1 && a.lin > 0.5 && a.apice > 0.24 && !a.sujou && !a.fora) {
+      darNitro(a, a.bot ? 0.05 : 0.12); a.boost = Math.max(a.boost, a.bot ? 0.2 : 0.5);
+      if (!a.bot) { aviso(a, "TRAÇADO PERFEITO!"); bip(660, 1320, 0.16, 0.18); }
+    }
+    a.cv = j; a.apice = -1; a.sujou = false;
+    let q = T.curvas[j]; a.lin = q && q.nivel > 1 ? clamp((-q.s * a.x) / 0.6, -0.7, 1) : 0;
+  }
+  let q = T.curvas[j]; if (!q || q.nivel < 2) return 1;
+  a.apice = Math.max(a.apice, q.s * a.x); if (a.fora || a.giro) a.sujou = true;
+  return 1 - (a.lin > 0 ? 0.24 : 0.16) * a.lin * (a.bot ? 0.6 : 1);
+}
+// Por dentro o caminho é mais curto.
+const atalho = (a, k) => 1 + clamp(Math.sign(k) * a.x, -1, 1) * Math.min(12, Math.abs(k)) * 0.0035;
+// Corredor: curva fechada com prédio dos dois lados. O muro segura o carro, mas come velocidade.
+const MURO = 0.98, PREDIOS = { 0: ["apto", "sobrado", "apto2"], 1: ["galpao", "conteiner"], 3: ["apto2", "sobrado", "apto"], 4: ["predio", "apto", "predio"], 5: ["galpao", "apto2"], 7: ["galpao", "sobrado"], 8: ["apto2", "galpao"], 9: ["galpao", "conteiner"], 30: ["armazem", "sobradoPau"], 33: ["armazem", "sobradoPau"] };
+function montarCorredor(T, b) {
+  T.muro = Array(T.N).fill(false);
+  let livres = T.curvas.filter((q) => { if (q.nivel < 3 || q.i0 < 60 || q.i1 > T.N - 30) return false; for (let i = q.i0 - 16; i < q.i1 + 10; i++) if (T.zona[i]) return false; return true; });
+  let quer = PREDIOS[b] ? 3 : 2, usa = livres.length <= quer ? livres : Array.from({ length: quer }, (_, j) => livres[Math.floor(((j + 0.5) * livres.length) / quer)]);
+  for (let q of usa) {
+    q.corredor = true;
+    let tipos = PREDIOS[b] || ["paredao"], ult = { "-1": -99, 1: -99 };
+    for (let i = q.i0 - 12; i < q.i1 + 6; i++) {
+      T.muro[i] = true;
+      T.lado[i] = (T.lado[i] || []).filter((o) => /^seta/.test(o[0])).map((o) => [o[0], Math.sign(o[1]) * 1.2]);
+      for (let s of [-1, 1]) {
+        let nome = tipos[Math.floor(sorte(i * 3 + s) * tipos.length)], w = objetos[nome][0] / 2000;
+        if (i - ult[s] >= (nome == "paredao" ? 3 : 5)) { ult[s] = i; T.lado[i].unshift([nome, s * (1.24 + w / 2)]); }
+        T.lado[i].push(["defensa", s * 1.13]);
+      }
+    }
+  }
+}
+function encostarMuro(a, T, seg, dt) {
+  if (!T.muro[seg] || Math.abs(a.x) <= MURO) return;
+  let q = Math.sign(a.x) * MURO, forte = Math.abs(a.x) - MURO;
+  a.x += clamp(q - a.x, -3.2 * dt, 3.2 * dt); if (Math.abs(a.x) > 1.05) a.x = Math.sign(a.x) * 1.05;
+  a.v *= 1 - dt * (0.55 + forte * 3); a.sujou = true;
+  if (!a.bate) { a.bate = 0.25; if (!a.bot) { vibrar(25); bip(150, 70, 0.1, 0.2, "sawtooth"); } }
+}
+
 // Corrida com voltas, vista de trás. Bits: 1 ◀, 2 ▶, 4 derrapar/frear, 8 fogo, 16 nitro, 32 troca de poder. A aceleração é automática.
 const DIST = 165, // segmentos visíveis
   CAMH = 900, FOCO = 0.84, PLANO = 1360,
   tiros = [34, 30, 26, 20, 38, 22, 28, 28], // dano por carro
-  ajuste = [1.057, 0.989, 0.980, 0.965, 1.016, 0.982, 1.007, 0.996], // equilíbrio medido em simulação
+  ajuste = [1.057, 0.998, 0.980, 0.965, 1.013, 0.976, 1.008, 0.998], // equilíbrio medido em simulação
+  ajusteRio = [1.013, 0.990, 0.998, 0.995, 1.006, 1.007, 0.999, 0.991], // acerto fino só nas pistas do Amazonas
   xis = [-0.69, -0.23, 0.23, 0.69]; // as 4 faixas do ponto de escolha
 // Melhor volta de cada pista: { t, id do piloto, k do veículo }. A chave muda quando
 // as pistas mudam, para marca antiga não valer em traçado novo.
@@ -4380,7 +4584,7 @@ const GRID = 850; // distância entre as filas da largada
 function prepararCorrida() {
   clarao = { t: -9, em: -1 }; festaRec = -99;
   if (net && !guest) cast({ rc: recordes });
-  S.off = {}; S.oleo = []; S.ondas = []; S.fuga = 0; S.raio = null; S.raioLivre = 0; S.fimT = 0; S.recorde = false;
+  S.off = {}; S.oleo = []; S.ondas = []; S.fuga = 0; S.raio = null; S.raioLivre = 0; S.filaRaio = []; S.vemRaio = null; S.fimT = 0; S.recorde = false;
   // Largada invertida: quem venceu a última sai atrás. Na primeira, os robôs saem na frente.
   let ult = ultimaOrdem, pos = (a) => (ult && ult.includes(a.id) ? -ult.indexOf(a.id) : 1);
   S.ps.slice().sort((a, b) => !!a.chefe - !!b.chefe || (ult ? pos(a) - pos(b) : 0) || !!b.bot - !!a.bot).forEach((a, i) =>
@@ -4435,7 +4639,8 @@ function disparar(a) {
   if (a.cool || a.giro || a.choque) return;
   let t = a.pod[0];
   if (!t) { if (a.bala > 0) { a.bala--; atirar(a); } return; }
-  if (t == 5 && (S.raio || S.raioLivre > S.time || lider() == a)) { a.cool = 0.4; aviso(a, lider() == a ? "Você é o líder!" : "Raio recarregando"); return; }
+  // Robô espera a vez do raio. Gente, nunca: apertou, soltou.
+  if (t == 5 && ((a.bot && (S.raio || S.raioLivre > S.time)) || !alvoRaio(a))) { a.cool = 0.4; return; }
   a.pod.shift(); a.cool = 0.6;
   if (!a.bot && meu(a, S.ps.indexOf(a))) { vibrar(25); bip(t == 2 ? 90 : 700, t == 2 ? 40 : 200, 0.25, 0.25, "sawtooth"); }
   if (guest) return;
@@ -4443,7 +4648,7 @@ function disparar(a) {
   else if (t == 2) { S.ondas.push({ id: a.id, t: 0.7 }); for (let b of S.ps) if (b != a && !b.out && Math.abs(rel(a.d, b.d)) < ALCANCE) atingir(b, 16, a); }
   else if (t == 3) S.oleo.push({ d: mod(a.d - 420, pista(S.map).L), x: a.x, f: a.id, t: 14, m: 1 });
   else if (t == 4) a.shield = a.k == 4 ? 9 : 5;
-  else if (t == 5) lancarRaio(a, true);
+  else if (t == 5) lancarRaio(a);
 }
 function roboPoder(a, dt) {
   let t = a.pod[0], v = [0.12, 0.23, 0.5][nivelDe(a)], meta = S.ps.length / 2, perto = (x, y) => S.ps.some((b) => { let g = rel(a.d, b.d); return b != a && !b.out && g > x && g < y && !(a.chefe && posicao(b) > meta); }); // o Frank só caça quem está na metade da frente
@@ -4485,6 +4690,8 @@ function robo(a, T, dt) {
   for (let b of S.ps) { let g = rel(a.d, b.d); if (b != a && !b.out && g > 200 && g < 2200 && Math.abs(b.x - alvo) < 0.4 && Math.abs(b.x - a.x) < 0.5 && a.v > b.v - 300) { let l = (a.x >= b.x ? 1 : -1); if (Math.abs(b.x + l * 0.46) > 0.92) l = -l; alvo = b.x + l * 0.46; break; } }
   // Atoleiro à frente: quase sempre procura a faixa seca.
   if (zf?.tipo == LAMA_FUNDA && (a.id * 7 + a.volta * 3 + zf.i0) % 10 < [5, 7, 9][nivelDe(a)]) alvo = zf.livre;
+  let tr = T.traco[(i + 7) % T.N]; if (tr && !zf && (a.id * 5 + a.volta * 7 + tr.q.i0) % 10 < (a.chefe ? 10 : [2, 5, 8][nivelDe(a)])) alvo = clamp(tr.x * 0.9 + (a.alvo || 0) * 0.16, -0.72, 0.72);
+  if (zf?.duas && a.x * zf.duas < 0.3) alvo = zf.livre;
   // Rampa à frente: parte dos robôs aproveita o salto.
   for (let q of T.rampas) { let g = mod(q.d - a.d, T.L); if (g < 6000 && g > 200 && (a.id * 5 + a.volta * 7 + Math.round(q.d / 1000)) % 10 < [3, 5, 7][nivelDe(a)]) alvo = q.x; }
   let key = 0;
@@ -4523,20 +4730,24 @@ function cuidarRaio(dt) {
   cuidarFuga(dt);
   for (let q of S.ondas) q.t -= dt;
   S.ondas = S.ondas.filter((q) => q.t > 0);
+  if (!S.raio && S.vemRaio != null) { let d = P_(S.vemRaio); S.vemRaio = null; if (d) lancarRaio(d); }
   let q = S.raio;
   if (q && (q.t -= dt) <= 0) {
     let b = S.ps.find((v) => v.id == q.em);
     S.raio = null; cairRaio(q.em);
+    let prox = (S.filaRaio || []).shift(); if (prox != null) S.vemRaio = prox;
     if (!b || b.out) return;
     if (b.shield > 0 && q.de >= 0) { b.shield = 0; b.flash = 0.6; aviso(b, "Escudo segurou o raio!"); msg(names[b.id] + " bloqueou o raio!"); }
     else { rodar(b, 0.01, b.chefe ? 0.45 : 0.28, 4.2); b.choque = b.chefe ? 1.5 : 3; aviso(b, q.de < 0 ? "Fugiu do pelotão! -3 s" : "Partido ao meio! -3 s"); msg("⚡ " + (q.de < 0 ? "Frank Matador" : names[q.de]) + " partiu " + names[b.id] + " ao meio!"); }
   }
 }
-function lancarRaio(a, ja) {
-  if (S.raio || S.raioLivre > S.time) return;
-  let b = lider(); if (!b || b == a) return;
-  S.raioLivre = S.time + 12; S.raio = { de: a.id, em: b.id, t: 1.8 };
-  avisoRaio(a.id, b.id); msg("⚡ " + names[a.id] + " chamou o raio!");
+// Cai sempre em quem está em 1º. Se quem lança é o líder, cai no 2º.
+const alvoRaio = (a) => ordem().find((b) => !b.out && b != a);
+function lancarRaio(a) {
+  if (S.raio) { (S.filaRaio ||= []).push(a.id); return msg("⚡ " + names[a.id] + " tem o próximo raio!"); } // já tem um caindo: o dela vem logo depois
+  let b = alvoRaio(a); if (!b) return;
+  S.raioLivre = S.time + 12; S.raio = { de: a.id, em: b.id, t: a.bot ? 1.8 : 1.3 };
+  avisoRaio(a.id, b.id); msg("⚡ " + names[a.id] + " mandou o raio em " + names[b.id] + "!");
 }
 let clarao = { t: -9, em: -1 };
 function avisoRaio(de, em) { bip(300, 900, 0.5, 0.2); if (S.ps[me]?.id == em) vibrar([60, 60, 60]); }
@@ -4567,7 +4778,7 @@ function eventos(a, antes, T, fim) {
       });
       if (a.z < 60) T.turbos.forEach((o) => { if (passou(o.d) && Math.abs(a.x - o.x) < 0.3) a.boost = Math.max(a.boost, 0.95); });
       if (guest) return;
-      for (let o of S.oleo) if (o.t > 0 && a.z < 100 && passou(o.d) && Math.abs(a.x - o.x) < 0.33 && !(o.f == a.id && o.t > 13)) { o.t = 0; if (atingir(a, 24, P_(o.f))) aviso(a, "Mina!"); }
+      for (let o of S.oleo) if (o.t > 0 && a.z < 100 && passou(o.d) && Math.abs(a.x - o.x) < corpo(a) + 0.1 && !(o.f == a.id && o.t > 13)) { o.t = 0; if (atingir(a, 24, P_(o.f))) aviso(a, "Mina!"); }
       if (a.d >= (a.volta + 1) * T.L) {
         let t = S.time - a.ini;
         a.ini = S.time; a.volta++;
@@ -4615,8 +4826,8 @@ function tickCorrida(dt) {
       voar(a, dt);
       a.fora = Math.abs(a.x) > 1.08; a.solo = a.z > 0 ? 0 : soloEm(T, Math.floor(mod(a.d, T.L) / SEG), a.x);
       if (!guest) {
-        if (a.pediu) disparar(a);
-        a.pediu = false;
+        if (a.pediu === true) a.pediu = S.time + 1.5; // pedido do outro celular: espera o carro poder lançar
+        if (a.pediu && !a.cool && !a.giro && !a.choque) { a.pediu = false; disparar(a); } else if (a.pediu < S.time) a.pediu = false;
         eventos(a, a.ult ?? a.d, T, fim);
         a.ult = a.d;
       }
@@ -4632,6 +4843,7 @@ function tickCorrida(dt) {
     if (a.giroA && !a.giro && !a.choque) a.afoga = Math.max(0, 7 - reto) * 0.16 + sm * 0.05;
     a.giroA = a.giro > 0;
     let car_ = cars[a.k], sp = a.v / VMAX, seg = Math.floor(mod(a.d, T.L) / SEG), k = T.curva[seg];
+    k *= cuidarTraco(a, T, seg);
     a.st += (st - a.st) * Math.min(1, dt * (a.solo == 3 || a.solo == LAMA_FUNDA ? 4 + peca(a, "p") : a.solo == LAGO ? 5 : 6.2));
     // Drift: segura na curva, abre a traseira e enche o nitro. Fora da curva, é freio.
     let freio = key & 4 && !a.giro, der = freio && sp > 0.42 && (a.drift > 0 || key & 3 || Math.abs(a.st) > 0.35) && !(a.z > 0);
@@ -4653,7 +4865,9 @@ function tickCorrida(dt) {
     }
     a.vacuo = clamp((a.vacuo || 0) + (atras ? dt * (a.k == 3 ? 3 : 1.6) : -dt * 2.5), 0, 1);
     if (atras) darNitro(a, dt * (a.k == 3 ? 0.1 : 0.05) * a.vacuo);
-        if (key & 8 && !a.cool && !a.giro && !a.choque && (a.pod.length ? !(a.prev & 8) || auto : a.bala > 0)) { a.nf = (a.nf || 0) + 1; disparar(a); }
+    // O toque no FOGO fica guardado por um instante: se o carro ainda não podia lançar, sai assim que puder.
+    a.toque = key & 8 && !(a.prev & 8) ? S.time + 0.7 : a.toque || 0;
+    if (!a.cool && !a.giro && !a.choque && (a.pod.length ? a.toque > S.time || (auto && key & 8) : key & 8 && a.bala > 0)) { a.toque = 0; a.nf = (a.nf || 0) + 1; disparar(a); }
     if (key & 32 && !(a.prev & 32) && a.pod.length > 1) { a.nt = (a.nt || 0) + 1; a.trocaT = 0.5; trocar(a); }
     a.prev = key;
     let ar = a.z > 0;
@@ -4662,9 +4876,9 @@ function tickCorrida(dt) {
     let antesSolo = a.solo;
     a.solo = ar ? 0 : soloEm(T, seg, a.x);
     if (antesSolo == LAGO && a.solo != LAGO) a.afoga = Math.max(a.afoga || 0, clamp(-CHAO[a.k][LAGO] * 3, 0, 1));
-    if (a.solo != antesSolo && a.solo >= 4 && !a.bot && a.v > 4000) { vibrar(40); if (a.solo != PONTE) { a.bate = 0.25; tocar("salto", 0.25); } }
+    if (a.solo != antesSolo && a.solo >= 4 && a.solo != 7 && !a.bot && a.v > 4000) { vibrar(40); if (a.solo != PONTE) { a.bate = 0.25; tocar("salto", 0.25); } }
     let solo = SOLOS[a.solo], rec = clamp(peca(a, "p") * (solo.fixo ? 0.05 : 0.13) + CHAO[a.k][a.solo], -0.7, 0.92), molhado = clima().molhado && a.solo < 3 ? 0.9 : 1, ade = 1 - (1 - solo.ade * molhado) * (1 - rec), vsolo = 1 - (1 - solo.vel) * (1 - rec);
-    let max = VMAX * (0.94 + car_[1] * 0.006) * ajuste[a.k] * vsolo * (1 + peca(a, "m") * 0.009);
+    let max = VMAX * (0.94 + car_[1] * 0.006) * ajuste[a.k] * (S.map > 29 ? ajusteRio[a.k] : 1) * vsolo * (1 + peca(a, "m") * 0.009);
     if (a.chefe) max *= (RITMO_FRANK[level] + (a.chefe - 1) * APERTO_FRANK) * (1 - Math.abs(k) * 0.004);
     else if (a.bot) {
       max *= [0.89, 0.935, 0.985][level] * (1 - clamp(Math.abs(k) - 4, 0, 8) * [0.02, 0.012, 0.005][level]);
@@ -4689,22 +4903,24 @@ function tickCorrida(dt) {
     a.x = clamp(a.x, -2, 2);
     // A ponte tem guarda-corpo: encosta e volta.
     if (a.solo == PONTE && Math.abs(a.x) > 0.96) { let q = Math.sign(a.x) * 0.96; a.x += clamp(q - a.x, -2.6 * dt, 2.6 * dt); a.v *= 1 - dt * 0.5; a.bate = Math.max(a.bate, 0.12); }
+    encostarMuro(a, T, seg, dt);
     let antes = a.d;
-    a.d += a.v * dt;
+    a.d += a.v * dt * atalho(a, T.curva[seg]);
     a.ad = a.d; a.ax = a.x;
     if (voar(a, dt)) { a.bate = 0.22; if (!a.giro && a.v > 5000 && Math.abs(a.x) < 1.08) { a.boost = Math.max(a.boost, 0.6); aviso(a, "Pouso perfeito!"); } if (!a.bot) { vibrar(35); bip(120, 60, 0.12, 0.25); } }
+    cuidarOnda(a, T, dt);
     eventos(a, antes, T, fim);
   }
   if (!guest) cuidarRaio(dt);
   // Contato entre os carros.
   for (let i = 0; i < P.length; i++)
     for (let j = i + 1; j < P.length; j++) {
-      let a = P[i], b = P[j], g = rel(a.d, b.d), dx = b.x - a.x;
-      if (a.out || b.out || Math.abs(g) > CARRO || Math.abs(dx) > 0.36 || Math.abs(a.z - b.z) > 160) continue;
+      let a = P[i], b = P[j], g = rel(a.d, b.d), dx = b.x - a.x, LADO = (corpo(a) + corpo(b)) * 0.92;
+      if (a.out || b.out || Math.abs(g) > CARRO || Math.abs(dx) > LADO || Math.abs(a.z - b.z) > 160) continue;
       let s = Math.sign(dx) || (a.id < b.id ? 1 : -1), fa = 6 + cars[a.k][2], fb = 6 + cars[b.k][2], ma = meu(a, i), mb = meu(b, j), pa = fb / (fa + fb), pb = fa / (fa + fb);
       if (!ma) pb = 1; if (!mb) pa = 1;
-      let [f, t] = g > 0 ? [b, a] : [a, b], mt = t == a ? ma : mb, mf = f == a ? ma : mb, fundoX = 0.36 - Math.abs(dx), dentro = CARRO - Math.abs(g);
-      if (Math.abs(g) > CARRO * 0.5 && Math.abs(dx) < 0.3) {
+      let [f, t] = g > 0 ? [b, a] : [a, b], mt = t == a ? ma : mb, mf = f == a ? ma : mb, fundoX = LADO - Math.abs(dx), dentro = CARRO - Math.abs(g);
+      if (Math.abs(g) > CARRO * 0.5 && Math.abs(dx) < LADO * 0.83) {
         // Batida por trás: quem vem atrás para no para-choque e empurra; não atravessa.
         if (mt) { t.d -= Math.min(dentro, Math.max(0, t.v * dt * 0.98)); t.ad = t.d; }
         if (t.v > f.v) { let v = t.v; if (mt) t.v += (f.v * 0.96 - t.v) * Math.min(1, dt * 22); if (mf) f.v = Math.min(VMAX * 1.2, f.v + (v - f.v) * Math.min(1, dt * 9 * (t == a ? pb : pa) * 2)); }
@@ -4722,12 +4938,13 @@ function tickCorrida(dt) {
     let antes = h.d;
     h.d += h.v * dt;
     if (guest) continue;
-    let perto = P.filter((o) => o.id != h.from && !o.out).map((o) => [rel(antes, o.d), o]).filter((q) => q[0] > -100 && q[0] < 9000).sort((a, b) => a[0] - b[0])[0];
-    if (perto) {
-      let o = perto[1];
-      h.x += clamp(o.x - h.x, -1, 1) * dt * (h.k == 10 ? 6 : 2.1);
-      if (perto[0] < h.v * dt + 200 && Math.abs(o.x - h.x) < 0.34) { atingir(o, h.k == 10 ? 32 : tiros[h.k], P.find((q) => q.id == h.from)); h.life = 0; }
-    }
+    let missil = h.k == 10, r = TIRO_R[+missil], frente = P.filter((o) => o.id != h.from && !o.out).map((o) => [rel(antes, o.d), o]).filter((q) => q[0] > -CARRO * 0.6 && q[0] < 9000).sort((a, b) => a[0] - b[0]);
+    // Mira: o míssil trava no carro da frente; o tiro comum só ajuda se o alvo já está quase na linha.
+    let alvo = missil ? frente[0] : frente.find((q) => Math.abs(q[1].x - h.x) < corpo(q[1]) + 0.24);
+    if (alvo) h.x += clamp(alvo[1].x - h.x, -1, 1) * dt * (missil ? 6 : 2.1);
+    // Acerto: testa todos os carros que a bala varreu neste quadro, e não só o mais próximo.
+    let pego = frente.find(([g, o]) => g < h.v * dt + CARRO * 0.5 && Math.abs(o.x - h.x) < corpo(o) + r && (missil || (o.z || 0) < ALTURA_TIRO));
+    if (pego) { atingir(pego[1], missil ? 32 : tiros[h.k], P_(h.from)); h.life = 0; }
   }
   S.shots = S.shots.filter((h) => h.life > 0);
   for (let o of S.oleo) o.t -= dt;
@@ -4789,8 +5006,9 @@ function telaCorrida(a, X, Y, w, h, dupla) {
     if (p.y >= maxy || p.y >= p1.y) { continue; }
     let i = si(base + n - 1), par = Math.floor(i / 3) % 2, y1 = Math.min(p1.y, maxy) + 1 / scale, r1 = p1.s * MEIA, r2 = p.s * MEIA;
     q = qs[metade(i)];
-    let zn = T.zona[i], agua = zn && zn.tipo != LAMA_FUNDA;
+    let zn = T.zona[i], agua = zn && (zn.tipo == LAGO || zn.tipo == PONTE);
     rect(0, p.y, w, y1 - p.y, agua ? q.mar[par] : q.chao[par]);
+    if (agua && q.duas) { let m = p.x, e = q.duas; c.fillStyle = q.mar2[par]; c.beginPath(); c.moveTo(p1.x, y1); c.lineTo(m, p.y); c.lineTo(e > 0 ? w : 0, p.y); c.lineTo(e > 0 ? w : 0, y1); c.fill(); }
     if (q.orla && !agua) {
       // Rio, faixa de areia ou barranco, e calçadão dos dois lados.
       let fx = (a0, a1, cor) => { let o = (a0 + a1) / 2, l = Math.abs(a1 - a0) / 2; quad(p1.x + r1 * o, y1, r1 * l, p.x + r2 * o, p.y, r2 * l, cor); }, e = q.agua, ii = e > 0 ? T0N(T) - i : i, beira = 2.62 + 0.12 * sin(i * 0.21);
@@ -4798,15 +5016,16 @@ function telaCorrida(a, X, Y, w, h, dupla) {
       if (temPraia(ii, T0N(T))) { fx(e * beira, e * 1.5, q.areia[par]); fx(e * (beira + 0.07), e * (beira - 0.02), q.brilho); }
       if (n < 90 && (i * 7 + Math.floor(S.time * 2)) % 11 == 0) fx(e * (5.2 + sorte(i) * 3), e * (4.4 + sorte(i) * 3), misturar(q.mar[0], "#ffffff", 0.22));
       fx(-1.5, -1.12, q.calcada[i % 2]); fx(1.12, 1.52, q.calcada[i % 2]);
-    } else if (q.agua && !agua) { c.fillStyle = q.mar[par]; c.beginPath(); let b = q.agua < 0 ? 0 : w; c.moveTo(b, y1); c.lineTo(b, p.y); c.lineTo(p.x + q.agua * r2 * 2.5, p.y); c.lineTo(p1.x + q.agua * r1 * 2.5, y1); c.fill(); }
+    } else if ((q.agua || q.aguas) && !agua) for (let e of q.aguas ? [-1, 1] : [q.agua]) { let mg = (q.margem || 2.5) + (q.margem ? 0.07 * sin(i * 0.31) : 0); c.fillStyle = q.duas && e == q.duas ? q.mar2[par] : q.mar[par]; c.beginPath(); let b = e < 0 ? 0 : w; c.moveTo(b, y1); c.lineTo(b, p.y); c.lineTo(p.x + e * r2 * mg, p.y); c.lineTo(p1.x + e * r1 * mg, y1); c.fill(); if (q.barranco) quad(p1.x + e * r1 * (mg - 0.03), y1, r1 * 0.05, p.x + e * r2 * (mg - 0.03), p.y, r2 * 0.05, q.zebra[0]); }
     let sl = T.solo[i];
     if (zn?.tipo == LAGO) {
       // Vau: a pista some sob a água, com ondas que andam.
       quad(p1.x, y1, r1 * 1.06, p.x, p.y, r2 * 1.06, q.funda[par]);
+      if (q.duas) { let e = q.duas * 0.53; quad(p1.x + r1 * e, y1, r1 * 0.53, p.x + r2 * e, p.y, r2 * 0.53, q.funda2[par]); let on2 = 0.07 * sin(i * 0.6 + S.time * 2); quad(p1.x + r1 * on2, y1, r1 * 0.035, p.x + r2 * on2, p.y, r2 * 0.035, q.brilho); }
       let on = (i + Math.floor(S.time * 7)) % 5;
       if (!on) for (let j = 0; j < 5; j++) { let g = Math.floor(i / 5) * 5 + j, v = sorte(g * 3.1) * 3.4 - 1.7, u = 0.05 + 0.09 * sorte(g * 7.7), ym = y1 - (y1 - p.y) * 0.35; quad(p1.x + r1 * v, y1, r1 * u, p1.x + r1 * v, ym, r1 * u * 0.8, q.brilho); }
       if (i == zn.i0 || i == zn.i1 - 1) quad(p1.x, y1, r1 * 1.3, p.x, p.y, r2 * 1.3, misturar(q.brilho, q.mar[0], 0.35));
-    } else if (zn?.tipo == PONTE) {
+    } else if (zn?.tipo == PONTE || (sl == 7 && !zn)) {
       quad(p1.x, y1, r1 * 1.16, p.x, p.y, r2 * 1.16, q.madeira[1]);
       quad(p1.x, y1, r1, p.x, p.y, r2, q.madeira[i % 3 == 1 ? 1 : i % 3 == 2 ? 2 : 0]);
       for (let s of [-0.5, 0.5]) quad(p1.x + r1 * s, y1, r1 * 0.17, p.x + r2 * s, p.y, r2 * 0.17, q.madeira[i % 2 ? 0 : 2]);
@@ -4816,13 +5035,23 @@ function telaCorrida(a, X, Y, w, h, dupla) {
       quad(p1.x, y1, r1, p.x, p.y, r2, sl ? q.solo[sl][par] : q.via[par]);
     }
     if (marcasDe == S && n < 70 && !agua && marcas.has(i)) for (let mx of marcas.get(i)) for (let l of [-0.13, 0.13]) quad(p1.x + r1 * (mx + l), y1, r1 * 0.028, p.x + r2 * (mx + l), p.y, r2 * 0.028, "#0b0f1599");
-    if (zn?.tipo == LAMA_FUNDA) {
+    if (zn?.tipo == POROROCA) { // chão molhado, espuma e a faixa por onde a onda passa
+      quad(p1.x, y1, r1 * 1.13, p.x, p.y, r2 * 1.13, misturar(q.solo[9][par], q.mar[0], 0.35));
+      if ((i + Math.floor(S.time * 3)) % 6 == 0) for (let s of [-0.7, -0.1, 0.5]) quad(p1.x + r1 * (s + 0.2 * sorte(i)), y1, r1 * 0.12, p.x + r2 * (s + 0.2 * sorte(i)), p.y, r2 * 0.12, q.brilho);
+      let o = onda(zn); if (!o.falta) { let a0 = o.x, a1 = o.x + zn.lado * 1.5, m = (a0 + a1) / 2; quad(p1.x + r1 * m, y1, r1 * 0.75, p.x + r2 * m, p.y, r2 * 0.75, misturar(q.mar[0], "#ffffff", 0.3)); quad(p1.x + r1 * a0, y1, r1 * 0.14, p.x + r2 * a0, p.y, r2 * 0.14, "#fff6e2"); }
+    }
+    if (zn?.tipo == LAMA_FUNDA && q.barranco) { // a beira caiu: água barrenta e a borda quebrada
+      let ini = i - zn.i0, fi = zn.i1 - i, ab = Math.min(1, ini / 6 + 0.25, fi / 6 + 0.2), e = zn.livre < 0 ? 1 : -1, b0 = 0.2 + 0.13 * sorte(i) + (1 - ab), m = (b0 + 1.6) / 2, l = (1.6 - b0) / 2;
+      quad(p1.x + r1 * e * m, y1, r1 * l, p.x + r2 * e * m, p.y, r2 * l, q.mar[par]); quad(p1.x + r1 * e * b0, y1, r1 * 0.06, p.x + r2 * e * b0, p.y, r2 * 0.06, "#4a2413"); quad(p1.x + r1 * e * (b0 + 0.09), y1, r1 * 0.04, p.x + r2 * e * (b0 + 0.09), p.y, r2 * 0.04, q.zebra[1]);
+    } else if (zn?.tipo == LAMA_FUNDA) {
       let ini = i - zn.i0, fi = zn.i1 - i, bo = 0.12 * sorte(i), m0 = Math.max(-1, zn.x0) + (zn.x0 > -1 ? bo : 0), m1 = Math.min(1, zn.x1) - (zn.x1 < 1 ? bo : 0), ab = Math.min(1, ini / 6 + 0.3, fi / 6 + 0.2), mx = (m0 + m1) / 2, ml = ((m1 - m0) / 2) * ab;
       quad(p1.x + r1 * mx, y1, r1 * ml, p.x + r2 * mx, p.y, r2 * ml, q.solo[4][par]);
       for (let s of [-0.45, 0.35]) if ((i + (s > 0 ? 3 : 0)) % 7 < 4) quad(p1.x + r1 * (mx + s * ml), y1, r1 * 0.05, p.x + r2 * (mx + s * ml), p.y, r2 * 0.05, misturar(q.solo[4][0], "#c9a78a", 0.4));
     }
     if (i < 3) { for (let j = 0; j < 12; j++) if ((j + i) % 2) quad(p1.x + r1 * (j / 6 - 0.917), y1, r1 / 12, p.x + r2 * (j / 6 - 0.917), p.y, r2 / 12, cream); }
     else if (par && q.faixa && !sl && !zn && n < 110) for (let s of [-0.34, 0.34]) quad(p1.x + r1 * s, y1, r1 * 0.014, p.x + r2 * s, p.y, r2 * 0.014, q.faixa);
+    // Linha do traçado pintada no chão antes das curvas médias e fechadas.
+    let tl = T.traco[i]; if (tl && n < 62 && !a.bot && !S.semTraco) { let bem = Math.abs(a.x - (T.traco[p0] || tl).x) < 0.28; if (i % 4 < 3) { c.globalAlpha = (bem ? 0.75 : 0.5) * Math.min(1, (62 - n) / 16); let t2 = T.traco[(i + 1) % T.N] || tl; quad(p1.x + r1 * tl.x, y1, r1 * 0.05, p.x + r2 * t2.x, p.y, r2 * 0.05, bem ? "#4ff08a" : "#ffd23a"); c.globalAlpha = 1; } }
     for (let o of T.turbos) { let g = i - o.d / SEG; if (g >= 0 && g < 5) quad(p1.x + r1 * o.x, y1, r1 * 0.24 * (1 - g * 0.09), p.x + r2 * o.x, p.y, r2 * 0.24 * (1 - (g + 1) * 0.09), (g + Math.floor(S.time * 12)) % 2 ? "#ffef6b" : "#ff7a1a"); }
     // Farol: clareia a pista à frente quando está escuro.
     if (C.farol && n > 5 && n < 52) { c.globalAlpha = 0.3 * C.farol * (1 - n / 52); let fx = a.x * (1 - n / 70); quad(p1.x + r1 * fx * 0.9, y1, r1 * (0.2 + n * 0.011), p.x + r2 * fx * 0.9, p.y, r2 * (0.2 + (n + 1) * 0.011), "#fff0b8"); c.globalAlpha = 1; }
@@ -4851,6 +5080,7 @@ function telaCorrida(a, X, Y, w, h, dupla) {
       });
     });
   });
+  for (let z of T.zonas) if (z.tipo == POROROCA) { let o = onda(z); if (!o.falta) for (let i = z.i0; i < z.i1; i += 3) por(i * SEG + 60, (p) => { c.save(); if (z.lado > 0) { c.translate(p.x + p.s * MEIA * o.x, 0); c.scale(-1, 1); c.translate(-(p.x + p.s * MEIA * o.x), 0); } estampa("onda", p, o.x); c.restore(); }); }
   for (let o of T.rampas) por(o.d, (p) => { if (p.s < (FOCO / (PLANO - 260)) * U) estampa("rampa", p, o.x); });
   T.moedas.forEach((o, j) => { if (!(a.pego?.[j] > S.time)) por(o.d, (p) => { let t = objeto("moeda"), l = 330 * p.s, lx = l * Math.max(0.12, Math.abs(cos(S.time * 4 + j * 0.5))), y = p.y - (110 + o.z + 30 * sin(S.time * 3 + j)) * p.s; if (l > 2) { if (!o.z) dot(p.x + p.s * MEIA * o.x, p.y, l * 0.35, "#0b152444", null, 0, l * 0.08); c.drawImage(t, p.x + p.s * MEIA * o.x - lx / 2, y - l, lx, l); } }); });
   for (let o of S.oleo) por(o.d, (p) => { let r = 170 * p.s, px = p.x + p.s * MEIA * o.x, pisca = Math.floor(S.time * 6) % 2; if (r < 1) return; dot(px, p.y, r * (1.5 + 0.2 * sin(S.time * 8)), "#ff5fb833", "#ff5fb8", Math.max(1, r * 0.07), r * 0.42); dot(px, p.y - r * 0.35, r * 0.72, "#2a1626", "#ff5fb8", Math.max(1.5, r * 0.12), r * 0.5); dot(px, p.y - r * 0.62, r * 0.24, pisca ? "#ffffff" : "#ff2f8f", null); });
@@ -4921,11 +5151,11 @@ function carroTras(a, p, eu) {
     if (a.boost > 0 && !a.z) for (let i of a.k == 5 ? [0] : [-1, 1]) { let g = larg * (0.2 + 0.09 * sorte(Math.floor(S.time * 40) + i)); path([i * larg * 0.15 - larg * 0.05, -larg * 0.07, i * larg * 0.15, g * 0.9, i * larg * 0.15 + larg * 0.05, -larg * 0.07], "#ff7a1a", null); path([i * larg * 0.15 - larg * 0.026, -larg * 0.07, i * larg * 0.15, g * 0.45, i * larg * 0.15 + larg * 0.026, -larg * 0.07], "#fff3a0", null); }
     c.save(); c.transform(1, tomba * 0.35, -a.st * 0.1 - (a.drift ? a.st * 0.26 : 0), 1, 0, anda); c.rotate(tomba);
     // Na água e no atoleiro o carro afunda um pouco.
-    let fundo_ = a.solo == LAGO ? 0.17 : a.solo == LAMA_FUNDA ? 0.1 : 0;
+    let fundo_ = a.solo == LAGO ? 0.17 : a.solo == 8 ? 0.08 : a.solo == LAMA_FUNDA ? 0.1 : 0;
     c.drawImage(traseira(a.k, a.id, a.st > 0.35 ? 1 : a.st < -0.35 ? -1 : 0), 0, 0, 520, 420 * (1 - fundo_), -larg / 2, -alt * (1 - fundo_), larg, alt * (1 - fundo_));
     c.restore();
-    if (fundo_) dot(0, 0, larg * 0.43, a.solo == LAGO ? "#d6f8f6bb" : "#3a2414dd", null, 0, larg * 0.045);
-    if (a.solo >= 4 && a.solo != PONTE && a.v > 1500) for (let i = 0; i < 12; i++) { let g = Math.floor(S.time * 22) + i * 5, l = i % 2 ? 1 : -1, al = sorte(g + 3); dot(l * larg * (0.38 + 0.34 * sorte(g)), -larg * 0.42 * al * Math.min(1, a.v / 6000), larg * (0.02 + 0.045 * sorte(g + 5)), SOLOS[a.solo].po, null); }
+    if (fundo_) dot(0, 0, larg * 0.43, a.solo == LAGO || a.solo == 8 ? "#d6f8f6bb" : "#3a2414dd", null, 0, larg * 0.045);
+    if (a.solo >= 4 && a.solo != PONTE && a.solo != 7 && a.v > 1500) for (let i = 0; i < 12; i++) { let g = Math.floor(S.time * 22) + i * 5, l = i % 2 ? 1 : -1, al = sorte(g + 3); dot(l * larg * (0.38 + 0.34 * sorte(g)), -larg * 0.42 * al * Math.min(1, a.v / 6000), larg * (0.02 + 0.045 * sorte(g + 5)), SOLOS[a.solo].po, null); }
     if (a.drift || ((a.fora || (a.solo && a.solo < 4)) && a.v > 3000)) for (let i = 0; i < 6; i++) { let g = Math.floor(S.time * 24) + i * 7, l = i % 2 ? 1 : -1, cor = a.fora && !a.solo ? "#caa27a99" : a.solo && a.solo < 4 && a.drift < 0.65 ? SOLOS[a.solo].po : "#e8edf0b0"; dot(l * larg * (0.34 + 0.18 * sorte(g)), -larg * 0.16 * sorte(g + 3), larg * (0.03 + 0.05 * sorte(g + 5)), cor, null); }
   }
   c.globalAlpha = 1;
@@ -4956,7 +5186,7 @@ function painel(a, w, h, dupla, T) {
   // Último colocado: o raio está carregando.
   if (!a.bot && !a.out && a.raio > 0.02) { let x = W2 / 2 - 60, y = 76; caixaPainel(x - 6, y - 4, 132, 18); rect(x + 24, y + 2, 92, 7, "#06101a"); rect(x + 24, y + 2, 92 * Math.min(1, a.raio), 7, "#ffe14a"); label("⚡", x + 10, y + 12, 15, "#ffe14a"); }
   if (S.raio?.em == a.id) label((S.raio.de < 0 ? "FUGIU! " : "") + "RAIO EM " + S.raio.t.toFixed(1) + "s" + (S.raio.de < 0 ? "" : " • ESCUDO SEGURA"), W2 / 2, (dupla ? 0.3 : 0.27) * h / z, dupla ? 17 : 25, "#8ff0ff", 6);
-  botaoFogo(a); botaoDrift(a, T);
+  botaoFogo(a); botaoDrift(a, T); if (!a.bot) avisoOnda(a, T, w / z);
   // energia
   rect(esq, 121, 126, 11, ink); rect(esq + 2, 123, 1.22 * clamp(a.hp, 0, 100), 7, a.hp > 50 ? "#83ee74" : a.hp > 25 ? gold : "#ff4b3a");
   let dir = W2 - (dupla == 1 && tatil ? 44 : 14 + margem / z);
@@ -4969,7 +5199,7 @@ function painel(a, w, h, dupla, T) {
   let baixa = h < 300; // dupla no computador: uma tela sobre a outra
   classificacao(a, baixa ? (esq + 215) * z : esq * z, y0 + (baixa ? 4 : 142) * z, dupla ? 0.86 * z : 1);
   minimapa(a, T, w - (dupla == 1 && tatil ? 34 : 14 + margem), y0 + 84 * z, dupla ? 104 : 148);
-  if (!dupla) label(Math.round((a.v / VMAX) * 165) + " km/h • " + (a.z > 0 ? "No ar!" : a.fora ? "Fora da pista" : SOLOS[a.solo || 0].nome), w / 2, h - 16, 21, cream, 6);
+  if (!dupla) label(Math.round((a.v / VMAX) * 165) + " km/h • " + (a.z > 0 ? "No ar!" : a.fora ? "Fora da pista" : a.solo == LAMA_FUNDA && T.barranco ? "Caiu no barranco!" : SOLOS[a.solo || 0].nome), w / 2, h - 16, 21, cream, 6);
   desenharPlaca(a, T, w, h, dupla);
   // Escolha chegando: mostra o nome do que está na faixa do carro.
   if (!a.out && S.time > 0 && !S.semDica) { let j = T.caixas.findIndex((d, i) => { let g = mod(d - a.d, T.L); return g < 6500 && !(a.portao?.[i] > S.time && g > T.L / 2); }); if (j >= 0) { let t = tipoOrbe(j, faixaDe(a.x)), z3 = dupla ? 0.62 : 1, b3 = dupla ? h * 0.25 + 60 : h; caixaPainel(w / 2 - 175 * z3, b3 - 92 * z3, 350 * z3, 46 * z3, "#0b1a26d8"); esfera(t, w / 2 - 145 * z3, b3 - 69 * z3, 17 * z3, 0.6); label(PODERES[t].nome, w / 2 - 118 * z3, b3 - 73 * z3, 18 * z3, PODERES[t].cor, 0, "left"); label(PODERES[t].diz, w / 2 - 118 * z3, b3 - 55 * z3, 13.5 * z3, cream, 0, "left"); } }
@@ -5005,7 +5235,7 @@ function desenharPlaca(a, T, w, h, dupla) {
   // Barra que esvazia até a entrada da curva.
   rect(-50, 52, 100, 11, ink); rect(-47, 55, 94 * clamp(seg / ANTECEDENCIA, 0, 1), 5, COR_CURVA[q.nivel]);
   label(agora && q.nivel > 1 ? "AGORA!" : DICA_CURVA[q.nivel][0], 0, 83, agora ? 21 : 16, agora ? "#ffffff" : cream, 5);
-  label(DICA_CURVA[q.nivel][1], 0, 103, 17, q.nivel == 3 ? "#ff9384" : COR_CURVA[q.nivel], 0);
+  label(!agora && seg > 0.9 && q.nivel > 1 ? "ENTRE PELA " + (q.s > 0 ? "ESQUERDA" : "DIREITA") : DICA_CURVA[q.nivel][1], 0, 103, !agora && seg > 0.9 && q.nivel > 1 ? 14 : 17, q.nivel == 3 ? "#ff9384" : COR_CURVA[q.nivel], 0);
   // Curva colada na seguinte: mostra também para que lado vem a próxima.
   let r = T.curvas[(m.j + 1) % T.curvas.length];
   if (r != q && mod(r.i0 - q.i1, T.N) < 22) { placaCurva(q.s * 74, -8, 22, r.nivel, r.s); label("DEPOIS", q.s * 74, 28, 11, cream, 4); }
@@ -5211,8 +5441,8 @@ class Rele {
 // cada convidado dirige o próprio carro e manda a posição dele.
 const LONGE = 24000; // até aqui a diferença se corrige andando, sem pulo
 const SITE = "https://ousadiamarketing.com.br/jogos/Kalhambeque/",
-  VERSAO = 17,
-  PREFIXO = "ccm-ousadia-v17-",
+  VERSAO = 18,
+  PREFIXO = "ccm-ousadia-v18-",
   LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ",
   MAXSALA = 8;
 let timer, link, ultimoNet = 0, robos = true, placar = {}, meuPid = -1, prazo = 0, trava = null, corrida = 0, tempSala = true, emEspera = false, abrindo = null;
@@ -5321,7 +5551,7 @@ function difundir(m, todos) {
   for (let q of usados) q.publicar(RAIZ + room + "/t", m);
 }
 function correndoAgora() { return !!S && (screen == "play" || screen == "podio" || screen == "result" || screen == "oficina"); }
-function dadosSala() { return { rc: recordes, pt: pintura, l: roster.filter((v) => !v.caiu).map(({ id, k }) => ({ id, k })), m: circuito, vt: voltas, c: correndoAgora() ? 1 : 0, tp: tempSala ? nTemp : 0, d: names[who] }; }
+function dadosSala() { return { rc: recordes, pt: pintura, l: roster.filter((v) => !v.caiu).map(({ id, k }) => ({ id, k })), m: circuito, vt: voltas, c: correndoAgora() ? 1 : 0, tp: tempSala ? nTemp : 0, rt: nRota, d: names[who] }; }
 function ouvirConvidado(l, d) {
   if (d.hb) return mandar(l, { eco: d.hb });
   if (d.falta) {
@@ -5543,7 +5773,7 @@ function ouvirAnfitriao(d) {
   if (d.v) { if (S) aviso(S.ps[me], d.v); return; }
   if (d.l) {
     { let eu = pintura[meuPid]; receberTintas(d.pt); if (meuPid >= 0 && screen == "lobby") pintura[meuPid] = eu; }
-    roster = d.l; circuito = d.m; voltas = d.vt; dono = d.d; tempSala = !!d.tp; if (d.tp) nTemp = d.tp; emEspera = !!d.c;
+    roster = d.l; circuito = d.m; voltas = d.vt; dono = d.d; tempSala = !!d.tp; if (d.tp) nTemp = d.tp; nRota = ROTAS[d.rt] ? d.rt : 0; emEspera = !!d.c;
     if (d.fim) S = null;
     if (!roster.some((v) => v.id === meuPid)) meuPid = -1;
     if (S && screen == "play") return;
@@ -5618,7 +5848,7 @@ function lobby() {
       return '<button style="--cor:' + colors[i] + '" class="' + (meu ? "sel" : r ? "ocupado" : "") + '" onclick="escolher(' + i + "," + (r ? r.k : garage[i]) + ')"' + (r && !meu ? " disabled" : "") + ">" + cara(i) + n + "<small>" + (meu ? "você" : r ? cars[r.k][0] : "livre") + "</small></button>";
     }).join("") + "</div>",
     carros = eu >= 0 ? '<div class="carros">' + cars.map((_, i) => '<button class="' + (garage[eu] == i ? "sel" : "") + '" onclick="escolher(' + eu + "," + i + ')"><img alt="" src="' + retrato(i, eu) + '">' + cars[i][0] + "</button>").join("") + "</div>" + paleta(eu, (t) => "pintar(" + eu + "," + t + ");escolher(" + eu + "," + garage[eu] + ")") + ficha(garage[eu], eu) : "",
-    pistaTxt = tempSala ? "Temporada " + nomeTemp().toLowerCase() : maps[circuito] + " · " + txtVoltas(voltasDe(circuito, voltas)),
+    pistaTxt = tempSala ? (nRota ? ROTAS[nRota].nome + " • " : "Temporada ") + nomeTemp().toLowerCase() : maps[circuito] + " · " + txtVoltas(voltasDe(circuito, voltas)),
     antes = $(".box")?.scrollTop || 0;
   page(
     "lobby",
@@ -5629,7 +5859,7 @@ function lobby() {
       "<h3>" + (eu < 0 ? "Quem é você?" : gente.length + " na sala") + "</h3>" + pilotos + carros +
       (guest
         ? "<p>" + (eu < 0 ? "Toque no seu nome para entrar." : emEspera ? "Corrida em andamento. Você entra na próxima." : "Tudo pronto. Esperando " + (dono || "o anfitrião") + " largar…") + "</p>"
-        : row(B(tempSala ? "Temporada" : "Corrida avulsa", "tempSala=!tempSala;lobby()", "sel") + (tempSala ? B(nomeTemp(), "nTemp=maisCorridas();lobby()") + (salvaSala() ? B("Continuar a salva (" + salvaSala().quando + ")", "continuarSala()", "aqua larga") : "") : "")) +
+        : row(B(tempSala ? "Temporada" : "Corrida avulsa", "tempSala=!tempSala;lobby()", "sel") + (tempSala ? B(ROTAS[nRota].nome, "trocarRota();lobby()") + B(nomeTemp(), "nTemp=maisCorridas();lobby()") + (salvaSala() ? B("Continuar a salva (" + salvaSala().quando + ")", "continuarSala()", "aqua larga") : "") : "")) +
           (tempSala ? "" : row(B("Pista • " + maps[circuito], "circuito=proximaPista(circuito);lobby()", "larga") + B(SENTIDOS[sentidoDe(circuito)], "circuito=trocaSentido(circuito);lobby()") + B("Clima • " + (climaEsc < 0 ? "da pista" : CLIMAS[climaEsc].nome), "climaEsc=climaEsc>=CLIMAS.length-1?-1:climaEsc+1;lobby()") + B(txtVoltas(voltasDe(circuito, voltas)), "voltas=voltas==3?5:voltas==5?2:3;lobby()"))) +
           row(B(robos ? "Robôs completam 8" : "Sem robôs", "robos=!robos;lobby()") + B("Robôs • " + ["Fácil", "Médio", "Difícil"][level], "level=(level+1)%3;lobby()", "", !robos))) +
       (guest ? "" : '<p>Pode ir ao WhatsApp mandar o código, mas volte para esta tela: a sala só funciona com ela aberta.</p>') +
@@ -5721,7 +5951,13 @@ const PREMIOS = [2700, 2850, 3000, 3150, 3300, 3400, 3500, 3600], // invertido d
     30: [[0, 2], [3, 2], [10, 2], [7, 2], [2, 2], [24, 1], [12, 2], [15, 2], [22, 2], [5, 3], [4, 2], [11, 2], [8, 2], [6, 2], [25, 1], [27, 1], [14, 2], [16, 2], [19, 2], [1, 3], [23, 2], [20, 2], [18, 2], [13, 2], [17, 2], [26, 1], [28, 1], [21, 2], [29, 1], [9, 3]],
   };
 const NOMES_TEMP = { 6: "Curta", 12: "Média", 18: "Longa", 30: "Completa" }, nomeTemp = () => (NOMES_TEMP[nTemp] ? NOMES_TEMP[nTemp] + " • " : "") + nTemp + " corridas";
-const TAMANHOS = Object.keys(CALENDARIO).map(Number), maisCorridas = () => TAMANHOS[(TAMANHOS.indexOf(nTemp) + 1) % TAMANHOS.length];
+// Percursos: todas as pistas, ou um rio só. No rio, o Frank corre na última pista de cada etapa.
+const RIO_AMAZONAS = [[30, 2], [32, 2], [6, 2], [33, 2], [31, 2], [34, 3]];
+const ROTAS = [{ nome: "Todas as pistas", cal: CALENDARIO }, { nome: "Rio Amazonas", cal: { 6: RIO_AMAZONAS, 12: [...RIO_AMAZONAS, [35, 2], [37, 2], [18, 2], [38, 2], [36, 2], [39, 3]] } }];
+let nRota = 0;
+const tamanhos = () => Object.keys(ROTAS[nRota].cal).map(Number), maisCorridas = () => { let l = tamanhos(); return l[(l.indexOf(nTemp) + 1) % l.length]; };
+function trocarRota() { nRota = (nRota + 1) % ROTAS.length; if (!tamanhos().includes(nTemp)) nTemp = tamanhos().at(-1); }
+const TAMANHOS = Object.keys(CALENDARIO).map(Number);
 // Quanto mais longa, mais devagar sobem o dinheiro e a dificuldade, para a oficina durar até o fim.
 const ritmo = () => Math.min(1, 12 / temp.lista.length);
 let temp = null, nTemp = 6, lojaDe = 0, prontos = new Set(), ultimaOrdem = null;
@@ -5740,7 +5976,7 @@ function continuarTemp() {
 }
 function novaTemporada() {
   let lista = net ? gradeSala() : roster;
-  temp = { i: 0, feita: false, lista: CALENDARIO[nTemp], p: lista.map(({ id, k, bot }) => ({ id, k, bot: !!bot })), din: {}, up: {}, pts: {}, ab: {} };
+  temp = { i: 0, feita: false, lista: ROTAS[nRota].cal[nTemp] || CALENDARIO[6], p: lista.map(({ id, k, bot }) => ({ id, k, bot: !!bot })), din: {}, up: {}, pts: {}, ab: {} };
   for (let { id } of temp.p) { temp.din[id] = 0; temp.pts[id] = 0; temp.ab[id] = 0; temp.up[id] = { p: 0, t: 0, m: 0, a: 0 }; }
   ultimaOrdem = null; lojaDe = net ? meuPid : who;
   largarEtapa();
@@ -6039,9 +6275,9 @@ const LICOES = [
     () => cena(0, 0, (a, T) => { por_(a, 200, 0); fila(a, [[1600, -0.45], [3200, 0.4], [5200, -0.1]]); }, () => { botoes(); balao("Curva", 112, 372); balao("4 botões, estilo Super Nintendo", W - 215, 205); balao("Sua posição", 330, 40); })],
   ["Arrancadão e nitro", "Na contagem, segure e solte <b>NITRO</b> para deixar o ponteiro no <b>verde</b> na hora do VAI. No vermelho, queima pneu.", "<b>NITRO</b> gasta enquanto você segura. A barra enche com drift, orbes, moedas, voltas, vácuo e passando raspando.",
     () => cena(3, 1, (a) => { por_(a, 180, 0); a.boost = 1.5; a.nitro = 0.7; fila(a, [[1300, -0.5], [2100, 0.5]]); }, () => { path([W / 2 - 104, 70, W / 2 + 104, 70, W / 2 + 104, 142, W / 2 - 104, 142], "#101b26", ink, 6); for (let i = 0; i < 3; i++) dot(W / 2 - 64 + i * 64, 106, 24, "#ff3b30", "#05090d", 4); bola(W - 80, 420, 44, "#3aa0ee", "NITRO", "#04182a"); S.time = -0.4; let q = { giros: 0.7 }; contaGiros(q, W / 2, 372, 74); })],
-  ["Drift", "A <b>placa</b> avisa antes: <b>verde</b> é só virar, <b>amarela</b> pede drift curto, <b>vermelha</b> pede segurar. No <b>AGORA!</b>, vire e segure <b>DRIFT</b>.", "Sem drift, o carro abre a curva, perde embalo e vai parar no mato. Na reta, o mesmo botão freia.",
+  ["Drift", "<b>Siga a linha do chão:</b> entre aberto, encoste no meio e saia aberto. Feito certo, dá <b>TRAÇADO PERFEITO</b>, com nitro. A <b>placa</b> avisa antes: <b>verde</b> é só virar, <b>amarela</b> pede drift curto, <b>vermelha</b> pede segurar. No <b>AGORA!</b>, vire e segure <b>DRIFT</b>.", "Sem drift, o carro abre a curva, perde embalo e vai parar no mato. Na reta, o mesmo botão freia.",
     () => cena(5, 3, (a, T) => { let i = T.curva.findIndex((v, j) => v > 4 && j > 80 && !T.zona[j]); por_(a, i, 0.25); a.st = 1; a.drift = 0.9; for (let q = 0; q < 14; q++) marcarPneu(Object.assign({}, a, { x: a.x - q * 0.012 }), i + 5 + q); }, () => { bola(W - 190, 430, 38, "#4fc27c", "DRIFT", ink); balao("Segure na curva", W - 330, 430); })],
-  ["Poderes", "No pórtico <b>ESCOLHA SEU PODER</b> há 4 ícones: passe em cima do que você quer. Cabem 3, e o <b>FOGO</b> lança o primeiro.", "<b>Míssil</b> persegue • <b>Onda</b> derruba em volta • <b>Mina</b> fica para trás • <b>Escudo</b> segura uma pancada • <b>Raio</b> cai no líder • <b>Nitro</b> enche a barra.",
+  ["Poderes", "No pórtico <b>ESCOLHA SEU PODER</b> há 4 ícones: passe em cima do que você quer. Cabem 3, e o <b>FOGO</b> lança o primeiro.", "<b>Míssil</b> persegue • <b>Onda</b> derruba em volta • <b>Mina</b> fica para trás • <b>Escudo</b> segura uma pancada • <b>Raio</b> cai sozinho em quem está em 1º • <b>Nitro</b> enche a barra.",
     () => cena(1, 2, (a, T) => { a.d = T.caixas[1] - 2300; a.x = 0.23; S.semDica = true; a.pod = [1, 4, 5]; let b = S.ps[1]; b.d = a.d + 5000; b.x = -0.62; b.flash = 0; }, () => { [1, 2, 3, 4, 5, 6].forEach((t, i) => { let x = W / 2 + (i - 2.5) * 118; esfera(t, x, 420, 30, 0.5); label(PODERES[t].nome, x, 474, 17, PODERES[t].cor, 5); }); })],
   ["Rampas e moedas", "Suba na <b>rampa</b> para voar por cima da lama, da água e dos obstáculos. Quanto mais rápido, mais longe.", "Cada <b>moeda</b> enche um pouco o nitro. Na Temporada, também vale R$&nbsp;40.",
     () => tres([() => cena(3, 1, (a, T) => { let r = T.rampas[0]; a.d = r.d - 2300; a.x = r.x; S.ps[1].d = r.d + 9000; }), () => cena(3, 1, (a, T) => { let r = T.rampas[0]; a.d = r.d + 1500; a.x = r.x; a.z = 560; a.vz = 400; S.ps[1].d = r.d + 9000; })], ["Suba", "Voe"])],
@@ -6141,6 +6377,7 @@ let modes = ["Batalha", "Corrida", "Copa", "Temporada"],
   ];
 for (let i = 0; i < 12; i++) maps.push(maps[i] + " • anti-horário");
 maps.push("Da Orla ao Travessão", "Praia e Dunas", "Do Cacau ao Quintal", "BR e Ramal", "Lama e Ferrugem", "Noite do Matador");
+{ let rio = ["Trapiche da Várzea", "Terra Caída", "Campo dos Búfalos", "Encontro das Águas", "Pororoca"]; maps.push(...rio, ...rio.map((n) => n + " • anti-horário")); }
 function say(t) {
   clearTimeout(toastTimer);
   $("#toast").textContent = t;
@@ -6256,7 +6493,7 @@ function setup(k) {
               )
               .join(""),
           ) +
-          (mode == 3 ? row(B(nomeTemp(), "nTemp=maisCorridas();setup(" + k + ")") + (tempSalva() ? B("Continuar a salva (" + (tempSalva().temp.i + 1 + (tempSalva().temp.feita ? 1 : 0)) + "/" + tempSalva().temp.lista.length + ")", "telaCheia();continuarTemp()", "aqua larga") : "")) : "") +
+          (mode == 3 ? row(B("Percurso • " + ROTAS[nRota].nome, "trocarRota();setup(" + k + ")", "larga") + B(nomeTemp(), "nTemp=maisCorridas();setup(" + k + ")") + (tempSalva() ? B("Continuar a salva (" + (tempSalva().temp.i + 1 + (tempSalva().temp.feita ? 1 : 0)) + "/" + tempSalva().temp.lista.length + ")", "telaCheia();continuarTemp()", "aqua larga") : "")) : "") +
           (mode == 2 ? "<small>Seis etapas alternadas: três corridas de 2 voltas e três batalhas</small>" : "") +
           (k < 3 && mode < 2
             ? row(
@@ -6927,10 +7164,10 @@ function result() {
       (net
         ? guest
           ? row(B("Sair", "limparEndereco();home()") + "<p>Esperando " + (dono || "o anfitrião") + " chamar a próxima…</p>")
-          : row(B("Voltar à sala", "voltarSala()") + B("De novo", "largarSala()") + B("Próxima pista", "circuito=(circuito+1)%maps.length;largarSala()", "gold"))
+          : row(B("Voltar à sala", "voltarSala()") + B("De novo", "largarSala()") + B("Próxima pista", "circuito=proximaPista(circuito);largarSala()", "gold"))
         : row(
         B("Sair", "home()") +
-          (S.final && !net ? B(mode == 1 ? "Outra pista" : "Mudar carro", mode == 1 ? "circuito=(circuito+1)%maps.length;setup(" + kind + ")" : "setup(" + kind + ")") : "") +
+          (S.final && !net ? B(mode == 1 ? "Outra pista" : "Mudar carro", mode == 1 ? "circuito=proximaPista(circuito);setup(" + kind + ")" : "setup(" + kind + ")") : "") +
           (guest
             ? "Aguarde o anfitrião"
             : B(
