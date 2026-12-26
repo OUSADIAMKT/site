@@ -33,7 +33,7 @@ h2{margin:0 0 12px;font-weight:400;font-size:30px;line-height:1.05;text-align:ce
 .pods{display:grid;gap:8px}.pods div,#poderes button{display:flex;align-items:center;gap:10px;text-align:left}.pods p{margin:0;text-align:left}.pods b,#poderes b{display:block;font:400 18px "Lilita One",sans-serif}.pods i,#poderes i{flex:none;width:48px;height:48px;padding:5px;border:4px solid var(--t);border-radius:14px;background:var(--c)}svg{display:block;width:100%;height:100%;stroke:#1b1730;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 table{width:100%;border-collapse:collapse;font-size:20px;text-align:center}thead th{font-weight:400;font-size:15px}td,th{padding:7px 4px;font-weight:400}tbody th{text-align:left;-webkit-text-stroke:4px var(--t);paint-order:stroke fill;font-size:19px}tbody tr{border-top:3px dashed #d9c68e}.top{background:#ffe88a;border-radius:10px}td b{font-weight:400;font-size:26px}.longa{font-size:16px;table-layout:fixed}.longa thead th{font-size:12px}.longa td,.longa th{padding:6px 0}.longa thead th:first-child{width:25%}.longa thead th:last-child{width:13%;font-size:12px}.longa tbody th{font-size:14px;overflow:hidden;white-space:nowrap;-webkit-text-stroke-width:3px}.longa td b{font-size:19px}
 .passa{text-align:center;background:#fff7e0;border:5px solid var(--t);border-radius:28px;padding:10px 34px 26px;box-shadow:0 8px 0 var(--t)}.passa canvas{width:min(170px,34vh)}.passa p{margin:0;font-size:20px}.passa h2{font-size:42px;-webkit-text-stroke:8px var(--t);paint-order:stroke fill}
-.podio{display:flex;justify-content:center;margin-top:-8px}.podio canvas{width:min(150px,28vh)}
+.podio{display:flex;justify-content:center;margin-top:-8px}.podio canvas{width:min(100%,88vh,520px)}
 #topo{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:8px;pointer-events:none;z-index:6}#topo button{pointer-events:auto}#topo>div:last-child{display:flex;gap:5px;flex:none}
 #placares{display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100vw - 116px)}@media(orientation:landscape){#placares{display:grid;max-width:31vw}}
 .chip{display:flex;align-items:center;gap:7px;border:3px solid var(--t);border-radius:12px;background:#fff;padding:0 0 0 9px;font-size:15px;overflow:hidden;opacity:.85}.chip b{font-weight:400;flex:1;max-width:118px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.chip i{font-style:normal;background:var(--c);padding:4px 9px;border-left:3px solid var(--t);min-width:32px;text-align:center}.chip.vez{opacity:1;box-shadow:0 0 0 3px #fff}
@@ -3846,10 +3846,22 @@ function telaPlacar() {
   const t = v.length == 1 ? `${esc(v[0].n)} levou a fase!` : v.length == J.ps.length ? "Todo mundo empatado!" : "Empate na fase!";
   $("#dica").hidden = true; abrir("placar", `<div class="caixa"><h2>${t}</h2>${tabela()}<div class="fim">${tipo == "guest" ? "<p>Quem criou a sala chama o próximo.</p>" : B(ult ? "Ver quem ganhou" : "Próxima fase", "proximo", "am")}</div></div>`);
 }
+// Pódio: os três primeiros, grandes e comemorando.
+function podio() {
+  const k = $("#pod"); if (!k || !J || tela.dataset.t != "fim") return; const v = c; c = k.getContext("2d"); c.clearRect(0, 0, 720, 460);
+  const tot = J.ps.map(total), o = J.ps.map((_, i) => i).sort((a, b) => tot[a] - tot[b]).slice(0, 3), pos = (i) => 1 + tot.filter((x) => x < tot[i]).length, t = performance.now() / 1000;
+  c.save(); c.translate(360, 210); c.rotate(t * 0.15); for (let i = 0; i < 12; i++) { c.rotate(Math.PI / 6); c.beginPath(); c.moveTo(0, 0); c.lineTo(-34, -420); c.lineTo(34, -420); c.closePath(); c.fillStyle = "rgba(255,207,51,.28)"; c.fill(); } c.restore();
+  for (const j of [2, 1, 0]) {
+    const i = o[j]; if (i == null) continue; const n = pos(i), alt = n == 1 ? 118 : n == 2 ? 78 : 52, x = [360, 132, 588][j], y = 456 - alt, e = n == 1 ? 1.95 : 1.55;
+    rr(x - 108, y, 216, alt + 20, 12, ["#ffcf33", "#d3dbe6", "#d99a5a"][n - 1] || "#d99a5a", 6); texto(n + "º", x, y + Math.min(alt / 2, 44), n == 1 ? 58 : 40);
+    c.save(); c.translate(x, y + 3); c.scale(e, e); boneco(J.ps[i].p, CORES[i], 0, n == 1 || J.ps[i].p == PRIMEIRO + 1 ? "festa" : "ok", t + i); c.restore();
+  }
+  c = v; requestAnimationFrame(podio);
+}
 function telaFim() {
   const m = Math.min(...J.ps.map(total)), v = J.ps.map((p, i) => ({ ...p, i })).filter((p) => total(p) == m); som("gol"); $("#dica").hidden = true;
   solta(70, h.taca, chao(h, h.taca) - 200, CORES.concat("#fff"), 600, 8, 400);
-  abrir("fim", `<div class="caixa vence"><div class="podio">${v.slice(0, 4).map((p) => `<canvas width="240" height="240" data-p="${p.p}" data-c="${p.i}"></canvas>`).join("")}</div><h2>${v.length > 1 ? "Empate! " + v.map((p) => esc(p.n)).join(" e ") : esc(v[0].n) + " venceu!"}</h2>${tabela()}<div class="fim">${B(online() ? "Sair" : "Menu", "casa", "cl")}${tipo == "guest" ? "" : B(tipo == "host" ? "Voltar à sala" : "Jogar de novo", "denovo", "am")}</div></div>`); caras();
+  abrir("fim", `<div class="caixa vence"><div class="podio"><canvas id="pod" width="720" height="460" role="img" aria-label="Pódio"></canvas></div><h2>${v.length > 1 ? "Empate! " + v.map((p) => esc(p.n)).join(" e ") : esc(v[0].n) + " venceu!"}</h2>${tabela()}<div class="fim">${B(online() ? "Sair" : "Menu", "casa", "cl")}${tipo == "guest" ? "" : B(tipo == "host" ? "Voltar à sala" : "Jogar de novo", "denovo", "am")}</div></div>`); podio();
 }
 const salvar = () => { guardar("eu", eu); guardar("cfg", cfg); };
 const ACOES = {
