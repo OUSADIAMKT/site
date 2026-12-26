@@ -364,7 +364,7 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .oficina .tabela .lin { grid-template-columns: 2em 1fr auto; }
 .tabela .lin span:last-child { text-align: right; }
 .tabela .eu { background: #ffffff1f; outline: 2px solid #ffcf46; }
-@media (max-width: 640px) { .oito button { font-size: 9.6px; } }
+@media (max-width: 720px) { .oito button { font-size: 9px; min-width: 0; padding-inline: 1px; } .oito { gap: 4px; } }
 .noar::before { content: "● "; color: #4ade80; }
 .faixas { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5em; width: 100%; }
 .faixas button { text-align: left; min-height: 48px; padding: 0.4em 0.8em; }
@@ -434,16 +434,11 @@ body:has(.pular) #som { display: none; }
 #pads.intro .losango { visibility: hidden; }
 
 /* Tela cheia */
-#cheia { position: fixed; right: 3vw; top: calc(3vh + 44px); z-index: 2; display: flex; align-items: center; gap: 0.5em; font-size: 0.8em; min-height: 34px; padding-block: 0.3em; }
-#cheia[hidden], .cheia[hidden] { display: none; }
-#cheia svg, .cheia svg { width: 1.35em; height: 1.35em; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
-body:has(main:not(:empty) .box) #cheia, body:has(#pads:not(:empty)) #cheia { display: none; }
-#pads .cheia { position: fixed; top: calc(1vh + 50px); width: 46px; min-height: 44px; padding: 0; display: grid; place-items: center; }
-#pads .cheia[hidden] { display: none; }
-#pads .cheia.esq { left: max(1vw, env(safe-area-inset-left)); }
-#pads .cheia.meio { left: calc(50% - 23px); }
-#pads.intro .cheia { display: none; }
-#pads .cheia:not(.esq):not(.meio) { right: 1.4vw; }
+/* Um ícone só, sempre no canto superior direito. */
+#cheia { position: fixed; right: max(1vw, env(safe-area-inset-right)); top: 1vh; z-index: 3; width: 46px; height: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; }
+#cheia[hidden] { display: none; }
+#cheia svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.com-cheia #som, .com-cheia .pular, .com-cheia #pads .exit:not(.esq):not(.meio) { right: calc(max(1vw, env(safe-area-inset-right)) + 56px); }
 .passos { text-align: left; margin: 0 auto; max-width: 30em; line-height: 1.7; padding-left: 1.4em; }
 
 .chao { display: flex; flex-wrap: wrap; gap: 0.2em 1em; margin-top: 0.2em; } .chao .bom { color: #6ee79a; } .chao .ruim { color: #ff9c8a; }
@@ -5169,6 +5164,7 @@ function carroTras(a, p, eu) {
   if (!eu && larg > 26) label(names[a.id], 0, -alt - 6, clamp(larg * 0.16, 11, 20), colors[a.id], 4);
   c.restore();
 }
+let folgaCheia = 0;
 function painel(a, w, h, dupla, T) {
   let z = dupla ? clamp(w / 520, 0.72, 1) : 1, pos = posicao(a), y0 = dupla ? 6 : 10;
   c.save(); c.translate(0, y0); c.scale(z, z); let W2 = w / z;
@@ -5189,7 +5185,7 @@ function painel(a, w, h, dupla, T) {
   botaoFogo(a); botaoDrift(a, T); if (!a.bot) avisoOnda(a, T, w / z);
   // energia
   rect(esq, 121, 126, 11, ink); rect(esq + 2, 123, 1.22 * clamp(a.hp, 0, 100), 7, a.hp > 50 ? "#83ee74" : a.hp > 25 ? gold : "#ff4b3a");
-  let dir = W2 - (dupla == 1 && tatil ? 44 : 14 + margem / z);
+  let noCanto = !dupla || (w < W * 0.75 ? dupla == 2 : dupla == 1), dir = W2 - Math.max(dupla == 1 && tatil ? 44 : 14 + margem / z, noCanto ? (folgaCheia * W) / innerWidth / z : 0); // o ícone de tela cheia fica no canto
   label("VOLTA " + Math.min(S.voltas, a.volta + 1) + "/" + S.voltas, dir, 32, 27, cream, 6, "right");
   label(tempo(a.out ? a.tfim : Math.max(0.0001, S.time)), dir, 56, 20, gold, 5, "right");
   let mv = melhorVolta();
@@ -6426,7 +6422,7 @@ function home() {
     B("Rádio", "radio()") +
     B("Como jogar", "help(0)") +
     '</div><a class="ousadia" href="/jogos/">Jogos da Ousadia ↗</a></div>';
-  ui.insertAdjacentHTML?.("beforeend", '<small class="versao">versão ' + VERSAO + "</small>");
+  ui.insertAdjacentHTML?.("beforeend", '<small class="versao">versão ' + VERSAO + ".1</small>");
 }
 function row(s) {
   return '<div class="row">' + s + "</div>";
@@ -6644,7 +6640,6 @@ function controls() {
   pads.className = race ? "corrida" : "";
   pads.innerHTML =
     B(guest || net ? "×" : "Ⅱ", "pauseGame()", "exit" + (race && kind != 1 ? " esq" : kind == 1 ? " meio" : "")) +
-    B("", "alternarCheia()", "cheia" + (race && kind != 1 ? " esq" : kind == 1 ? " meio" : "")) +
     (!tatil
       ? ""
       : race
@@ -6779,15 +6774,20 @@ function alternarCheia() {
   else entrarCheia();
 }
 function ajudaCheia() {
-  if (screen == "play") return;
+  if (screen == "play") return say("Para tirar as barras, abra o jogo pela Tela de Início");
   page("cheia", "<h2>Jogar sem as barras</h2><p>Este navegador não deixa o site esconder as barras. Pela Tela de Início o jogo abre como um aplicativo:</p>" +
     '<ol class="passos"><li>Abra este jogo no <b>Safari</b></li><li>Toque em <b>Compartilhar</b> (o quadrado com a seta para cima)</li><li>Escolha <b>Adicionar à Tela de Início</b></li><li>Abra pelo ícone do <b>Kalhambeque</b></li></ol>');
 }
 function atualizarCheia() {
   let mostra = !comoApp() && (podeCheia() || tatil);
-  for (let b of document.querySelectorAll("#cheia, .cheia")) { b.hidden = !mostra || (b.id != "cheia" && !podeCheia()); b.innerHTML = desenhoCheia() + (b.id == "cheia" ? "<span>" + (estaCheia() ? "Sair da tela cheia" : "Tela cheia") + "</span>" : ""); b.setAttribute("aria-label", estaCheia() ? "Sair da tela cheia" : "Tela cheia"); }
+  let b = $("#cheia"), nome = estaCheia() ? "Desligar tela cheia" : "Tela cheia";
+  b.hidden = !mostra; b.innerHTML = desenhoCheia(); b.setAttribute("aria-label", nome); b.title = nome;
+  document.body.classList.toggle("com-cheia", mostra);
+  // Espaço, em pixels da tela, que o placar da corrida deixa livre no canto.
+  folgaCheia = mostra ? innerWidth - b.getBoundingClientRect().left + 8 : 0;
 }
 for (let ev of ["fullscreenchange", "webkitfullscreenchange"]) document.addEventListener(ev, atualizarCheia);
+addEventListener("resize", () => atualizarCheia());
 // Celular em pé: pausa em vez de deixar a partida correr escondida.
 function conferirGiro() {
   if (matchMedia("(orientation: portrait)").matches && screen == "play" && !net) pauseGame();
