@@ -100,7 +100,7 @@ const pk=[[C[0]+5.6,Z+72,'#e8e4da',0],[C[2]+5.6,Z-98+40,'#e4472e',0],[C[1]+5.7,Z
 // ---- outra margem: vila, travessao, rocas e mirante
 {const VX=M.VX,BZ=M.BZ,h=(x,z)=>M.alt(x,z),nv=(x,z)=>{let i=nos.findIndex(n=>Math.hypot(n.x-x,n.z-z)<1);if(i<0){i=nos.length;nos.push({x,z,v:[],o:1})}return i};
 for(const v of M.VIAS)for(let i=1;i<v.length;i++){const a=nv(...v[i-1]),b=nv(...v[i]);ar.push([a,b,'o']);nos[a].v.push(b);nos[b].v.push(a)}
-M.naVila=(x,z)=>x<M.meio(z)-M.larg(z)+3&&z>-520&&z<130;
+M.naVila=(x,z)=>x<M.meio(z)-M.larg(z)+(Math.abs(z-M.BZ)<8?20:3)&&z>-520&&z<130;
 const PC=['#f08a68','#4fc0b4','#ffcf4a','#b59ae0','#9ad07a','#e8b0c4','#a7d3e8','#f6d9a0'],TC=['#b1452f','#8a4a2b','#2c7f86','#7a4a8a'];const cs=(g,x,z,n,ry,w,d,hh)=>M.casa(x,z,PC[R()*8|0],TC[R()*4|0],n,ry,w||7,d||5.5,hh||3.6,g);
 const quintal=(g,x,z)=>{arvore(g,x,z,.8+R()*.4);for(let i=0;i<3;i++)bo(g,.5+R()*.3,['#58b957','#3fae55','#e85d8a'][i],x+(R()-.5)*7,h(x,z)+.5,z+(R()-.5)*7,1,.8,1,7)};
 // casas ao longo das ruas da vila
