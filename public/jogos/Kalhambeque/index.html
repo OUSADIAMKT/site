@@ -2947,7 +2947,7 @@ const names = ["Jackson", "Heitor", "Beatriz", "Daniel", "Juliana", "Diego", "Th
 // Retomada e Nitro completam a ficha. Todo veículo soma 42 pontos.
 const RETOMADA = [4, 7, 9, 9, 6, 10, 6, 7], TANQUE = [5, 6, 7, 7, 6, 6, 10, 7],
   // Quanto cada um se dá em [asfalto, terra, areia, lama, atoleiro, ponte, água]: + perde menos, - perde mais.
-  CHAO = [[0, -0.35, -0.35, -0.6, -0.22, 0, -0.28], [0, 0.4, 0.1, 0.6, 0.35, 0, 0.1], [0, 0.15, 0.88, -0.1, 0, 0, -0.05], [0, 0.3, 0.1, 0.15, 0.1, 0, -0.1], [0, 0.2, -0.1, 0.25, 0.25, 0, 0.5], [0, 0.1, -0.25, -0.2, -0.1, 0, -0.2], [0, 0, -0.1, -0.1, 0, 0, 0.5], [0, 0.1, 0.1, 0.1, 0.1, 0, 0.1]];
+  CHAO = [[0, -0.1, -0.1, -0.02, -0.04, 0, -0.1], [0, 0.38, 0.12, 0.42, 0.25, 0, 0.1], [0, 0.15, 0.36, -0.1, 0, 0, -0.05], [0, 0.3, 0.1, 0.15, 0.1, 0, -0.1], [0, 0.2, -0.1, 0.25, 0.25, 0, 0.5], [0, 0.1, -0.25, -0.25, -0.1, 0, -0.2], [0, 0.04, -0.05, 0.06, 0, 0, 0.6], [0, 0.1, 0.1, 0.1, 0.1, 0, 0.1]];
 function path(a, f, s = ink, l = 3, close = true) {
   c.beginPath();
   for (let i = 0; i < a.length; i += 2) c.lineTo(a[i], a[i + 1]);
@@ -3504,8 +3504,8 @@ function desenharTraseira(k, p, g = 0) {
 }
 // Textos da escolha do veículo.
 const FICHAS = [
-  ["Muscle car", "O mais veloz no asfalto, e só no asfalto. Trava na curva e na lama, e afoga depois de pancada ou de água.", "Retas e empurrão", "Pesado: empurra todo mundo"],
-  ["Gaiola 4x4", "Todo-terreno de verdade. Na terra, na lama e no atoleiro ninguém acompanha.", "Terrenos difíceis", "Tração 4x4 na lama e na terra"],
+  ["Muscle car", "O mais veloz no asfalto e o mais bruto. Demora a embalar depois de curva fechada, pancada ou água.", "Retas e empurrão", "Pesado: empurra todo mundo"],
+  ["Gaiola 4x4", "Todo-terreno de verdade. Na terra, na lama e no atoleiro, está em casa.", "Terrenos difíceis", "Tração 4x4 na lama e na terra"],
   ["Buggy de praia", "Na areia, anda quase como no asfalto. Faz a curva escorregando e sai dela com nitro.", "Curvas e drift", "Drift enche 50% mais nitro"],
   ["Chassi pelado", "Só assoalho, dois bancos e motor. Nem teto tem. Leve, cola na traseira de quem está na frente e passa. Sem lataria, tudo dói.", "Ultrapassagem", "Vácuo vale em dobro"],
   ["Picape", "A mais resistente do jogo. Atravessa a água sem afogar e aguenta tiro, mina e desaforo.", "Resistência", "Escudo dura quase o dobro"],
@@ -4335,7 +4335,7 @@ function tingir(k, w, h, forca = 1) {
 const DIST = 165, // segmentos visíveis
   CAMH = 900, FOCO = 0.84, PLANO = 1360,
   tiros = [34, 30, 26, 20, 38, 22, 28, 28], // dano por carro
-  ajuste = [1.052, 0.988, 0.984, 0.970, 1.006, 0.985, 1.003, 0.997], // equilíbrio medido em simulação
+  ajuste = [1.057, 0.989, 0.980, 0.965, 1.016, 0.982, 1.007, 0.996], // equilíbrio medido em simulação
   xis = [-0.69, -0.23, 0.23, 0.69]; // as 4 faixas do ponto de escolha
 // Melhor volta de cada pista: { t, id do piloto, k do veículo }. A chave muda quando
 // as pistas mudam, para marca antiga não valer em traçado novo.
@@ -5188,8 +5188,8 @@ class Rele {
 // cada convidado dirige o próprio carro e manda a posição dele.
 const LONGE = 24000; // até aqui a diferença se corrige andando, sem pulo
 const SITE = "https://ousadiamarketing.com.br/jogos/Kalhambeque/",
-  VERSAO = 15,
-  PREFIXO = "ccm-ousadia-v14-",
+  VERSAO = 16,
+  PREFIXO = "ccm-ousadia-v16-",
   LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ",
   MAXSALA = 8;
 let timer, link, ultimoNet = 0, robos = true, placar = {}, meuPid = -1, prazo = 0, trava = null, corrida = 0, tempSala = true, emEspera = false, abrindo = null;
@@ -6106,7 +6106,7 @@ function home() {
     B("Rádio", "radio()") +
     B("Como jogar", "help(0)") +
     '</div><a class="ousadia" href="/jogos/">Jogos da Ousadia ↗</a></div>';
-  ui.insertAdjacentHTML?.("beforeend", '<small class="versao">versão ' + VERSAO + ".2</small>");
+  ui.insertAdjacentHTML?.("beforeend", '<small class="versao">versão ' + VERSAO + "</small>");
 }
 function row(s) {
   return '<div class="row">' + s + "</div>";
