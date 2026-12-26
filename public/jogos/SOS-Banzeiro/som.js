@@ -1,11 +1,11 @@
 // Rádio Banzeiro: ritmos originais gerados na hora (provisórios, até entrarem os artistas da região).
-const Som=(()=>{let A,mst,mus,sfxG,on=true,est=0,ir=false,prox=0,pas=0,tenso=false,mot;
+const Som=(()=>{let A,mst,mus,sfxG,on=true,est=0,ir=false,prox=0,pas=0,tenso=false,mot,musG,mOn=true,ch;
  const M=n=>440*2**((n-69)/12);
  const EST=[
   {n:'Porto',d:'tecnobrega',bpm:158,ac:[[57,60,64],[53,57,60],[60,64,67],[55,59,62]],mel:[76,0,79,76,0,74,72,0,74,0,76,72,0,69,0,0,72,0,76,72,0,71,67,0,71,0,74,71,0,67,0,0],bum:[1,0,0,1,0,0,1,0],cx:[0,0,0,0,1,0,0,1],onda:'square',b:12},
   {n:'Beiradão',d:'guitarrada',bpm:132,ac:[[60,64,67],[60,64,67],[55,59,65],[55,59,65]],mel:[72,76,79,76,81,79,76,0,72,76,79,76,81,0,79,0,71,74,77,74,79,77,74,0,71,74,77,79,77,74,71,0],bum:[1,0,0,1,1,0,0,0],cx:[0,0,1,0,0,0,1,0],onda:'triangle',b:0},
   {n:'Roda',d:'carimbó',bpm:144,ac:[[62,65,69],[62,65,69],[57,61,64],[62,65,69]],mel:[74,0,74,77,0,74,72,0,69,0,72,74,0,0,0,0,73,0,73,76,0,73,69,0,70,0,72,74,0,0,0,0],bum:[1,0,0,1,0,0,1,0],cx:[1,0,1,1,0,1,1,0],onda:'sawtooth',b:0}];
- function ini(){if(A)return A.resume();A=new(window.AudioContext||webkitAudioContext)();const c=A.createDynamicsCompressor();mst=A.createGain();mst.gain.value=on?.75:0;mst.connect(c).connect(A.destination);mus=A.createGain();mus.gain.value=0;mus.connect(mst);sfxG=A.createGain();sfxG.gain.value=.8;sfxG.connect(mst);
+ function ini(){if(A)return A.resume();A=new(window.AudioContext||webkitAudioContext)();const c=A.createDynamicsCompressor();mst=A.createGain();mst.gain.value=on?.75:0;mst.connect(c).connect(A.destination);mus=A.createGain();mus.gain.value=0;musG=A.createGain();musG.gain.value=mOn?1:0;mus.connect(musG).connect(mst);sfxG=A.createGain();sfxG.gain.value=.8;sfxG.connect(mst);
   mot=A.createOscillator();const g=A.createGain(),f=A.createBiquadFilter();mot.type='sawtooth';mot.frequency.value=55;f.frequency.value=260;g.gain.value=0;mot.connect(f).connect(g).connect(mst);mot.start();mot.g=g;setInterval(tick,60)}
  function nota(f,t,d,v,o='triangle',to=mus){const a=A.createOscillator(),g=A.createGain();a.type=o;a.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+d);a.connect(g).connect(to);a.start(t);a.stop(t+d+.02);return a}
  let rb;function ruido(t,d,v,fr,to=mus,tp='highpass'){if(!rb){rb=A.createBuffer(1,A.sampleRate,A.sampleRate);const x=rb.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1}const s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();s.buffer=rb;f.type=tp;f.frequency.value=fr;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f).connect(g).connect(to);s.start(t,Math.random()*.5);s.stop(t+d)}
@@ -24,6 +24,9 @@ const Som=(()=>{let A,mst,mus,sfxG,on=true,est=0,ir=false,prox=0,pas=0,tenso=fal
   para(){ir=false;if(A)mus.gain.setTargetAtTime(0,A.currentTime,.2)},
   mudo(){on=!on;if(A)mst.gain.setTargetAtTime(on?.75:0,A.currentTime,.03);return on},
   motor(v,f=1){if(A){mot.g.gain.setTargetAtTime(v,A.currentTime,.1);mot.frequency.setTargetAtTime(55*f,A.currentTime,.1)}},
+  musica(v){mOn=v;if(A)musG.gain.setTargetAtTime(v?1:0,A.currentTime,.05)},
+  chiado(v){if(!A||A.state!='running')return;if(!ch){if(v<=0)return;const b=A.createBuffer(1,A.sampleRate,A.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const n=A.createBufferSource(),f=A.createBiquadFilter();ch=A.createGain();ch.gain.value=0;n.buffer=b;n.loop=true;f.type='bandpass';f.frequency.value=2400;n.connect(f).connect(ch).connect(mst);n.start()}ch.gain.setTargetAtTime(v,A.currentTime,.04)},
+  get on(){return on},
   pausa(p){if(A)p?A.suspend():A.resume()},
   sfx(n,k=0){if(!A||A.state!='running')return;const t=A.currentTime;
    ({grana(){nota(880*2**(Math.min(k,12)/12),t,.1,.16,'square',sfxG);nota(1320*2**(Math.min(k,12)/12),t+.05,.14,.13,'square',sfxG)},
