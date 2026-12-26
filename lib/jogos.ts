@@ -26,7 +26,7 @@ export const JOGOS: Jogo[] = [
     nome: "Égua da Tacada!",
     pasta: "Egua-da-Tacada",
     descricao:
-      "Golfe maluco nos rios Tapajós, Xingu e Amazonas. São 27 campos e 12 personagens, em jogo curto, normal, longo ou completo. Contra os robôs, no mesmo celular ou em sala online.",
+      "Golfe maluco nos rios Tapajós, Xingu e Amazonas. São 27 campos e 20 personagens, em jogo curto, normal, longo ou completo. Contra os robôs, no mesmo celular ou em sala online.",
     etiquetas: ["Golfe", "1 a 4 pessoas", "Celular e computador"],
   },
   {
