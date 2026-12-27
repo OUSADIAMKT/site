@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Jogos da Ousadia",
     description: "Para jogar no celular ou no computador, direto no navegador.",
-    images: [{ url: "/jogos/Kalhambeque/og.jpg", width: 1200, height: 630, alt: "Kalhambeque, jogo de corrida" }],
+    images: [{ url: "/jogos/Kalhambeque/capa-21.jpg", width: 1200, height: 630, alt: "Clube Kalhambeque Maluco, jogo de corrida" }],
   },
 };
 
@@ -45,7 +45,7 @@ export default function JogosPage() {
                   className="card-surface group flex h-full flex-col overflow-hidden"
                 >
                   <Image
-                    src={`${urlDoJogo(jogo)}og.jpg`}
+                    src={`${urlDoJogo(jogo)}${jogo.capa ?? "og.jpg"}`}
                     alt=""
                     width={1200}
                     height={630}

@@ -1,22 +1,23 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Kalhambeque</title>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Clube Kalhambeque Maluco</title>
 <meta name="description" content="Corrida arcade em pistas da Amazônia, com temporada, oficina, nitro e poderes. Jogue solo, em dupla ou com até 8 pessoas, cada uma no próprio celular.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://ousadiamarketing.com.br/jogos/Kalhambeque/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Ousadia Marketing">
-<meta property="og:title" content="Kalhambeque">
+<meta property="og:title" content="Clube Kalhambeque Maluco">
 <meta property="og:description" content="Corrida arcade em pistas da Amazônia, com temporada, oficina, nitro e poderes. Jogue solo, em dupla ou com até 8 pessoas, cada uma no próprio celular.">
 <meta property="og:url" content="https://ousadiamarketing.com.br/jogos/Kalhambeque/">
-<meta property="og:image" content="https://ousadiamarketing.com.br/jogos/Kalhambeque/og.jpg">
+<meta property="og:image" content="https://ousadiamarketing.com.br/jogos/Kalhambeque/capa-21.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="manifest" href="manifest.json?v=21">
+<link rel="apple-touch-icon" sizes="180x180" href="https://ousadiamarketing.com.br/jogos/Kalhambeque/chefes-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://ousadiamarketing.com.br/jogos/Kalhambeque/chefes-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="https://ousadiamarketing.com.br/jogos/Kalhambeque/chefes-512.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#122b34">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Kalhambeque">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffca32'/%3E%3Cpath d='M8 40l6-10 12-2 8-10h12l8 12 4 10z' fill='%23ef512c' stroke='%23102333' stroke-width='4'/%3E%3Ccircle cx='20' cy='44' r='8' fill='%23102333'/%3E%3Ccircle cx='46' cy='44' r='8' fill='%23102333'/%3E%3C/svg%3E">
 <style>* {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
@@ -487,6 +488,11 @@ body:has(main .box) #pads.corrida .pad { visibility: hidden; }
 .vitrine button { min-height: 34px; padding: 3px; }
 .garage { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; } .garage button { font-size: 10.5px; padding: 5px 2px; min-width: 0; line-height: 1.1; white-space: normal; } .garage img { max-width: 100%; }
 @media (max-width: 720px) { .garage button { font-size: 9px; } }
+/* Capa: menu estreito, para os chefões aparecerem. */
+.home { margin-left: 68%; width: 27%; margin-top: -7vh; } .home.col { gap: 1.5vh; }
+.home button { padding: 0.5em 0.8em; min-height: 0; } .home .gold { font-size: 1.2em; } .home .sala8 { font-size: 1em; }
+.home .row button { font-size: 0.82em; padding: 0.6em 0.3em; white-space: nowrap; } .home .quatro { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5vh 1vw; }
+.versao { bottom: 0.2vh; font-size: 0.6em; }
 .ousadia { color: #fff7d6; font-size: 0.85em; text-align: center; padding: 0.35em; min-height: 30px; text-shadow: 0 2px 3px #0a1e29, 0 0 6px #0a1e29; }
 </style></head><body>
 <canvas id="scene"></canvas><button id="som" onclick="mudarSom()">Som ligado</button><button id="cheia" onclick="alternarCheia()"></button><main></main><div id="pads"></div><div id="toast"></div><div id="turn"><div><strong>↻</strong><h2>Vire o celular</h2><br>O Kalhambeque se joga com o celular deitado. Desative o bloqueio de rotação.</div></div>
@@ -3102,6 +3108,7 @@ function sky(w, h, scroll = 0, night = false) {
     palm(x, h * 0.81, Math.min(1, h / 420) * (0.68 + 0.29 * cos(i * 7)));
   }
 }
+let capaCentro = 0.335; // meio da arte da capa; a imagem de compartilhar usa 0.5
 function cover(t) {
   sky(W, H, t * 0.018);
   path([0, 400, W, 310, W, H, 0, H], "#cb6435", ink, 5);
@@ -3116,46 +3123,22 @@ function cover(t) {
     );
   palm(15, 399, 2.35);
   palm(W - 45, 350, -0 + 1.8);
-  let x = W * 0.275;
-  c.save();
-  c.translate(x, 0);
-  c.rotate(-0.045);
-  let s = Math.min(1, W / 950);
-  c.scale(s, 1);
-  for (let i of [-1, 1])
-    for (let a = 0; a < 4; a++)
-      for (let b = 0; b < 3; b++)
-        rect(
-          i * 70 + a * 11 - (i < 0 ? 44 : 0),
-          29 + b * 10,
-          11,
-          10,
-          (a + b) % 2 ? ink : cream,
-        );
-  label("OUSADIA", 0, 62, 36, cream, 9);
-  for (let [txt, y, n, f] of [
-    ["KALHAMBEQUE", 158, 65, gold],
-  ]) {
-    label(txt, 0, y + 8, n, ink, 15);
-    label(txt, 0, y, n, f, 11);
-  }
-  path([-160, 206, 161, 206, 147, 241, -151, 241], "#d93d28", ink, 4);
-  label("Um domingo em família", 0, 231, 23, "white");
+  let x = W * capaCentro, passo = W / 8, tam = Math.min(0.8, passo / 172), chao = H - 50 - 78 * tam;
+  // Os chefões, grandes, com o clarão da área atrás.
+  let g = c.createRadialGradient(x, 290, 20, x, 290, 300); g.addColorStop(0, "#fff0b4dd"); g.addColorStop(1, "#fff0b400"); rect(x - 310, 20, 620, 400, g);
+  let z = Math.min(2.25, W / 410), fala = Math.floor(t / 2600) % 4;
+  for (let [id, l] of [[8, -1], [9, 1]]) TURMA.desenhar(c, id, "#17191e", fala == l + 1 ? "fala" : "ok", t / 1000, "", x + l * 62 * z, chao + 8 + 2.5 * sin(t * 0.0022 + l), z);
+  // A turma toda embaixo, pequena, cada um no seu carro.
+  path([-10, chao + 8, W + 10, chao - 6, W + 10, H + 10, -10, H + 10], "#cb6435", null); line([-10, chao + 8, W + 10, chao - 6], "#ffb64b", 7);
+  for (let i = 0; i < 24; i++) rect((i * 91 + W * 2 - ((t * 0.18) % W)) % W, chao + 26 + (i % 7) * 15, (i % 7) * 6 + 6, 4, "#96432a");
+  for (let k = 0; k < 8; k++) { let cx = passo * (k + 0.5), cy = H - 26 + sin(t * 0.007 + k * 2) * 1.5; dot(cx, H - 24, 80 * tam, "#712f2388", null, 1, 6); car(k, cx, cy, tam, 0, 1, k, t * 0.009); }
+  let s = Math.min(1.12, W / 850);
+  c.save(); c.translate(x, -20); c.rotate(-0.03); c.scale(s, 1);
+  label("Clube", -148, 56, 40, ink, 13); label("Clube", -148, 52, 40, cream, 9);
+  label("KALHAMBEQUE", 0, 115, 62, ink, 15); label("KALHAMBEQUE", 0, 108, 62, gold, 11);
+  c.translate(150, 140); c.rotate(-0.05); path([-88, -23, 92, -23, 82, 21, -98, 21], "#d93d28", ink, 5); label("Maluco", -2, 12, 36, "#ffffff", 0);
   c.restore();
-  for (let i = 0; i < 14; i++)
-    dot(x - 130 - i * 12, 390 + 20 * sin(i + t * 0.008), 12 + i * 2, "#ffe2a7");
-  dot(x, 432, 163, "#712f2399", null, 1, 15);
-  car(
-    0,
-    x,
-    420 + sin(t * 0.006) * 4,
-    Math.min(2.1, W / 400),
-    -0.1,
-    1,
-    0,
-    t * 0.008,
-  );
-  car(2, x + W * 0.17, 464 + sin(t * 0.008) * 3, 1.26, 0.04, 1, 2, t * 0.011);
+  let lw = W * 0.122, lx = W * (capaCentro < 0.4 ? 0.706 : 0.915); caixaPainel(lx - lw / 2 - 10, 16, lw + 20, lw * 0.26 + 16, ROXO); logoOusadia(lx, 24 + lw * 0.13, lw);
 }
 
 // Desenho dos veículos: perfil (menus, pódio, rodadas) e traseira (corrida).
@@ -3177,8 +3160,8 @@ const PESSOAS = [
   { n: "Diego", pele: "#e6b68e", cab: "#4b464c", tipo: "grisalho", festa: "Fechou negócio!", chora: "Me quebrou…" },
   { n: "Thayane", pele: "#f3cbae", cab: "#33211c", tipo: "diva", festa: "Égua, é meu!", chora: "Que facada!" },
   { n: "Jakellyne", pele: "#8f5836", cab: "#1c1417", tipo: "longo", festa: "Paga, mana!", chora: "Vou chorar…" },
-  { n: "Frank", pele: "#c98f68", cab: "#15110f", tipo: "frank", festa: "Mais um!", chora: "Revanche!" },
-  { n: "Lene", pele: "#d6a37f", cab: "#17121a", tipo: "lene", festa: "Beijo, meu amor!", chora: "Borrou o batom!" },
+  { n: "Frank", pele: "#dfa67c", cab: "#15110f", tipo: "frank", festa: "Mais um!", chora: "Revanche!" },
+  { n: "Lene", pele: "#f6d3bd", cab: "#17121a", tipo: "lene", festa: "Beijo, meu amor!", chora: "Borrou o batom!" },
 ];
 function forma(cor, lw = 3) { if (cor) { c.fillStyle = cor; c.fill(); } if (lw) { c.lineWidth = lw; c.strokeStyle = TINTA; c.lineJoin = c.lineCap = "round"; c.stroke(); } }
 function bola(x, y, rx, ry, cor, lw = 3, g = 0) { c.beginPath(); c.ellipse(x, y, rx, ry ?? rx, g, 0, 7); forma(cor, lw); }
@@ -3192,6 +3175,7 @@ function pessoa(q, cor, h = "ok", t = 0, so = "") { // so: "tras" (cabelo de tr�
   const p = PESSOAS[q], T = p.tipo, s = p.pele, b = p.cab, pulo = h == "festa" ? -abs(sin(t * 9)) * 8 : 0, dy = h == "triste" ? 5 : sin(t * 2.4) * 0.8;
   c.save(); if (!so) c.translate(0, pulo);
   if (so != "cabeca") {
+  if (T == "frank") curva("M-30-74C-46-60-44-40-34-34H34C44-40 46-60 30-74Z", b); // cabelo preto, cheio, cobrindo a orelha
   if (T == "ondas") curva("M-32-66C-52-40-40-10-34 2H34C42-10 52-40 32-66Z", b);
   if (T == "rabo") { // xuxinha pequena, de cabelo ralo e meio crespo
     c.save(); c.translate(24, -80); c.rotate(sin(t * 3) * 0.12); curva("M0 2C3-7 11-10 15-6C20-7 23-2 21 3C24 7 20 12 15 11C11 14 5 11 2 7Z", b, 2.6); for (const [x, y] of [[9, 0], [16, 3]]) { c.beginPath(); c.arc(x, y, 3, PI * 0.8, PI * 2); c.lineWidth = 1.7; c.strokeStyle = "#8a5a3c"; c.stroke(); } c.restore();
@@ -3216,14 +3200,22 @@ function pessoa(q, cor, h = "ok", t = 0, so = "") { // so: "tras" (cabelo de tr�
   if (!so) {
   if (h == "festa") { const l = T == "diva" || T == "longo" ? 52 : 42; membro(-26, -10, -l, -48, 10, s); membro(26, -10, l, -50, 10, s); }
   curva("M-34 12C-36-14-20-24 0-24S36-14 34 12Z", cor); curva("M-11-25C-8-12 8-12 11-25Z", s);
-  if (T == "lene") { // blusa vermelha de listras brancas, correntinha e as mechas por cima
-    const bl = "M-34 12C-36-14-20-24 0-24S36-14 34 12Z"; curva(bl, "#b4252d", 0); c.save(); c.clip(new Path2D(bl)); for (let x = -32; x <= 32; x += 6.4) linha([[x * 0.72, -26], [x, 14]], "#fff1ee", 1.5); c.restore(); curva(bl, 0); curva("M-12-25C-7-9 7-9 12-25Z", s);
+  if (T == "lene") { // blusa branca de bolinhas vermelhas, gola, correntinha e as mechas por cima
+    const bl = "M-34 12C-36-14-20-24 0-24S36-14 34 12Z"; curva(bl, "#fff6f0", 0); c.save(); c.clip(new Path2D(bl)); for (let j = 0; j < 5; j++) for (let x = -36 + (j % 2) * 5; x <= 36; x += 10) bola(x, -19 + j * 8, 2.8, 2.8, "#d8262f", 0); c.restore(); curva(bl, 0); curva("M-12-25C-7-9 7-9 12-25Z", s); for (const l of [-1, 1]) { c.save(); c.scale(l, 1); curva("M12-25C9-16 5-12 0-11C2-4 12-5 18-14C19-19 16-24 12-25Z", "#d8262f", 2.4); c.restore(); }
     c.beginPath(); c.moveTo(-10, -22); c.quadraticCurveTo(0, -8, 10, -22); c.lineWidth = 2; c.strokeStyle = "#f4c95a"; c.stroke(); bola(0, -14, 2.6, 2.6, "#f4c95a", 1.4);
     for (const l of [-1, 1]) { c.save(); c.scale(l, 1); curva("M22-30C33-24 34-10 31 6C26 10 20 6 21-4C22-14 19-22 22-30Z", b, 2.6); c.restore(); }
   }
   if (T == "guri") { // camiseta listrada
     c.save(); c.clip(new Path2D("M-34 12C-36-14-20-24 0-24S36-14 34 12Z")); for (const y of [-9, -1, 7]) linha([[-36, y + 1.5], [0, y], [36, y + 1.5]], "rgba(255,255,255,.75)", 2.6); c.restore();
     curva("M-34 12C-36-14-20-24 0-24S36-14 34 12Z", 0); curva("M-11-25C-8-12 8-12 11-25Z", s);
+  }
+  if (T == "frank") { // camisa marrom e o cordão de ouro por fora, com o crucifixo
+    const cm = "M-34 12C-36-14-20-24 0-24S36-14 34 12Z"; curva(cm, "#5d4442"); linha([[-25, -6], [-23, 10]], "#442f2e", 2); linha([[25, -6], [23, 10]], "#442f2e", 2); curva("M-13-25C-10-11 10-11 13-25Z", s); c.beginPath(); c.moveTo(-14, -23); c.quadraticCurveTo(0, -7, 14, -23); c.lineWidth = 3; c.strokeStyle = "#7a5b57"; c.stroke();
+    for (const l of [-1, 1]) { c.save(); c.scale(l, 1); // jaqueta jeans aberta
+      curva("M34 12C36-14 26-22 15-25C17-12 15 0 14 12Z", "#3f628f"); linha([[27, -10], [27, 10]], "#2b456b", 2); linha([[18, -2], [18, 10]], "#e0a95a", 1.3); c.save(); c.setLineDash([2.4, 2]); linha([[24, -8], [32, -7]], "#e0a95a", 1.3); c.restore();
+      curva("M13-27C22-26 28-20 27-13L17-9C18-16 16-22 13-27Z", "#5279aa", 2.6); bola(18.4, 5, 1.7, 1.7, "#f1d08a", 1); c.restore(); }
+    for (const [lw, cor, tr] of [[5.6, TINTA, []], [3.6, "#e9b42c", []], [1.5, "#fff0a8", [2.2, 2.6]]]) { c.save(); c.setLineDash(tr); c.beginPath(); c.moveTo(-17, -22); c.quadraticCurveTo(-9, -4, 0, 1); c.quadraticCurveTo(9, -4, 17, -22); c.lineWidth = lw; c.strokeStyle = cor; c.lineCap = tr.length ? "butt" : "round"; c.stroke(); c.restore(); }
+    linha([[0, 0], [0, 11]], TINTA, 6.4); linha([[-4, 4], [4, 4]], TINTA, 6.4); linha([[0, 0], [0, 11]], "#ffcf3f", 3.4); linha([[-4, 4], [4, 4]], "#ffcf3f", 3.4);
   }
   if (T == "longo") { c.beginPath(); c.moveTo(-12, -23); c.quadraticCurveTo(0, -4, 12, -23); c.lineWidth = 2; c.strokeStyle = "#eef2f7"; c.stroke(); bola(0, -12, 2.4, 2.4, "#fff", 1.5); }
   if (T == "preso") { bola(-17, -7, 4.5, 4.5, "#2b2735", 2); bola(-17, -7, 1.6, 1.6, "#fff", 0); }
@@ -3261,7 +3253,7 @@ function pessoa(q, cor, h = "ok", t = 0, so = "") { // so: "tras" (cabelo de tr�
   } else if (T == "lene" && h == "fala") { curva("M-11 13C-6 9-3 10 0 12C3 10 6 9 11 13C10 24 5 27 0 27S-10 24-11 13Z", "#5a1020", 3); curva("M-7.5 14C-3 12.5 3 12.5 7.5 14L6.5 17H-6.5Z", "#fff", 0); c.lineWidth = 3; c.strokeStyle = "#d3203f"; c.stroke(new Path2D("M-11 13C-6 9-3 10 0 12C3 10 6 9 11 13C10 24 5 27 0 27S-10 24-11 13Z"));
   } else if (T == "lene" && !tr) { curva("M-12 15C-7 10-3 10.5 0 12.5C3 10.5 8 9 13 12C9 22-6 24-12 15Z", "#d3203f", 2.5); linha([[-7, 15.5], [0, 16.5], [8, 14]], "#7d1226", 1.8); bola(-13, 22, 1.5, 1.5, "#5a3222", 0);
   } else if (T == "frank" && h == "fala") { curva("M-13 13C-6 10 7 10 13 12C12 22 6 26 0 26S-12 22-13 13Z", "#4a1218"); curva("M-9 13.5C-4 12 5 12 9.5 13L8 16.5H-8Z", "#fff", 0);
-  } else if (T == "frank" && h == "ok") { linha([[-12, 19], [-3, 16], [6, 16.5], [13, 13]], TINTA, 3.6);
+  } else if (T == "frank" && h == "ok") { curva("M-13 13C-6 15.5 6 15 15 10.5C14 22-9 24-13 13Z", "#fff", 3); linha([[-15, 11.5], [-12, 14]], TINTA, 2.6); linha([[13, 11.5], [16.5, 9]], TINTA, 2.6);
   } else if (h == "festa") { c.beginPath(); c.arc(0, 11, 10, 0, PI); c.closePath(); forma("#8f1f33"); if (T == "diva") { c.lineWidth = 2.5; c.strokeStyle = "#c2414f"; c.stroke(); } } else if (T == "grisalho") { if (tr) { c.beginPath(); c.arc(0, 23, 6, PI, 0); c.lineWidth = 3.5; c.strokeStyle = TINTA; c.stroke(); } else curva("M-9 16C-5 13.5 5 13.5 10 15.5C6 20.5-5 20.5-9 16Z", "#d98079", 2.5); } else if (T == "longo" && !tr) { curva("M-14 10C-7 12.5 7 12.5 14 10C12 21 6 24 0 24S-12 21-14 10Z", "#fff", 2.5); c.lineWidth = 3; c.strokeStyle = "#d02840"; c.stroke(new Path2D("M-14 10C-7 12.5 7 12.5 14 10C12 21 6 24 0 24S-12 21-14 10Z")); } else if (T == "guri" && !tr) { curva("M-11 11C-5 13 5 13 11 11C9 19 5 21.5 0 21.5S-9 19-11 11Z", "#fff", 2.5); linha([[0, 13], [0, 16]], "#c9c3cf", 1.3); } else if (T == "aba" && !tr) { curva("M-15 9C-8 12 8 12 15 9C14 22 7 26 0 26S-14 22-15 9Z", "#fff", 3); linha([[-12, 16.5], [0, 18.5], [12, 16.5]], "#c9c3cf", 1.5); } else if (T == "diva") { curva(tr ? "M-9 22C-6 17-2 16 0 18C2 16 6 17 9 22C4 21-4 21-9 22Z" : "M-10 14C-6 11-3 11 0 13C3 11 7 10 11 12C7 21-5 22-10 14Z", "#c2414f", 2.5); if (!tr) linha([[-6, 15], [0, 16], [7, 14]], "#7d2230", 1.8); } else if (tr) { c.beginPath(); c.arc(0, 20, 7, PI, 0); forma(0, 3.5); } else { c.beginPath(); c.arc(0, 10, 8, 0.15, PI - 0.15); forma(T == "barba" ? "#fff" : 0, 3.5); }
   // cabelo e acessórios
   if (T == "fone") { curva("M-33-6C-34-32-18-40 0-40S34-32 33-6C22-12 24-20 8-20S-22-20-33-6Z", b); c.beginPath(); c.arc(0, -4, 37, PI * 1.03, PI * 1.97); c.lineWidth = 10; c.strokeStyle = TINTA; c.stroke(); c.lineWidth = 5; c.strokeStyle = "#ffcf33"; c.stroke(); rr(-43, -10, 13, 24, 6, "#ffcf33"); rr(30, -10, 13, 24, 6, "#ffcf33"); linha([[-36, 14], [-24, 22], [-14, 21]], TINTA, 4); }
@@ -3310,17 +3302,20 @@ function pessoa(q, cor, h = "ok", t = 0, so = "") { // so: "tras" (cabelo de tr�
   }
   if (T == "lene") { // cabelo bem puxado, óculos de armação grande, sombra nos olhos, brincos e uma flor
     curva("M-34 0C-38-30-20-43 0-43S38-30 34 0C32-14 22-25 0-27C-22-25-32-14-34 0Z", b); for (const l of [[[-26, -20], [-14, -31], [-2, -36]], [[26, -20], [14, -31], [4, -36]]]) linha(l, "#4b3f52", 2.2);
-    for (const l of [-1, 1]) { const d = new Path2D(l < 0 ? "M-28-11L-5-10C-3-6-4 5-7 9L-23 10C-28 6-29-4-28-11Z" : "M28-11L5-10C3-6 4 5 7 9L23 10C28 6 29-4 28-11Z"); linha([[l * 18, -8], [l * 7, -8]], "#c06a9a", 3); linha([[l * 19, -5], [l * 24, -9]], TINTA, 2.2); c.fillStyle = "rgba(255,255,255,.08)"; c.fill(d); c.lineJoin = "round"; c.lineWidth = 4.4; c.strokeStyle = "#2a1a16"; c.stroke(d); c.lineWidth = 1.3; c.strokeStyle = "#a8794a"; c.stroke(d); linha([[l * 28, -7], [l * 33, -5]], "#2a1a16", 3.4); bola(l * 33, 15, 3.6, 3.6, "#f4c95a", 2); linha([[l * 33, 19], [l * 33, 23]], "#f4c95a", 2.4); bola(l * 33, 26, 3, 3, "#fff6ea", 1.6); }
+    for (const l of [-1, 1]) { const d = new Path2D(l < 0 ? "M-3.5-1A12.5 12.5 0 1 1-28.5-1A12.5 12.5 0 1 1-3.5-1Z" : "M28.5-1A12.5 12.5 0 1 1 3.5-1A12.5 12.5 0 1 1 28.5-1Z"); linha([[l * 18, -8], [l * 7, -8]], "#c06a9a", 3); linha([[l * 19, -5], [l * 24, -9]], TINTA, 2.2); c.fillStyle = "rgba(255,255,255,.08)"; c.fill(d); c.lineJoin = "round"; c.lineWidth = 4.4; c.strokeStyle = "#2a1a16"; c.stroke(d); c.lineWidth = 1.3; c.strokeStyle = "#a8794a"; c.stroke(d); linha([[l * 28, -7], [l * 33, -5]], "#2a1a16", 3.4); bola(l * 33, 15, 3.6, 3.6, "#f4c95a", 2); linha([[l * 33, 19], [l * 33, 23]], "#f4c95a", 2.4); bola(l * 33, 26, 3, 3, "#fff6ea", 1.6); }
     linha([[-4, -6], [4, -6]], "#2a1a16", 4);
     for (let i = 0; i < 5; i++) bola(-26 + cos(i * 1.257) * 6, -30 + sin(i * 1.257) * 6, 4.6, 4.6, "#ff5a86", 1.8); bola(-26, -30, 3.4, 3.4, "#ffd34d", 1.6);
   }
-  if (T == "frank") { // bandana vermelha, cicatriz, sobrancelha de poucos amigos, sem bigode
-    curva("M-33 6C-37-4-36-14-33-18L-27-16C-29-8-29 0-29 6Z", b, 2.5); curva("M33 6C37-4 36-14 33-18L27-16C29-8 29 0 29 6Z", b, 2.5);
-    curva("M31-20C42-24 50-18 52-8C45-10 38-11 32-14Z", "#a81b17", 2.6); curva("M31-17C40-14 45-6 43 4C37-1 33-6 30-12Z", "#c92620", 2.6);
-    curva("M-35-13C-38-34-20-43 0-43S38-34 35-13C22-21-22-21-35-13Z", "#d92d25"); curva("M-34-16C-22-24 22-24 34-16", 0, 2.4); for (const [x, y] of [[-20, -29], [-6, -34], [9, -33], [22, -27], [-12, -26], [3, -26]]) bola(x, y, 2, 2, "#ffe3da", 0);
-    for (const l of [-1, 1]) linha([[l * 21, -15], [l * 5, -8]], b, 6.5);
-    linha([[17, -18], [21, -4], [19, 9]], "#8f4a38", 2.6); linha([[15, -10], [23, -11]], "#8f4a38", 1.8); linha([[16, 2], [24, 1]], "#8f4a38", 1.8);
-    linha([[-13, 27], [-6, 29], [6, 29], [13, 27]], "rgba(60,30,24,.35)", 2); // queixo de barba feita
+  if (T == "frank") { // cabelo de cantor de brega, partido ao meio, e óculos redondos cor de vinho
+    curva("M-31 10C-38 10-42 2-41-10C-43-32-27-50-5-47C2-52 13-51 19-45C36-43 45-26 41-9C42 3 38 10 31 10C28 5 31 0 29-6C27-16 20-22 8-31C4-25 1-22-3-20C-3-24-2-27-1-30C-9-22-21-20-27-9C-30-2-28 5-31 10Z", b);
+    for (const l of [[[-36, 0], [-36, -14], [-28, -30], [-14, -38]], [[-31, -6], [-29, -17], [-20, -26], [-6, -33]], [[36, 0], [36, -14], [30, -29], [18, -37]], [[32, -8], [28, -18], [15, -30]]]) { c.beginPath(); c.moveTo(...l[0]); for (let i = 1; i < l.length - 1; i++) c.quadraticCurveTo(...l[i], (l[i][0] + l[i + 1][0]) / 2, (l[i][1] + l[i + 1][1]) / 2); c.lineTo(...l[l.length - 1]); c.lineWidth = 2.2; c.strokeStyle = "#4d5570"; c.lineCap = "round"; c.stroke(); }
+    const g = tr ? 7 : 0; for (const l of [-1, 1]) {
+      linha([[l * 24, -4 + g], [l * 31, -6 + g]], TINTA, 4.4); linha([[l * 24, -4 + g], [l * 31, -6 + g]], "#c9b08a", 1.8);
+      bola(l * 13, -1 + g, 11.8, 11.4, "#4b1029", 5); c.lineWidth = 2; c.strokeStyle = "#d9c19a"; c.beginPath(); c.ellipse(l * 13, -1 + g, 11.8, 11.4, 0, 0, 7); c.stroke();
+      c.save(); c.beginPath(); c.ellipse(l * 13, -1 + g, 10, 9.8, 0, 0, 7); c.clip(); c.fillStyle = "#7d1f45"; c.fillRect(l * 13 - 12, 2 + g, 24, 12); linha([[l * 13 - 7, 0 + g], [l * 13 - 1, -8 + g]], "rgba(255,255,255,.7)", 2.8); linha([[l * 13 - 2, 1 + g], [l * 13 + 3, -6 + g]], "rgba(255,255,255,.35)", 1.6); c.restore();
+    }
+    linha([[-3, -4 + g], [3, -4 + g]], TINTA, 4.6); linha([[-3, -4 + g], [3, -4 + g]], "#d9c19a", 1.9);
+    linha([[-20, 13], [-18, 19]], "#a86f4c", 1.8); linha([[21, 11], [20, 18]], "#a86f4c", 1.8);
   }
   if (T == "franja") { curva("M-35 0C-38-32-18-42 0-42S38-32 35 0L28-13H-28Z", b); c.beginPath(); c.arc(-12, -2, 11, 0, 7); forma(0, 3); c.beginPath(); c.arc(12, -2, 11, 0, 7); forma(0, 3); }
   { const e = enfeite(q); if (e & 2) oculosPremio(); if (e & 8) florzinha(T == "aba" || T == "guri" ? -27 : 27, -30); }
@@ -3330,7 +3325,7 @@ const prontos = new Map();
 // Prêmios da Dona Lene no rosto de quem venceu: 2 = óculos, 8 = flor.
 const enfeite = (q) => { const p = QUEM.indexOf(q); return p >= 0 && p < 8 ? skins[p] & 10 : 0; };
 function florzinha(x, y) { for (let i = 0; i < 5; i++) bola(x + cos(i * 1.257) * 6, y + sin(i * 1.257) * 6, 4.6, 4.6, "#ff5a86", 1.8); bola(x, y, 3.4, 3.4, "#ffd34d", 1.6); }
-function oculosPremio() { for (const l of [-1, 1]) { const d = new Path2D(l < 0 ? "M-31-13L-4-11C-2-6-3 6-7 10L-23 11C-29 6-32-4-31-13Z" : "M31-13L4-11C2-6 3 6 7 10L23 11C29 6 32-4 31-13Z"); c.fillStyle = "#3a2030"; c.fill(d); linha([[l * 20 - 4, -7], [l * 20 - 9, 3]], "rgba(255,255,255,.5)", 2.4); c.lineJoin = "round"; c.lineWidth = 5; c.strokeStyle = "#2a1a16"; c.stroke(d); c.lineWidth = 2; c.strokeStyle = "#c08a52"; c.stroke(d); } linha([[-4, -6], [4, -6]], "#2a1a16", 4.6); }
+function oculosPremio() { for (const l of [-1, 1]) { const d = new Path2D(l < 0 ? "M-3-1A14 14 0 1 1-31-1A14 14 0 1 1-3-1Z" : "M31-1A14 14 0 1 1 3-1A14 14 0 1 1 31-1Z"); c.fillStyle = "#3a2030"; c.fill(d); linha([[l * 20 - 4, -7], [l * 20 - 9, 3]], "rgba(255,255,255,.5)", 2.4); c.lineJoin = "round"; c.lineWidth = 5; c.strokeStyle = "#2a1a16"; c.stroke(d); c.lineWidth = 2; c.strokeStyle = "#c08a52"; c.stroke(d); } linha([[-4, -6], [4, -6]], "#2a1a16", 4.6); }
 function cabeca(ctx, q, x, y, r, h = "ok") { // só a cabeça, já guardada, no tamanho pedido
   const ch = "c" + q + h + enfeite(q); let k = prontos.get(ch);
   if (!k) { k = document.createElement("canvas"); k.width = k.height = 260; const g = k.getContext("2d"); desenhar(g, q, "#fff", h, 0.35, "tras", 130, 130 + 108, 2); desenhar(g, q, "#fff", h, 0.35, "cabeca", 130, 130 + 108, 2); prontos.set(ch, k); }
@@ -3347,7 +3342,7 @@ function costas(ctx, q, x, y, r) { // vista de trás, guardada
     if (T == "rabo") { curva("M22-30C27-40 40-40 42-31C48-27 45-16 37-17C31-13 23-18 22-24Z", b); }
     bola(-32, 3, 6, 8, s); bola(32, 3, 6, 8, s); curva("M-32-2C-32-26-18-34 0-34S32-26 32-2C32 20 18 30 0 30S-32 20-32-2Z", s);
     if (T == "aba") { curva("M-32 4C-30 16-22 20 0 20S30 16 32 4Z", b); curva("M-34 8C-37-36-18-49 0-49S37-36 34 8C20 14-20 14-34 8Z", "#cdb393"); curva("M-12 11C-10-1 10-1 12 11Z", b, 2.5); linha([[-13, 9], [13, 9]], "#a58c6e", 4); linha([[0, -48], [0, -2]], "#a58c6e", 2); bola(0, -49, 4, 2.6, "#cdb393", 2.5); }
-    else if (T == "frank") { curva("M-33 4C-34 18-20 27 0 27S34 18 33 4Z", b); curva("M-35 5C-39-30-20-43 0-43S39-30 35 5C22 11-22 11-35 5Z", "#d92d25"); curva("M-4 4C-16 10-18 24-14 34C-6 28-2 16 0 7C2 16 8 28 15 32C18 22 14 10 4 4Z", "#a81b17", 2.6); bola(0, 5, 6, 5, "#d92d25", 2.6); for (const [x, y] of [[-20, -22], [-7, -32], [8, -30], [21, -20], [-12, -12], [6, -14]]) bola(x, y, 2.4, 2.4, "#ffe3da", 0); }
+    else if (T == "frank") { curva("M-34 11C-45-4-42-30-28-41C-14-50 14-50 28-41C42-30 45-4 34 11C22 19-22 19-34 11Z", b); for (const l of [-24, -9, 9, 24]) linha([[l * 0.45, -40], [l, -14], [l * 1.1, 8]], "#4d5570", 2.4); linha([[-12, 25], [0, 28], [12, 25]], "#e9b42c", 3); }
     else if (T == "longo" || T == "diva") { curva("M-36-4C-40-30-20-44 0-44S40-30 36-4C42 14 42 32 34 42C20 48-20 48-34 42C-42 32-42 14-36-4Z", b); for (const l of [-22, -8, 8, 22]) linha([[l * 0.8, -26], [l, 8], [l * 1.1, 34]], T == "diva" ? "#b27a45" : "#4a3a44", 3); }
     else if (T == "lene") { curva("M-34 6C-38-30-18-43 0-43S38-30 34 6C26 20-26 20-34 6Z", b); for (const l of [-16, 0, 16]) linha([[l * 0.7, -34], [l * 0.4, -14], [0, 0]], "#4b3f52", 2.4); bola(0, 3, 8, 6, "#f4c95a", 2.5); curva("M-8 8C-22 16-26 32-20 44C-8 42-4 28 0 14C4 28 8 42 20 44C26 32 22 16 8 8Z", b); }
     else if (T == "preso") { curva("M-34 6C-38-30-18-42 0-42S38-30 34 6C26 20-26 20-34 6Z", b); bola(0, 2, 7, 6, "#ff6fa5", 2.5); curva("M-7 6C-14 18-13 34-4 46C4 48 13 38 11 24C11 16 9 10 7 6Z", b); linha([[-2, 12], [-3, 26], [2, 40]], "#8f5c36", 3); }
@@ -3371,8 +3366,8 @@ function cabeca(x, y, r, p, costas, h) {
 // O Prisma prata da Dona Lene: riscado, amassado e com curativo. Barbeira de carteirinha.
 function amassados(lado) {
   let curativo = (x, y, g, z) => { c.save(); c.translate(x, y); c.rotate(g); c.scale(z, z); for (let q of [0, Math.PI / 2]) { c.save(); c.rotate(q); rect(-10, -3.4, 20, 6.8, ink); rect(-9, -2.6, 18, 5.2, "#f2b98a"); c.restore(); } c.restore(); };
-  if (lado) { svg("M-40 -24 L-26 -21 L-34 -18 L-20 -16", null, "#7d8790", 1.8); svg("M22 -30 L34 -25 L26 -21 L38 -18", null, "#7d8790", 1.8); curativo(56, -17, 0.4, 0.62); curativo(-55, -35, 0.2, 0.5); svg("M0 -28 Q4 -34 8 -28 Q12 -34 16 -28 Q14 -22 8 -19 Q2 -22 0 -28Z", "#ff5a86", ink, 1.2); }
-  else { svg("M-88 -56 L-70 -50 L-80 -44 L-62 -40", null, "#7d8790", 3); svg("M64 -50 L80 -44 L70 -38", null, "#7d8790", 3); curativo(74, -31, 0.3, 1.25); curativo(-34, -88, -0.2, 1); svg("M26 -56 Q32 -66 38 -56 Q44 -66 50 -56 Q46 -46 38 -41 Q30 -46 26 -56Z", "#ff5a86", ink, 2.2); }
+  if (lado) { svg("M-40 -24 L-26 -21 L-34 -18 L-20 -16", null, "#7d8790", 1.8); svg("M22 -30 L34 -25 L26 -21 L38 -18", null, "#7d8790", 1.8); curativo(56, -17, 0.4, 0.62); curativo(-55, -35, 0.2, 0.5); }
+  else { svg("M-88 -56 L-70 -50 L-80 -44 L-62 -40", null, "#7d8790", 3); svg("M64 -50 L80 -44 L70 -38", null, "#7d8790", 3); curativo(74, -31, 0.3, 1.25); curativo(-34, -88, -0.2, 1); }
 }
 function caveira(x, y, z) {
   c.save(); c.translate(x, y); c.scale(z, z);
@@ -4469,6 +4464,26 @@ function fundo(m) {
   });
 }
 
+// ---- Marca e propaganda da Ousadia Marketing (arquivos oficiais, em imagens/marca) ----
+const marca = (b) => { let i = new Image(); i.src = "data:image/png;base64," + b; return i; };
+const LOGO = marca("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"), LOGO_ALTA = marca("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"), ROXO = "#3a1650";
+function logoOusadia(x, y, larg, img = LOGO) { if (img.complete && img.naturalWidth) c.drawImage(img, x - larg / 2, y - (larg * img.naturalHeight) / img.naturalWidth / 2, larg, (larg * img.naturalHeight) / img.naturalWidth); }
+const outdoor = (f, cor) => [1750, 300, 230, () => { rect(-92, -84, 12, 84, ink); rect(80, -84, 12, 84, ink); path([-142, -222, 142, -222, 142, -72, -142, -72], cor, ink, 7); path([-134, -214, 134, -214, 134, -80, -134, -80], null, "#f4b93a", 3); for (let q of [-90, 0, 90]) { line([q, -222, q, -228], ink, 5); dot(q, -228, 4, "#fff3b0", ink, 2); } f(); }];
+Object.assign(objetos, {
+  propLogo: outdoor(() => logoOusadia(0, -147, 172, LOGO_ALTA), ROXO),
+  propCreators: outdoor(() => { label("CREATORS", 0, -150, 44, "#f4b93a", 0); label("DA AMAZÔNIA", 0, -110, 33, "#ffffff", 0); }, ROXO),
+  propMaior: outdoor(() => { label("POR UM MARKETING", 0, -160, 24, ROXO, 0); label("MAIOR.", 0, -105, 58, ROXO, 0); }, "#f4b93a"),
+  propSite: outdoor(() => { logoOusadia(0, -168, 200); label("ousadiamarketing.com.br", 0, -103, 20, "#ffffff", 0); }, ROXO),
+});
+// Outdoors dos dois lados do grid e logo depois da largada. O que estava no lugar sai da frente.
+function propaganda(T) {
+  T.prop = true;
+  for (let [n, nome, s] of [[-37, "propCreators", -1], [-30, "propSite", 1], [-22, "propMaior", -1], [-14, "propLogo", 1], [-6, "propSite", -1], [9, "propCreators", 1], [18, "propLogo", -1], [28, "propMaior", 1]]) {
+    for (let k = -4; k <= 3; k++) { let i = mod(n + k, T.N); if (T.lado[i]) T.lado[i] = T.lado[i].filter(([q, x]) => q.startsWith("prop") || q.startsWith("seta") || q.startsWith("aviso") || x * s < 0 || Math.abs(x) > 3.6); }
+    (T.lado[mod(n, T.N)] ||= []).push([nome, s * 1.95]);
+  }
+}
+
 // Clima e hora do dia. Cada pista tem o seu; na corrida avulsa dá para trocar.
 // tinta: cor e força que recaem sobre chão, pista e objetos.
 const CLIMAS = [
@@ -4512,7 +4527,7 @@ function onda(z, t = S.time) {
 }
 function cuidarOnda(a, T, dt) {
   if (a.arrasto > 0) { a.arrasto -= dt; a.x += a.puxa * dt; }
-  let i = Math.floor(mod(a.d, T.L) / SEG), z = T.zona[i]; if (z?.tipo != POROROCA || a.out || a.imb) return;
+  let i = Math.floor(mod(a.d, T.L) / SEG), z = T.zona[i]; if (z?.tipo != POROROCA || a.out || blindado(a)) return;
   let o = onda(z); if (o.falta || a.z > 170 || Math.abs(o.x - a.x) > 0.26) return;
   let id = z.i0 + "|" + o.n; if (a.ondaN === id) return; a.ondaN = id;
   if (a.shield > 0) return aviso(a, "O escudo furou a onda!");
@@ -4637,7 +4652,7 @@ const GRID = 850; // distância entre as filas da largada
 function prepararCorrida() {
   clarao = { t: -9, em: -1 }; festaRec = -99;
   if (net && !guest) cast({ rc: recordes });
-  S.off = {}; S.oleo = []; S.ondas = []; S.fuga = 0; S.raio = null; S.raioLivre = 0; S.filaRaio = []; S.vemRaio = null; S.fimT = 0; S.recorde = false;
+  S.off = {}; S.oleo = []; S.ondas = []; S.fuga = 0; S.raio = null; S.blindou = false; S.raioLivre = 0; S.filaRaio = []; S.vemRaio = null; S.fimT = 0; S.recorde = false;
   // Largada invertida: quem venceu a última sai atrás. Na primeira, os robôs saem na frente.
   let ult = ultimaOrdem, pos = (a) => (ult && ult.includes(a.id) ? -ult.indexOf(a.id) : 1);
   S.ps.slice().sort((a, b) => (a.chefe ? (a.imb ? -1 : 1) : 0) - (b.chefe ? (b.imb ? -1 : 1) : 0) || (ult ? pos(a) - pos(b) : 0) || !!b.bot - !!a.bot).forEach((a, i) =>
@@ -4648,13 +4663,13 @@ function prepararCorrida() {
 function meu(a, i) { return !net || (guest ? i == me && !a.bot && !a.out : !a.rem || a.bot || a.out || a.aus); }
 // Pancada: conta o golpe para o dono do carro aplicar no próprio aparelho.
 function rodar(b, giro, fator, flash) {
-  if (b.imb) return; // na primeira corrida, nada derruba os chefes
+  if (blindado(b)) return; // última volta da estreia: nada derruba os chefes
   b.nh = (b.nh || 0) + 1; b.ug = giro; b.uv = fator;
   b.giro = giro; b.flash = flash; b.boost = 0; b.drift = 0; b.v *= fator;
 }
 function atingir(b, dano, quem) {
   if (b.out || b.flash > 0) return false;
-  if (b.imb) { b.flash = 0.6; if (quem) aviso(quem, "Nem arranhou!"); return false; }
+  if (blindado(b)) { b.flash = 0.6; if (quem) aviso(quem, "Nem arranhou!"); return false; }
   if (b.shield > 0) { b.shield = 0; b.flash = 0.6; aviso(b, "Escudo segurou!"); return false; }
   if (quem) dano *= 1 + peca(quem, "a") * 0.12;
   dano *= 1 + sobraT(b) * 0.15;
@@ -4780,6 +4795,7 @@ function pegarMoeda(a) {
 // O raio carrega para quem está em último e cai em quem está em primeiro.
 const lider = () => ordem().find((b) => !b.out);
 function cuidarRaio(dt) {
+  cuidarBlindagem();
   let L = ordem().filter((b) => !b.out), u = L.filter((b) => !b.chefe).pop() || L[L.length - 1];
   if (S.chefe && L[0]) { if (L[0].chefe && !S.franqueou && S.time > 6) msg((L[0].id == LENE ? "💄 " : "💀 ") + names[L[0].id] + " assumiu a ponta!"); S.franqueou = !!L[0].chefe; }
   if (S.time > 6 && L.length > 1 && !u.pod.includes(5)) { u.raio = Math.min(1, (u.raio || 0) + dt / 11); if (u.raio >= 1) { u.raio = 0; u.pod = [5, ...u.pod].slice(0, 3); aviso(u, "RAIO na mão!"); } }
@@ -4793,12 +4809,13 @@ function cuidarRaio(dt) {
     S.raio = null; cairRaio(q.em);
     let prox = (S.filaRaio || []).shift(); if (prox != null) S.vemRaio = prox;
     if (!b || b.out) return;
+    if (blindado(b)) return msg("🛡️ " + names[b.id] + " nem sentiu o raio!");
     if (b.shield > 0 && q.de >= 0) { b.shield = 0; b.flash = 0.6; aviso(b, "Escudo segurou o raio!"); msg(names[b.id] + " bloqueou o raio!"); }
     else { rodar(b, 0.01, b.chefe ? 0.45 : 0.28, 4.2); b.choque = b.chefe ? 1.5 : 3; aviso(b, q.de < 0 ? "Fugiu do pelotão! -3 s" : "Partido ao meio! -3 s"); msg("⚡ " + (q.de < 0 ? "Frank Matador" : names[q.de]) + " partiu " + names[b.id] + " ao meio!"); }
   }
 }
 // Cai sempre em quem está em 1º. Se quem lança é o líder, cai no 2º.
-const alvoRaio = (a) => ordem().find((b) => !b.out && b != a && !b.imb);
+const alvoRaio = (a) => ordem().find((b) => !b.out && b != a && !blindado(b));
 function lancarRaio(a) {
   if (S.raio) { (S.filaRaio ||= []).push(a.id); return msg("⚡ " + names[a.id] + " tem o próximo raio!"); } // já tem um caindo: o dela vem logo depois
   let b = alvoRaio(a); if (!b) return;
@@ -4951,7 +4968,8 @@ function tickCorrida(dt) {
     if (a.giro || a.stun) max *= 0.45;
     if (a.choque) max *= 0.32;
     if (a.afoga) max *= 0.5;
-    if (a.imb) { max = ritmoImbativel(a); a.v += (max - a.v) * Math.min(1, dt * 3.4); }
+    if (a.imb && !S.blindou) max *= ritmoSolto(a);
+    if (blindado(a)) { max = ritmoImbativel(a); a.v += (max - a.v) * Math.min(1, dt * 3.4); }
     else a.v += (max - a.v) * Math.min(1, dt * (a.v > max ? ((freio && !der) || a.fora || a.solo == LAMA_FUNDA || a.solo == LAGO ? 2.6 : a.solo == PONTE ? 1.6 : 0.9) : (0.6 + reto * 0.055 + Math.min(peca(a, "m"), peca(a, "p")) * 0.03) * (1 - Math.min(0.3, sm * 0.055)) * (a.choque ? 3 : 1) * (S.time < 2.2 ? a.saida || 1 : 1) * (a.boost ? 1.9 : 1)));
     sp = a.v / VMAX;
     let ajuda = a.bot ? [0.8, 0.84, 0.86][nivelDe(a)] : [0.6, 0.86, 1.04][level];
@@ -5150,7 +5168,7 @@ function telaCorrida(a, X, Y, w, h, dupla) {
     c.drawImage(objeto(nome), px - larg / 2, p.y - alt - sobe * p.s, larg, alt);
     if (C.farol && nome == "poste") { let z = larg * 2.6; c.drawImage(halo(), px + larg * 0.27 - z / 2, p.y - alt * 0.93 - z / 2, z, z); }
   };
-  let feito = false;
+  let feito = false; if (!T.prop) propaganda(T);
   let eu = () => { feito = true; if (a.cine) return; let z = PLANO, n = Math.floor(z / SEG + frac), t = z / SEG + frac - n, A = pj[n], B = pj[n + 1], s = (FOCO / z) * U; carroTras(a, { x: A.x + (B.x - A.x) * t, y: hy + s * (camY - altP), s }, true); };
   let chuvaExtra = a.choque ? 60 : 0;
   for (let n = DIST - 2; n >= 0; n--) {
@@ -5159,7 +5177,7 @@ function telaCorrida(a, X, Y, w, h, dupla) {
       c.save(); c.beginPath(); c.rect(0, -30, w, Math.max(0, A.clip + 31)); c.clip();
       if (C.neblina && n > DIST * 0.16) c.globalAlpha = Math.max(0.06, 1 - (n / DIST - 0.16) / 0.6);
       else if (n > DIST * 0.8) c.globalAlpha = (DIST - n) / (DIST * 0.2);
-      if (largada && A.s * MEIA > 6) { let r = A.s * MEIA * 1.25, t = r * 0.17; rect(A.x - r - t / 3, A.y - r * 1.05, t / 1.5, r * 1.05, ink); rect(A.x + r - t / 3, A.y - r * 1.05, t / 1.5, r * 1.05, ink); rect(A.x - r - t, A.y - r * 1.32, r * 2 + t * 2, r * 0.32, ink); rect(A.x - r - t * 0.8, A.y - r * 1.29, r * 2 + t * 1.6, r * 0.26, "#d93d28"); if (r > 40) label("KALHAMBEQUE", A.x, A.y - r * 1.08, r * 0.2, cream); }
+      if (largada && A.s * MEIA > 6) { let r = A.s * MEIA * 1.25, t = r * 0.17; rect(A.x - r - t / 3, A.y - r * 1.05, t / 1.5, r * 1.05, ink); rect(A.x + r - t / 3, A.y - r * 1.05, t / 1.5, r * 1.05, ink); rect(A.x - r - t, A.y - r * 1.32, r * 2 + t * 2, r * 0.32, ink); rect(A.x - r - t * 0.8, A.y - r * 1.29, r * 2 + t * 1.6, r * 0.26, ROXO); if (r > 14) logoOusadia(A.x, A.y - r * 1.16, r * 0.92); }
       if (lado && n > 5) for (let [nome, ox] of lado) estampa(nome, A, ox);
       if (lista[n].length) {
         lista[n].sort((u, v) => v.z - u.z);
@@ -5502,8 +5520,8 @@ class Rele {
 // cada convidado dirige o próprio carro e manda a posição dele.
 const LONGE = 24000; // até aqui a diferença se corrige andando, sem pulo
 const SITE = "https://ousadiamarketing.com.br/jogos/Kalhambeque/",
-  VERSAO = 20,
-  PREFIXO = "ccm-ousadia-v20-",
+  VERSAO = 21,
+  PREFIXO = "ccm-ousadia-v21-",
   LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ",
   MAXSALA = 8;
 let timer, link, ultimoNet = 0, robos = true, placar = {}, meuPid = -1, prazo = 0, trava = null, corrida = 0, tempSala = true, emEspera = false, abrindo = null;
@@ -5941,7 +5959,7 @@ function lobby() {
     "lobby",
     '<div class="sala"><div class="convite"><small>Código da sala</small><div class="codigo">' + room + "</div>" +
       (guest ? "" : '<b id="estado"></b>' + qr(url)) +
-      '<a class="zap" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent("Bora correr no Kalhambeque! Entra na sala " + room + ": " + url) + '">Chamar no WhatsApp</a>' +
+      '<a class="zap" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent("Bora correr no Clube Kalhambeque Maluco! Entra na sala " + room + ": " + url) + '">Chamar no WhatsApp</a>' +
       (guest ? "<p>" + pistaTxt + "</p>" : B("Largar!", "largarSala()", "red", !robos && gente.length < 2)) + "</div><div class=\"col\">" +
       "<h3>" + (eu < 0 ? (emEspera && robosSala.some((q) => !q[2]) ? "Corrida em andamento: assuma um robô" : "Quem é você?") : gente.length + " na sala") + "</h3>" + pilotos + (guest ? carros : "") +
       (guest
@@ -5984,12 +6002,31 @@ const avisoChefes = (l) => (l.length > 1 ? "Na próxima a gente vem junto. Um co
 const pilotoChefe = (id, n, imb) => ({ id, k: id == LENE ? 7 : 0, bot: true, rem: false, chefe: n, imb: !!imb, score: 0, up: { p: 2, t: 0, m: 0, a: 2 } });
 const semFrank = (l) => l.filter((id) => id < FRANK);
 const nivelDe = (a) => (a.chefe ? 2 : level);
-// Imbatível: segue na frente do melhor da turma, aconteça o que acontecer. Devolve a velocidade que ele precisa ter.
+// Estreia: nas primeiras voltas os chefes correm soltos e dá para passar deles. Na última volta ficam blindados e buscam a vitória.
+const blindado = (a) => !!(a?.imb && S?.blindou);
+function cuidarBlindagem() {
+  if (!S.imbativel) return;
+  if (!S.blindou) {
+    let L = pista(S.map).L, ini = S.voltas > 1 ? L * (S.voltas - 1) : L * 0.6;
+    if (!S.ps.some((a) => !a.out && a.d >= ini)) return;
+    S.blindou = true; msg("🛡️ Última volta: os chefes estão blindados!");
+    for (let a of S.ps) if (a.imb) { a.giro = 0; a.choque = 0; a.stun = 0; a.afoga = 0; }
+  }
+  if (!guest) for (let a of S.ps) if (a.imb && !a.out) a.shield = 1; // a bolha avisa que nada pega neles
+}
+// Voltas soltas: ficam por perto da melhor pessoa da turma, ora na frente, ora atrás.
+function ritmoSolto(a) {
+  let v = S.ps.filter((b) => !b.chefe && !b.out), g = v.filter((b) => !b.bot); if (!v.length) return 1;
+  let topo = Math.max(...v.map((b) => b.d)), ref = Math.max(topo - SEGUNDO * 5, ...g.map((b) => b.d));
+  let meta = -0.1 + 0.85 * sin(S.time * 0.42 + (a.id == LENE ? 2.6 : 0)), abre = (a.d - ref) / SEGUNDO;
+  return 1 + clamp((meta - abre) * 0.09, -0.24, 0.16) + clamp((meta - abre - 2) * 0.07, 0, 0.24); // ninguém some lá na frente
+}
+// Última volta: chega aos poucos e cruza na frente, com a turma na cola.
 function ritmoImbativel(a) {
-  let v = S.ps.filter((b) => !b.chefe && !b.out); if (!v.length || S.time < 1.5) return VMAX * 0.8;
-  let b = v.reduce((x, y) => (y.d > x.d ? y : x)), falta = (S.voltas * pista(S.map).L - b.d) / SEGUNDO, fim = clamp(1 - falta / 14, 0, 1);
-  let meta = a.id == FRANK ? 1.3 + 0.7 * fim : 0.45 + 0.75 * fim, abre = (a.d - b.d) / SEGUNDO;
-  return clamp(b.v + (meta - abre) * VMAX * 0.7, VMAX * 0.5, VMAX * 1.75);
+  let v = S.ps.filter((b) => !b.chefe && !b.out); if (!v.length) return VMAX * 0.8;
+  let b = v.reduce((x, y) => (y.d > x.d ? y : x)), falta = (S.voltas * pista(S.map).L - Math.max(a.d, b.d)) / SEGUNDO, fim = clamp(1 - (falta - 3) / 14, 0, 1);
+  let meta = a.id == FRANK ? 0.6 + 0.35 * fim : 0.25 + 0.25 * fim, abre = (a.d - b.d) / SEGUNDO;
+  return clamp(b.v + (meta - abre) * VMAX * (0.16 + 0.55 * fim), VMAX * 0.5, VMAX * (1.3 + 0.45 * fim + clamp((meta - abre - 3) * 0.04, 0, 0.3)));
 }
 // O poder da Dona Lene: ver quem vem atrás e fechar a passagem.
 function fecharPassagem(a, alvo) {
@@ -6041,12 +6078,12 @@ function fogoCostas(a, k = 0) {
 const CENA = 5, entrada = () => (S.chefe ? CENA * (S.chefes?.length || 1) : 0);
 const FALAS = {
   8: { so: ["Aqui é a minha área!", "O que vocês estão fazendo aqui?", "Bora resolver isso na corrida!"], estreia: ["Aqui é a minha área!", "O que vocês estão fazendo aqui?", "Hoje ninguém ganha de mim!"], dupla: ["Voltei. E trouxe reforço.", "Eu corro, ela fecha.", "Quero ver passar!"] },
-  9: { so: ["Cheguei, meu amor!", "Retrovisor? Só pro batom!", "Quer passar? Tenta a sorte!"], estreia: ["Nossa área, meu amor!", "Retrovisor? Só pro batom!", "E nem encosta no meu Prisma!"], dupla: ["Ele corre, eu fecho!", "Retoquei o batom. Bora!", "Quer passar? Tenta a sorte!"] },
+  9: { so: ["Eu sou uma mulher boazinha!", "Mas ninguém vai passar de mim!", "Sou muito competitiva, meu amor!"], estreia: ["Eu sou uma mulher boazinha!", "Mas ninguém vai passar de mim!", "Sou muito competitiva, meu amor!"], dupla: ["Sou boazinha, meu amor!", "Mas competitiva que só!", "Ele corre, eu fecho!"] },
 };
 const TEMPO_FALA = [0.8, 2.1, 3.5], falasDe = (id) => FALAS[id][S.imbativel ? "estreia" : S.chefes?.length > 1 ? "dupla" : "so"];
 function espelhinho(x, y, z, t) { // espelho de bolsa, sempre na mão dela
   c.save(); c.translate(x, y); c.rotate(-0.25 + sin(t * 2) * 0.06); c.scale(z, z);
-  line([0, 20, 4, 60], ink, 17); line([0, 20, 4, 60], "#d6a37f", 11); dot(0, 14, 13, "#d6a37f", ink, 3.4); dot(0, -16, 27, "#f4c95a", ink, 4); dot(0, -16, 20, "#cfeefa", ink, 2.4); line([-9, -10, 6, -26], "#ffffff", 4); dot(-7, 12, 3.4, "#ff5a86", null);
+  line([0, 20, 4, 60], ink, 17); line([0, 20, 4, 60], "#f6d3bd", 11); dot(0, 14, 13, "#f6d3bd", ink, 3.4); dot(0, -16, 27, "#f4c95a", ink, 4); dot(0, -16, 20, "#cfeefa", ink, 2.4); line([-9, -10, 6, -26], "#ffffff", 4); dot(-7, 12, 3.4, "#ff5a86", null);
   c.restore();
 }
 function desenharFrank() {
@@ -6069,7 +6106,7 @@ function desenharFrank() {
   // título
   let cx = W * 0.62, a = sai(t / 0.3), pisca = Math.floor(t * 5) % 2 && t < 1; c.save(); c.globalAlpha = a; c.translate(cx, 46); c.scale(1.4 - 0.4 * a, 1.4 - 0.4 * a);
   path([-170, -22, 176, -22, 164, 10, -180, 10], pisca ? "#ffca32" : cor[3], null); label(S.imbativel ? "OS DONOS DA ÁREA" : "CORRIDA ESPECIAL", 0, 2, 24, pisca ? ink : cream, 0); c.restore();
-  if (t > 0.4) { c.save(); c.globalAlpha = sai((t - 0.4) / 0.3); let q = etapasDe(S.temp?.lista || [0]); label(lene ? "DONA GILCILENE" : "FRANK MATADOR", cx, 104, Math.min(48, W / 18), lene ? "#ff8ab0" : "#ff5a48", 10); label((lene ? "A mais vaidosa e a mais barbeira" : "O mais rápido da área") + (q > 1 && !S.imbativel ? " • duelo " + S.chefe + " de " + q : ""), cx, 127, 17, "#ffd0c8", 4); c.restore(); }
+  if (t > 0.4) { c.save(); c.globalAlpha = sai((t - 0.4) / 0.3); let q = etapasDe(S.temp?.lista || [0]); label(lene ? "DONA GILCILENE" : "FRANK MATADOR", cx, 104, Math.min(48, W / 18), lene ? "#ff8ab0" : "#ff5a48", 10); label((lene ? "Boazinha, mas muito competitiva" : "O mais rápido da área") + (q > 1 && !S.imbativel ? " • duelo " + S.chefe + " de " + q : ""), cx, 127, 17, "#ffd0c8", 4); c.restore(); }
   // balão com a fala, letra por letra
   if (j >= 0) {
     let k = sai(dt / 0.18), tam = 25; c.save(); c.font = "italic 1000 " + tam + "px Arial,sans-serif"; let lw = Math.min(W * 0.56, c.measureText(F[j]).width + 50);
@@ -6159,8 +6196,8 @@ function marcasCostas(k, p) {
 function figuraPremio(chefe, i, x, y, z) {
   c.save(); c.translate(x, y); c.scale(z, z);
   if (chefe == FRANK) { if (!i) caveira(0, 4, 1.05); else if (i == 1) { dot(0, 0, 17, "#23272e", "#ffffffaa", 3); dot(-6, -6, 4, "#ffffff66", null); } else { lingua(-7, 16, 34, 8, -Math.PI / 2 - 0.15, 1); lingua(6, 16, 26, 7, -Math.PI / 2 + 0.2, 2); } }
-  else if (i == 0) { for (let l of [-1, 1]) path([l * 3, -7, l * 20, -10, l * 18, 8, l * 5, 7], "#3a2030", "#c08a52", 3.2); line([-4, -3, 4, -3], "#c08a52", 3); line([-15, -5, -9, 3], "#ffffffaa", 2.4); }
-  else if (i == 1) { dot(0, 0, 17, "#d3dae0", "#ffffffaa", 3); svg("M-9 -3 Q-4 -11 0 -3 Q4 -11 9 -3 Q6 5 0 9 Q-6 5 -9 -3Z", "#ff5a86", ink, 2); }
+  else if (i == 0) { for (let l of [-1, 1]) dot(l * 11, 0, 9, "#3a2030", "#c08a52", 3.2); line([-3, -2, 3, -2], "#c08a52", 3); line([-14, -4, -9, 2], "#ffffffaa", 2.4); }
+  else if (i == 1) { dot(0, 0, 17, "#d3dae0", "#ffffffaa", 3); for (let g of [0.6, 2.17]) { c.save(); c.rotate(g); rect(-11, -4, 22, 8, ink); rect(-10, -3, 20, 6, "#f2b98a"); c.restore(); } }
   else { for (let q = 0; q < 5; q++) dot(cos(q * 1.257) * 9, sin(q * 1.257) * 9, 7.5, "#ff5a86", ink, 2.2); dot(0, 0, 5.5, "#ffd34d", ink, 2); }
   c.restore();
 }
@@ -6562,7 +6599,7 @@ const LICOES = [
     () => cena(9, 6, (a) => { por_(a, 150, 0); let b = S.ps[1]; b.d = a.d + 1500; b.x = 0.35; b.choque = 1.8; clarao = { t: S.time - 0.08, em: b.id }; }, () => { balao("Caiu no 1º lugar", W / 2 + 230, 225); })],
   ["Temporada", "Curta (4 corridas), média (8), longa (20) ou completa (40). Todos pontuam, do 1º ao último: <b>15, 12, 10, 8, 6, 4, 2 e 1</b>. Quem chega na frente leva mais pontos; quem chega atrás leva um pouco mais de dinheiro.", "Entre as corridas há <b>15 segundos de oficina</b> . <b>Motor</b> pede pneu e <b>turbo</b> pede blindagem: peça sozinha cobra preço na curva, na retomada e no dano.",
     () => cena(4, 4, () => {}, () => { let g = [podioLista, podioT, podioTitulo]; podioLista = [0, 1, 2].map((i) => ({ id: i, k: garage[i], txt: ["1:12.4", "1:13.1", "1:13.9"][i] })); podioT = performance.now() - 3000; podioTitulo = "OS 3 PRIMEIROS SOBEM NO PÓDIO"; desenharPodio(performance.now()); [podioLista, podioT, podioTitulo] = g; })],
-  ["Os chefes", "<b>Frank Matador</b> vem no Maverick preto e é o mais rápido. <b>Dona Lene</b> vem no Prisma prata e fecha quem tenta passar. Na <b>1ª corrida</b> os dois são imbatíveis; depois aparecem a cada 4, e no meio e no fim vêm juntos.", "Eles <b>não tiram ponto</b> de ninguém. Cada chefe que ficar atrás de ti vale <b>+5 pontos</b> e R$&nbsp;1.000. Cada vitória sobre eles libera um <b>prêmio</b> para usar na Garagem, e quem passa os dois juntos vira o <b>Dono da Área</b>, de coroa e carro dourado.",
+  ["Os chefes", "<b>Frank Matador</b> vem no Maverick preto e é o mais rápido. <b>Dona Lene</b> vem no Prisma prata e fecha quem tenta passar. Na <b>1ª corrida</b> dá para passar deles nas primeiras voltas, mas na última eles ficam blindados; depois aparecem a cada 4, e no meio e no fim vêm juntos.", "Eles <b>não tiram ponto</b> de ninguém. Cada chefe que ficar atrás de ti vale <b>+5 pontos</b> e R$&nbsp;1.000. Cada vitória sobre eles libera um <b>prêmio</b> para usar na Garagem, e quem passa os dois juntos vira o <b>Dono da Área</b>, de coroa e carro dourado.",
     () => cena(9, 4, () => {}, () => { rect(0, 0, W, H, "#120709"); let g = c.createRadialGradient(W / 2, H * 0.7, 20, W / 2, H * 0.7, W * 0.6); g.addColorStop(0, "#7d1410"); g.addColorStop(1, "#0a0608"); rect(0, 0, W, H, g); rect(0, H * 0.8, W, 4, "#ff3b30"); car(0, W * 0.4, H * 0.86, 3, 0, 1, FRANK, 0.4); TURMA.cabeca(c, 8, W * 0.72, H * 0.36, 66, "ok"); TURMA.cabeca(c, 9, W * 0.88, H * 0.5, 66, "ok"); })],
   ["Sala da família", "Cada um no próprio celular, até <b>8 pilotos</b>. Uma pessoa cria a sala e manda o código, o link ou o QR code.", "Quem criou a sala precisa ficar com o jogo aberto na tela.",
     () => cena(3, 2, (a) => { por_(a, 200, 0); }, () => { rect(0, 0, W, H, "#0b1f2ccc"); for (let i = 0; i < 3; i++) { let x = W / 2 + (i - 1) * 250, y = 235 + (i == 1 ? -20 : 20); c.save(); c.translate(x, y); c.rotate((i - 1) * 0.06); path([-108, -66, 108, -66, 108, 66, -108, 66], "#0a1017", "#dfe7ec", 5); rect(-98, -56, 196, 112, ["#ffb27a", "#5a3a8a", "#1088d0"][i]); rect(-98, 14, 196, 42, ["#2f8f5b", "#3a3f60", "#e6c077"][i]); c.drawImage(traseira(garage[i], i), -62, -48, 124, 100); c.restore(); label(names[i], x, y + 106, 24, colors[i], 5); } label("CÓDIGO  KBQE", W / 2, 90, 42, gold, 7); })],
@@ -6635,6 +6672,7 @@ try {
 try {
   stats = JSON.parse(localStorage.ccm || "{}");
 } catch {}
+const COM_BATALHA = false; // o modo Batalha está guardado: true traz de volta o botão e as batalhas da Copa
 let modes = ["Batalha", "Corrida", "Copa", "Temporada"],
   maps = [
     "Orla de Altamira",
@@ -6695,7 +6733,7 @@ function home() {
     B("Temporada <span>★</span>", "mode=3;setup(0)", "gold") +
     B("Sala da família <span>8P</span>", "online()", "sala8") +
     '<div class="row">' + B("Corrida", "mode=1;setup(0)", "red") + B("Dupla", "mode=3;setup(1)", "aqua") + "</div>" +
-    '<div class="row">' +
+    '<div class="row quatro">' +
     B("Copa", "mode=2;setup(0)") +
     B("Garagem", "gar(0)") +
     B("Rádio", "radio()") +
@@ -6733,6 +6771,7 @@ function gar(p, from = 0) {
   );
 }
 function setup(k) {
+  if (!mode && !COM_BATALHA) mode = 1;
   kind = k;
   if (other == who) other = (who + 1) % 8;
   let pick = (i, j) =>
@@ -6763,13 +6802,11 @@ function setup(k) {
       (k != 3
         ? row(
             modes
-              .map((n, i) =>
-                B(n, "mode=" + i + ";setup(" + k + ")", mode == i ? "sel" : ""),
-              )
+              .map((n, i) => (i || COM_BATALHA ? B(n, "mode=" + i + ";setup(" + k + ")", mode == i ? "sel" : "") : ""))
               .join(""),
           ) +
           (mode == 3 ? row(B("Percurso • " + ROTAS[nRota].nome, "trocarRota();setup(" + k + ")", "larga") + B(nomeTemp(), "nTemp=maisCorridas();setup(" + k + ")") + (tempSalva() ? B("Continuar a salva (" + (tempSalva().temp.i + 1 + (tempSalva().temp.feita ? 1 : 0)) + "/" + tempSalva().temp.lista.length + ")", "telaCheia();continuarTemp()", "aqua larga") : "")) : "") +
-          (mode == 2 ? "<small>Seis etapas alternadas: três corridas de 2 voltas e três batalhas</small>" : "") +
+          (mode == 2 ? "<small>" + (COM_BATALHA ? "Seis etapas alternadas: três corridas de 2 voltas e três batalhas" : "Seis corridas de 2 voltas, uma em cada pista") + "</small>" : "") +
           (k < 3 && mode < 2
             ? row(
                 B((mode ? "Pista • " : "Arena • ") + maps[mode ? circuito : circuito % 6] + (mode && recordes[circuito] ? " · recorde " + recTxt(circuito) : ""), mode ? "telaPistas(" + k + ")" : "circuito=(circuito+1)%6;setup(" + k + ")", "larga") +
@@ -6815,7 +6852,7 @@ function begin() {
 }
 function next() {
   let r = ++S.round,
-    race = mode == 1 || mode == 3 || (mode == 2 && r % 2 == 0);
+    race = mode == 1 || mode == 3 || (mode == 2 && (!COM_BATALHA || r % 2 == 0));
   Object.assign(S, {
     race,
     map: mode == 3 ? temp.lista[temp.i][0] : mode == 2 ? r : race ? circuito : (circuito + r) % 6,
@@ -7453,7 +7490,7 @@ function result() {
             : B(
                 S.final
                   ? "Revanche"
-                  : mode == 0 ? "Próxima rodada" : "Próxima • " + (S.race ? "Batalha" : "Corrida"),
+                  : mode == 0 ? "Próxima rodada" : "Próxima • " + (S.race && COM_BATALHA ? "Batalha" : "Corrida"),
                 S.final ? "begin()" : "next()",
                 "gold",
               )),
