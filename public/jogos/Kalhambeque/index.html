@@ -3024,7 +3024,10 @@ function label(t, x, y, z, f = cream, b = 0, align = "center") {
 const TINTAS = [["Vermelho Urucum", "#e8391f"], ["Azul Xingu", "#1f7fe0"], ["Verde Mata", "#1f9f57"], ["Amarelo Tucupi", "#ffc21a"], ["Roxo Açaí", "#6d3fc0"], ["Laranja Pupunha", "#ff7d1f"], ["Rosa Boto", "#ff6aae"], ["Preto Matador", "#23272e"], ["Prata da Lene", "#d3dae0"], ["Dourado do Dono", "#e3a21a"]],
   pintura = [0, 1, 6, 2, -1, 4, 3, 5]; // por piloto
 try { JSON.parse(localStorage.getItem("ccmTintas") || "[]").forEach((v, i) => { if (i < 8 && Number.isInteger(v) && v >= -1 && v < TINTAS.length) pintura[i] = v; }); } catch {}
-function corDoCarro(k, p) { return p === 8 ? "#1c2026" : p === 9 ? "#d3dae0" : (pintura[p] == 9 && !rei(p) ? null : TINTAS[pintura[p]]?.[1]) || cars[k][8]; }
+// Cores fixas dos carros na capa: Coiote azul, Buggy amarelo, Black, Saveiro e C3 pretos, Prisma prata.
+const CORES_CAPA = { 1: "#1f7fe0", 2: "#ffc21a", 3: "#262b33", 4: "#262b33", 6: "#262b33", 7: "#d3dae0" };
+let naCapa = false;
+function corDoCarro(k, p) { if (naCapa && CORES_CAPA[k]) return CORES_CAPA[k]; return p === 8 ? "#1c2026" : p === 9 ? "#d3dae0" : (pintura[p] == 9 && !rei(p) ? null : TINTAS[pintura[p]]?.[1]) || cars[k][8]; }
 function pintar(p, t) { pintura[p] = t; try { localStorage.setItem("ccmTintas", JSON.stringify(pintura)); } catch {} }
 // Recebe as cores da sala sem mexer nas que estão salvas neste aparelho.
 function receberTintas(l) { if (Array.isArray(l)) l.forEach((v, i) => { if (i < 8 && Number.isInteger(v) && v >= -1 && v < TINTAS.length) pintura[i] = v; }); }
@@ -3131,7 +3134,7 @@ function cover(t) {
   // A turma toda embaixo, pequena, cada um no seu carro.
   path([-10, chao + 8, W + 10, chao - 6, W + 10, H + 10, -10, H + 10], "#cb6435", null); line([-10, chao + 8, W + 10, chao - 6], "#ffb64b", 7);
   for (let i = 0; i < 24; i++) rect((i * 91 + W * 2 - ((t * 0.18) % W)) % W, chao + 26 + (i % 7) * 15, (i % 7) * 6 + 6, 4, "#96432a");
-  for (let k = 0; k < 8; k++) { let cx = passo * (k + 0.5), cy = H - 26 + sin(t * 0.007 + k * 2) * 1.5; dot(cx, H - 24, 80 * tam, "#712f2388", null, 1, 6); car(k, cx, cy, tam, 0, 1, k, t * 0.009); }
+  for (let k = 0; k < 8; k++) { let cx = passo * (k + 0.5), cy = H - 26 + sin(t * 0.007 + k * 2) * 1.5; dot(cx, H - 24, 80 * tam, "#712f2388", null, 1, 6); naCapa = true; car(k, cx, cy, tam, 0, 1, k, t * 0.009); naCapa = false; }
   let s = Math.min(1.12, W / 850);
   c.save(); c.translate(x, -20); c.rotate(-0.03); c.scale(s, 1);
   label("Clube", -148, 56, 40, ink, 13); label("Clube", -148, 52, 40, cream, 9);
