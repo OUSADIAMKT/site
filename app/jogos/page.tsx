@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Play } from "lucide-react";
+import { TrailerJogo } from "@/components/jogos/TrailerJogo";
 import { PageHero } from "@/components/sections/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { JOGOS, urlDoJogo } from "@/lib/jogos";
@@ -38,7 +39,7 @@ export default function JogosPage() {
         <ul className="container-site grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {JOGOS.map((jogo) => (
             <li key={jogo.pasta}>
-              <Reveal className="h-full">
+              <Reveal className="relative h-full">
                 {/* <a> comum: o jogo é uma página estática fora do Next. */}
                 <a
                   href={urlDoJogo(jogo)}
@@ -60,6 +61,12 @@ export default function JogosPage() {
                     </span>
                   </div>
                 </a>
+                {/* Fora do <a>: botão dentro de link não é HTML válido. */}
+                {jogo.trailer && (
+                  <div className="absolute left-32 bottom-3.5">
+                    <TrailerJogo id={jogo.trailer} jogo={jogo.nome} />
+                  </div>
+                )}
               </Reveal>
             </li>
           ))}

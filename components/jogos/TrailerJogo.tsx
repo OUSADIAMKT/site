@@ -1,0 +1,58 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { Clapperboard, X } from "lucide-react";
+
+/**
+ * Botão "Trailer" do card do jogo. Abre o vídeo do YouTube por cima da página.
+ *
+ * O iframe só entra depois do clique (mesma ideia do `YouTubeLite`) e sai ao
+ * fechar, o que também para o som. `<dialog>` nativo: já cuida do foco, do Esc
+ * e de bloquear o fundo.
+ */
+export function TrailerJogo({ id, jogo }: { id: string; jogo: string }) {
+  const janela = useRef<HTMLDialogElement>(null);
+  const [aberto, setAberto] = useState(false);
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => {
+          setAberto(true);
+          janela.current?.showModal();
+        }}
+        aria-label={`Assistir ao trailer de ${jogo}`}
+        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-amarelo/50 bg-ink-void/60 px-4 text-sm font-semibold text-amarelo transition-colors hover:bg-amarelo hover:text-[#1a0b2e]"
+      >
+        <Clapperboard size={18} aria-hidden /> Trailer
+      </button>
+      <dialog
+        ref={janela}
+        aria-label={`Trailer de ${jogo}`}
+        onClose={() => setAberto(false)}
+        // Clique fora do vídeo fecha: o alvo só é o próprio dialog no fundo.
+        onClick={(e) => e.target === e.currentTarget && janela.current?.close()}
+        className="m-auto w-[min(94vw,64rem)] overflow-visible bg-transparent p-0 backdrop:bg-black/80"
+      >
+        <button
+          type="button"
+          onClick={() => janela.current?.close()}
+          aria-label="Fechar trailer"
+          className="mb-3 ml-auto grid h-11 w-11 place-items-center rounded-full bg-white text-[#1a0b2e]"
+        >
+          <X size={22} aria-hidden />
+        </button>
+        {aberto && (
+          <iframe
+            className="aspect-video w-full rounded-xl bg-black"
+            src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+            title={`Trailer de ${jogo}`}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          />
+        )}
+      </dialog>
+    </>
+  );
+}
