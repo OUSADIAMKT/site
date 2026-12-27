@@ -498,6 +498,9 @@ body:has(main .box) #pads.corrida .pad { visibility: hidden; }
 .home .row button { font-size: 0.7em; padding: 0.55em 0.2em; } .home .quatro { gap: 1.2vh 0.8vw; } .home .row { gap: 0.8vw; } .home .ousadia { font-size: 0.72em; min-height: 24px; padding: 0.2em; }
 .home .row button { font-size: 0.74em; padding: 0.72em 0.2em; } .home .sala8 { padding-block: 0.52em; } .home { margin-top: -2vh; }
 #som { font-size: 0.72em; }
+/* Menu neon da capa. */
+.home button { box-shadow: 0 3px 0 #0a0824, 0 0 0 1.5px var(--n, #28d7ff66), 0 0 14px var(--n, #28d7ff44); }
+.home .gold { --n: #ffca32aa; } .home .sala8 { --n: #a56bffbb; } .home .red { --n: #ff6a4aaa; } .home .aqua { --n: #4fe8d6aa; } .home .quatro button { background: #1b1648e6; }
 .ousadia { color: #fff7d6; font-size: 0.85em; text-align: center; padding: 0.35em; min-height: 30px; text-shadow: 0 2px 3px #0a1e29, 0 0 6px #0a1e29; }
 </style></head><body>
 <canvas id="scene"></canvas><button id="som" onclick="mudarSom()">Som ligado</button><button id="cheia" onclick="alternarCheia()"></button><main></main><div id="pads"></div><div id="toast"></div><div id="turn"><div><strong>↻</strong><h2>Vire o celular</h2><br>O Kalhambeque se joga com o celular deitado. Desative o bloqueio de rotação.</div></div>
@@ -3116,39 +3119,6 @@ function sky(w, h, scroll = 0, night = false) {
     palm(x, h * 0.81, Math.min(1, h / 420) * (0.68 + 0.29 * cos(i * 7)));
   }
 }
-let capaCentro = 0.335; // meio da arte da capa; a imagem de compartilhar usa 0.5
-function cover(t) {
-  sky(W, H, t * 0.018);
-  path([0, 400, W, 310, W, H, 0, H], "#cb6435", ink, 5);
-  line([0, 407, W, 317], "#ffb64b", 8);
-  for (let i = 0; i < 35; i++)
-    rect(
-      (i * 91 + W - ((t * 0.18) % W)) % W,
-      414 + (i % 8) * 13,
-      (i % 7) * 6 + 6,
-      4,
-      "#96432a",
-    );
-  palm(15, 399, 2.35);
-  palm(W - 45, 350, -0 + 1.8);
-  let arte = capaCentro < 0.4 ? W * 0.68 : W, x = arte / 2, passo = W / 8, tam = Math.min(0.8, passo / 172), chao = H - 50 - 78 * tam;
-  // Ao fundo, os carros dos chefões descem de frente um para o outro. Na frente, os dois, cada um no seu canto.
-  let g = c.createRadialGradient(x, 280, 20, x, 280, 300); g.addColorStop(0, "#fff0b4ee"); g.addColorStop(1, "#fff0b400"); rect(x - 310, 0, 620, 400, g);
-  let z = Math.min(2.2, W / 420), fala = Math.floor(t / 2600) % 4, canto = capaCentro < 0.4 ? 46 * z : arte * 0.17, zc = Math.min(2.15, (arte - canto * 2) / 205), treme = sin(t * 0.05) * 0.7;
-  for (let l of [-1, 1]) { let cx = x + l * 80 * zc, cy = chao - 34 + treme * l; c.save(); c.translate(cx, cy); c.rotate(-l * 0.24); dot(0, 3, 82 * zc, "#5a2a1c55", null, 1, 7); c.restore(); car(l < 0 ? 0 : 7, cx, cy, zc, -l * 0.24, -l, l < 0 ? 8 : 9, t * 0.012); }
-  for (let [id, l] of [[8, -1], [9, 1]]) TURMA.desenhar(c, id, "#17191e", fala == l + 1 ? "fala" : "ok", t / 1000, "", l < 0 ? canto : arte - canto, chao + 8 + 2.5 * sin(t * 0.0022 + l), z);
-  // A turma toda embaixo, pequena, cada um no seu carro.
-  path([-10, chao + 8, W + 10, chao - 6, W + 10, H + 10, -10, H + 10], "#cb6435", null); line([-10, chao + 8, W + 10, chao - 6], "#ffb64b", 7);
-  for (let i = 0; i < 24; i++) rect((i * 91 + W * 2 - ((t * 0.18) % W)) % W, chao + 26 + (i % 7) * 15, (i % 7) * 6 + 6, 4, "#96432a");
-  for (let k = 0; k < 8; k++) { let cx = passo * (k + 0.5), cy = H - 26 + sin(t * 0.007 + k * 2) * 1.5; dot(cx, H - 24, 80 * tam, "#712f2388", null, 1, 6); naCapa = true; car(k, cx, cy, tam, 0, 1, k == 5 ? 4 : k == 4 ? 5 : k, t * 0.009); naCapa = false; }
-  let s = Math.min(1.12, W / 850);
-  c.save(); c.translate(x, -20); c.rotate(-0.03); c.scale(s * (capaCentro < 0.4 ? 0.95 : 1), 1);
-  label("Clube", -148, 56, 40, ink, 13); label("Clube", -148, 52, 40, cream, 9);
-  label("KALHAMBEQUE", 0, 115, 62, ink, 15); label("KALHAMBEQUE", 0, 108, 62, gold, 11);
-  c.translate(150, 140); c.rotate(-0.05); path([-88, -23, 92, -23, 82, 21, -98, 21], "#d93d28", ink, 5); label("Maluco", -2, 12, 36, "#ffffff", 0);
-  c.restore();
-  oferecimento(W * (capaCentro < 0.4 ? 0.7 : 0.905), 7, W * 0.158);
-}
 
 // Desenho dos veículos: perfil (menus, pódio, rodadas) e traseira (corrida).
 function dg(y0, y1, ...cs) { let g = c.createLinearGradient(0, y0, 0, y1); cs.forEach((h, i) => g.addColorStop(i / (cs.length - 1), h)); return g; }
@@ -4499,6 +4469,90 @@ function propaganda(T) {
     for (let k = -4; k <= 3; k++) { let i = mod(n + k, T.N); if (T.lado[i]) T.lado[i] = T.lado[i].filter(([q, x]) => q.startsWith("prop") || q.startsWith("seta") || q.startsWith("aviso") || x * s < 0 || Math.abs(x) > 3.6); }
     (T.lado[mod(n, T.N)] ||= []).push([nome, s * 1.95]);
   }
+}
+
+// ---- Capa: noite neon, com o duelo dos chefões ----
+// O que não se mexe é desenhado uma vez em duas camadas (fundo e frente). Por quadro, só o que tem movimento.
+let capaCentro = 0.335; // meio da arte da capa; a imagem de compartilhar usa 0.5
+let capa = null;
+const NEON = ["#28d7ff", "#ff4fb4"], LUZES = ["#ffd36a", "#ff6ac1", "#5ee0ff", "#ffa552"];
+const chapa = (w, h) => { let v = document.createElement("canvas"); v.width = Math.max(1, Math.ceil(w)); v.height = Math.max(1, Math.ceil(h)); return v; };
+// Desenha em outra tela, nas mesmas medidas da capa.
+function emChapa(v, f, ox = 0, oy = 0) { let o = c; c = v.getContext("2d"); c.setTransform(scale, 0, 0, scale, ox * scale, oy * scale); try { f(); } finally { c = o; } return v; }
+const piloto8 = (k) => (k == 5 ? 4 : k == 4 ? 5 : k); // na capa a Juh vai de moto e o Diego de Saveiro
+function carrinho(k, x, y, z, spin) { naCapa = true; try { car(k, x, y, z, 0, 1, piloto8(k), spin); } finally { naCapa = false; } }
+// Contorno de luz: a silhueta com brilho colorido em volta.
+function contorno(desenho, cor, forca = 1) {
+  let a = emChapa(chapa(can.width, can.height), desenho), b = chapa(can.width, can.height), g = b.getContext("2d");
+  g.shadowColor = cor; for (let r of [26 * forca, 10 * forca, 3]) { g.shadowBlur = r * scale; g.drawImage(a, 0, 0); } return b;
+}
+function montarCapa() {
+  let home = capaCentro < 0.4, arte = home ? W * 0.68 : W, x = arte / 2, passo = W / 8, tam = Math.min(0.8, passo / 172), chao = H - 50 - 78 * tam,
+    z = Math.min(2.2, W / 420), canto = home ? 46 * z : arte * 0.17, zc = Math.min(2.1, (arte - canto * 2) / 264);
+  let m = { arte, x, passo, tam, chao, z, canto, zc, cy: chao - 32, batida: chao - 32 - 47 * zc, vivas: [] };
+  m.fundo = emChapa(chapa(can.width, can.height), () => {
+    let g = c.createLinearGradient(0, 0, 0, chao); g.addColorStop(0, "#0c0a2c"); g.addColorStop(0.42, "#33126b"); g.addColorStop(0.78, "#86208a"); g.addColorStop(1, "#ff5f6b"); rect(0, 0, W, H, g);
+    for (let i = 0; i < 90; i++) { c.globalAlpha = 0.35 + 0.6 * sorte(i + 400); let r = 0.6 + 1.1 * sorte(i + 300); rect(W * sorte(i + 100), chao * 0.62 * sorte(i + 200), r, r, "#ffffff"); } c.globalAlpha = 1;
+    for (let [px, py, r, cor] of [[x, chao - 90, 330, "#ff8a4c"], [m.canto, chao - 120, 210, "#1b7bd6"], [arte - m.canto, chao - 120, 230, "#ff2f9a"], [W * 0.86, chao - 60, 260, "#7a2cff"]]) { let q = c.createRadialGradient(px, py, 5, px, py, r); q.addColorStop(0, cor + "a0"); q.addColorStop(1, cor + "00"); rect(px - r, py - r, r * 2, r * 2, q); }
+    // sol poente fatiado
+    let sy = chao - 128, r = 118; c.save(); c.beginPath(); c.arc(x, sy, r, 0, 7); c.clip(); g = c.createLinearGradient(0, sy - r, 0, sy + r); g.addColorStop(0, "#ffe27a"); g.addColorStop(0.5, "#ff9a4a"); g.addColorStop(1, "#ff3f8e"); rect(x - r, sy - r, r * 2, r * 2, g); c.globalCompositeOperation = "source-over"; for (let i = 0; i < 6; i++) rect(x - r, sy + 8 + i * 18, r * 2, 2 + i * 2.1, "#8a2388"); c.restore();
+    // cidade: duas fileiras de prédios, mais baixas no meio para o sol aparecer
+    for (let f of [0, 1]) for (let i = 0, px = -10; px < W + 20; i++) {
+      let u = sorte(i * 7 + f * 91), lw = 26 + 30 * sorte(i * 5 + f * 37), perto = clamp(Math.abs(px + lw / 2 - x) / 190, 0.3, 1), a = (f ? 38 + 74 * u : 78 + 96 * u) * perto, y = chao - a;
+      rect(px, y, lw, a + 12, f ? "#1b0d40" : "#43186f"); if (u > 0.7) { rect(px + lw / 2 - 1, y - 16, 2, 16, f ? "#1b0d40" : "#43186f"); m.vivas.push([px + lw / 2 - 1.5, y - 18, 3, "#ff4a5e", i * 1.7]); }
+      for (let wy = y + 8, l = 0; wy < chao - 6; wy += 11, l++) for (let wx = px + 5, k = 0; wx < px + lw - 6; wx += 9, k++) { let q = sorte(i * 131 + l * 17 + k * 7 + f * 53); if (q > 0.6) { let cor = LUZES[Math.floor(q * 997) % 4]; c.globalAlpha = f ? 0.95 : 0.5; rect(wx, wy, 4, 5, cor); c.globalAlpha = 1; if (f && q > 0.97 && m.vivas.length < 46) m.vivas.push([wx, wy, 5, cor, q * 900]); } }
+      px += lw + (f ? 5 * sorte(i + 60) : 0);
+    }
+    // palmeiras em silhueta, com um fio de luz
+    let p = emChapa(chapa(can.width, can.height), () => { palm(6, chao + 6, 1.95); palm(W - 26, chao + 6, 2.1); palm(W * 0.665, chao + 4, 1.05); });
+    let q = p.getContext("2d"); q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = "source-atop"; q.fillStyle = "#170a38"; q.fillRect(0, 0, p.width, p.height);
+    c.save(); c.shadowColor = "#a03cff"; c.shadowBlur = 9 * scale; c.drawImage(p, 0, 0, W, H); c.restore();
+    c.drawImage(contorno(() => { for (let l of [-1, 1]) carroChefe(m, l, 0); }, "#fff0c0", 0.6), 0, 0, W, H);
+  });
+  m.luz = [8, 9].map((id, i) => contorno(() => TURMA.desenhar(c, id, "#17191e", "ok", 0, "", i ? arte - canto : canto, chao + 8, z), NEON[i]));
+  // raios da batida, girando devagar
+  m.raios = chapa(420 * scale, 420 * scale); { let o = c; c = m.raios.getContext("2d"); c.setTransform(scale, 0, 0, scale, 210 * scale, 210 * scale); let g = c.createRadialGradient(0, 0, 20, 0, 0, 205); g.addColorStop(0, "#fff3b8d0"); g.addColorStop(0.55, "#ffd98a55"); g.addColorStop(1, "#ffd98a00"); for (let i = 0; i < 20; i++) { let a = (i / 20) * 6.283, l = 0.05 + 0.07 * sorte(i + 5), r = 150 + 55 * sorte(i + 15); path([0, 0, cos(a - l) * r, sin(a - l) * r, cos(a + l) * r, sin(a + l) * r], g, null); } c = o; }
+  m.frente = emChapa(chapa(can.width, can.height), () => {
+    let g = c.createLinearGradient(0, chao, 0, H); g.addColorStop(0, "#4b1478"); g.addColorStop(0.35, "#25104f"); g.addColorStop(1, "#0a0824"); rect(0, chao + 2, W, H, g);
+    // grade em perspectiva
+    c.save(); c.beginPath(); c.rect(0, chao + 4, W, H); c.clip(); for (let i = -16; i <= 16; i++) line([W / 2 + i * 46, chao, W / 2 + i * 150, H + 20], "#ff4fb426", 1.6); for (let i = 1; i < 6; i++) { let y = chao + (H - chao) * (i / 6) ** 1.7; line([0, y, W, y], "#28d7ff22", 1.4); } c.restore();
+    c.save(); c.shadowColor = NEON[1]; c.shadowBlur = 14 * scale; rect(0, chao, W, 5, NEON[1]); rect(0, chao, W, 5, NEON[1]); c.restore(); rect(0, chao + 1.5, W, 1.6, "#ffd0ea");
+    // luz de baixo e reflexo de cada carro no asfalto molhado
+    let ref = emChapa(chapa(can.width, can.height), () => { for (let k = 0; k < 8; k++) { c.save(); c.translate(0, 2 * (H - 27)); c.scale(1, -1); carrinho(k, passo * (k + 0.5), H - 28, tam, 0); c.restore(); } });
+    for (let k = 0; k < 8; k++) { let cx = passo * (k + 0.5), cor = ["#28d7ff", "#ff4fb4", "#ffb52e"][k % 3]; c.save(); c.translate(cx, H - 25); c.scale(1, 0.15); let q = c.createRadialGradient(0, 0, 4, 0, 0, 98 * tam); q.addColorStop(0, cor); q.addColorStop(0.5, cor + "90"); q.addColorStop(1, cor + "00"); rect(-100 * tam, -100 * tam, 200 * tam, 200 * tam, q); c.restore(); }
+    c.globalAlpha = 0.24; c.drawImage(ref, 0, 0, W, H); c.globalAlpha = 1;
+    // título e oferecimento
+    let s = Math.min(1.12, W / 850); c.save(); c.translate(x, -20); c.rotate(-0.03); c.scale(s * (home ? 0.95 : 1), 1);
+    c.save(); c.shadowColor = "#ff7a2ecc"; c.shadowBlur = 20 * scale; label("KALHAMBEQUE", 0, 115, 62, ink, 15); c.restore();
+    label("Clube", -148, 56, 40, ink, 13); label("Clube", -148, 52, 40, cream, 9);
+    label("KALHAMBEQUE", 0, 115, 62, ink, 15); label("KALHAMBEQUE", 0, 108, 62, gold, 11);
+    c.translate(150, 140); c.rotate(-0.05); path([-88, -23, 92, -23, 82, 21, -98, 21], "#d93d28", ink, 5); label("Maluco", -2, 12, 36, "#ffffff", 0); c.restore();
+    oferecimento(W * (home ? 0.7 : 0.905), 7, W * 0.158);
+  });
+  // carrinhos prontos, cada um com a roda em seis posições
+  m.turma = [...Array(8).keys()].map((k) => [...Array(6).keys()].map((q) => emChapa(chapa(200 * tam * scale, 150 * tam * scale), () => carrinho(k, 0, 0, tam, q * 0.37), 100 * tam, 138 * tam)));
+  return m;
+}
+// Pinta só um pedaço da camada (medidas da capa), para não repassar a tela inteira.
+function pedaco(v, x, y, w, h, dy = 0) { x = Math.max(0, x); y = Math.max(0, y); w = Math.min(W - x, w); h = Math.min(H - y, h); if (w > 0 && h > 0) c.drawImage(v, x * scale, y * scale, w * scale, h * scale, x, y + dy, w, h); }
+// Os dois empinam um contra o outro.
+function carroChefe(m, l, t) { let q = 0.2 + 0.018 * sin(t * 0.004 + l); car(l < 0 ? 0 : 7, m.x + l * 79 * m.zc + sin(t * 0.05) * 0.6 * l, m.cy, m.zc, l * q, -l, l < 0 ? 8 : 9, t * 0.014); }
+function cover(t) {
+  let chave = [can.width, can.height, capaCentro, LOGO_BRANCA.naturalWidth].join();
+  if (capa?.chave != chave) { capa = montarCapa(); capa.chave = chave; }
+  let m = capa, by = m.batida, fala = Math.floor(t / 2600) % 4;
+  c.drawImage(m.fundo, 0, 0, W, H);
+  for (let [x, y, n, cor, f] of m.vivas) { let v = sin(t * 0.0016 + f); if (v > 0.2) { c.globalAlpha = v; rect(x - 1, y - 1, n + 1, n + 2, cor); } } c.globalAlpha = 1;
+  c.save(); c.translate(m.x, by); c.rotate(t * 0.00012); let e = 1.12 + 0.06 * sin(t * 0.003); c.scale(e, e); c.drawImage(m.raios, -210, -210, 420, 420); c.restore();
+  for (let l of [-1, 1]) carroChefe(m, l, t);
+  // batida: estrela pulsando e faíscas
+  for (let i = 0; i < 20; i++) { let u = (t / 1100 + sorte(i + 21)) % 1, a = sorte(i + 31) * 6.283, d = 26 + 120 * u, k = 12 * (1 - u); c.globalAlpha = 1 - u; line([m.x + cos(a) * d, by + sin(a) * d + 40 * u * u, m.x + cos(a) * (d + k), by + sin(a) * (d + k) + 40 * u * u], i % 3 ? "#ffd34d" : "#fff6d0", 2.6); } c.globalAlpha = 1;
+  let p = 1 + 0.09 * sin(t * 0.012), estrela = (r) => { let o = []; for (let i = 0; i < 24; i++) { let a = (i / 24) * 6.283 + sin(t * 0.002) * 0.12, q = r * p * (i % 2 ? 0.5 : 0.86 + 0.3 * sorte(i + 3)); o.push(m.x + cos(a) * q, by + sin(a) * q); } return o; };
+  path(estrela(40), "#ff7a2e", ink, 5); path(estrela(25), "#ffe27a", null); path(estrela(12), "#ffffff", null);
+  for (let i of [0, 1]) { let dy = 2.5 * sin(t * 0.0022 + i * 2), id = 8 + i; c.globalAlpha = 0.86 + 0.14 * sin(t * 0.004 + i * 2); pedaco(m.luz[i], (i ? m.arte - m.canto : m.canto) - 64 * m.z, m.chao - 136 * m.z, 128 * m.z, 142 * m.z, dy); c.globalAlpha = 1; TURMA.desenhar(c, id, "#17191e", fala == i * 2 ? "fala" : "ok", t / 1000, "", i ? m.arte - m.canto : m.canto, m.chao + 8 + dy, m.z); }
+  pedaco(m.frente, 0, 0, W, 190); pedaco(m.frente, 0, m.chao - 22, W, H);
+  for (let i = 0; i < 16; i++) { let u = sorte(i + 70), v = 0.25 + 0.5 * u; rect(((W + 80) * (sorte(i + 80) + 9e3) - t * v) % (W + 80) - 60, m.chao + 16 + u * (H - m.chao - 22), 16 + 34 * u, 2, i % 2 ? "#28d7ff55" : "#ff4fb455"); }
+  for (let k = 0; k < 8; k++) c.drawImage(m.turma[k][Math.floor(t / 45 + k) % 6], m.passo * (k + 0.5) - 100 * m.tam, H - 28 - 138 * m.tam + sin(t * 0.007 + k * 2) * 1.3, 200 * m.tam, 150 * m.tam);
 }
 
 // Clima e hora do dia. Cada pista tem o seu; na corrida avulsa dá para trocar.
