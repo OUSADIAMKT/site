@@ -479,6 +479,14 @@ input { font-size: max(16px, 1em); }
 @media (prefers-reduced-motion: reduce) { .pilotos .robo { animation: none; } }
 body:has(main .box) #pads.corrida .pad { visibility: hidden; }
 .pilotos small { overflow: hidden; }
+.vitrine { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
+.vitrine button { min-height: 40px; padding: 5px 4px; font-size: 11.5px; line-height: 1.15; min-width: 0; white-space: normal; }
+.vitrine small { display: block; font-size: 10px; opacity: 0.8; } .vitrine .on { background: #1c6b45; outline: 2px solid #4ade80; }
+.premio { background: #1c6b45; border-radius: 10px; padding: 7px 12px; margin: 6px 0; }
+.fixo { position: sticky; bottom: -12px; z-index: 2; background: #10303d; margin: 6px -6px 0; padding: 6px 6px 2px; border-radius: 12px; }
+.vitrine button { min-height: 34px; padding: 3px; }
+.garage { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; } .garage button { font-size: 10.5px; padding: 5px 2px; min-width: 0; line-height: 1.1; white-space: normal; } .garage img { max-width: 100%; }
+@media (max-width: 720px) { .garage button { font-size: 9px; } }
 .ousadia { color: #fff7d6; font-size: 0.85em; text-align: center; padding: 0.35em; min-height: 30px; text-shadow: 0 2px 3px #0a1e29, 0 0 6px #0a1e29; }
 </style></head><body>
 <canvas id="scene"></canvas><button id="som" onclick="mudarSom()">Som ligado</button><button id="cheia" onclick="alternarCheia()"></button><main></main><div id="pads"></div><div id="toast"></div><div id="turn"><div><strong>↻</strong><h2>Vire o celular</h2><br>O Kalhambeque se joga com o celular deitado. Desative o bloqueio de rotação.</div></div>
@@ -3007,16 +3015,16 @@ function label(t, x, y, z, f = cream, b = 0, align = "center") {
   c.fillText(t, x, y);
 }
 // 7 tintas para o jogador escolher. -1 é a cor original do modelo.
-const TINTAS = [["Vermelho Urucum", "#e8391f"], ["Azul Xingu", "#1f7fe0"], ["Verde Mata", "#1f9f57"], ["Amarelo Tucupi", "#ffc21a"], ["Roxo Açaí", "#6d3fc0"], ["Laranja Pupunha", "#ff7d1f"], ["Rosa Boto", "#ff6aae"], ["Preto Matador", "#23272e"]],
+const TINTAS = [["Vermelho Urucum", "#e8391f"], ["Azul Xingu", "#1f7fe0"], ["Verde Mata", "#1f9f57"], ["Amarelo Tucupi", "#ffc21a"], ["Roxo Açaí", "#6d3fc0"], ["Laranja Pupunha", "#ff7d1f"], ["Rosa Boto", "#ff6aae"], ["Preto Matador", "#23272e"], ["Prata da Lene", "#d3dae0"], ["Dourado do Dono", "#e3a21a"]],
   pintura = [0, 1, 6, 2, -1, 4, 3, 5]; // por piloto
 try { JSON.parse(localStorage.getItem("ccmTintas") || "[]").forEach((v, i) => { if (i < 8 && Number.isInteger(v) && v >= -1 && v < TINTAS.length) pintura[i] = v; }); } catch {}
-function corDoCarro(k, p) { return p === 8 ? "#1c2026" : p === 9 ? "#d3dae0" : TINTAS[pintura[p]]?.[1] || cars[k][8]; }
+function corDoCarro(k, p) { return p === 8 ? "#1c2026" : p === 9 ? "#d3dae0" : (pintura[p] == 9 && !rei(p) ? null : TINTAS[pintura[p]]?.[1]) || cars[k][8]; }
 function pintar(p, t) { pintura[p] = t; try { localStorage.setItem("ccmTintas", JSON.stringify(pintura)); } catch {} }
 // Recebe as cores da sala sem mexer nas que estão salvas neste aparelho.
 function receberTintas(l) { if (Array.isArray(l)) l.forEach((v, i) => { if (i < 8 && Number.isInteger(v) && v >= -1 && v < TINTAS.length) pintura[i] = v; }); }
 const retratos = {};
 function retrato(k, p) {
-  let id = k + "|" + p + "|" + pintura[p];
+  let id = k + "|" + p + "|" + pintura[p] + "|" + chaveSkin(p);
   if (retratos[id]) return retratos[id];
   let old = c, t = document.createElement("canvas");
   t.width = 560; t.height = 270; c = t.getContext("2d");
@@ -3025,7 +3033,7 @@ function retrato(k, p) {
   return (retratos[id] = t.toDataURL());
 }
 function paleta(p, acao) {
-  return '<div class="tintas"><span>Cor: <b>' + (TINTAS[pintura[p]]?.[0] || "Original") + "</b></span>" + [...TINTAS.keys(), -1].filter((i) => i != 7 || matadores.includes(p) || pintura[p] == 7).map((i) => '<button aria-label="' + (TINTAS[i]?.[0] || "Original") + '" class="' + (pintura[p] == i ? "on" : "") + '" style="--t:' + (TINTAS[i]?.[1] || "conic-gradient(#2c313c 50%,#e0eff0 0)") + '" onclick="' + acao(i) + '"></button>').join("") + "</div>";
+  return '<div class="tintas"><span>Cor: <b>' + (TINTAS[pintura[p]]?.[0] || "Original") + "</b></span>" + [...TINTAS.keys(), -1].filter((i) => tintaLivre(p, i)).map((i) => '<button aria-label="' + (TINTAS[i]?.[0] || "Original") + '" class="' + (pintura[p] == i ? "on" : "") + '" style="--t:' + (TINTAS[i]?.[1] || "conic-gradient(#2c313c 50%,#e0eff0 0)") + '" onclick="' + acao(i) + '"></button>').join("") + "</div>";
 }
 function palm(x, y, s) {
   c.save();
@@ -3315,19 +3323,24 @@ function pessoa(q, cor, h = "ok", t = 0, so = "") { // so: "tras" (cabelo de tr�
     linha([[-13, 27], [-6, 29], [6, 29], [13, 27]], "rgba(60,30,24,.35)", 2); // queixo de barba feita
   }
   if (T == "franja") { curva("M-35 0C-38-32-18-42 0-42S38-32 35 0L28-13H-28Z", b); c.beginPath(); c.arc(-12, -2, 11, 0, 7); forma(0, 3); c.beginPath(); c.arc(12, -2, 11, 0, 7); forma(0, 3); }
+  { const e = enfeite(q); if (e & 2) oculosPremio(); if (e & 8) florzinha(T == "aba" || T == "guri" ? -27 : 27, -30); }
   c.restore();
 }
 const prontos = new Map();
+// Prêmios da Dona Lene no rosto de quem venceu: 2 = óculos, 8 = flor.
+const enfeite = (q) => { const p = QUEM.indexOf(q); return p >= 0 && p < 8 ? skins[p] & 10 : 0; };
+function florzinha(x, y) { for (let i = 0; i < 5; i++) bola(x + cos(i * 1.257) * 6, y + sin(i * 1.257) * 6, 4.6, 4.6, "#ff5a86", 1.8); bola(x, y, 3.4, 3.4, "#ffd34d", 1.6); }
+function oculosPremio() { for (const l of [-1, 1]) { const d = new Path2D(l < 0 ? "M-31-13L-4-11C-2-6-3 6-7 10L-23 11C-29 6-32-4-31-13Z" : "M31-13L4-11C2-6 3 6 7 10L23 11C29 6 32-4 31-13Z"); c.fillStyle = "#3a2030"; c.fill(d); linha([[l * 20 - 4, -7], [l * 20 - 9, 3]], "rgba(255,255,255,.5)", 2.4); c.lineJoin = "round"; c.lineWidth = 5; c.strokeStyle = "#2a1a16"; c.stroke(d); c.lineWidth = 2; c.strokeStyle = "#c08a52"; c.stroke(d); } linha([[-4, -6], [4, -6]], "#2a1a16", 4.6); }
 function cabeca(ctx, q, x, y, r, h = "ok") { // só a cabeça, já guardada, no tamanho pedido
-  const ch = "c" + q + h; let k = prontos.get(ch);
+  const ch = "c" + q + h + enfeite(q); let k = prontos.get(ch);
   if (!k) { k = document.createElement("canvas"); k.width = k.height = 260; const g = k.getContext("2d"); desenhar(g, q, "#fff", h, 0.35, "tras", 130, 130 + 108, 2); desenhar(g, q, "#fff", h, 0.35, "cabeca", 130, 130 + 108, 2); prontos.set(ch, k); }
   const e = r / 64; ctx.drawImage(k, x - 130 * e, y - 130 * e, 260 * e, 260 * e);
 }
 function busto(q, cor, h = "ok") { // figura para menus, como endereço de imagem
-  const ch = "b" + q + cor + h; let u = prontos.get(ch); if (u) return u; const k = document.createElement("canvas"); k.width = k.height = 180; desenhar(k.getContext("2d"), q, cor, h, 0.35, "", 90, 164, 1.45); u = k.toDataURL(); prontos.set(ch, u); return u;
+  const ch = "b" + q + cor + h + enfeite(q); let u = prontos.get(ch); if (u) return u; const k = document.createElement("canvas"); k.width = k.height = 180; desenhar(k.getContext("2d"), q, cor, h, 0.35, "", 90, 164, 1.45); u = k.toDataURL(); prontos.set(ch, u); return u;
 }
 function costas(ctx, q, x, y, r) { // vista de trás, guardada
-  const ch = "v" + q; let k = prontos.get(ch);
+  const ch = "v" + q + (enfeite(q) & 8); let k = prontos.get(ch);
   if (!k) {
     k = document.createElement("canvas"); k.width = k.height = 260; const v = c; c = k.getContext("2d"); c.translate(130, 130); c.scale(2, 2);
     const p = PESSOAS[q], T = p.tipo, s = p.pele, b = p.cab, cl = tom(b, 0.3);
@@ -3340,6 +3353,7 @@ function costas(ctx, q, x, y, r) { // vista de trás, guardada
     else if (T == "preso") { curva("M-34 6C-38-30-18-42 0-42S38-30 34 6C26 20-26 20-34 6Z", b); bola(0, 2, 7, 6, "#ff6fa5", 2.5); curva("M-7 6C-14 18-13 34-4 46C4 48 13 38 11 24C11 16 9 10 7 6Z", b); linha([[-2, 12], [-3, 26], [2, 40]], "#8f5c36", 3); }
     else if (T == "grisalho") { curva("M-33 6C-36-26-18-38 0-38S36-26 33 6C24 18-24 18-33 6Z", b); bola(0, -20, 14, 12, s, 2.6); linha([[-5, -25], [1, -27]], "rgba(255,255,255,.85)", 2.4); for (const [a, d] of [[-24, -8], [-20, 4], [-10, 8], [0, 6], [10, 9], [20, 4], [24, -9], [-18, -22], [18, -22]]) linha([[a, d], [a + 1.5, d - 3]], "#a9a4aa", 2); }
     else { curva("M-34 6C-38-30-18-43 0-43S38-30 34 6C27 20-27 20-34 6Z", b); for (const l of [-16, 0, 16]) linha([[l * 0.6, -32], [l, -8], [l, 8]], T == "liso" ? tom(b, -0.22) : cl, 2.6); if (T == "rabo") bola(24, -26, 6, 6, "#a95cf2", 2.5); }
+    if (enfeite(q) & 8) florzinha(27, -24);
     c = v; prontos.set(ch, k);
   }
   const e = r / 64; ctx.drawImage(k, x - 130 * e, y - 130 * e, 260 * e, 260 * e);
@@ -3452,6 +3466,7 @@ function car(k, x, y, z = 1, rot = 0, dir = 1, p = 0, spin = 0) {
     svg("M50 -34 L69 -27 L62 -22 Q52 -24 50 -34Z", "#fffbe0", ink, 1.6); svg("M-73 -52 L-66 -54 L-67 -30 L-74 -30Z", "#ff3b30", ink, 1.5); svg("M-70 -44 L-68 -44", null, "#ffd0c4", 3); svg("M-52 -66 L-60 -76", null, ink, 1.8);
   }
   // Coiote e Maverick têm a roda de trás maior.
+  if (p < 8) marcasLado(k, p);
   for (let i of [-1, 1]) roda(i < 0 && k == 1 ? -50 : a * i, i < 0 ? [20, 29][k] || r : r, spin * 1.2, k == 3 ? "#8a4b22" : k == 7 ? "#dfe5ea" : k == 6 ? "#aeb8c2" : f, k == 1 || k == 2 || k == 3 ? 1 : k == 5 ? 2 : 0);
   c.restore();
 }
@@ -3510,7 +3525,7 @@ function desenharTraseira(k, p, g = 0) {
     svg("M-84 -90 L-66 -134 M84 -90 L66 -134 M-70 -126 L70 -126", null, ink, 11); svg("M-84 -90 L-66 -134 M84 -90 L66 -134 M-70 -126 L70 -126", null, "#3a4552", 6); c.restore();
     lateral("M90 -92 L112 -86 L112 -28 L92 -24Z");
     svg("M-96 -26 Q-102 -60 -98 -92 L98 -92 Q102 -60 96 -26Z", lata(f, -94, -20), ink, 5);
-    svg("M-70 -84 L70 -84 L68 -42 L-68 -42Z", dg(-84, -42, "#f5fbfb", "#c3d2d5", "#9fb0b5"), "#6d7c84", 2.6); svg("M-62 -78 L62 -78", null, "#ffffff", 3); label("SAVEIRO", 0, -59, 20, "#26323c"); svg("M-14 -50 L14 -50 L12 -44 L-12 -44Z", "#26323c", null);
+    svg("M-70 -84 L70 -84 L68 -42 L-68 -42Z", dg(-84, -42, "#f5fbfb", "#c3d2d5", "#9fb0b5"), "#6d7c84", 2.6); svg("M-62 -78 L62 -78", null, "#ffffff", 3); if (!tem(p, CAVEIRA)) label("SAVEIRO", 0, -59, 20, "#26323c"); svg("M-14 -50 L14 -50 L12 -44 L-12 -44Z", "#26323c", null);
     for (let l of [-1, 1]) { luzTras(l * 85, -70, 19, 40); svg(`M${l * 80} -86 L${l * 90} -86 L${l * 90} -56 L${l * 80} -56`, null, "#ffd7cd", 2.6); }
     svg("M-98 -36 L98 -36 L94 -16 L-94 -16Z", dg(-36, -16, "#4a5663", "#232c37"), ink, 4); placaTras(-26); svg("M-84 -28 L-40 -28 M40 -28 L84 -28", null, "#6d7a87", 3); ponteira(64, -12, 6);
   } else if (k == 6) {
@@ -3558,6 +3573,7 @@ function desenharTraseira(k, p, g = 0) {
     for (let l of [-1, 1]) { svg(`M${l * 26} -58 Q${l * 44} -52 ${l * 40} -22`, null, ink, 11); svg(`M${l * 26} -58 Q${l * 44} -52 ${l * 40} -22`, null, "#c4d0d8", 6); ponteira(l * 40, -17, 7.5); }
     if (k == 2) svg("M-60 -46 L-42 -60 M60 -46 L42 -60", null, "#ffffff", 5);
   }
+  if (p < 8) marcasCostas(k, p);
 }
 // Textos da escolha do veículo.
 const FICHAS = [
@@ -4397,14 +4413,14 @@ function halo() { return guardar("halo", 128, 128, () => { let g = c.createRadia
 // Carros em 2x para ficarem nítidos: desenho de 260 x 210, origem no centro da base.
 function traseira(k, p, g = 0) {
   let cl = S?.clima ?? 1;
-  return guardar("t" + k + p + g + "c" + pintura[p] + "|" + cl, 520, 420, () => {
+  return guardar("t" + k + p + g + "c" + pintura[p] + "|" + chaveSkin(p) + "|" + cl, 520, 420, () => {
     c.scale(2, 2); desenharTraseira(k, p, g); tingir(cl, 260, 210, 0.42);
     if (CLIMAS[cl].farol) for (let [x, y] of LANTERNAS[k]) { let r = c.createRadialGradient(x, y, 2, x, y, 30); r.addColorStop(0, "#ff5a48dd"); r.addColorStop(1, "#ff2a1800"); rect(x - 30, y - 30, 60, 60, r); }
   });
 }
 function perfil(k, p) {
   let cl = S?.clima ?? 1;
-  return guardar("p" + k + p + "c" + pintura[p] + "|" + cl, 520, 420, () => { c.scale(2, 2); car(k, 0, -4, 1.6, 0, 1, p); tingir(cl, 260, 210, 0.42); });
+  return guardar("p" + k + p + "c" + pintura[p] + "|" + chaveSkin(p) + "|" + cl, 520, 420, () => { c.scale(2, 2); car(k, 0, -4, 1.6, 0, 1, p); tingir(cl, 260, 210, 0.42); });
 }
 // Fundo: faixa que se repete na horizontal.
 const FW = 1600, FH = 420;
@@ -4892,7 +4908,7 @@ function tickCorrida(dt) {
     else a.drift = 0;
     // Nitro: gasta enquanto segura.
     let quer = key & 16 && !a.giro && !a.stun && !(freio && !der);
-    if (quer && a.nitro > (a.quei ? 0 : 0.07)) { if (!a.quei && !auto) { vibrar(25); bip(180, 700, 0.25, 0.14, "sawtooth"); } a.quei = true; a.boost = Math.max(a.boost, 0.25); a.nitro = Math.max(0, a.nitro - dt / (3.3 * tanque * (1 + peca(a, "t") * 0.08))); }
+    if (quer && a.nitro > (a.quei ? 0 : 0.07)) { if (!a.quei && !auto) { vibrar(25); bip(180, 700, 0.25, 0.14, "sawtooth"); if (tem(a.id, FLOR)) { bip(392, 392, 0.13, 0.24, "square"); setTimeout(() => bip(494, 494, 0.24, 0.22, "square"), 150); } } a.quei = true; a.boost = Math.max(a.boost, 0.25); a.nitro = Math.max(0, a.nitro - dt / (3.3 * tanque * (1 + peca(a, "t") * 0.08))); }
     else a.quei = false;
     if (a.bot) darNitro(a, dt * [0.012, 0.022, 0.034][nivelDe(a)]);
     // Vácuo: colado atrás de alguém, ganha velocidade e enche o nitro. Passar raspando também.
@@ -5195,7 +5211,7 @@ function carroTras(a, p, eu) {
     let fundo_ = a.solo == LAGO ? 0.17 : a.solo == 8 ? 0.08 : a.solo == LAMA_FUNDA ? 0.1 : 0;
     c.drawImage(traseira(a.k, a.id, a.st > 0.35 ? 1 : a.st < -0.35 ? -1 : 0), 0, 0, 520, 420 * (1 - fundo_), -larg / 2, -alt * (1 - fundo_), larg, alt * (1 - fundo_));
     if (a.id === LENE && larg > 14 && Math.floor(S.time * 3.2) % 2) { let l = a.st > 0.1 ? -1 : 1; for (let [x, y] of [[88, -70], [74, -32]]) dot((l * x * larg) / 260, (y * larg) / 260, larg * 0.04, "#ffb52e", "#fff3c4", larg * 0.012); } // seta ligada, sempre para o lado errado
-    if (a.id === FRANK && larg > 14) { c.save(); c.scale(larg / 260, larg / 260); fogoCostas(a); c.restore(); }
+    if ((a.id === FRANK || tem(a.id, FOGO)) && larg > 14) { c.save(); c.scale(larg / 260, larg / 260); fogoCostas(a, a.k); c.restore(); }
     c.restore();
     if (fundo_) dot(0, 0, larg * 0.43, a.solo == LAGO || a.solo == 8 ? "#d6f8f6bb" : "#3a2414dd", null, 0, larg * 0.045);
     if (a.solo >= 4 && a.solo != PONTE && a.solo != 7 && a.v > 1500) for (let i = 0; i < 12; i++) { let g = Math.floor(S.time * 22) + i * 5, l = i % 2 ? 1 : -1, al = sorte(g + 3); dot(l * larg * (0.38 + 0.34 * sorte(g)), -larg * 0.42 * al * Math.min(1, a.v / 6000), larg * (0.02 + 0.045 * sorte(g + 5)), SOLOS[a.solo].po, null); }
@@ -5209,6 +5225,7 @@ function carroTras(a, p, eu) {
   let on = S.ondas?.find((q) => q.id == a.id);
   if (on) { let u = 1 - on.t / 0.7; c.globalAlpha = 1 - u; dot(0, -alt * 0.2, larg * (0.6 + u * 3.2), "#9a6bff33", "#c9b2ff", larg * 0.09 * (1 - u) + 1, larg * (0.25 + u * 1.1)); dot(0, -alt * 0.2, larg * (0.4 + u * 2.2), null, "#ffffff", larg * 0.05 * (1 - u) + 1, larg * (0.18 + u * 0.75)); c.globalAlpha = 1; }
   if (a.shield) dot(0, -alt * 0.45, larg * 0.58, "#70ffff33", "#b9ffff", 3);
+  if (!eu && larg > 26 && rei(a.id)) coroinha(0, -alt - 10 - clamp(larg * 0.16, 11, 20), clamp(larg * 0.007, 0.5, 0.95));
   if (!eu && larg > 26) label(names[a.id], 0, -alt - 6, clamp(larg * 0.16, 11, 20), colors[a.id], 4);
   c.restore();
 }
@@ -5308,7 +5325,7 @@ function classificacao(a, x, y, z) {
     if (b == a) caixaPainel(0, ly + 1, 198, alt - 2, gold);
     let cor = b == a ? ink : cream;
     label(i + 1 + "º", 9, ly + 20 * fz, 18 * fz, cor, 0, "left");
-    dot(48, ly + 13.5 * fz, 10.5 * fz, colors[b.id], ink, 1.5); TURMA.cabeca(c, QUEM[b.id], 48, ly + 14.5 * fz, 7.6 * fz);
+    dot(48, ly + 13.5 * fz, 10.5 * fz, colors[b.id], ink, 1.5); TURMA.cabeca(c, QUEM[b.id], 48, ly + 14.5 * fz, 7.6 * fz); if (rei(b.id)) coroinha(48, ly + 7 * fz, 0.42);
     label(b.id == LENE ? "Lene" : names[b.id].split(" ")[0], 62, ly + 20 * fz, 17 * fz, cor, 0, "left");
     // Diferença em segundos para o líder, estimada pela velocidade média.
     let dif = b.out ? tempo(b.tfim) : S.time <= 0 ? "" : b == lider ? "líder" : lider.out ? "" : "+" + ((lider.d - b.d) / (VMAX * 0.93)).toFixed(1) + "s";
@@ -5595,7 +5612,7 @@ function difundir(m, todos) {
   for (let q of usados) q.publicar(RAIZ + room + "/t", m);
 }
 function correndoAgora() { return !!S && (screen == "play" || screen == "podio" || screen == "result" || screen == "oficina"); }
-function dadosSala() { return { rc: recordes, pt: pintura, l: roster.filter((v) => !v.caiu).map(({ id, k }) => ({ id, k })), m: circuito, vt: voltas, c: correndoAgora() ? 1 : 0, tp: tempSala ? nTemp : 0, rt: nRota, d: names[who], ...(correndoAgora() ? { bz: robosLivres() } : {}) }; }
+function dadosSala() { return { rc: recordes, pt: pintura, sk: skins, cr: coroa, l: roster.filter((v) => !v.caiu).map(({ id, k }) => ({ id, k })), m: circuito, vt: voltas, c: correndoAgora() ? 1 : 0, tp: tempSala ? nTemp : 0, rt: nRota, d: names[who], ...(correndoAgora() ? { bz: robosLivres() } : {}) }; }
 // ---- Entrar com a corrida andando: quem chega escolhe um robô e assume o carro dele ----
 const VOLTANDO = 25000; // quem caiu tem este tempo para voltar antes de o carro ficar livre
 const guardaVaga = (id) => roster.some((v) => v.id == id && v.caiu && performance.now() - (v.caiuEm || 0) < VOLTANDO);
@@ -5638,10 +5655,11 @@ function ouvirConvidado(l, d) {
   }
   if (!peers.includes(l)) return mandar(l, { novo: 1 });
   if (d.rc) { if (juntarRecordes(d.rc)) cast({ rc: recordes }); return; }
+  if ("tn" in d) { if (l.pid >= 0) { receberTintas(pintura.map((v, i) => (i == l.pid ? d.tn : v))); if (Number.isInteger(d.sk)) skins[l.pid] = d.sk & 15; cast({ pt: pintura, sk: skins, cr: coroa }); } return; }
   if (d.b) return efetivar(l.pid, d.b);
   if (d.pr) { prontos.add(l.pid); cast({ te: temp, pr: [...prontos] }); if (screen == "oficina") oficina(); conferirProntos(); return; }
   if (d.q) {
-    let { id, k, t } = d.q;
+    let { id, k, t, sk, cr } = d.q;
     if (!names[id] || id >= FRANK || !cars[k]) return;
     if (l.pid != id && guardaVaga(id)) return mandar(l, { t: names[id] + " caiu e pode voltar. Escolha outro", nao: 1, eu: l.pid, ...dadosSala() });
     // Já corre nesta corrida e tocou em outro nome: fica onde está.
@@ -5652,6 +5670,7 @@ function ouvirConvidado(l, d) {
     if (roster.filter((v) => !v.caiu).length >= MAXSALA && l.pid < 0) return mandar(l, { t: "A sala está cheia", nao: 1, eu: l.pid, ...dadosSala() });
     roster = roster.filter((v) => v.id != l.pid && v.id != id);
     l.pid = id; if (Number.isInteger(t) && t >= -1 && t < TINTAS.length) pintura[id] = t;
+    if (Number.isInteger(sk)) skins[id] = sk & 15; receberCoroa(cr);
     roster.push({ id, k, rem: true });
     if (correndoAgora()) { cast(dadosSala()); if (robo) assumirRobo(l, robo); } else lobby();
     return;
@@ -5818,7 +5837,7 @@ function ouvirAnfitriao(d) {
     let dentro = meuPid >= 0 && d.i.includes(meuPid);
     let falta = screen == "conectando" || (dentro && ((d.e && (!S || corrida != d.n) && !(emEspera && link.esperaN == d.n)) || (d.e == 2 && S && !S.done) || (!d.e && S)));
     if (falta) { link.esperaN = d.n; mandar(link, { falta: 1 }); }
-    else if (meuPid >= 0 && !dentro && screen == "lobby") mandar(link, { q: { id: meuPid, k: garage[meuPid], t: pintura[meuPid] } });
+    else if (meuPid >= 0 && !dentro && screen == "lobby") mandar(link, { q: { id: meuPid, k: garage[meuPid], t: pintura[meuPid], sk: skins[meuPid], cr: coroa } });
     return;
   }
   if (d.err) return fail(d.err);
@@ -5833,8 +5852,9 @@ function ouvirAnfitriao(d) {
   if (d.te) { temp = d.te; prontos = new Set(d.pr); if (S) S.temp = temp; if (d.of) { oficinaDe = temp.i + "/" + S?.round + "/" + corrida; abrirRelogio(d.of); if (screen == "result" || screen == "podio") return oficina(); } if (screen == "oficina") oficina(); return; }
   if (d.g) { if (S) msg(d.g); return; }
   if (d.v) { if (S) aviso(S.ps[me], d.v); return; }
+  if (d.pt && !d.l && !d.s) { let eu = pintura[meuPid], sk = skins[meuPid]; receberTintas(d.pt); receberSkins(d.sk); receberCoroa(d.cr); if (meuPid >= 0) { pintura[meuPid] = eu; skins[meuPid] = sk; } return; }
   if (d.l) {
-    { let eu = pintura[meuPid]; receberTintas(d.pt); if (meuPid >= 0 && screen == "lobby") pintura[meuPid] = eu; }
+    { let eu = pintura[meuPid], sk = skins[meuPid]; receberTintas(d.pt); receberSkins(d.sk); receberCoroa(d.cr); if (meuPid >= 0 && screen == "lobby") { pintura[meuPid] = eu; skins[meuPid] = sk; } }
     roster = d.l; circuito = d.m; voltas = d.vt; dono = d.d; tempSala = !!d.tp; if (d.tp) nTemp = d.tp; nRota = ROTAS[d.rt] ? d.rt : 0; emEspera = !!d.c; robosSala = d.bz || [];
     if (d.fim) S = null;
     if (!roster.some((v) => v.id === meuPid)) meuPid = -1;
@@ -5843,7 +5863,7 @@ function ouvirAnfitriao(d) {
     return;
   }
   if (d.s) {
-    receberTintas(d.s.pt);
+    if (!d.s.done || !S) { receberTintas(d.s.pt); receberSkins(d.s.sk); } receberCoroa(d.s.cr);
     let i = d.s.ps.findIndex((a) => a.id === (meuPid >= 0 ? meuPid : guardado()));
     if (i < 0) return;
     // Mesma corrida: o carro deste aparelho continua onde está, sem pulo.
@@ -5894,7 +5914,7 @@ function escolher(id, k) {
     if (id !== meuPid && roster.some((v) => v.id == id)) return say(names[id] + " já foi escolhido");
     garage[id] = k; meuPid = id;
     try { sessionStorage.setItem("ccmPid:" + room, id); } catch {}
-    mandar(link, { q: { id, k, t: pintura[id] } });
+    mandar(link, { q: { id, k, t: pintura[id], sk: skins[id], cr: coroa } });
     roster = roster.filter((v) => v.id != id);
   } else {
     if (id !== who && roster.some((v) => v.id == id)) return say(names[id] + " já foi escolhido");
@@ -5914,7 +5934,7 @@ function lobby() {
       let z = guest && emEspera && !r && robosSala.find((q) => q[0] == i);
       return '<button style="--cor:' + colors[i] + '" class="' + (meu ? "sel" : r ? "ocupado" : z && !z[2] ? "robo" : "") + '" onclick="escolher(' + i + "," + (r ? r.k : z ? z[1] : garage[i]) + ')"' + ((r && !meu) || z?.[2] == 2 ? " disabled" : "") + ">" + cara(i) + n + "<small>" + (meu ? "você" : r ? cars[r.k][0] : z ? [cars[z[1]][0] + " ▸", "já chegou", "voltando…"][z[2]] : "livre") + "</small></button>";
     }).join("") + "</div>",
-    carros = eu >= 0 ? '<div class="carros">' + cars.map((_, i) => '<button class="' + (garage[eu] == i ? "sel" : "") + '" onclick="escolher(' + eu + "," + i + ')"><img alt="" src="' + retrato(i, eu) + '">' + cars[i][0] + "</button>").join("") + "</div>" + paleta(eu, (t) => "pintar(" + eu + "," + t + ");escolher(" + eu + "," + garage[eu] + ")") + ficha(garage[eu], eu) : "",
+    carros = eu >= 0 ? '<div class="carros">' + cars.map((_, i) => '<button class="' + (garage[eu] == i ? "sel" : "") + '" onclick="escolher(' + eu + "," + i + ')"><img alt="" src="' + retrato(i, eu) + '">' + cars[i][0] + "</button>").join("") + "</div>" + paleta(eu, (t) => "pintar(" + eu + "," + t + ");escolher(" + eu + "," + garage[eu] + ")") + vitrine(eu, (m) => "usarSkin(" + eu + "," + m + ");escolher(" + eu + "," + garage[eu] + ")") + ficha(garage[eu], eu) : "",
     pistaTxt = tempSala ? (nRota ? ROTAS[nRota].nome + " • " : "Temporada ") + nomeTemp().toLowerCase() : maps[circuito] + " · " + txtVoltas(voltasDe(circuito, voltas)),
     antes = $(".box")?.scrollTop || 0;
   page(
@@ -6011,63 +6031,149 @@ function lingua(x, y, tam, larg, ang, sem) {
 }
 // De lado (medidas do desenho do carro) e de costas (260 de largura).
 function fogoLado() { for (let i = 0; i < 3; i++) lingua(40 + i * 8, -60, 26 - i * 3, 5, -Math.PI / 2 - 0.42 - i * 0.12, i); for (let i of [0, 1]) { svg(`M-66 ${-10 - i * 6} L-80 ${-10 - i * 6}`, null, ink, 6); svg(`M-66 ${-10 - i * 6} L-79 ${-10 - i * 6}`, null, "#dfe7ec", 3); lingua(-80, -10 - i * 6, 44 - i * 8, 5, Math.PI + 0.05 + i * 0.12, 5 + i); } }
-function fogoCostas(a) {
+function fogoCostas(a, k = 0) {
+  if (k) { let f = a?.boost > 0 ? 1.7 : 1; for (let [j, x] of (k == 5 ? [42] : [-54, 54]).entries()) { let y = k == 5 ? -27 : -13; dot(x, y, 9, "#ffb02e", null); lingua(x, y, 40 * f, 10, Math.PI / 2 - (x < 0 ? -0.25 : 0.25), j + 9); } return; }
   for (let i = -1; i <= 1; i++) lingua(i * 13, -148, i ? 40 : 58, 11, -Math.PI / 2 + i * 0.22, i + 3);
   let f = a?.boost > 0 ? 1.7 : 1;
   for (let [j, x] of [-52, -34, 34, 52].entries()) { dot(x, -15, 9, "#ffb02e", null); lingua(x, -14, 34 * f, 9, Math.PI / 2 + Math.sign(x) * -0.25, j + 9); }
 }
-// ---- Apresentação: 5 segundos de cada chefe, 8 quando vêm os dois ----
-const entrada = () => (!S.chefe ? 0 : S.chefes?.length > 1 ? 8 : 5);
+// ---- Apresentação: 5 segundos para cada chefe, um de cada vez ----
+const CENA = 5, entrada = () => (S.chefe ? CENA * (S.chefes?.length || 1) : 0);
 const FALAS = {
-  frank: [[0.9, 8, "Aqui é a minha área!"], [2.2, 8, "O que vocês estão fazendo aqui?"], [3.6, 8, "Bora resolver isso na corrida!"]],
-  lene: [[0.9, 9, "Cheguei, meu amor!"], [2.2, 9, "Retrovisor? Só pro batom!"], [3.6, 9, "Quer passar? Tenta a sorte!"]],
-  estreia: [[0.9, 8, "Aqui é a minha área!"], [2.4, 9, "Nossa área, meu amor!"], [4, 8, "Hoje ninguém ganha da gente."], [5.9, 9, "E nem encosta no meu Prisma!"]],
-  dupla: [[0.9, 8, "Agora somos dois."], [2.4, 9, "Um corre, a outra fecha!"], [4.1, 8, "Quero ver passar."], [5.9, 9, "Retoquei o batom. Bora!"]],
+  8: { so: ["Aqui é a minha área!", "O que vocês estão fazendo aqui?", "Bora resolver isso na corrida!"], estreia: ["Aqui é a minha área!", "O que vocês estão fazendo aqui?", "Hoje ninguém ganha de mim!"], dupla: ["Voltei. E trouxe reforço.", "Eu corro, ela fecha.", "Quero ver passar!"] },
+  9: { so: ["Cheguei, meu amor!", "Retrovisor? Só pro batom!", "Quer passar? Tenta a sorte!"], estreia: ["Nossa área, meu amor!", "Retrovisor? Só pro batom!", "E nem encosta no meu Prisma!"], dupla: ["Ele corre, eu fecho!", "Retoquei o batom. Bora!", "Quer passar? Tenta a sorte!"] },
 };
-const falasDe = () => FALAS[S.chefes?.length > 1 ? (S.imbativel ? "estreia" : "dupla") : S.chefes?.[0] == LENE ? "lene" : "frank"];
+const TEMPO_FALA = [0.8, 2.1, 3.5], falasDe = (id) => FALAS[id][S.imbativel ? "estreia" : S.chefes?.length > 1 ? "dupla" : "so"];
 function espelhinho(x, y, z, t) { // espelho de bolsa, sempre na mão dela
   c.save(); c.translate(x, y); c.rotate(-0.25 + sin(t * 2) * 0.06); c.scale(z, z);
   line([0, 20, 4, 60], ink, 17); line([0, 20, 4, 60], "#d6a37f", 11); dot(0, 14, 13, "#d6a37f", ink, 3.4); dot(0, -16, 27, "#f4c95a", ink, 4); dot(0, -16, 20, "#cfeefa", ink, 2.4); line([-9, -10, 6, -26], "#ffffff", 4); dot(-7, 12, 3.4, "#ff5a86", null);
   c.restore();
 }
 function desenharFrank() {
-  let ENT = entrada(), t = S.time + ABERTURA + ENT, sai = (v) => 1 - (1 - clamp(v, 0, 1)) ** 3, some = clamp((ENT - t) / 0.3, 0, 1), base = H * 0.84;
-  let l = S.chefes || [FRANK], dois = l.length > 1, soLene = !dois && l[0] == LENE, F = falasDe(), treme = t < 1.2 ? sin(t * 70) * 2.5 : 0;
-  let cor = soLene ? ["#a8235f", "#3a0d28", "#0d070c", "#ff5a86", "#ff7aa8"] : ["#8f1a12", "#2f0b0c", "#07090d", "#ff3b30", "#ff4a3a"];
+  let L = S.chefes || [FRANK], tt = clamp(S.time + ABERTURA + entrada(), 0, entrada() - 0.001), n = Math.floor(tt / CENA), id = L[n], t = tt - n * CENA, lene = id == LENE;
+  let sai = (v) => 1 - (1 - clamp(v, 0, 1)) ** 3, some = clamp((CENA - t) / 0.25, 0, 1), base = H * 0.73, treme = t < 1.2 ? sin(t * 70) * 2.5 : 0;
+  let cor = lene ? ["#a8235f", "#3a0d28", "#0d070c", "#ff5a86", "#ff7aa8"] : ["#8f1a12", "#2f0b0c", "#07090d", "#ff3b30", "#ff4a3a"];
   rect(0, 0, W, H, cor[2]);
-  let g = c.createRadialGradient(W * 0.55, H * 0.75, 20, W * 0.55, H * 0.75, W * 0.7); g.addColorStop(0, cor[0]); g.addColorStop(0.5, cor[1]); g.addColorStop(1, cor[2]); rect(0, 0, W, H, g);
+  let g = c.createRadialGradient(W * 0.6, H * 0.7, 20, W * 0.6, H * 0.7, W * 0.7); g.addColorStop(0, cor[0]); g.addColorStop(0.5, cor[1]); g.addColorStop(1, cor[2]); rect(0, 0, W, H, g);
   for (let q of [0, 1, 2]) { c.save(); c.translate(W * (0.3 + 0.24 * q), -10); c.rotate(0.12 * sin(t * 0.9 + q * 2)); let k = c.createLinearGradient(0, 0, 0, H); k.addColorStop(0, cor[4] + "55"); k.addColorStop(1, cor[4] + "00"); path([-10, 0, 10, 0, 90, H, -90, H], k, null); c.restore(); }
   rect(0, base - 8, W, H, "#0c0f14"); rect(0, base - 8, W, 4, cor[3]);
   // faíscas do Frank, brilhos da Lene
-  for (let i = 0; i < 26; i++) { let u = (t * (0.25 + 0.3 * sorte(i)) + sorte(i + 9)) % 1, x = W * sorte(i + 3) + sin(t * 3 + i) * 12, y = H * (1 - u); if (soLene || (dois && x > W / 2)) { let q = 2 + 4 * sorte(i + 5) * Math.abs(sin(t * 4 + i)); c.globalAlpha = 0.9 * (1 - u); line([x - q, y, x + q, y], "#ffd6e4", 1.6); line([x, y - q, x, y + q], "#ffd6e4", 1.6); c.globalAlpha = 1; } else dot(x, y, 1.6 + 2 * sorte(i + 5), "rgba(255," + Math.round(120 + 90 * sorte(i)) + ",40," + (0.9 * (1 - u)).toFixed(2) + ")", null); }
-  // carros
-  let e = sai((t - 0.1) / 0.8), carro = (k, id, x0, z, dir) => { let x = dir < 0 ? x0 + W * 0.75 * (1 - e) : x0 - W * 0.75 * (1 - e), y = base + 22 + treme, zig = id == LENE ? sin(t * 3) * 0.02 : 0; for (let i = 0; i < 10; i++) { let u = (t * 0.7 + sorte(i)) % 1; dot(x - dir * (64 * z + u * 150), y - 18 - u * 60 * sorte(i + 4), 14 + u * 34, "rgba(150,150,160," + (0.3 * (1 - u)).toFixed(2) + ")", null); } car(k, x, y, z, zig, dir, id, t * 14 * (1 - e) + t); };
-  if (dois) { carro(0, FRANK, W * 0.42, 1.5, 1); carro(7, LENE, W * 0.6, 1.5, -1); } else carro(soLene ? 7 : 0, l[0], W * 0.73, 2.35, -1);
-  // quem está falando
-  let fala = F.findLast(([q]) => t >= q), dt = fala ? t - fala[0] : 0, letras = fala ? Math.floor(dt * 34) : 0, falando = fala && letras < fala[2].length;
-  let f = sai((t - 0.35) / 0.4), rosto = (id, x) => { let ele = falando && fala[1] == id; c.save(); c.translate(x, H + 4 + (ele ? sin(t * 26) * 2.5 : 0)); TURMA.desenhar(c, id, "#17191e", ele && sin(t * 24) > 0 ? "fala" : "ok", t, "", 0, 0, dois ? 2.9 : 3.3); c.restore(); };
-  let lx = Math.max(dois ? 128 : 150, W * (dois ? 0.15 : 0.19));
-  rosto(l[0], -170 + (170 + lx) * f); if (soLene) espelhinho(-170 + (170 + lx + 118) * f, H - 62, 1.25, t);
-  if (dois) { let rx = W + 170 - (170 + lx) * f; rosto(LENE, rx); espelhinho(rx - 104, H - 52, 1.05, t); }
+  for (let i = 0; i < 26; i++) { let u = (t * (0.25 + 0.3 * sorte(i)) + sorte(i + 9)) % 1, x = W * sorte(i + 3) + sin(t * 3 + i) * 12, y = H * (1 - u); if (lene) { let q = 2 + 4 * sorte(i + 5) * Math.abs(sin(t * 4 + i)); c.globalAlpha = 0.9 * (1 - u); line([x - q, y, x + q, y], "#ffd6e4", 1.6); line([x, y - q, x, y + q], "#ffd6e4", 1.6); c.globalAlpha = 1; } else dot(x, y, 1.6 + 2 * sorte(i + 5), "rgba(255," + Math.round(120 + 90 * sorte(i)) + ",40," + (0.9 * (1 - u)).toFixed(2) + ")", null); }
+  let e = sai((t - 0.1) / 0.7), x = W * 0.74 + W * 0.7 * (1 - e), y = base + 16 + treme;
+  for (let i = 0; i < 12; i++) { let u = (t * 0.7 + sorte(i)) % 1; dot(x + 120 + u * 170, y - 16 - u * 50 * sorte(i + 4), 12 + u * 32, "rgba(150,150,160," + (0.3 * (1 - u)).toFixed(2) + ")", null); }
+  car(lene ? 7 : 0, x, y, 1.75, lene ? sin(t * 3) * 0.02 : 0, -1, id, t * 14 * (1 - e) + t);
+  // quem fala
+  let F = falasDe(id), j = TEMPO_FALA.findLastIndex((q) => t >= q), dt = j >= 0 ? t - TEMPO_FALA[j] : 0, letras = Math.floor(dt * 34), falando = j >= 0 && letras < F[j].length, px = -170 + (170 + Math.max(150, W * 0.18)) * sai((t - 0.3) / 0.35);
+  c.save(); c.translate(px, H + 4 + (falando ? sin(t * 26) * 2.5 : 0)); TURMA.desenhar(c, id, "#17191e", falando && sin(t * 24) > 0 ? "fala" : "ok", t, "", 0, 0, 3.3); c.restore();
+  if (lene) espelhinho(px - 122, H - 58, 1.15, t);
   // título
-  let cx = dois ? W * 0.5 : W * 0.6, a = sai(t / 0.3), pisca = Math.floor(t * 5) % 2 && t < 1.2; c.save(); c.globalAlpha = a; c.translate(cx, 50); c.scale(1.4 - 0.4 * a, 1.4 - 0.4 * a);
-  path([-190, -24, 196, -24, 184, 12, -200, 12], pisca ? "#ffca32" : cor[3], null); label(S.imbativel ? "OS DONOS DA ÁREA" : "CORRIDA ESPECIAL", 0, 4, 27, pisca ? ink : cream, 0); c.restore();
-  if (t > 0.6) { c.save(); c.globalAlpha = sai((t - 0.6) / 0.3); let n = etapasDe(S.temp?.lista || [0]); label(dois ? "FRANK MATADOR E DONA LENE" : soLene ? "DONA GILCILENE" : "FRANK MATADOR", cx, dois ? 106 : 116, dois ? Math.min(34, W / 25) : Math.min(54, W / 16), soLene ? "#ff8ab0" : "#ff5a48", 10); label((dois ? "Ele corre, ela fecha" : soLene ? "A mais vaidosa e a mais barbeira" : "O dono da área") + (n > 1 && !S.imbativel ? " • duelo " + S.chefe + " de " + n : ""), cx, dois ? 130 : 142, 18, "#ffd0c8", 4); c.restore(); }
-  // balão com a fala, letra por letra, apontando para quem fala
-  if (fala) {
-    let k = sai(dt / 0.18), by = 188, tx = fala[2].slice(0, letras), tam = dois ? 24 : 27, d = dois && fala[1] == LENE ? 1 : -1; c.save(); c.font = "italic 1000 " + tam + "px Arial,sans-serif"; let lw = Math.min(W * 0.56, c.measureText(fala[2]).width + 52);
-    c.translate(cx, by); c.scale(0.8 + 0.2 * k, 0.8 + 0.2 * k); path([d * (lw / 2 - 10), 12, d * (lw / 2 + 34), 48, d * (lw / 2 - 44), 24], cream, ink, 5); caixaPainel(-lw / 2, -30, lw, 60, cream); path([d * (lw / 2 - 12), 10, d * (lw / 2 + 24), 42, d * (lw / 2 - 40), 20], cream, null); label(tx, 0, 9, tam, ink, 0); c.restore();
+  let cx = W * 0.62, a = sai(t / 0.3), pisca = Math.floor(t * 5) % 2 && t < 1; c.save(); c.globalAlpha = a; c.translate(cx, 46); c.scale(1.4 - 0.4 * a, 1.4 - 0.4 * a);
+  path([-170, -22, 176, -22, 164, 10, -180, 10], pisca ? "#ffca32" : cor[3], null); label(S.imbativel ? "OS DONOS DA ÁREA" : "CORRIDA ESPECIAL", 0, 2, 24, pisca ? ink : cream, 0); c.restore();
+  if (t > 0.4) { c.save(); c.globalAlpha = sai((t - 0.4) / 0.3); let q = etapasDe(S.temp?.lista || [0]); label(lene ? "DONA GILCILENE" : "FRANK MATADOR", cx, 104, Math.min(48, W / 18), lene ? "#ff8ab0" : "#ff5a48", 10); label((lene ? "A mais vaidosa e a mais barbeira" : "O mais rápido da área") + (q > 1 && !S.imbativel ? " • duelo " + S.chefe + " de " + q : ""), cx, 127, 17, "#ffd0c8", 4); c.restore(); }
+  // balão com a fala, letra por letra
+  if (j >= 0) {
+    let k = sai(dt / 0.18), tam = 25; c.save(); c.font = "italic 1000 " + tam + "px Arial,sans-serif"; let lw = Math.min(W * 0.56, c.measureText(F[j]).width + 50);
+    c.translate(cx, 170); c.scale(0.8 + 0.2 * k, 0.8 + 0.2 * k); path([-lw / 2 + 10, 10, -lw / 2 - 34, 44, -lw / 2 + 44, 20], cream, ink, 5); caixaPainel(-lw / 2, -27, lw, 54, cream); path([-lw / 2 + 12, 8, -lw / 2 - 24, 38, -lw / 2 + 40, 16], cream, null); label(F[j].slice(0, letras), 0, 8, tam, ink, 0); c.restore();
   }
-  if (t > 2.2) { c.save(); c.globalAlpha = sai((t - 2.2) / 0.3); let p = S.imbativel ? "Hoje eles não perdem. A briga é pelo melhor lugar!" : "Cada chefe que ficar atrás de ti: +" + BONUS_FRANK + " pontos e " + reais(PREMIO_FRANK), q = dois ? 0.5 : 0.62; caixaPainel(W * q - 235, H - 42, 470, 32, "#0b1a26f2"); label(p, W * q, H - 20, 17, gold, 0); c.restore(); }
+  // prêmios de quem passar por ele
+  let x0 = Math.max(W * 0.35, 300); if (t > 0.6) { c.save(); c.globalAlpha = sai((t - 0.6) / 0.3); cartoesPremio(id, t, x0, H - 74, W - x0 - 16); c.restore(); }
   if (some < 1) rect(0, 0, W, H, "rgba(7,9,13," + (1 - some).toFixed(2) + ")");
   if (t < 0.12) rect(0, 0, W, H, "#07090d");
 }
 function sonsFrank(faz) {
-  let z = -ABERTURA - entrada(), soLene = S.chefes?.length == 1 && S.chefes[0] == LENE;
-  if (soLene) { faz(z + 0.05, "f0", () => { bip(392, 392, 0.14, 0.3, "square"); bip(494, 494, 0.3, 0.26, "square"); vibrar(40); }); faz(z + 0.5, "f1", () => bip(900, 260, 0.45, 0.2, "sawtooth")); }
-  else { faz(z + 0.05, "f0", () => { bip(48, 40, 1.3, 0.9, "sawtooth"); bip(82, 30, 0.7, 1.3, "sine"); vibrar(50); }); faz(z + 0.4, "f1", () => bip(70, 190, 0.6, 0.45, "sawtooth")); }
-  // voz: um toque por sílaba, grave para ele e aguda para ela
-  falasDe().forEach(([em, id, f], i) => { for (let j = 0; j < Math.min(9, f.length / 3.2); j++) faz(z + em + j * 0.095, "v" + i + "." + j, () => (id == LENE ? bip(330 + 110 * sorte(i * 9 + j), 290, 0.075, 0.2, "triangle") : bip(92 + 26 * sorte(i * 9 + j), 74, 0.075, 0.42, "sawtooth"))); });
+  (S.chefes || [FRANK]).forEach((id, n) => {
+    let z = -ABERTURA - entrada() + n * CENA, lene = id == LENE;
+    if (lene) { faz(z + 0.05, "f0" + n, () => { bip(392, 392, 0.14, 0.3, "square"); bip(494, 494, 0.3, 0.26, "square"); vibrar(40); }); faz(z + 0.5, "f1" + n, () => bip(900, 260, 0.45, 0.2, "sawtooth")); }
+    else { faz(z + 0.05, "f0" + n, () => { bip(48, 40, 1.3, 0.9, "sawtooth"); bip(82, 30, 0.7, 1.3, "sine"); vibrar(50); }); faz(z + 0.4, "f1" + n, () => bip(70, 190, 0.6, 0.45, "sawtooth")); }
+    // voz: um toque por sílaba, grave para ele e aguda para ela
+    falasDe(id).forEach((f, i) => { for (let j = 0; j < Math.min(9, f.length / 3.2); j++) faz(z + TEMPO_FALA[i] + j * 0.095, "v" + n + i + "." + j, () => (lene ? bip(330 + 110 * sorte(i * 9 + j), 290, 0.075, 0.2, "triangle") : bip(92 + 26 * sorte(i * 9 + j), 74, 0.075, 0.42, "sawtooth"))); });
+  });
+}
+
+// ---- Prêmios dos chefes: só visual. Guardados no aparelho de quem venceu ----
+const CAVEIRA = 1, OCULOS = 2, FOGO = 4, FLOR = 8, TINTA_FRANK = 7, TINTA_LENE = 8, TINTA_REI = 9;
+// Cada chefe dá três, um por vitória: [nome curto, marca ou tinta].
+const PREMIOS_CHEFE = {
+  8: [["Caveira no carro", CAVEIRA], ["Preto Matador", 0, TINTA_FRANK], ["Fogo no escape", FOGO]],
+  9: [["Óculos da Lene", OCULOS], ["Prata da Lene", 0, TINTA_LENE], ["Flor e buzina", FLOR]],
+};
+let vitorias = {}, coroa = [-1, 0], ultPremio = ""; // vitórias por piloto: [Frank, Lene]; coroa: [piloto, quando]
+const skins = Array(8).fill(0), venceu = (p, chefe) => vitorias[p]?.[chefe == LENE ? 1 : 0] || 0, tem = (p, m) => p >= 0 && p < 8 && (skins[p] & m) > 0, rei = (p) => p >= 0 && p < 8 && coroa[0] === p;
+try {
+  let g = JSON.parse(localStorage.getItem("ccmPremios") || "null");
+  if (g) { for (let p = 0; p < 8; p++) { let v = g.v?.[p]; if (Array.isArray(v)) vitorias[p] = [v[0] | 0, v[1] | 0]; skins[p] = (g.sk?.[p] | 0) & 15; } if (coroaOk(g.cr)) coroa = g.cr; ultPremio = g.ult || ""; }
+  if (!g) for (let p of matadores) if (p >= 0 && p < 8) { vitorias[p] = [2, 0]; skins[p] |= CAVEIRA; } // quem já tinha o Preto Matador não perde
+  if (!g && matadores.length) setTimeout(guardarPremios, 0);
+} catch {}
+function coroaOk(q) { return Array.isArray(q) && Number.isInteger(q[0]) && q[0] >= 0 && q[0] < 8 && Number.isFinite(q[1]); }
+// Na sala, guardar só o que é deste aparelho: as marcas dos outros chegam pela rede.
+let minhasSkins = skins.slice();
+function guardarPremios() { try { localStorage.setItem("ccmPremios", JSON.stringify({ v: vitorias, sk: minhasSkins, cr: coroa, ult: ultPremio })); } catch {} }
+function receberSkins(l) { if (Array.isArray(l)) l.forEach((v, i) => { if (i < 8 && Number.isInteger(v)) skins[i] = v & 15; }); }
+function receberCoroa(q) { if (coroaOk(q) && q[1] > coroa[1] && q[1] < Date.now() + 864e5) { coroa = [q[0], q[1]]; guardarPremios(); } }
+function usarSkin(p, m) { skins[p] ^= m; minhasSkins[p] = skins[p]; guardarPremios(); }
+const chaveSkin = (p) => (p < 8 ? skins[p] + (rei(p) ? "r" : "") : "");
+const tintaLivre = (p, i) => (i == TINTA_FRANK ? venceu(p, FRANK) > 1 : i == TINTA_LENE ? venceu(p, LENE) > 1 : i == TINTA_REI ? rei(p) : true);
+// Só quem manda na corrida decide a coroa: a pessoa mais bem colocada que passou os dois.
+function decidirCoroa() {
+  if (!S.chefe || S.imbativel || S.chefes?.length < 2) return;
+  let id = S.order.find((v) => { let a = S.ps.find((q) => q.id == v); return a && !a.bot && !a.chefe && a.matador == 2; });
+  if (id != null) { coroa = [id, Date.now()]; S.novoRei = id; guardarPremios(); }
+}
+// Conta a vitória uma vez só por corrida e já veste o prêmio novo.
+function contarPremios() {
+  if (!S?.chefe || S.imbativel) return;
+  let sel = [net ? room : "solo", net ? corrida : S.temp?.nasceu || 0, S.temp?.i, S.map].join("|"); if (ultPremio === sel) return; ultPremio = sel;
+  let ganhou = [];
+  S.ps.forEach((a, i) => {
+    if (a.bot || a.chefe || (net && i != me)) return;
+    for (let id of S.chefes || [FRANK]) {
+      let f = S.order.indexOf(id), p = S.order.indexOf(a.id); if (p < 0 || f < 0 || p > f) continue;
+      let v = (vitorias[a.id] ||= [0, 0]), n = v[id == LENE ? 1 : 0]++, q = PREMIOS_CHEFE[id][n];
+      if (q) { ganhou.push(names[a.id] + ": " + q[0]); if (q[1]) { skins[a.id] |= q[1]; minhasSkins[a.id] = skins[a.id]; } else pintar(a.id, q[2]); }
+    }
+    if (S.novoRei === a.id) { pintar(a.id, TINTA_REI); ganhou.push(names[a.id] + ": Dono da Área!"); }
+  });
+  S.ganhou = ganhou; guardarPremios();
+  if (ganhou.length && net && guest && meuPid >= 0) mandar(link, { sk: skins[meuPid], tn: pintura[meuPid] });
+  else if (ganhou.length && net) cast({ pt: pintura, sk: skins, cr: coroa });
+}
+const premioTxt = () => (S?.ganhou?.length ? '<p class="premio">🎁 <b>Prêmio novo!</b> ' + S.ganhou.join(" • ") + "</p>" : S?.novoRei != null ? '<p class="premio">👑 <b>' + names[S.novoRei] + "</b> é o novo Dono da Área!</p>" : "");
+// Botões da Garagem e da sala: liga e desliga o que já foi ganho; o que falta mostra como ganhar.
+function vitrine(p, acao) {
+  let bt = (chefe, i) => { let [nome, m] = PREMIOS_CHEFE[chefe][i], ok = venceu(p, chefe) > i; return '<button class="' + (ok && tem(p, m) ? "on" : "") + '"' + (ok ? "" : " disabled") + ' onclick="' + acao(m) + '">' + nome + "<small>" + (ok ? (tem(p, m) ? "usando" : "guardado") : (chefe == LENE ? "Lene" : "Frank") + " " + venceu(p, chefe) + "/" + (i + 1)) + "</small></button>"; };
+  return '<div class="vitrine">' + bt(FRANK, 0) + bt(FRANK, 2) + bt(LENE, 0) + bt(LENE, 2) + "</div>";
+}
+// ---- Desenhos ----
+function coroinha(x, y, z) { c.save(); c.translate(x, y); c.scale(z, z); path([-12, 0, -14, -14, -6, -7, 0, -17, 6, -7, 14, -14, 12, 0], "#ffd23a", ink, 2.6); for (let [q, w] of [[-14, -15], [0, -18], [14, -15]]) dot(q, w, 2.6, "#ff5a86", ink, 1.4); c.restore(); }
+function marcasLado(k, p) { // de lado
+  if (tem(p, CAVEIRA)) k == 5 ? caveira(-20, -23, 0.42) : k == 1 || k == 2 ? caveira(-8, -26, 0.55) : caveira(-6, -25, 0.55);
+  if (pintura[p] == TINTA_LENE && k != 5) amassados(1);
+  if (tem(p, FOGO)) { if (k == 0) fogoLado(); else { let [x, y] = k == 5 ? [-52, -17] : [-78, -11]; lingua(x, y, 44, 5.5, Math.PI + 0.05, 5); lingua(x, y - 5, 32, 4, Math.PI + 0.2, 6); } }
+}
+function marcasCostas(k, p) {
+  if (pintura[p] == TINTA_LENE && k != 5) amassados(0);
+  if (tem(p, CAVEIRA)) k == 5 ? caveira(0, -86, 0.8) : k == 0 ? caveira(0, -63, 1) : k == 1 || k == 2 ? caveira(0, -72, 0.95) : k == 4 ? caveira(0, -66, 0.8) : caveira(-30, -66, 0.72);
+}
+// Figura de um prêmio, para a apresentação.
+function figuraPremio(chefe, i, x, y, z) {
+  c.save(); c.translate(x, y); c.scale(z, z);
+  if (chefe == FRANK) { if (!i) caveira(0, 4, 1.05); else if (i == 1) { dot(0, 0, 17, "#23272e", "#ffffffaa", 3); dot(-6, -6, 4, "#ffffff66", null); } else { lingua(-7, 16, 34, 8, -Math.PI / 2 - 0.15, 1); lingua(6, 16, 26, 7, -Math.PI / 2 + 0.2, 2); } }
+  else if (i == 0) { for (let l of [-1, 1]) path([l * 3, -7, l * 20, -10, l * 18, 8, l * 5, 7], "#3a2030", "#c08a52", 3.2); line([-4, -3, 4, -3], "#c08a52", 3); line([-15, -5, -9, 3], "#ffffffaa", 2.4); }
+  else if (i == 1) { dot(0, 0, 17, "#d3dae0", "#ffffffaa", 3); svg("M-9 -3 Q-4 -11 0 -3 Q4 -11 9 -3 Q6 5 0 9 Q-6 5 -9 -3Z", "#ff5a86", ink, 2); }
+  else { for (let q = 0; q < 5; q++) dot(cos(q * 1.257) * 9, sin(q * 1.257) * 9, 7.5, "#ff5a86", ink, 2.2); dot(0, 0, 5.5, "#ffd34d", ink, 2); }
+  c.restore();
+}
+function cartoesPremio(chefe, t, x0, y, larg) {
+  let l = PREMIOS_CHEFE[chefe].map(([n], i) => [n, i + 1 + "ª vitória", i]); if (S.chefes?.length > 1 && !S.imbativel) l.push(["Dono da Área", "Passe os dois", 9]);
+  let eu = net ? S.ps[me]?.id : who, esp = 8, w = (larg - esp * (l.length - 1)) / l.length, h = 64;
+  label(S.imbativel ? "Hoje eu não perco. Depois, quem passar de mim ganha:" : "Passe de mim e ganhe:", x0 + larg / 2, y - 9, 16, gold, 4);
+  l.forEach(([nome, quando, i], j) => {
+    let e = 1 - (1 - clamp((t - 0.7 - j * 0.14) / 0.28, 0, 1)) ** 3; if (e <= 0) return;
+    let x = x0 + j * (w + esp), ok = i != 9 && venceu(eu, chefe) > i; c.save(); c.globalAlpha *= e; c.translate(0, 26 * (1 - e));
+    caixaPainel(x, y, w, h, ok ? "#1d5b3cf2" : "#0b1a26f2"); if (i == 9) coroinha(x + 24, y + 42, 1.25); else figuraPremio(chefe, i, x + 26, y + h / 2, 0.92);
+    let tam = Math.min(15, (w - 56) / (nome.length * 0.53)); label(nome, x + 50, y + 29, tam, cream, 0, "left"); label(ok ? "já é teu ✓" : quando, x + 50, y + 48, 13, ok ? "#a5f3c4" : "#ffb8a8", 0, "left"); c.restore();
+  });
 }
 
 // Temporada: 4, 8, 20 ou 40 corridas, prêmio em dinheiro, oficina e largada invertida.
@@ -6120,7 +6226,7 @@ function continuarTemp() {
 }
 function novaTemporada() {
   let lista = net ? gradeSala() : roster;
-  temp = { i: 0, feita: false, lista: ROTAS[nRota].cal[nTemp] || CALENDARIO[4], p: lista.map(({ id, k, bot }) => ({ id, k, bot: !!bot })), din: {}, up: {}, pts: {}, ab: {} };
+  temp = { nasceu: Date.now(), i: 0, feita: false, lista: ROTAS[nRota].cal[nTemp] || CALENDARIO[4], p: lista.map(({ id, k, bot }) => ({ id, k, bot: !!bot })), din: {}, up: {}, pts: {}, ab: {} };
   for (let { id } of temp.p) { temp.din[id] = 0; temp.pts[id] = 0; temp.ab[id] = 0; temp.up[id] = { p: 0, t: 0, m: 0, a: 0 }; }
   ultimaOrdem = null; lojaDe = net ? meuPid : who;
   largarEtapa();
@@ -6196,7 +6302,7 @@ function resultadoTemporada() {
   if (ult) {
     if (!S.contou) { S.contou = true; stats[camp[0].id] = (stats[camp[0].id] || 0) + 1; try { localStorage.ccm = JSON.stringify(stats); } catch {} if (!guest) { try { localStorage.removeItem(net ? "ccmTempSala" : "ccmTemporada"); } catch {} } }
     page("result",
-      "<h2>" + cara(camp[0].id, "festa") + names[camp[0].id] + " venceu a temporada!</h2><small>" + (S.chefe ? fraseFrank() : "Frank Matador entrega a chave da garagem.") + "</small>" +
+      "<h2>" + cara(camp[0].id, "festa") + names[camp[0].id] + " venceu a temporada!</h2><small>" + (S.chefe ? fraseFrank() : "Frank Matador entrega a chave da garagem.") + "</small>" + premioTxt() +
         '<div class="tabela">' + camp.map((q, i) => '<p class="lin' + (q.id == eu ? " eu" : "") + '"><b>' + (i + 1) + 'º</b><span style="color:' + colors[q.id] + '">' + cara(q.id) + names[q.id] + "</span><span>" + temp.pts[q.id] + " pts</span><span>" + (temp.mat?.[q.id] ? "💀 ×" + temp.mat[q.id] + " • " : "") + temp.ab[q.id] + " destruídos</span></p>").join("") + "</div>" +
         (guest ? "<p>Esperando " + (dono || "o anfitrião") + "…</p>" : row(B(net ? "Voltar à sala" : "Sair", net ? "voltarSala()" : "home()") + B("Nova temporada", "novaTemporada()", "gold"))),
       null);
@@ -6204,7 +6310,7 @@ function resultadoTemporada() {
   }
   let ordemP = S.order.map((id) => S.ps.find((a) => a.id == id));
   page("result",
-    "<h2>" + cara(S.order[0], "festa") + names[S.order[0]] + " venceu!</h2><small>Corrida " + (temp.i + 1) + " de " + temp.lista.length + " • " + maps[S.map] + " • " + (S.recorde ? "<b>Novo recorde da pista: " + recTxt(S.map) + "</b>" : S.chefe ? "<b>" + fraseFrank() + "</b>" : "Quem vence larga em último na próxima") + "</small>" + melhorTxt() +
+    "<h2>" + cara(S.order[0], "festa") + names[S.order[0]] + " venceu!</h2><small>Corrida " + (temp.i + 1) + " de " + temp.lista.length + " • " + maps[S.map] + " • " + (S.recorde ? "<b>Novo recorde da pista: " + recTxt(S.map) + "</b>" : S.chefe ? "<b>" + fraseFrank() + "</b>" : "Quem vence larga em último na próxima") + "</small>" + premioTxt() + melhorTxt() +
       '<div class="tabela">' + ordemP.map((a, i) => '<p class="lin' + (a.id == eu ? " eu" : "") + '"><b>' + (i + 1) + 'º</b><span style="color:' + colors[a.id] + '">' + cara(a.id) + names[a.id] + "</span><span>" + (a.tfim ? tempo(a.tfim) : "–") + "</span><span>" + (a.chefe ? "chefão, não pontua" : "<b>+" + a.pontos + " pts</b> • " + (a.matador ? "💀".repeat(a.matador) + " • " : "") + reais(a.premio + a.extra + (a.din || 0)) + " • " + (a.moe || 0) + " moedas" + (a.ab ? " • " + a.ab + " 💥" : "")) + "</span></p>").join("") + "</div>" +
       B('Ir para a oficina <span id="tempo"></span>', "oficina()", "gold"),
     null);
@@ -6456,7 +6562,7 @@ const LICOES = [
     () => cena(9, 6, (a) => { por_(a, 150, 0); let b = S.ps[1]; b.d = a.d + 1500; b.x = 0.35; b.choque = 1.8; clarao = { t: S.time - 0.08, em: b.id }; }, () => { balao("Caiu no 1º lugar", W / 2 + 230, 225); })],
   ["Temporada", "Curta (4 corridas), média (8), longa (20) ou completa (40). Todos pontuam, do 1º ao último: <b>15, 12, 10, 8, 6, 4, 2 e 1</b>. Quem chega na frente leva mais pontos; quem chega atrás leva um pouco mais de dinheiro.", "Entre as corridas há <b>15 segundos de oficina</b> . <b>Motor</b> pede pneu e <b>turbo</b> pede blindagem: peça sozinha cobra preço na curva, na retomada e no dano.",
     () => cena(4, 4, () => {}, () => { let g = [podioLista, podioT, podioTitulo]; podioLista = [0, 1, 2].map((i) => ({ id: i, k: garage[i], txt: ["1:12.4", "1:13.1", "1:13.9"][i] })); podioT = performance.now() - 3000; podioTitulo = "OS 3 PRIMEIROS SOBEM NO PÓDIO"; desenharPodio(performance.now()); [podioLista, podioT, podioTitulo] = g; })],
-  ["Os chefes", "<b>Frank Matador</b> vem no Maverick preto e é o mais rápido. <b>Dona Lene</b> vem no Prisma prata e fecha quem tenta passar. Na <b>1ª corrida</b> os dois são imbatíveis; depois aparecem a cada 4, e no meio e no fim vêm juntos.", "Eles <b>não tiram ponto</b> de ninguém. Cada chefe que ficar atrás de ti vale <b>+5 pontos</b> e R$&nbsp;1.000. Passar o Frank libera a pintura <b>Preto Matador</b>.",
+  ["Os chefes", "<b>Frank Matador</b> vem no Maverick preto e é o mais rápido. <b>Dona Lene</b> vem no Prisma prata e fecha quem tenta passar. Na <b>1ª corrida</b> os dois são imbatíveis; depois aparecem a cada 4, e no meio e no fim vêm juntos.", "Eles <b>não tiram ponto</b> de ninguém. Cada chefe que ficar atrás de ti vale <b>+5 pontos</b> e R$&nbsp;1.000. Cada vitória sobre eles libera um <b>prêmio</b> para usar na Garagem, e quem passa os dois juntos vira o <b>Dono da Área</b>, de coroa e carro dourado.",
     () => cena(9, 4, () => {}, () => { rect(0, 0, W, H, "#120709"); let g = c.createRadialGradient(W / 2, H * 0.7, 20, W / 2, H * 0.7, W * 0.6); g.addColorStop(0, "#7d1410"); g.addColorStop(1, "#0a0608"); rect(0, 0, W, H, g); rect(0, H * 0.8, W, 4, "#ff3b30"); car(0, W * 0.4, H * 0.86, 3, 0, 1, FRANK, 0.4); TURMA.cabeca(c, 8, W * 0.72, H * 0.36, 66, "ok"); TURMA.cabeca(c, 9, W * 0.88, H * 0.5, 66, "ok"); })],
   ["Sala da família", "Cada um no próprio celular, até <b>8 pilotos</b>. Uma pessoa cria a sala e manda o código, o link ou o QR code.", "Quem criou a sala precisa ficar com o jogo aberto na tela.",
     () => cena(3, 2, (a) => { por_(a, 200, 0); }, () => { rect(0, 0, W, H, "#0b1f2ccc"); for (let i = 0; i < 3; i++) { let x = W / 2 + (i - 1) * 250, y = 235 + (i == 1 ? -20 : 20); c.save(); c.translate(x, y); c.rotate((i - 1) * 0.06); path([-108, -66, 108, -66, 108, 66, -108, 66], "#0a1017", "#dfe7ec", 5); rect(-98, -56, 196, 112, ["#ffb27a", "#5a3a8a", "#1088d0"][i]); rect(-98, 14, 196, 42, ["#2f8f5b", "#3a3f60", "#e6c077"][i]); c.drawImage(traseira(garage[i], i), -62, -48, 124, 100); c.restore(); label(names[i], x, y + 106, 24, colors[i], 5); } label("CÓDIGO  KBQE", W / 2, 90, 42, gold, 7); })],
@@ -6618,11 +6724,11 @@ function gar(p, from = 0) {
           ),
         )
         .join("") +
-      "</div>" + ficha(k, p) + paleta(p, (t) => "pintar(" + p + "," + t + ");gar(" + p + "," + from + ")") +
-      row(
+      "</div>" + ficha(k, p) + paleta(p, (t) => "pintar(" + p + "," + t + ");gar(" + p + "," + from + ")") + vitrine(p, (m) => "usarSkin(" + p + "," + m + ");gar(" + p + "," + from + ")") +
+      '<div class="fixo">' + row(
         B("Trocar piloto", "gar(" + ((p + 1) % 8) + ")", "", !!from) +
           B("Confirmar", from ? "setup(" + kind + ")" : "home()", "gold"),
-      ),
+      ) + "</div>",
     from ? "setup(" + kind + ")" : "home()",
   );
 }
@@ -6748,7 +6854,7 @@ function next() {
       tilt: 0,
     }),
   );
-  S.pt = pintura.slice();
+  S.pt = pintura.slice(); S.sk = skins.slice(); S.cr = coroa;
   S.clima = race ? (mode == 1 && climaEsc >= 0 ? climaEsc : climaDe(S.map)) : 1;
   if (race) prepararCorrida();
   play();
@@ -7275,6 +7381,7 @@ function encerrar(ordemFinal) {
       mode == 2 ? pontos(S.ps.length)[S.order.indexOf(a.id)] : +(a.id == S.order[0]);
   ultimaOrdem = semFrank(S.order);
   marcarMatadores();
+  decidirCoroa(); S.cr = coroa;
   S.done = true;
   S.final =
     mode == 1 ||
@@ -7288,7 +7395,7 @@ function encerrar(ordemFinal) {
   if (net) cast({ s: S, n: corrida, pl: placar });
 }
 function result() {
-  guardarMatadores();
+  guardarMatadores(); contarPremios();
   if (S.race && podioDe !== S && S.order.length > 1) return abrirPodio();
   if (!S.race) tocar("chegada");
   if (mode == 3) return resultadoTemporada();
