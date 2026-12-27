@@ -1,6 +1,6 @@
 {
  "id": "/jogos/Kalhambeque/",
- "name": "Kalhambeque",
+ "name": "Clube Kalhambeque Maluco",
  "short_name": "Kalhambeque",
  "description": "Corrida arcade em pistas da Amazônia, com temporada, oficina, nitro e poderes. Jogue solo, em dupla ou com até 8 pessoas, cada uma no próprio celular.",
  "lang": "pt-BR",
@@ -16,25 +16,25 @@
  "theme_color": "#122b34",
  "icons": [
   {
-   "src": "icone-192.png",
+   "src": "chefes-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icone-192.png",
+   "src": "chefes-mask-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "maskable"
   },
   {
-   "src": "icone-512.png",
+   "src": "chefes-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icone-512.png",
+   "src": "chefes-mask-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"

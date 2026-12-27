@@ -10,14 +10,17 @@ export type Jogo = {
   nome: string;
   /** Nome exato da pasta em `public/jogos/` (maiúsculas contam no servidor). */
   pasta: string;
+  /** Imagem do card, quando não é a `og.jpg` (nome novo a cada arte: o servidor guarda por um ano). */
+  capa?: string;
   descricao: string;
   etiquetas: string[];
 };
 
 export const JOGOS: Jogo[] = [
   {
-    nome: "Kalhambeque",
+    nome: "Clube Kalhambeque Maluco",
     pasta: "Kalhambeque",
+    capa: "capa-21.jpg",
     descricao:
       "Corrida em pistas da Amazônia, com nitro, armas e oficina. Dispute uma temporada inteira contra os robôs ou chame até 8 pessoas.",
     etiquetas: ["Corrida", "1 a 8 pessoas", "Celular e computador"],
