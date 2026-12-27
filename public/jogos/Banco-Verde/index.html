@@ -123,6 +123,7 @@ td.on{background:#ffe14a}
 @media(max-width:380px){.nego>div{grid-template-columns:34px minmax(0,1fr);gap:0 4px;padding:4px 4px;border-left-width:7px}.nego canvas{width:34px;height:34px}}
 @media(orientation:landscape){body:not(.tv) .nego{grid-template-columns:1fr;gap:4px}body:not(.tv) .nego svg{display:none}body:not(.tv) .nego>div{grid-template-columns:34px auto minmax(0,1fr);padding:2px 6px}body:not(.tv) .nego canvas{width:34px;height:34px;grid-row:auto}body:not(.tv) .nego b{max-width:110px}}
 @media(orientation:landscape) and (max-width:1000px){#barrab{gap:4px}#barrab button{flex:1 1 40%;padding:2px 3px;min-height:36px;font-size:14px}}
+.pessoa.vira{flex:auto;width:100%;border:3px solid var(--t);border-left:12px solid var(--c);background:#fff;text-align:left;font-family:inherit;color:inherit;cursor:pointer}.pessoa.vira b{flex:1;min-width:0}.pessoa.vira em{font:400 15px "Lilita One",sans-serif;background:#ffcf33;border:2px solid var(--t);border-radius:9px;padding:4px 8px}
 </style></head><body>
 <canvas id="campo" aria-label="Tabuleiro"></canvas>
 <div id="jogo" hidden><div id="topo"><div id="rodada"></div><button class="ic" data-a="hist" aria-label="O que rolou"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></button><button class="ic" id="bsom" data-a="som" aria-label="Desligar som"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="#1b1730"/><path class="o" d="M17 8c2 2 2 6 0 8"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button><button class="ic" data-a="sair" aria-label="Sair da partida"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
@@ -3097,8 +3098,8 @@ function jogar(i, a, auto) {
   const antes = lance1(J), ev = agir(J, i, a); if (!ev) return false; mesmo = PARALELO.test(a.t) && antes == lance1(J); if (!auto) J.ps[i].lento = 0; if (a.t == "passo" && resta > 4 && tipo == "local") resta = 4; publicar(ev); return true;
 }
 let mesmo = false;
-function publicar(ev) {
-  if (!ev) return; const p = { n: J.n, ev, J: copia(J), t: mesmo ? 0 : tempoDe(J), m: mesmo ? 1 : 0 }; mesmo = false; if (tipo == "host") cast({ j: p }); if (tipo == "local") guardar("jogo", J.fase == "fim" ? null : J); aplicar(p);
+function publicar(ev, t) {
+  if (!ev) return; const p = { n: J.n, ev, J: copia(J), t: mesmo ? 0 : t ?? tempoDe(J), m: mesmo ? 1 : 0 }; mesmo = false; if (tipo == "host") cast({ j: p }); if (tipo == "local") guardar("jogo", J.fase == "fim" ? null : J); aplicar(p);
 }
 function agora(a, i = ator(V)) { // jogada feita nesta tela
   if (!V || (!PARALELO.test(a.t) && a.t != "lance" && a.t != "passo" && animando)) return;
@@ -3205,7 +3206,7 @@ const ANIMA = {
   placa({ i, k, v }) { setTimeout(() => tela.dataset.t == "placas" && V && telaPlacas(), 40); if (meu(i)) dizer(v ? `Placa posta: ${CASAS[k].n} por ${din(v)}.` : `Placa tirada de ${CASAS[k].n}.`); if (!v) return; logar(`${nome(i)} pôs <b>${CASAS[k].n}</b> à venda por ${din(v)}`); diz(i, "Vende-se!"); if (!meu(i) && meus().some((j) => !CASAS[k].est && V.neg[PAR[k]].d == j)) dizer(`${CASAS[k].n} à venda por ${din(v)}. Fecha a tua dupla!`); },
   async leva({ o }) { narra(`${nome(o.de)} comprou <b>${CASAS[o.quero[0]].n}</b> de ${nome(o.para)} pela placa de Vende-se`, o.de, "festa"); await lendo(0.8); },
   async divida(e) { if (e.rep) return; cam.foco = 0; narra(`${nome(e.i)} deve <b>${din(e.v)}</b>${e.para >= 0 ? ` para ${nome(e.para)}` : ""} e não tem o dinheiro. Hora de levantar a grana!`, e.i, "triste"); sente(e.i, "triste", 2); som("triste"); await lendo(1.6); },
-  async caiu(e) { V.ps[e.i].bot = true; dizer(V.ps[e.i].n + " caiu. O robô assumiu."); }, async voltou(e) { V.ps[e.i].bot = false; dizer(V.ps[e.i].n + " voltou!"); },
+  async caiu(e) { V.ps[e.i].bot = true; dizer(V.ps[e.i].n + " saiu. O robô assumiu."); }, async assumiu(e) { Object.assign(V.ps[e.i], { bot: false, n: e.n, p: e.p }); $("#rank").dataset.g = ""; hud(); narra(`<b>${nome(e.i)}</b> entrou no lugar do robô ${esc(e.de)}!`, e.i, "festa"); await lendo(1); }, async voltou(e) { V.ps[e.i].bot = false; dizer(V.ps[e.i].n + " voltou!"); },
   async fim() { cam.foco = 0; som("fim"); faixa("Acabou!", "Contando o patrimônio…"); await espera(1.8); V.fase = "fim"; telaFim(); },
 };
 const REACOES = ["Égua!", "Te mete!", "Paga, mana!"];
@@ -3490,7 +3491,7 @@ const duracao = (n) => { const v = rodadas(n); return `<div class="rodadas"><h3>
 const salvo = () => { const j = ler("jogo", null); return j && Array.isArray(j.ps) && j.neg?.length == CASAS.length && j.fase != "fim" ? j : null; };
 const VITRINE = { neg: CASAS.map((q, k) => (q.t == "neg" ? { d: k % 4 ? k % 8 : -1, nv: 1 + (k % 3), ass: 0 } : null)), ps: OBJETOS.map((_, o) => ({ o, pos: o * 3, vis: false })) };
 // Celular que guardou a página antiga: confere a edição no site e recarrega sozinho.
-const EDICAO = 14;
+const EDICAO = 15;
 async function novidade() {
   if (semRede() || !/^https?:$/.test(location.protocol)) return;
   try { const d = await (await fetch(location.pathname + "versao.json?" + Date.now(), { cache: "no-store" })).json(); if (d.v > EDICAO && !V && !rede && !location.search.includes("v=" + d.v)) location.replace(location.pathname + "?v=" + d.v + location.hash); } catch {}
@@ -3504,7 +3505,7 @@ function menu() {
 const TELAS = {
   solo() { abrir("solo", `<div class="caixa"><h2>Contra os robôs</h2>${quem()}${opc("Robôs", "rob", [1, 2, 3, 5, 7].map((n) => [n, n]), cfg.rob)}${opc("Nível", "niv", [[0, "Fácil"], [1, "Normal"], [2, "Difícil"]], cfg.niv)}${duracao(cfg.rob + 1)}<div class="fim">${B("Voltar", "casa", "cl")}${B("Jogar", "irsolo", "am")}</div></div>`); },
   celular() { const n = cfg.gente; cfg.extra = min(cfg.extra, 8 - n); abrir("celular", `<div class="caixa"><h2>Mesmo celular</h2>${opc("Pessoas", "gente", [2, 3, 4, 5, 6, 7, 8].map((x) => [x, x]), n)}${n < 8 ? opc("Robôs", "extra", [0, 1, 2, 3].filter((x) => x + n < 9).map((x) => [x, x]), cfg.extra) : ""}${duracao(n + cfg.extra)}<p>Toca no rosto ou no objeto para escolher.</p><div class="lista">${Array.from({ length: n }, (_, i) => `<div class="pessoa" style="--c:${cor(i)}"><button data-a="escolha" data-v="p:${i}" aria-label="Escolher personagem">${cara(cfg.tipos[i], i)}</button><button data-a="escolha" data-v="o:${i}" aria-label="Escolher objeto">${obj(cfg.objs[i])}</button><input id="nome${i}" maxlength="12" autocomplete="off" aria-label="Nome da pessoa ${i + 1}" value="${esc(cfg.nomes[i] || "")}" placeholder="${PESSOAS[cfg.tipos[i]].n}"></div>`).join("")}</div><div class="fim">${B("Voltar", "casa", "cl")}${B("Jogar", "ircelular", "am")}</div></div>`); },
-  sala() { abrir("sala", `<div class="caixa"><h2>Sala online</h2>${quem()}<div class="fim">${B("Criar sala", "criar", "am")}</div><div class="entrar"><input id="codigo" maxlength="4" placeholder="Código" autocomplete="off" autocapitalize="characters" aria-label="Código da sala">${B("Entrar", "entrar", "az")}</div><small>De 2 a 8 pessoas, cada uma no próprio celular. Quem cria a sala precisa deixar o jogo aberto na tela.</small><div class="usatv"><p><b>Vai jogar com uma TV ou computador grande?</b> Abre o jogo nela, põe o código em cima e toca aqui. Ela só mostra o tabuleiro e não ocupa vaga.</p>${B("Usar como TV", "tv", "cl")}</div><div class="fim">${B("Voltar", "casa", "cl")}</div></div>`); if (convite) $("#codigo").value = convite; },
+  sala() { abrir("sala", `<div class="caixa"><h2>Sala online</h2>${quem()}<div class="fim">${B("Criar sala", "criar", "am")}</div><div class="entrar"><input id="codigo" maxlength="4" placeholder="Código" autocomplete="off" autocapitalize="characters" aria-label="Código da sala">${B("Entrar", "entrar", "az")}</div><small>De 2 a 8 pessoas, cada uma no próprio celular. Se alguém sair, até quem criou, um robô assume e a partida continua. Quem chega depois pode entrar no lugar de um robô.</small><div class="usatv"><p><b>Vai jogar com uma TV ou computador grande?</b> Abre o jogo nela, põe o código em cima e toca aqui. Ela só mostra o tabuleiro e não ocupa vaga.</p>${B("Usar como TV", "tv", "cl")}</div><div class="fim">${B("Voltar", "casa", "cl")}</div></div>`); if (convite) $("#codigo").value = convite; },
   // Cada objeto é de uma pessoa só: a janela mostra com quem está cada um. i: posição no Mesmo celular; "s": sala.
   // Janela para escolher personagem (p) ou objeto (o). i: posição na lista do Mesmo celular.
   escolha(q, i = null) {
@@ -3512,7 +3513,7 @@ const TELAS = {
     $("#popup").innerHTML = `<div class="caixa" role="dialog" aria-modal="true" aria-label="${P1 ? "Escolher personagem" : "Escolher objeto"}"><h2>${P1 ? "Escolhe teu personagem" : "Escolhe teu objeto"}</h2><div class="vitrine"><button data-a="gira" data-v="-1" aria-label="Anterior">‹</button><canvas id="grande" width="480" height="360"></canvas><button data-a="gira" data-v="1" aria-label="Próximo">›</button></div><h3 id="qual"></h3><div class="quem">${nomes.map((n, k) => `<button class="tipo" data-a="olhar" data-v="${k}" ${de[k] ? "disabled" : ""}>${P1 ? cara(k, i ?? k) : obj(k)}<span>${de[k] ? "Com " + esc(de[k]) : n}</span></button>`).join("")}</div><div class="fim">${B("Cancelar", "fpopup", "cl")}${B("Escolher", "escolhi", "am")}</div></div>`;
     $("#popup").hidden = false; caras($("#popup")); olharOpcao(X.v);
   },
-  regras() { abrir("regras", `<div class="caixa"><h2>Como jogar</h2><ol><li><b>Segura o dado</b> para chacoalhar e solta para jogar. É <b>um lançamento por vez</b>, qualquer que seja o número.</li><li><b>★</b> avisa quando alguém pode fechar uma dupla ou ficar com as 4 companhias já no próximo dado.</li><li>No fim de cada rodada, um <b>resumo</b> mostra quem ganhou e quem perdeu.</li><li>Na sala online, dá para usar uma <b>TV</b> só para mostrar o tabuleiro: Sala online, código, Usar como TV.</li><li>Antes de jogar, a faixa em cima do botão mostra <b>o que acontece com cada número do dado</b>: vermelho paga, verde ganha ou passa de graça, branco está livre, amarelo é teu.</li><li>Caiu em negócio livre? <b>Compra</b> ou manda para o <b>leilão</b> de 10 segundos.</li><li>Caiu no negócio dos outros? Paga aluguel.</li><li><b>Companhias:</b> Água, Transporte, Energia e Internet, uma em cada lado. O aluguel é <b>o número do dado vezes um valor</b>: $${REG.vezes.join(", $")}, para quem tem 1, 2, 3 ou as 4. Companhia não cresce.</li><li><b>Fecha a dupla</b> da mesma cor e o aluguel dobra. Com a dupla, dá para crescer um negócio antes de jogar o dado. Caindo no que é teu, também.</li><li><b>Propor:</b> compra ou vende só com dinheiro, ou troca negócio por negócio. <b>Só na tua vez, antes do dado</b>, e uma negociação por vez. Todo mundo vê a proposta sendo montada. Na sala online, são <b>15 segundos</b> para montar. Depois de enviada, a conversa toda tem <b>15 segundos</b>: aceitar, mudar ou recusar. Acabou o tempo, não tem negócio.</li><li><b>Vende-se:</b> toca no botão <b>Vende-se</b>, põe o preço nos teus negócios quando quiser, e qualquer um compra com um toque, na vez dele. Lá também aparece o que os outros estão vendendo.</li><li><b>Ranking:</b> fica no canto e mostra o patrimônio. Toca nele para ver a mesa com os negócios de todos.</li><li>A ordem é sorteada, e quem joga depois começa com um pouco mais de dinheiro.</li><li>Nas <b>3 últimas rodadas</b>, o aluguel sobe 50%.</li><li>Faltou dinheiro para pagar? Tu escolhe: <b>vender</b> à banca por 60% do valor, <b>hipotecar</b> por 50% e continuar dono, ou <b>leiloar</b> para os outros.</li><li><b>Hipotecado</b> não cobra aluguel. Para liberar, na tua vez e antes do dado, toca em <b>Pagar o banco</b>: custa 60% do valor. Tocando em um negócio teu, dá também para hipotecar ou leiloar (um leilão por vez).</li><li>Acabou tudo, tu vira <b>Visagem</b>: assombra negócios e, com dois sustos, volta à vida.</li><li>O negócio comprado fica da <b>cor do dono</b>, e o <b>rosto dele aparece do lado de fora</b> do tabuleiro. Os teus têm borda dourada e <b>estrela</b>; tracejado está livre; faixa ligando dois é dupla fechada.</li></ol><p>No fim, vence o <b>maior patrimônio</b>: dinheiro, negócios e obras.</p><p>Toca em qualquer casa para ver os valores. Toca para pular uma mensagem. O relógio lá em cima mostra tudo o que já rolou.</p><div class="fim">${B("Entendi", "casa", "am")}</div></div>`); },
+  regras() { abrir("regras", `<div class="caixa"><h2>Como jogar</h2><ol><li><b>Segura o dado</b> para chacoalhar e solta para jogar. É <b>um lançamento por vez</b>, qualquer que seja o número.</li><li><b>★</b> avisa quando alguém pode fechar uma dupla ou ficar com as 4 companhias já no próximo dado.</li><li>No fim de cada rodada, um <b>resumo</b> mostra quem ganhou e quem perdeu.</li><li>Na sala online, <b>saiu alguém, entra um robô</b>, mesmo se for quem criou a sala. Quem chega com a partida andando pode <b>assumir um robô</b>.</li><li>Na sala online, dá para usar uma <b>TV</b> só para mostrar o tabuleiro: Sala online, código, Usar como TV.</li><li>Antes de jogar, a faixa em cima do botão mostra <b>o que acontece com cada número do dado</b>: vermelho paga, verde ganha ou passa de graça, branco está livre, amarelo é teu.</li><li>Caiu em negócio livre? <b>Compra</b> ou manda para o <b>leilão</b> de 10 segundos.</li><li>Caiu no negócio dos outros? Paga aluguel.</li><li><b>Companhias:</b> Água, Transporte, Energia e Internet, uma em cada lado. O aluguel é <b>o número do dado vezes um valor</b>: $${REG.vezes.join(", $")}, para quem tem 1, 2, 3 ou as 4. Companhia não cresce.</li><li><b>Fecha a dupla</b> da mesma cor e o aluguel dobra. Com a dupla, dá para crescer um negócio antes de jogar o dado. Caindo no que é teu, também.</li><li><b>Propor:</b> compra ou vende só com dinheiro, ou troca negócio por negócio. <b>Só na tua vez, antes do dado</b>, e uma negociação por vez. Todo mundo vê a proposta sendo montada. Na sala online, são <b>15 segundos</b> para montar. Depois de enviada, a conversa toda tem <b>15 segundos</b>: aceitar, mudar ou recusar. Acabou o tempo, não tem negócio.</li><li><b>Vende-se:</b> toca no botão <b>Vende-se</b>, põe o preço nos teus negócios quando quiser, e qualquer um compra com um toque, na vez dele. Lá também aparece o que os outros estão vendendo.</li><li><b>Ranking:</b> fica no canto e mostra o patrimônio. Toca nele para ver a mesa com os negócios de todos.</li><li>A ordem é sorteada, e quem joga depois começa com um pouco mais de dinheiro.</li><li>Nas <b>3 últimas rodadas</b>, o aluguel sobe 50%.</li><li>Faltou dinheiro para pagar? Tu escolhe: <b>vender</b> à banca por 60% do valor, <b>hipotecar</b> por 50% e continuar dono, ou <b>leiloar</b> para os outros.</li><li><b>Hipotecado</b> não cobra aluguel. Para liberar, na tua vez e antes do dado, toca em <b>Pagar o banco</b>: custa 60% do valor. Tocando em um negócio teu, dá também para hipotecar ou leiloar (um leilão por vez).</li><li>Acabou tudo, tu vira <b>Visagem</b>: assombra negócios e, com dois sustos, volta à vida.</li><li>O negócio comprado fica da <b>cor do dono</b>, e o <b>rosto dele aparece do lado de fora</b> do tabuleiro. Os teus têm borda dourada e <b>estrela</b>; tracejado está livre; faixa ligando dois é dupla fechada.</li></ol><p>No fim, vence o <b>maior patrimônio</b>: dinheiro, negócios e obras.</p><p>Toca em qualquer casa para ver os valores. Toca para pular uma mensagem. O relógio lá em cima mostra tudo o que já rolou.</p><div class="fim">${B("Entendi", "casa", "am")}</div></div>`); },
 };
 let X = null;
 function pegos(i) {
@@ -3576,6 +3577,7 @@ const ACOES = {
   irsolo() { const l = [{ n: nomeEu(), p: eu.p, o: eu.o }]; novaPartida([...l, ...robos(cfg.rob, cfg.niv, l)], "local", rodadas(cfg.rob + 1)); },
   ircelular() { const l = Array.from({ length: cfg.gente }, (_, i) => ({ n: (cfg.nomes[i] || PESSOAS[cfg.tipos[i]].n).slice(0, 12), p: cfg.tipos[i], o: cfg.objs[i] })); novaPartida([...l, ...robos(cfg.extra, cfg.niv, l)], "local", rodadas(l.length + cfg.extra)); },
   continuar() { const j = salvo(); if (!j) return menu(); tipo = "local"; assumir(j, j.fase == "leilao" ? 10 : j.fase == "troca" ? LIMITE.troca : 0); },
+  assume(i) { mandar(link, { quer: +i }); },
   denovo() { if (tipo == "host") return voltarSala(); novaPartida(J.ps, "local", J.max); },
   sim: () => agora({ t: "sim" }), nao: () => agora({ t: "nao" }), cresce: (v) => agora({ t: "cresce", k: +v }), ir: (v) => agora({ t: "ir", k: +v }),
   lance(v) { const [i, x] = v.split(":").map(Number); agora({ t: "lance", v: x }, i); }, passo: () => agora({ t: "passo" }, eu1()), ninguem() { for (const i of meus()) if (V.lei && i != V.lei.top && !V.ps[i].vis) jogar(i, { t: "passo" }); },
@@ -3595,7 +3597,7 @@ const ACOES = {
   poeplaca(k) { const v = floor(+$("#pv").value.replace(/\D/g, "") || 0); if (!v) return dizer("Diz o preço da placa."); fechar(); agora({ t: "placa", k: +k, v }, V.neg[k].d); }, tiraplaca(k) { fechar(); agora({ t: "placa", k: +k, v: 0 }, V.neg[k].d); }, levar(k) { const v = V.neg[k].pv; fechar(); agora({ t: "leva", k: +k, v }, eu1()); },
   negs: () => telaMesa(), ver: (i) => telaMesa(+i), casa1: (k) => telaCasa(+k), re: reagir,
   som() { mudo = !mudo; guardar("mudo", mudo); $("#bsom").classList.toggle("off", mudo); $("#bsom").setAttribute("aria-label", mudo ? "Ligar som" : "Desligar som"); },
-  sair() { abrir("sair", `<div class="caixa"><h2>Sair da partida?</h2>${tipo == "local" ? "<p>Ela fica guardada neste aparelho.</p>" : ""}<div class="fim">${B("Continuar", "fechar", "am")}${B("Sair", "casa", "cl")}</div></div>`); },
+  sair() { abrir("sair", `<div class="caixa"><h2>Sair da partida?</h2>${tipo == "local" ? "<p>Ela fica guardada neste aparelho.</p>" : ehTv ? "" : "<p>Um robô fica no teu lugar e os outros continuam. Para voltar, entra com o código " + sala + ".</p>"}<div class="fim">${B("Continuar", "fechar", "am")}${B("Sair", "casa", "cl")}</div></div>`); },
   criar: () => criarSala(), entrar: () => entrarSala($("#codigo").value), tv: () => entrarSala($("#codigo").value, true), cheia: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => {})), comecar: () => comecarSala(), robos: () => { salaRobos = !salaRobos; lobby(); }, copiar: () => copiarLink(),
 };
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-a]"); if (!b || b.disabled) return; ligarSom(); som("clique"); ACOES[b.dataset.a]?.(b.dataset.v); });
@@ -3746,15 +3748,21 @@ class Rele {
 
 // ---------- Sala online ----------
 // O celular de quem cria a sala é o juiz: recebe as jogadas, sorteia e avisa todos.
-const PASTA = "Banco-Verde", SITE = "https://ousadiamarketing.com.br/jogos/" + PASTA + "/", VERSAO = 6, PREFIXO = "faturar-ousadia-v1-", LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ";
+const PASTA = "Banco-Verde", SITE = "https://ousadiamarketing.com.br/jogos/" + PASTA + "/", VERSAO = 7, PREFIXO = "faturar-ousadia-v1-", LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ";
+// Se ele sai ou cai, o próximo da fila (`herdeiros`) vira o juiz com o último estado recebido, e um robô fica no lugar.
+// `reino` conta as trocas: se dois se acharem juiz, vale o número maior e o outro volta como convidado.
+let reino = 1, chefe = null, herdeiros = [], mesaId = "", espiam = [], ausentes = new Map(), quedas = {}, avisaChefe = null;
+const digital = (t) => { let a = 2166136261, b = 5381; for (const q of String(t)) { a = Math.imul(a ^ q.charCodeAt(0), 16777619); b = (Math.imul(b, 33) + q.charCodeAt(0)) | 0; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); }; // reconhece quem volta sem espalhar a ficha
+const fila2 = () => pares.filter((l) => !l.tv && (!J || J.ps.some((p) => p.pid === l.pid && !p.bot))).map((l) => l.pid);
+function passaSala() { const s = fila2(); for (const l of [...pares, ...espiam]) mandar(l, s.length ? { passa: s[0] } : { err: "A sala foi encerrada." }); }
 let rede = null, link = null, pares = [], meuPid = 0, sala = "", membros = [], salaRobos = false, salaDur = 0, salaRel = 0, expira = 0, ultPid = 0, trava = null, convite = "", ultimo = 0, pulso = 0;
 // `rede` reúne os dois caminhos: ligação direta (p2p) e servidores de passagem (reles).
 const ficha = (() => { try { let v = sessionStorage.getItem("faturar:tk"); if (!v) sessionStorage.setItem("faturar:tk", (v = Math.random().toString(36).slice(2))); return v; } catch { return Math.random().toString(36).slice(2); } })();
 function mandar(l, m) { try { if (l?.open) l.send(m); } catch {} }
 function cast(m) { for (const l of pares) mandar(l, m); }
 function sairSala() {
-  clearTimeout(salaRel); clearInterval(pulso); const n = rede; if (n && tipo == "host") cast({ err: "A sala foi encerrada." }); else mandar(link, { tchau: 1 });
-  rede = link = null; pares = []; membros = []; if (n) desligar(n);
+  clearTimeout(salaRel); clearInterval(pulso); const n = rede; if (n && tipo == "host") passaSala(); else mandar(link, { tchau: 1 });
+  rede = link = null; pares = []; espiam = []; membros = []; herdeiros = []; chefe = avisaChefe = null; ausentes.clear(); quedas = {}; if (n) desligar(n);
   try { trava?.release(); } catch {} trava = null; try { if (n && /^#sala-/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); } catch {}
 }
 function desligar(n) { for (const q of n.reles) q.fechar(); setTimeout(() => { try { n.p2p?.destroy(); } catch {} }, 300); }
@@ -3767,14 +3775,16 @@ const semRede = () => typeof WebSocket == "undefined" || /claude/i.test(location
 const ligando = (t) => abrir("ligando", `<div class="caixa"><h2>${t}</h2><p>Sala ${sala}</p><div class="fim">${B("Cancelar", "casa", "cl")}</div></div>`);
 function criarSala() {
   if (semRede()) return dizer("A sala online só funciona no site da Ousadia.");
-  sairSala(); tipo = "host"; meuPid = 0; ultPid = 0; membros = [{ pid: 0, n: nomeEu(), p: eu.p, o: eu.o }];
-  sala = Array.from({ length: 4 }, () => um([...LETRAS])).join(""); ligando("Abrindo a sala…");
+  sairSala(); tipo = "host"; meuPid = 0; ultPid = 0; reino = 1; chefe = 0; mesaId = Math.random().toString(36).slice(2, 10); membros = [{ pid: 0, h: digital(ficha), n: nomeEu(), p: eu.p, o: eu.o }];
+  sala = Array.from({ length: 4 }, () => um([...LETRAS])).join(""); try { history.replaceState(null, "", "#sala-" + sala); } catch {} ligando("Abrindo a sala…"); abrirMesa();
+}
+function abrirMesa() { // liga este celular como juiz da sala
   const n = (rede = { reles: [], p2p: null }), T = TOPICO + sala, virtuais = new Map();
   // Basta um caminho responder para a sala abrir. Os outros continuam tentando.
   const abriu = () => { if (n !== rede || tela.dataset.t != "ligando") return; clearTimeout(salaRel); acesa(); lobby(); };
   salaRel = setTimeout(() => n === rede && tela.dataset.t == "ligando" && falha("Não consegui abrir a sala. Confira a internet."), 20000);
   const porRele = (_, m, rele) => {
-    if (n !== rede || !m?.id) return; const d = m.d || {}; let l = virtuais.get(m.id);
+    if (n !== rede || !m) return; if (m.reino) return disputa(m); if (!m.id) return; const d = m.d || {}; let l = virtuais.get(m.id);
     if (d.ola) return rele.publicar(T + "/c/" + m.id, { ola: VERSAO });
     if (!l || !l.open) {
       if (!d.oi) { if (!d.tchau) rele.publicar(T + "/c/" + m.id, { novo: 1 }); return; }
@@ -3783,18 +3793,36 @@ function criarSala() {
     l.rele = rele; l.visto = performance.now(); ouvir(l, d);
   };
   n.reles = abrirReles([T + "/h"], porRele, abriu);
-  try {
-    const q = (n.p2p = novoPeer(PREFIXO + sala)); q.on("open", abriu); q.on("error", () => {});
+  const direto = () => { try {
+    if (n !== rede) return; const q = (n.p2p = novoPeer(PREFIXO + sala)); q.on("open", abriu); q.on("error", (e) => { if (e?.type == "unavailable-id") { try { q.destroy(); } catch {} setTimeout(direto, 8000); } });
     q.on("disconnected", () => setTimeout(() => { try { if (n === rede && !q.destroyed && !document.hidden) q.reconnect(); } catch {} }, 1500));
     q.on("connection", (l) => { l.on("data", (d) => { if (n !== rede || !d) return; l.visto = performance.now(); ouvir(l, d); }); l.on("close", () => n === rede && saiu(l)); l.on("error", () => n === rede && saiu(l)); });
-  } catch {}
+  } catch {} }; direto();
   // Batimento: mostra que a sala vive e deixa o convidado perceber se perdeu alguma mensagem.
   let ult = performance.now();
   pulso = setInterval(() => {
     if (n !== rede) return; const t = performance.now();
-    if (t - ult < 4000) for (const l of [...pares]) if (t - (l.visto || t) > 12000) { try { l.close(); } catch {} saiu(l); }
-    ult = t; cast({ hb: 1, n: J ? J.n : 0, m: membros.length });
+    // Se foi este celular que ficou sem internet, não derruba ninguém: espera voltar.
+    if (t - ult < 4000 && (n.reles.some((q) => q.ok) || pares.some((l) => t - (l.visto || t) < 5000))) for (const l of [...pares, ...espiam]) if (t - (l.visto || t) > 12000) { try { l.close(); } catch {} saiu(l); }
+    ult = t; const eu3 = { c: meuPid, r: reino, id: mesaId };
+    cast({ hb: 1, n: J ? J.n : 0, m: membros.length, s: fila2(), ...eu3 });
+    for (const q of n.reles) q.publicar(T + "/h", { reino, id: mesaId, pid: meuPid });
+    for (const l of espiam) { mandar(l, { hb: 1, esp: 1, ...eu3 }); mandaVagas(l, true); }
+    // Trocou o juiz: quem não reapareceu em 12 segundos também vira robô.
+    for (const [pid, ate] of [...ausentes]) if (t > ate) { ausentes.delete(pid); if (pares.some((l) => l.pid === pid)) continue; if (J) derruba(pid); else { membros = membros.filter((m) => m.pid !== pid); lobby(); } }
   }, 1500);
+}
+function disputa(m) { if (m.id === mesaId && (m.reino > reino || (m.reino == reino && m.pid < meuPid))) abdicar(); }
+function abdicar() { // outro celular já cuida da sala: volta para ela como convidado
+  tipo = "guest"; pares = []; espiam = []; herdeiros = []; ausentes.clear(); religar("Voltando para a sala…");
+}
+function assumirSala() { // este celular passa a ser o juiz
+  const velho = rede, ex = chefe; clearInterval(pulso); link = null; tipo = "host"; reino++; chefe = meuPid; avisaChefe = null; if (velho) desligar(velho); pares = []; espiam = []; quedas = {}; mandando = 0;
+  ultPid = max(ultPid, ...membros.map((m) => m.pid), ...(J ? J.ps.map((p) => p.pid ?? 0) : [0])); ausentes = new Map(); const ate = performance.now() + 12000;
+  for (const m of membros) if (m.pid !== meuPid && m.pid !== ex && (!J || J.ps.some((p) => p.pid === m.pid && !p.bot))) ausentes.set(m.pid, ate);
+  if (!J) { membros = membros.filter((m) => m.pid !== ex); cfg.dur = salaDur; abrirMesa(); lobby(); return dizer("Agora a sala está contigo."); }
+  J = copia(fila.length ? fila[fila.length - 1].J : J); if (tela.dataset.t == "ligando") { fechar(); if (!animando) painel(); }
+  abrirMesa(); derruba(ex); dizer("A partida continua. Agora a sala está contigo.");
 }
 const limpo = (s) => String(s ?? "").replace(/\s+/g, " ").trim().slice(0, 12);
 // Cada objeto é de uma pessoa só. Quem chega primeiro fica; o outro recebe um livre e pode trocar.
@@ -3802,7 +3830,7 @@ const comObjeto = (o, pid) => membros.find((m) => m.o === o && m.pid !== pid);
 const objetoLivre = (o) => { o = OBJETOS[o] ? +o : 0; return comObjeto(o) ? OBJETOS.findIndex((_, k) => !comObjeto(k)) : o; };
 let pedido = null;
 function trocarObjeto(pid, o) { const m = membros.find((q) => q.pid === pid); if (!J && m && OBJETOS[o] && !comObjeto(+o, pid)) m.o = +o; lobby(); }
-function pedirObjeto(o) { if (tipo == "host") { eu.o = o; salvar(); return trocarObjeto(0, o); } pedido = o; mandar(link, { obj: o }); }
+function pedirObjeto(o) { if (tipo == "host") { eu.o = o; salvar(); return trocarObjeto(meuPid, o); } pedido = o; mandar(link, { obj: o }); }
 function meuObjeto() { // confere o que a sala confirmou e avisa se outra pessoa pegou antes
   const m = membros.find((q) => q.pid === meuPid); if (!m) return; const quis = pedido ?? eu.o; pedido = null;
   if (m.o !== quis) { const d = comObjeto(quis, meuPid); dizer(`${OBJETOS[quis]} já está com ${d ? d.n : "outra pessoa"}. Teu objeto é: ${OBJETOS[m.o]}.`); }
@@ -3817,19 +3845,21 @@ function ouvir(l, d) {
       if (l.tv) return emDia(l); if (pares.filter((q) => q.tv).length >= 2) return mandar(l, { err: "Esta sala já tem 2 TVs." });
       l.tv = 1; l.pid = -100 - ++ultTv; pares.push(l); emDia(l); if (!J) lobby(); return;
     }
-    const tk = String(d.tk || ""), v = membros.find((m) => m.tk && m.tk == tk), jogando = !!J;
-    if (v) { const a = pares.find((q) => q.pid == v.pid); pares = pares.filter((q) => q != a); try { a?.close(); } catch {} l.pid = v.pid; }
+    const h = digital(d.tk || ""), jogando = !!J; let v = membros.find((m) => m.h && m.h == h); espiam = espiam.filter((q) => q !== l);
+    if (v && jogando && !J.ps.some((p) => p.pid === v.pid)) { membros = membros.filter((m) => m !== v); v = null; } // o lugar já é de outra pessoa
+    if (v) { const a = pares.find((q) => q.pid == v.pid); pares = pares.filter((q) => q != a); try { a?.close(); } catch {} l.pid = v.pid; ausentes.delete(v.pid); }
     else {
-      if (jogando) return mandar(l, { err: "A partida já começou. Espere a próxima." });
+      if (jogando) { l.oi = d; if (espiam.length < 8) { espiam.push(l); mandaVagas(l); } return; } // escolhe um robô para assumir
       if (membros.length >= 8) return mandar(l, { err: "A sala já tem 8 pessoas." });
-      l.pid = ++ultPid; membros.push({ pid: l.pid, tk, n: limpo(d.n) || "Visitante", p: PESSOAS[d.p] ? +d.p : 0, o: objetoLivre(d.o) });
+      l.pid = ++ultPid; membros.push({ pid: l.pid, h, n: limpo(d.n) || "Visitante", p: PESSOAS[d.p] ? +d.p : 0, o: objetoLivre(d.o) });
     }
     pares.push(l); mandar(l, { eu: l.pid });
-    if (jogando) { const i = J.ps.findIndex((q) => q.pid == l.pid); if (J.ps[i]?.caiu) { J.ps[i].bot = J.ps[i].caiu = false; aviso([{ e: "voltou", i }]); } emDia(l); }
+    if (jogando) { const i = J.ps.findIndex((q) => q.pid == l.pid); if (J.ps[i]?.caiu) { J.ps[i].bot = J.ps[i].caiu = false; aviso([{ e: "voltou", i }], i); } emDia(l); }
     else lobby();
     return;
   }
   if (d.tchau) { l.close?.(); return saiu(l); }
+  if (espiam.includes(l)) return d.quer == null ? 0 : ocupar(l, +d.quer);
   if (!pares.includes(l)) return mandar(l, { novo: 1 });
   if (d.falta) return emDia(l);
   if (l.tv) return;
@@ -3843,17 +3873,35 @@ function ouvir(l, d) {
   }
   if (d.a && typeof d.a == "object" && (/^(lance|passo|placa)$/.test(d.a.t) || d.a.s == lance1(J))) { const antes = J.n; jogar(i, d.a); if (J.n == antes) emDia(l, true); }
 }
+// ---- Entrar no lugar de um robô ----
+// Quem acabou de cair tem 20 segundos para voltar antes de o lugar ficar livre.
+const livre = (p) => p && p.bot && !p.vis && J.fase != "fim" && !(p.caiu && performance.now() - (quedas[p.pid] ?? -1e9) < 20000);
+function mandaVagas(l, seMudou) {
+  if (!J) return; const v = J.ps.flatMap((p, i) => (livre(p) ? [{ i, n: p.n, p: p.p, o: p.o, d: p.din, q: donos(J, i).length, c: p.caiu ? 1 : 0 }] : [])), k = JSON.stringify([v, J.rod, J.fase == "fim"]);
+  if (seMudou && l.ultV == k) return; l.ultV = k; mandar(l, { vagas: v, rod: J.rod, max: J.max, fim: J.fase == "fim" ? 1 : 0 });
+}
+function ocupar(l, i) {
+  const p = J?.ps[i]; if (!livre(p)) { mandar(l, { tarde: 1 }); return mandaVagas(l); }
+  const d = l.oi, de = p.n; espiam = espiam.filter((q) => q !== l); if (p.pid >= 0) membros = membros.filter((m) => m.pid !== p.pid);
+  l.pid = ++ultPid; const m = { pid: l.pid, h: digital(d.tk || ""), n: limpo(d.n) || "Visitante", p: PESSOAS[d.p] ? +d.p : p.p, o: p.o }; membros.push(m); Object.assign(p, { pid: m.pid, n: m.n, p: m.p, bot: false, caiu: false, lento: 0 });
+  pares.push(l); mandar(l, { eu: l.pid }); cast({ mb: membros }); aviso([{ e: "assumiu", i, n: m.n, p: m.p, de }], i); emDia(l);
+}
 // Reenvia o estado inteiro para quem perdeu alguma coisa.
-const cadastro = () => ({ sala: membros.map(({ pid, n, p, o }) => ({ pid, n, p, o })), rb: salaRobos, dr: cfg.dur, tv: pares.filter((q) => q.tv).length });
-function emDia(l, nao) { mandar(l, { eu: l.pid }); if (J) mandar(l, { J, t: resta, nao }); else mandar(l, cadastro()); }
+const cadastro = () => ({ sala: membros, c: meuPid, r: reino, id: mesaId, rb: salaRobos, dr: cfg.dur, tv: pares.filter((q) => q.tv).length });
+function emDia(l, nao) { mandar(l, { eu: l.pid }); if (J) mandar(l, { J, t: resta, nao, mb: membros }); else mandar(l, cadastro()); }
 // Alguém caiu ou voltou: vale como acontecimento, para todos animarem na ordem.
-function aviso(ev) { J.n++; publicar(ev); }
+// Só mexe no relógio se for a vez dessa pessoa.
+function aviso(ev, i) { J.n++; publicar(ev, ator(J) == i || J.fase == "leilao" ? undefined : resta); }
+function derruba(pid) {
+  const i = J.ps.findIndex((q) => q.pid === pid), p = J.ps[i]; if (!p || p.bot || J.fase == "fim") return;
+  p.bot = p.caiu = true; p.niv = 1; quedas[pid] = performance.now(); aviso([{ e: "caiu", i }], i);
+}
 function saiu(l) {
+  espiam = espiam.filter((q) => q != l);
   if (!pares.includes(l)) return; pares = pares.filter((q) => q != l);
   if (!J) { membros = membros.filter((m) => m.pid != l.pid); return lobby(); }
   if (l.tv) return;
-  const i = J.ps.findIndex((q) => q.pid == l.pid), p = J.ps[i]; if (!p || p.bot || J.fase == "fim") return;
-  p.bot = p.caiu = true; p.niv = 1; aviso([{ e: "caiu", i }]);
+  derruba(l.pid);
 }
 function comecarSala() {
   if (tipo != "host" || J) return; let ps = membros.map(({ pid, n, p, o }) => ({ pid, n, p, o }));
@@ -3861,7 +3909,7 @@ function comecarSala() {
   if (ps.length < 2) return dizer("Espere alguém entrar ou ligue os robôs.");
   novaPartida(ps, "host", rodadas(ps.length));
 }
-function voltarSala() { ger++; J = V = null; fila = []; esperas.length = 0; animando = false; const vivos = new Set([0, ...pares.map((l) => l.pid)]); membros = membros.filter((m) => vivos.has(m.pid)); lobby(); }
+function voltarSala() { ger++; J = V = null; fila = []; esperas.length = 0; animando = false; const vivos = new Set([meuPid, ...pares.map((l) => l.pid)]); membros = membros.filter((m) => vivos.has(m.pid)); const q = espiam; espiam = []; lobby(); for (const l of q) ouvir(l, l.oi); }
 function lobby() {
   if (tipo == "host") cast(cadastro()); $("#jogo").hidden = true;
   const host = tipo == "host", url = (location.protocol.startsWith("http") ? location.origin + location.pathname : SITE) + "#sala-" + sala, vagas = max(membros.length, salaRobos ? 4 : 2), dur = host ? cfg.dur : salaDur; let qr = "";
@@ -3879,7 +3927,7 @@ function entrarSala(cod, tv = false) {
 }
 function tentar() {
   clearInterval(pulso); const velho = rede; link = null; if (velho) desligar(velho);
-  const n = (rede = { reles: [], p2p: null }), T = TOPICO + sala, id = Math.random().toString(36).slice(2, 12), t0 = performance.now(); let achou = null, ult = t0, eco = 0;
+  const n = (rede = { reles: [], p2p: null }), T = TOPICO + sala, id = Math.random().toString(36).slice(2, 12), t0 = performance.now(); let achou = null, ult = t0, eco = 0, semDono = 0, vazia = 0;
   const adotar = (l) => { if (n !== rede || link) return false; link = l; ultimo = performance.now(); mandar(l, apresenta()); acesa(); return true; };
   const chegou = (d, l) => { if (n !== rede || link !== l || !d) return; ultimo = performance.now(); receber(d); };
   // Caminho 1: ligação direta, quando a rede deixa.
@@ -3894,10 +3942,14 @@ function tentar() {
   const virtual = (rele) => (rele.elo ||= { open: true, rele, send(x) { rele.publicar(T + "/h", { id, d: x }); }, close() {} });
   n.reles = abrirReles([T + "/c/" + id], (_, d, rele) => { if (n !== rede) return; if (d.ola) { if (!link) { if (rele.casa) adotar(virtual(rele)); else achou ||= rele; } return; } chegou(d, virtual(rele)); });
   pulso = setInterval(() => {
-    if (n !== rede) return; const t = performance.now(), dormiu = t - ult > 3000; ult = t;
+    if (n !== rede) return; const t = performance.now(), passou = t - ult, dormiu = passou > 3000; ult = t;
     if (!link) {
       if (achou && t - t0 > 3000) return adotar(virtual(achou));
-      if (Date.now() > expira) return falha("Não achei a sala. Confira o código e se ela está aberta.");
+      // Ninguém cuida da sala: o primeiro da fila assume. O servidor avisa na hora se não há juiz; sem aviso, espera mais.
+      const casa = n.reles.find((q) => q.casa), so = !!(casa?.ok && casa.vazio), k = ehTv ? -1 : herdeiros.indexOf(meuPid);
+      semDono = dormiu || achou || !n.reles.some((q) => q.ok) ? 0 : semDono + passou / 1000; vazia = so ? vazia + passou / 1000 : 0;
+      if (k >= 0 && semDono > (so ? 1 + k * 2.5 : 6 + k * 3)) return assumirSala();
+      if (Date.now() > expira || (meuPid < 0 && !V && vazia > 12)) return falha("Não achei a sala. Confira o código e se ela está aberta.");
       for (const q of n.reles) q.publicar(T + "/h", { id, d: { ola: 1 } }); return;
     }
     if (dormiu) { ultimo = t; for (const q of n.reles) q.acordar(); }
@@ -3905,11 +3957,25 @@ function tentar() {
     if (t - eco > 1900) { eco = t; mandar(link, { eco: 1 }); }
   }, 500);
 }
-function religar() { link = null; expira = Date.now() + 40000; ligando("A conexão caiu. Voltando…"); tentar(); }
+function religar(t = "A conexão caiu. Voltando…") { link = null; expira = Date.now() + 40000; ligando(t); tentar(); }
+function limpaJogo() { ger++; J = V = null; fila = []; esperas.length = 0; animando = false; $("#jogo").hidden = true; }
+function telaVagas(d) {
+  if (V) limpaJogo(); meuPid = -1; const l = d.vagas;
+  abrir("assume", `<div class="caixa"><h2>${d.fim ? "A partida acabou" : "A partida já começou"}</h2><p>${d.fim ? "Espera aqui: tu entra na próxima." : l.length ? `Rodada ${d.rod} de ${d.max}. Escolhe um robô para assumir: tu fica com o dinheiro e os negócios dele.` : "Todos os lugares estão com gente. Espera aqui: se alguém sair, aparece uma vaga. Se não, tu entra na próxima partida."}</p><div class="lista">${l.map((q) => `<button class="pessoa vira" data-a="assume" data-v="${q.i}" style="--c:${cor(q.i)}">${cara(q.p, q.i)}${obj(q.o)}<b>${esc(q.n)}<small>${din(q.d)} e ${q.q} ${q.q == 1 ? "negócio" : "negócios"}${q.c ? ". A pessoa saiu" : ""}</small></b><em>Assumir</em></button>`).join("")}</div><div class="fim">${B("Sair", "casa", "cl")}</div></div>`);
+}
 let atraso = 0;
 function receber(d) {
   if (d.novo) return mandar(link, apresenta());
+  if (d.passa != null) { herdeiros = [d.passa, ...herdeiros.filter((p) => p !== d.passa)]; return d.passa === meuPid ? assumirSala() : religar("Quem cuidava da sala saiu. A partida já continua…"); }
+  if (d.id && d.r) { // quem cuida da sala agora, e a fila de quem assume se ele cair
+    if (chefe != null && d.c !== chefe) avisaChefe = chefe; chefe = d.c; reino = d.r; mesaId = d.id; if (d.s) herdeiros = d.s;
+    if (avisaChefe != null && V && tela.dataset.t != "ligando") { const x = V.ps.find((p) => p.pid === avisaChefe), y = V.ps.find((p) => p.pid === chefe); dizer(avisaChefe === meuPid ? `Voltaste! Agora a sala está com ${y?.n || "outra pessoa"}.` : `${x?.n || "Quem criou a sala"} saiu. A partida continua.`); avisaChefe = null; }
+  }
+  if (d.vagas) return telaVagas(d);
+  if (d.tarde) return dizer("Esse robô já foi assumido. Escolhe outro.");
+  if (d.mb && !d.J) { membros = d.mb; return; }
   if (d.hb) {
+    if (d.esp || tela.dataset.t == "assume") return;
     // Perdeu alguma jogada? Pede o estado inteiro depois de dois batimentos fora de passo.
     const fora = tela.dataset.t == "ligando" || (d.n ? !J || d.n != ultN : !!J || membros.length != d.m);
     atraso = fora ? atraso + 1 : 0; if (atraso > 1) { atraso = 0; mandar(link, { falta: 1 }); } return;
@@ -3917,7 +3983,7 @@ function receber(d) {
   if (d.err) return falha(d.err);
   if (d.eu != null) { meuPid = d.eu; return; }
   if (d.sala) { membros = d.sala; salaRobos = d.rb; salaDur = d.dr; salaTv = d.tv; ger++; J = V = null; fila = []; esperas.length = 0; animando = false; meuObjeto(); return lobby(); }
-  if (d.J) { if (d.nao) { dizer("Não deu, a situação mudou."); if (V && !animando && d.J.n == ultN) { mandando = 0; return painel(); } } if (!V || d.J.n != ultN || tela.dataset.t == "ligando") assumir(d.J, d.t); return; }
+  if (d.J) { if (d.mb) membros = d.mb; if (d.nao) { dizer("Não deu, a situação mudou."); if (V && !animando && d.J.n == ultN) { mandando = 0; return painel(); } } if (!V || d.J.n != ultN || tela.dataset.t == "ligando") assumir(d.J, d.t); return; }
   if (d.re) return diz(d.re[0], REACOES[d.re[1]] || "");
   if (d.mais) { resta = limite = d.mais; if (d.acabou) { mostraRasc(null); fimDoRascunho(); } return; }
   if (d.rasc !== undefined) return mostraRasc(d.rasc);
@@ -3925,6 +3991,6 @@ function receber(d) {
 }
 function peloEndereco() { const tv = /^#tv-([a-z]{4})$/i.exec(location.hash || ""); if (tv && !J && !rede) return entrarSala(tv[1], true); const m = /^#sala-([a-z]{4})$/i.exec(location.hash || ""); if (m && !J && !rede) { convite = m[1].toUpperCase(); TELAS.sala(); dizer("Escolhe personagem e objeto e toca em Entrar."); } }
 addEventListener("hashchange", peloEndereco);
-addEventListener("pagehide", () => mandar(link, { tchau: 1 }));
+addEventListener("pagehide", () => { if (tipo == "host" && rede) passaSala(); else mandar(link, { tchau: 1 }); });
 menu(); if (mudo) $("#bsom").classList.add("off"); peloEndereco(); requestAnimationFrame(quadro);
 </script></body></html>
