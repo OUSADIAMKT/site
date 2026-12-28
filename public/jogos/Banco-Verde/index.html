@@ -106,7 +106,7 @@ td.on{background:#ffe14a}
 #barrab{gap:5px}#barrab #bplaca{position:relative;background:#ff9db3}#barrab #bplaca+button{background:#ffcf33}#bplaca[data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;right:-6px;top:-9px;min-width:21px;height:21px;line-height:17px;border:2px solid var(--t);border-radius:12px;background:#d92350;color:#fff;font-size:13px}
 @media(max-width:480px){#barrab button{padding:2px 7px;font-size:14.5px}#barrab span{gap:3px;min-width:0}#barrab span button{font-size:12.5px;padding:2px 4px;border-radius:10px}}
 .anuncio{border:3px solid transparent;border-radius:16px;background:#f7ecc9;padding:5px;margin:7px 0}.anuncio.on{border-color:var(--t);background:#ffe9a0}.anuncio .fila{display:flex;gap:6px;margin-top:5px}.anuncio .caixinha{flex:1;min-width:0}.anuncio .caixinha input{width:100%;min-width:0}.placas h3{text-align:center}
-#barrab button{flex:1;white-space:nowrap}#barrab #breage{background:#fff}#barrab span{display:none;margin:0;flex:1;gap:6px}#barrab.zoa>button{display:none}#barrab.zoa span{display:flex}#barrab span button{font-size:16px;padding:2px 6px}
+#barrab button{flex:1;white-space:nowrap}#barrab #breage{background:#fff}#barrab span{display:none;margin:0;flex:1;gap:6px}#barrab span button{font-size:16px;padding:2px 6px}
 @media(orientation:portrait) and (max-height:700px){.frente canvas,.frente em{display:none}.frente button{padding:15px 0 4px}.frente{margin-bottom:2px}#acao{gap:5px}#acao h3{font-size:16px}.rola{min-height:52px;font-size:21px}#acao .b.mini{min-height:38px;padding:3px 8px 5px;font-size:14.5px}#acao .b.mini small{font-size:11.5px}.alerta{font-size:14px;padding:2px 6px}#barrab{margin-top:5px}#barrab button{min-height:42px}}
 .logo h1{color:#6fdc4a;font-size:clamp(60px,min(21vw,23vh),140px)}.logo h1 span{color:#fff}@media(orientation:landscape) and (max-height:480px){.logo h1{font-size:min(15vw,31vh)}}
 
@@ -124,11 +124,27 @@ td.on{background:#ffe14a}
 @media(orientation:landscape){body:not(.tv) .nego{grid-template-columns:1fr;gap:4px}body:not(.tv) .nego svg{display:none}body:not(.tv) .nego>div{grid-template-columns:34px auto minmax(0,1fr);padding:2px 6px}body:not(.tv) .nego canvas{width:34px;height:34px;grid-row:auto}body:not(.tv) .nego b{max-width:110px}}
 @media(orientation:landscape) and (max-width:1000px){#barrab{gap:4px}#barrab button{flex:1 1 40%;padding:2px 3px;min-height:36px;font-size:14px}}
 .pessoa.vira{flex:auto;width:100%;border:3px solid var(--t);border-left:12px solid var(--c);background:#fff;text-align:left;font-family:inherit;color:inherit;cursor:pointer}.pessoa.vira b{flex:1;min-width:0}.pessoa.vira em{font:400 15px "Lilita One",sans-serif;background:#ffcf33;border:2px solid var(--t);border-radius:9px;padding:4px 8px}
+
+#barrab{position:relative}#barrab #reacoes{position:absolute;right:0;bottom:calc(100% + 8px);display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:min(330px,100%);padding:8px;background:#fff7e0;border:4px solid var(--t);border-radius:16px;z-index:3;animation:pop .18s}#barrab #reacoes[hidden]{display:none}#barrab #reacoes button{grid-column:span 2;font-size:15px;min-height:44px;padding:2px;margin:0}#barrab #reacoes .emo{grid-column:span 1;font-size:25px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.chip q{max-width:min(250px,64vw);overflow:hidden;text-overflow:ellipsis}
+#bpapo{position:relative}#bpapo[data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;right:-5px;top:-5px;min-width:21px;height:21px;line-height:18px;border:2px solid var(--t);border-radius:12px;background:#d92350;color:#fff;font:400 13px/17px "Lilita One",sans-serif;text-align:center}
+#papo{--lado:0;display:none;position:fixed;left:6px;right:6px;bottom:calc(6px + var(--kb,0px));height:min(480px,calc(var(--vh,100vh)*.74));flex-direction:column;gap:6px;padding:8px 10px;background:#fff7e0;border:4px solid var(--t);border-radius:22px;z-index:4;pointer-events:auto}#papo.aberto{display:flex}#papo[hidden]{display:none!important}#papo [hidden]{display:none!important}
+#papo header{display:flex;align-items:center;gap:6px}#papo header b{flex:1;font:400 20px/1 "Lilita One",sans-serif}#papo header button{min-height:38px;border:3px solid var(--t);border-radius:11px;background:#fff;font-size:14px;padding:2px 10px}#papog.on{background:#ffcf33!important}#papov{min-height:42px;border:3px solid var(--t);border-radius:12px;background:#ffcf33;font-size:16px}
+#papol,#papop{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}#papol{display:flex;flex-direction:column;gap:3px;background:#fff;border:3px solid var(--t);border-radius:13px;padding:7px 9px}#papol>:first-child{margin-top:auto}#papol p{margin:0;max-width:92%;align-self:flex-start;line-height:1.22;font-size:15.5px;overflow-wrap:anywhere}#papol b{display:block;width:max-content;max-width:100%;font:400 13px/1.2 "Lilita One",sans-serif;padding:1px 7px 2px;margin:5px 0 2px;border-radius:7px;background:var(--c);color:#fff;-webkit-text-stroke:3px var(--t);paint-order:stroke fill}#papol .meu{align-self:flex-end;text-align:right}#papol .meu b{margin-left:auto}#papol span{display:inline-block;background:#f1e8cb;border-radius:10px;padding:3px 9px 4px;text-align:left}#papol .meu span{background:#d3f3bf}#papol .vazio{align-self:center;opacity:.7;margin-bottom:auto}
+#papof{display:flex;gap:5px;overflow-x:auto;overscroll-behavior:contain;touch-action:pan-x;padding-bottom:3px;flex:none}#papof button{flex:none;min-height:40px;border:3px solid var(--t);border-radius:11px;background:#5fd0f5;font-size:14px;padding:2px 9px;white-space:nowrap}
+#papoe{display:flex;gap:6px;flex:none}#papot{flex:1;min-width:0;height:44px;border:3px solid var(--t);border-radius:12px;padding:0 10px;font:700 16px Nunito,sans-serif;background:#fff;color:var(--t)}#papoe button{width:50px;border:3px solid var(--t);border-radius:12px;background:#6fdc4a;display:grid;place-items:center;padding:0}#papoe svg{width:22px;fill:var(--t)}
+#papop .lin{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;margin-bottom:6px;border:3px solid var(--t);border-radius:12px;background:#fff;font-size:15px;padding:4px 10px;text-align:left}#papop .lin b{margin-left:auto;font-weight:400;color:#d92350}#papop .lin i{width:16px;height:16px;border-radius:50%;background:var(--c);border:2px solid var(--t)}#papop p{text-align:center}
+@media(max-width:390px){#topo .ic{width:42px;height:42px}#rodada{font-size:17px}}
+@media(orientation:landscape) and (max-height:599px){#papo{left:auto;width:min(420px,60vw);height:calc(var(--vh,100vh) - 12px)}#papol p{font-size:14.5px}}
+@media(orientation:landscape) and (min-height:600px) and (min-width:900px){#papo{--lado:1;display:flex;position:relative;inset:auto;grid-area:2/3;align-self:stretch;height:auto;min-height:0;margin-bottom:calc(var(--hp,300px) + 8px);overflow:hidden;z-index:1}#papox,#bpapo,#papov{display:none!important}}
+.tv #papo header,.tv #papof,.tv #papoe{display:none}.tv #papol p{font-size:clamp(17px,1.45vw,28px)}.tv #papol b{font-size:clamp(14px,1.15vw,22px)}
+#barrab #reacoes .car{padding:0;overflow:hidden;min-height:60px}#reacoes .car canvas{display:block;margin:0 auto;width:66px;height:60px}
 </style></head><body>
 <canvas id="campo" aria-label="Tabuleiro"></canvas>
-<div id="jogo" hidden><div id="topo"><div id="rodada"></div><button class="ic" data-a="hist" aria-label="O que rolou"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></button><button class="ic" id="bsom" data-a="som" aria-label="Desligar som"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="#1b1730"/><path class="o" d="M17 8c2 2 2 6 0 8"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button><button class="ic" data-a="sair" aria-label="Sair da partida"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div id="jogo" hidden><div id="topo"><div id="rodada"></div><button class="ic" id="bpapo" data-a="papo" aria-label="Abrir o chat" hidden><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg></button><button class="ic" data-a="hist" aria-label="O que rolou"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></button><button class="ic" id="bsom" data-a="som" aria-label="Desligar som"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="#1b1730"/><path class="o" d="M17 8c2 2 2 6 0 8"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button><button class="ic" data-a="sair" aria-label="Sair da partida"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <div id="placar"></div><div id="palco"></div><button id="rank" data-a="negs" aria-label="Ranking por patrimônio. Abrir a mesa de negócios"></button>
-<div id="painel"><div id="acao" role="status"></div><div id="barrab"><button data-a="troca" id="btroca">Negociar</button><button data-a="placas" id="bplaca">Vende-se</button><button data-a="negs">Mesa</button><button data-a="reagir" id="breage" aria-label="Mandar uma reação">Reagir</button><span><button data-a="re" data-v="0">Égua!</button><button data-a="re" data-v="1">Te mete!</button><button data-a="re" data-v="2">Paga, mana!</button></span></div></div></div>
+<div id="painel"><div id="acao" role="status"></div><div id="barrab"><button data-a="troca" id="btroca">Negociar</button><button data-a="placas" id="bplaca">Vende-se</button><button data-a="negs">Mesa</button><button data-a="reagir" id="breage" aria-label="Mandar uma reação">Reagir</button><span id="reacoes" hidden></span></div></div>
+<section id="papo" aria-label="Chat da sala" hidden><header><b>Chat</b><button data-a="papog" id="papog">Silenciar</button><button data-a="papox" id="papox" aria-label="Fechar o chat">Fechar</button></header><button id="papov" data-a="papox" hidden>É a tua vez! Voltar ao jogo</button><div id="papol" role="log"></div><div id="papop" hidden></div><div id="papof"></div><form id="papoe"><input id="papot" maxlength="80" enterkeyhint="send" autocomplete="off" placeholder="Escreve aqui" aria-label="Mensagem"><button aria-label="Enviar mensagem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4l18 8-18 8 4-8z"/></svg></button></form></section></div>
 <div id="placa" hidden></div><div id="carta" hidden></div><div id="resumo" hidden></div><div id="faixa" aria-hidden="true"></div><div id="tela"></div><div id="popup" hidden></div><div id="story" hidden></div><div id="aviso" role="status"></div>
 <script>/*Copyright (c) 2015 Michelle Bu and Eric Zhang, http://peerjs.com
 
@@ -2874,7 +2890,7 @@ function pessoa(q, cor, h = "ok", t = 0) {
   }
   else { bola(-12, -2, 7, 8, "#fff", 2.5); bola(12, -2, 7, 8, "#fff", 2.5); bola(-10, tr ? 1 : -1, 3.4, 4.2, TINTA, 0); bola(14 - 4, tr ? 1 : -1, 3.4, 4.2, TINTA, 0); }
   const gs = T == "preso" || T == "aba" ? 6 : T == "rabo" ? 2.8 : 4;
-  if (T == "preso") { const f = h == "festa" ? 1 : 0; for (const l of [-1, 1]) linha([[l * 21, -17 - f], [l * 6, -9 - f]], b, 6.5); if (tr) for (const l of [-1, 1]) { const u = (t * 1.4 + (l > 0 ? 0.5 : 0)) % 1; c.globalAlpha = 1 - u; bola(l * (38 + u * 12), -18 - u * 16, 5 + u * 4, 4 + u * 3, "#fff", 2); c.globalAlpha = 1; } }
+  if (T == "preso" || h == "braba") { const f = h == "festa" ? 1 : 0; for (const l of [-1, 1]) linha([[l * 21, -17 - f], [l * 6, -9 - f]], T == "liso" ? tom(b, -0.35) : b, 6.5); if (tr) for (const l of [-1, 1]) { const u = (t * 1.4 + (l > 0 ? 0.5 : 0)) % 1; c.globalAlpha = 1 - u; bola(l * (38 + u * 12), -18 - u * 16, 5 + u * 4, 4 + u * 3, "#fff", 2); c.globalAlpha = 1; } }
   else if (tr) { linha([[-20, -12], [-8, -16]], TINTA, 3.5); linha([[20, -12], [8, -16]], TINTA, 3.5); bola(-20, 10 + ((t * 14) % 12), 3.4, 5, "#6fdcff", 2); }
   else { linha([[-19, -15], [-8, -15 - (h == "festa") * 3]], T == "liso" ? tom(b, -0.35) : b, gs); linha([[19, -15], [8, -15 - (h == "festa") * 3]], T == "liso" ? tom(b, -0.35) : b, gs); }
   if (T == "grisalho" && h == "ok" && !pisca) for (const x of [-12, 12]) { // olhar desconfiado, de canto
@@ -2883,6 +2899,7 @@ function pessoa(q, cor, h = "ok", t = 0) {
   if (T == "preso") { // aparelho nos dentes
     const d = new Path2D(h == "festa" ? "M-12 10C-5 12.5 5 12.5 12 10C11 20 6 23 0 23S-11 20-12 10Z" : tr ? "M-13 23C-12 12-6 9.5 0 9.5S12 12 13 23C6 20.5-6 20.5-13 23Z" : "M-11 21C-10 13-5 11 0 11S10 13 11 21C5 19-5 19-11 21Z"), y = h == "festa" ? 15.5 : tr ? 15.5 : 15.6;
     c.fillStyle = "#fff"; c.fill(d); c.save(); c.clip(d); linha([[-14, y], [14, y]], "#8d99ad", 1.6); for (const x of [-8, -3, 3, 8]) { c.fillStyle = "#6f7c92"; c.fillRect(x - 1.5, y - 1.7, 3, 3.4); } c.restore(); c.lineWidth = 3; c.strokeStyle = "#b5525c"; c.lineJoin = "round"; c.stroke(d);
+  } else if (h == "braba") { c.beginPath(); c.arc(0, 23, 8, PI * 1.08, PI * 1.92); c.lineWidth = 4; c.lineCap = "round"; c.strokeStyle = TINTA; c.stroke();
   } else if (h == "festa") { c.beginPath(); c.arc(0, 11, 10, 0, PI); c.closePath(); forma("#8f1f33"); if (T == "diva") { c.lineWidth = 2.5; c.strokeStyle = "#c2414f"; c.stroke(); } } else if (T == "grisalho") { if (tr) { c.beginPath(); c.arc(0, 23, 6, PI, 0); c.lineWidth = 3.5; c.strokeStyle = TINTA; c.stroke(); } else curva("M-9 16C-5 13.5 5 13.5 10 15.5C6 20.5-5 20.5-9 16Z", "#d98079", 2.5); } else if (T == "longo" && !tr) { curva("M-14 10C-7 12.5 7 12.5 14 10C12 21 6 24 0 24S-12 21-14 10Z", "#fff", 2.5); c.lineWidth = 3; c.strokeStyle = "#d02840"; c.stroke(new Path2D("M-14 10C-7 12.5 7 12.5 14 10C12 21 6 24 0 24S-12 21-14 10Z")); } else if (T == "guri" && !tr) { curva("M-11 11C-5 13 5 13 11 11C9 19 5 21.5 0 21.5S-9 19-11 11Z", "#fff", 2.5); linha([[0, 13], [0, 16]], "#c9c3cf", 1.3); } else if (T == "aba" && !tr) { curva("M-15 9C-8 12 8 12 15 9C14 22 7 26 0 26S-14 22-15 9Z", "#fff", 3); linha([[-12, 16.5], [0, 18.5], [12, 16.5]], "#c9c3cf", 1.5); } else if (T == "diva") { curva(tr ? "M-9 22C-6 17-2 16 0 18C2 16 6 17 9 22C4 21-4 21-9 22Z" : "M-10 14C-6 11-3 11 0 13C3 11 7 10 11 12C7 21-5 22-10 14Z", "#c2414f", 2.5); if (!tr) linha([[-6, 15], [0, 16], [7, 14]], "#7d2230", 1.8); } else if (tr) { c.beginPath(); c.arc(0, 20, 7, PI, 0); forma(0, 3.5); } else { c.beginPath(); c.arc(0, 10, 8, 0.15, PI - 0.15); forma(T == "barba" ? "#fff" : 0, 3.5); }
   // cabelo e acessórios
   if (T == "fone") { curva("M-33-6C-34-32-18-40 0-40S34-32 33-6C22-12 24-20 8-20S-22-20-33-6Z", b); c.beginPath(); c.arc(0, -4, 37, PI * 1.03, PI * 1.97); c.lineWidth = 10; c.strokeStyle = TINTA; c.stroke(); c.lineWidth = 5; c.strokeStyle = "#ffcf33"; c.stroke(); rr(-43, -10, 13, 24, 6, "#ffcf33"); rr(30, -10, 13, 24, 6, "#ffcf33"); linha([[-36, 14], [-24, 22], [-14, 21]], TINTA, 4); }
@@ -3147,6 +3164,7 @@ function passar(dt) {
   tempo += dt; const v = dt * (globalThis.VEL || 1) * max(rapido, tipo == "guest" && fila.length > 4 ? 4 : 1);
   for (const e of [...esperas]) { e.t += v; e.fn?.(min(1, e.t / e.s)); if (e.t >= e.s) { esperas.splice(esperas.indexOf(e), 1); e.r(); } }
   for (let i = fx.length - 1; i >= 0; i--) { const f = fx[i]; f.t += dt; f.x += f.vx * dt; f.y += f.vy * dt; f.vy += f.g * dt; if (f.t > f.v) fx.splice(i, 1); }
+  for (let i = voo.length - 1; i >= 0; i--) if ((voo[i].t += dt) > 2.3) voo.splice(i, 1);
   if (D.seg && (tique -= dt) < 0) { tique = 0.09; som("chacoalha"); }
   if (V && !animando) relogio((dtReal || dt) * (globalThis.VEL || 1));
 }
@@ -3292,11 +3310,30 @@ const ANIMA = {
   async caiu(e) { V.ps[e.i].bot = true; dizer(V.ps[e.i].n + " saiu. O robô assumiu."); }, async assumiu(e) { Object.assign(V.ps[e.i], { bot: false, n: e.n, p: e.p }); $("#rank").dataset.g = ""; hud(); narra(`<b>${nome(e.i)}</b> entrou no lugar do robô ${esc(e.de)}!`, e.i, "festa"); await lendo(1); }, async voltou(e) { V.ps[e.i].bot = false; dizer(V.ps[e.i].n + " voltou!"); },
   async fim() { cam.foco = 0; som("fim"); faixa("Acabou!", "Contando o patrimônio…"); await espera(1.8); V.fase = "fim"; telaFim(); },
 };
-const REACOES = ["Égua!", "Te mete!", "Paga, mana!"];
-function diz(i, t) { balao[i] = 1; const k = $(`.chip[data-v="${i}"]`); if (!k) return; k.querySelector("q")?.remove(); const q = document.createElement("q"); q.textContent = t; k.append(q); som("reacao"); setTimeout(() => q.remove(), 2200); }
+const REACOES = ["😂", "😭", "👏", "🔥", "🙏", "💸", "festa", "triste", "braba", "Égua!", "Te mete!", "Paga, mana!"], nEmoji = 6, nCara = 9, NOMECARA = { festa: "rindo", triste: "chorando", braba: "com raiva" }; // emojis, a carinha da pessoa e frases
+$("#reacoes").innerHTML = REACOES.map((t, v) => `<button data-a="re" data-v="${v}"${v < nEmoji ? ' class="emo"' : ""}${v >= nEmoji && v < nCara ? ` class="car" aria-label="Minha cara ${NOMECARA[t]}"><canvas width="132" height="120"></canvas>` : `>${t}`}</button>`).join("");
+function diz(i, t) { balao[i] = 1; const k = $(`.chip[data-v="${i}"]`); if (!k) return; k.querySelector("q")?.remove(); const q = document.createElement("q"); q.textContent = t; k.append(q); som("reacao"); setTimeout(() => q.remove(), t.length > 14 ? 3400 : 2400); }
 let ultRe = 0;
 let zoaT = 0;
-function reagir(v) { $("#barrab").classList.remove("zoa"); if (tempo - ultRe < 0.8) return; ultRe = tempo; const i = eu1(); if (i == null) return; diz(i, REACOES[v]); if (tipo == "host") cast({ re: [i, +v] }); if (tipo == "guest") mandar(link, { re: +v }); }
+// Emojis e carinhas sobem do objeto de quem mandou; frases saem no placar.
+const voo = [];
+function reage(i, v) {
+  if (!V?.ps[i] || !REACOES[v]) return; if (v >= nCara) return diz(i, REACOES[v]); som("reacao");
+  if (voo.length > 24) voo.splice(0, 3); for (const [d, x, e] of calmo ? [[0, 0, 1]] : [[0, 0, 1], [0.22, -0.55, 0.55], [0.4, 0.6, 0.62]]) voo.push({ i, v, t: -d, x, e });
+}
+const caraVoa = (p, cr, h) => carimboEt([p, cr, h, "voa"].join(), 64, 64, () => { c.beginPath(); c.arc(0, 0, 28, 0, 7); c.fillStyle = h == "braba" ? "#ff8f7d" : tom(cr, 0.5); c.fill(); c.save(); c.clip(); c.translate(0, 26); c.scale(0.56, 0.56); pessoa(p, cr, h, h == "festa" ? 0.35 : 0.3); c.restore(); c.beginPath(); c.arc(0, 0, 28, 0, 7); c.lineWidth = 4; c.strokeStyle = TINTA; c.stroke(); });
+function voando(r) { // desenha por cima do tabuleiro, sempre do mesmo tamanho na tela e sem sair dela
+  const T = max(46, min(W, H) * 0.075), lx = r.width / 2 / cam.z, ly = r.height / 2 / cam.z;
+  for (const f of voo) {
+    if (f.t < 0) continue; const p = V.ps[f.i], [a, b] = mover?.i == f.i ? [mover.x, mover.y] : centro(p.pos), u = f.t / 2.3, e = (T * f.e * (calmo ? 1 : u < 0.12 ? 0.4 + (u / 0.12) * 0.75 : u < 0.2 ? 1.15 - ((u - 0.12) / 0.08) * 0.15 : 1)) / cam.z, m = (T * 0.8) / cam.z;
+    const sobe = calmo ? 40 / cam.z : (24 + (1 - (1 - u) ** 1.7) * min(190, H * 0.24)) / cam.z, x = max(cam.x - lx + m, min(cam.x + lx - m, a)) + (f.x * T) / cam.z + (calmo ? 0 : (sin(f.t * 4 + f.x * 5) * 9) / cam.z), y = max(cam.y - ly + m, min(cam.y + ly, b) - sobe);
+    c.save(); c.globalAlpha = min(1, (1 - u) * 4); c.translate(x, y);
+    if (f.v < nEmoji) { c.font = `${e}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = TINTA; c.fillText(REACOES[f.v], 0, 0); } else { const k = e * 1.15; c.drawImage(caraVoa(p.p, cor(f.i), REACOES[f.v]), -k / 2, -k / 2, k, k); }
+    if (f.e == 1) { const [im, w] = seloNome(p.n, cor(f.i), "#fff7e0"), z = (T / 46) * 0.95 / cam.z; c.drawImage(im, (-w * z) / 2, e * 0.56, w * z, 23 * z); } c.restore();
+  }
+}
+function abreReacoes(s) { if (s) { const i = eu1(); if (i != null) $("#reacoes").querySelectorAll("canvas").forEach((k, n) => comC(k, 66, 60, () => { c.translate(33, 66); c.scale(0.66, 0.66); pessoa(V.ps[i].p, cor(i), REACOES[nEmoji + n], 0.35); })); } $("#reacoes").hidden = !s; clearTimeout(zoaT); if (s) zoaT = setTimeout(() => abreReacoes(false), 5000); }
+function reagir(v) { abreReacoes(false); if (tempo - ultRe < 0.8) return; ultRe = tempo; const i = eu1(); if (i == null) return; reage(i, +v); if (tipo == "host") cast({ re: [i, +v] }); if (tipo == "guest") mandar(link, { re: +v }); }
 
 // ---- Desenho ----
 let W = 0, H = 0, dpr = 1;
@@ -3333,7 +3370,7 @@ function desenhar(dt) {
   if (V) etiquetas(E, minha);
   if (V && V.fase != "fim" && !mover) { const p = V.ps[V.vez], l = nas[p.pos] || [], j = l.indexOf(V.vez), [x, y] = centro(p.pos), X = x + (l.length > 1 ? (j - (l.length - 1) / 2) * min(20, 62 / l.length) : 0), Y = y - 36 + sin(tempo * 6) * 4; poli([[X - 9, Y - 12], [X + 9, Y - 12], [X, Y]], cor(V.vez), 3); }
   for (const f of fx) { c.globalAlpha = min(1, (f.v - f.t) * 3); bola(f.x, f.y, f.r, f.r, f.c, 1.5); c.globalAlpha = 1; }
-  dados(); c.restore();
+  dados(); if (V && voo.length) voando(r); c.restore();
 }
 // Desenhos que se repetem viram carimbo, para o celular não redesenhar tudo a cada quadro.
 const carimbos = new Map(); let nitidez = 0;
@@ -3424,6 +3461,7 @@ function caras(r) {
 }
 function faceChip(i) { const k = $(`.chip[data-v="${i}"] canvas`); if (!k || !V?.ps[i]) return; const h = humor[i] && humor[i].ate > tempo ? humor[i].h : "ok"; comC(k, 120, 120, () => { c.translate(60, 112); if (V.ps[i].vis) { c.translate(0, -14); fantasma(0, 0, 2, 0.4); } else pessoa(V.ps[i].p, cor(i), h, 0.35); }); }
 function hud() {
+  mostraPapo();
   if (!V) return; $("#jogo").hidden = false; const l = ordem(V)[0];
   $("#placar").innerHTML = V.ps.map((p, i) => `<button class="chip ${i == V.vez ? "vez" : ""} ${p.vis ? "vis" : ""}" data-a="ver" data-v="${i}" style="--c:${cor(i)}"><canvas width="110" height="110"></canvas><span><b>${esc(p.n)}</b><i>${p.vis ? "Visagem" : "$" + p.din}</i><u>${GRUPOS.map((g, x) => { const n = NEG.filter((k) => CASAS[k].g == x && V.neg[k].d == i).length; return n ? `<s class="${n > 1 ? "par" : ""}" style="--g:${g.c}"></s>` : ""; }).join("")}</u></span></button>`).join("");
   $("#placar").dataset.q = V.ps.length > 4 ? 8 : V.ps.length; V.ps.forEach((_, i) => faceChip(i)); ranking(); $("#rodada").innerHTML = `Rodada <b>${V.rod}</b> de ${V.max}${apertou(V) ? " <em>Aperto!</em>" : ""}`;
@@ -3502,7 +3540,7 @@ function painelLeilao() {
     : l.length ? (L.top == l[0] ? `<h3>O maior lance é teu!</h3>` : L.de === l[0] ? `<h3>É o teu negócio. O dinheiro vem para ti!</h3>` : L.fora.includes(l[0]) ? `<h3>Tu saiu desse leilão</h3>` : `<div class="linha">${[m, m + 20, m + 50].map((v, x) => B(din(v), "lance", x ? "am" : "vd", l[0] + ":" + v, pode(l[0], v) ? "" : "disabled")).join("")}${B("Passo", "passo", "cl")}</div>`) : "";
   a.innerHTML = barra() + cab + btn; caras(a); barraFixa();
 }
-function barraFixa() { const i = eu1(), b = $("#btroca"); b.classList.toggle("off", !podePropor(i)); b.classList.toggle("ja", podePropor(i)); const n = i == null ? 0 : anuncios(i).length; $("#bplaca").dataset.n = n || ""; }
+function barraFixa() { avisaVez(); const i = eu1(), b = $("#btroca"); b.classList.toggle("off", !podePropor(i)); b.classList.toggle("ja", podePropor(i)); const n = i == null ? 0 : anuncios(i).length; $("#bplaca").dataset.n = n || ""; }
 const naVez = (i) => i != null && !animando && V.vez == i && V.fase == "rolar" && !V.ps[i].vis, podePropor = (i) => naVez(i) && podeOferta(V, i) && NEG.some((k) => V.neg[k].d >= 0);
 const lista = (l) => l.map((k) => `<span class="tag" style="--g:${GRUPOS[CASAS[k].g].c}">${CASAS[k].n}${V.neg[k].nv > 1 ? " nv" + V.neg[k].nv : ""}</span>`).join("");
 function resumo(o) { const d = lista(o.dou) + (o.din > 0 ? `<span class="tag dn">${din(o.din)}</span>` : ""), q = lista(o.quero) + (o.din < 0 ? `<span class="tag dn">${din(-o.din)}</span>` : ""); return `<div class="res"><div><small>Tu recebe</small>${d || "<i>nada</i>"}</div><div><small>Tu entrega</small>${q || "<i>nada</i>"}</div></div>`; }
@@ -3579,7 +3617,7 @@ const duracao = (n) => { const v = rodadas(n); return `<div class="rodadas"><h3>
 const salvo = () => { const j = ler("jogo", null); return j && Array.isArray(j.ps) && j.neg?.length == CASAS.length && j.fase != "fim" ? j : null; };
 const VITRINE = { neg: CASAS.map((q, k) => (q.t == "neg" ? { d: k % 4 ? k % 8 : -1, nv: 1 + (k % 3), ass: 0 } : null)), ps: OBJETOS.map((_, o) => ({ o, pos: o * 3, vis: false })) };
 // Celular que guardou a página antiga: confere a edição no site e recarrega sozinho.
-const EDICAO = 16;
+const EDICAO = 17;
 async function novidade() {
   if (semRede() || !/^https?:$/.test(location.protocol)) return;
   try { const d = await (await fetch(location.pathname + "versao.json?" + Date.now(), { cache: "no-store" })).json(); if (d.v > EDICAO && !V && !rede && !location.search.includes("v=" + d.v)) location.replace(location.pathname + "?v=" + d.v + location.hash); } catch {}
@@ -3601,7 +3639,7 @@ const TELAS = {
     $("#popup").innerHTML = `<div class="caixa" role="dialog" aria-modal="true" aria-label="${P1 ? "Escolher personagem" : "Escolher objeto"}"><h2>${P1 ? "Escolhe teu personagem" : "Escolhe teu objeto"}</h2><div class="vitrine"><button data-a="gira" data-v="-1" aria-label="Anterior">‹</button><canvas id="grande" width="480" height="360"></canvas><button data-a="gira" data-v="1" aria-label="Próximo">›</button></div><h3 id="qual"></h3><div class="quem">${nomes.map((n, k) => `<button class="tipo" data-a="olhar" data-v="${k}" ${de[k] ? "disabled" : ""}>${P1 ? cara(k, i ?? k) : obj(k)}<span>${de[k] ? "Com " + esc(de[k]) : n}</span></button>`).join("")}</div><div class="fim">${B("Cancelar", "fpopup", "cl")}${B("Escolher", "escolhi", "am")}</div></div>`;
     $("#popup").hidden = false; caras($("#popup")); olharOpcao(X.v);
   },
-  regras() { abrir("regras", `<div class="caixa"><h2>Como jogar</h2><ol><li><b>Segura o dado</b> para chacoalhar e solta para jogar. É <b>um lançamento por vez</b>, qualquer que seja o número.</li><li><b>★</b> avisa quando alguém pode fechar uma dupla ou ficar com as 4 companhias já no próximo dado.</li><li>No fim de cada rodada, um <b>resumo</b> mostra quem ganhou e quem perdeu.</li><li>Na sala online, <b>saiu alguém, entra um robô</b>, mesmo se for quem criou a sala. Quem chega com a partida andando pode <b>assumir um robô</b>.</li><li>Na sala online, dá para usar uma <b>TV</b> só para mostrar o tabuleiro: Sala online, código, Usar como TV.</li><li>Antes de jogar, a faixa em cima do botão mostra <b>o que acontece com cada número do dado</b>: vermelho paga, verde ganha ou passa de graça, branco está livre, amarelo é teu.</li><li>Caiu em negócio livre? <b>Compra</b> ou manda para o <b>leilão</b> de 10 segundos.</li><li>Caiu no negócio dos outros? Paga aluguel.</li><li><b>Companhias:</b> Água, Transporte, Energia e Internet, uma em cada lado. O aluguel é <b>o número do dado vezes um valor</b>: $${REG.vezes.join(", $")}, para quem tem 1, 2, 3 ou as 4. Companhia não cresce.</li><li><b>Fecha a dupla</b> da mesma cor e o aluguel dobra. Com a dupla, dá para crescer um negócio antes de jogar o dado. Caindo no que é teu, também.</li><li><b>Propor:</b> compra ou vende só com dinheiro, ou troca negócio por negócio. <b>Só na tua vez, antes do dado</b>, e uma negociação por vez. Todo mundo vê a proposta sendo montada. Na sala online, são <b>15 segundos</b> para montar. Depois de enviada, a conversa toda tem <b>15 segundos</b>: aceitar, mudar ou recusar. Acabou o tempo, não tem negócio.</li><li><b>Vende-se:</b> toca no botão <b>Vende-se</b>, põe o preço nos teus negócios quando quiser, e qualquer um compra com um toque, na vez dele. Lá também aparece o que os outros estão vendendo.</li><li><b>Ranking:</b> fica no canto e mostra o patrimônio. Toca nele para ver a mesa com os negócios de todos.</li><li>A ordem é sorteada, e quem joga depois começa com um pouco mais de dinheiro.</li><li>Nas <b>3 últimas rodadas</b>, o aluguel sobe 50%.</li><li>Faltou dinheiro para pagar? Tu escolhe: <b>vender</b> à banca por 60% do valor, <b>hipotecar</b> por 50% e continuar dono, ou <b>leiloar</b> para os outros.</li><li><b>Hipotecado</b> não cobra aluguel. Para liberar, na tua vez e antes do dado, toca em <b>Pagar o banco</b>: custa 60% do valor. Tocando em um negócio teu, dá também para hipotecar ou leiloar (um leilão por vez).</li><li>Acabou tudo, tu vira <b>Visagem</b>: assombra negócios e, com dois sustos, volta à vida.</li><li>O negócio comprado fica da <b>cor do dono</b>, e o <b>rosto dele aparece do lado de fora</b> do tabuleiro. Os teus têm borda dourada e <b>estrela</b>; tracejado está livre; faixa ligando dois é dupla fechada.</li></ol><p>No fim, vence o <b>maior patrimônio</b>: dinheiro, negócios e obras.</p><p>Toca em qualquer casa para ver os valores. Toca para pular uma mensagem. O relógio lá em cima mostra tudo o que já rolou.</p><div class="fim">${B("Entendi", "casa", "am")}</div></div>`); },
+  regras() { abrir("regras", `<div class="caixa"><h2>Como jogar</h2><ol><li><b>Segura o dado</b> para chacoalhar e solta para jogar. É <b>um lançamento por vez</b>, qualquer que seja o número.</li><li><b>★</b> avisa quando alguém pode fechar uma dupla ou ficar com as 4 companhias já no próximo dado.</li><li>No fim de cada rodada, um <b>resumo</b> mostra quem ganhou e quem perdeu.</li><li>Na sala online, <b>saiu alguém, entra um robô</b>, mesmo se for quem criou a sala. Quem chega com a partida andando pode <b>assumir um robô</b>.</li><li>Na sala online tem <b>chat</b>, com frases prontas e campo para escrever. No botão <b>Reagir</b>, o emoji sobe do teu objeto e todos veem. Dá para silenciar qualquer pessoa, e quem cuida da sala pode deixar só as frases.</li><li>Na sala online, dá para usar uma <b>TV</b> só para mostrar o tabuleiro: Sala online, código, Usar como TV.</li><li>Antes de jogar, a faixa em cima do botão mostra <b>o que acontece com cada número do dado</b>: vermelho paga, verde ganha ou passa de graça, branco está livre, amarelo é teu.</li><li>Caiu em negócio livre? <b>Compra</b> ou manda para o <b>leilão</b> de 10 segundos.</li><li>Caiu no negócio dos outros? Paga aluguel.</li><li><b>Companhias:</b> Água, Transporte, Energia e Internet, uma em cada lado. O aluguel é <b>o número do dado vezes um valor</b>: $${REG.vezes.join(", $")}, para quem tem 1, 2, 3 ou as 4. Companhia não cresce.</li><li><b>Fecha a dupla</b> da mesma cor e o aluguel dobra. Com a dupla, dá para crescer um negócio antes de jogar o dado. Caindo no que é teu, também.</li><li><b>Propor:</b> compra ou vende só com dinheiro, ou troca negócio por negócio. <b>Só na tua vez, antes do dado</b>, e uma negociação por vez. Todo mundo vê a proposta sendo montada. Na sala online, são <b>15 segundos</b> para montar. Depois de enviada, a conversa toda tem <b>15 segundos</b>: aceitar, mudar ou recusar. Acabou o tempo, não tem negócio.</li><li><b>Vende-se:</b> toca no botão <b>Vende-se</b>, põe o preço nos teus negócios quando quiser, e qualquer um compra com um toque, na vez dele. Lá também aparece o que os outros estão vendendo.</li><li><b>Ranking:</b> fica no canto e mostra o patrimônio. Toca nele para ver a mesa com os negócios de todos.</li><li>A ordem é sorteada, e quem joga depois começa com um pouco mais de dinheiro.</li><li>Nas <b>3 últimas rodadas</b>, o aluguel sobe 50%.</li><li>Faltou dinheiro para pagar? Tu escolhe: <b>vender</b> à banca por 60% do valor, <b>hipotecar</b> por 50% e continuar dono, ou <b>leiloar</b> para os outros.</li><li><b>Hipotecado</b> não cobra aluguel. Para liberar, na tua vez e antes do dado, toca em <b>Pagar o banco</b>: custa 60% do valor. Tocando em um negócio teu, dá também para hipotecar ou leiloar (um leilão por vez).</li><li>Acabou tudo, tu vira <b>Visagem</b>: assombra negócios e, com dois sustos, volta à vida.</li><li>O negócio comprado fica da <b>cor do dono</b>, e o <b>rosto dele aparece do lado de fora</b> do tabuleiro. Os teus têm borda dourada e <b>estrela</b>; tracejado está livre; faixa ligando dois é dupla fechada.</li></ol><p>No fim, vence o <b>maior patrimônio</b>: dinheiro, negócios e obras.</p><p>Toca em qualquer casa para ver os valores. Toca para pular uma mensagem. O relógio lá em cima mostra tudo o que já rolou.</p><div class="fim">${B("Entendi", "casa", "am")}</div></div>`); },
 };
 let X = null;
 function pegos(i) {
@@ -3680,7 +3718,8 @@ const ACOES = {
   hist: () => abrir("hist", `<div class="caixa"><h2>O que rolou</h2><div class="hist">${registro.map(([n, t]) => `<p><small>R${n}</small>${t}</p>`).join("") || "<p>Nada ainda.</p>"}</div><div class="fim">${B("Fechar", "fechar", "am")}</div></div>`),
   avende: () => telaVender(), svende(v) { const [k, a] = v.split(":"); if (VD[k] == a) delete VD[k]; else VD[k] = a; telaVender(1); }, vende() { const x = Object.entries(VD), f = (a) => x.filter((e) => e[1] == a).map((e) => +e[0]); fechar(); agora({ t: "vende", ks: f("v"), hs: f("h") }); },
   entrega() { fechar(); agora({ t: "entrega" }); }, leiloa(k) { fechar(); agora({ t: "leiloa", k: +k }); }, hipoteca(k) { fechar(); agora({ t: "hipoteca", k: +k }); }, banco: () => telaBanco(), quita(k) { fechar(); agora({ t: "quita", k: +k }); },
-  placas: () => telaPlacas(), reagir() { const b = $("#barrab"); b.classList.add("zoa"); clearTimeout(zoaT); zoaT = setTimeout(() => b.classList.remove("zoa"), 4000); },
+  placas: () => telaPlacas(), reagir() { abreReacoes($("#reacoes").hidden); },
+  papo: () => abrePapo(true), papox: () => abrePapo(false), papog: () => pessoasPapo($("#papop").hidden), frase: (v) => falar({ f: +v }), mudo: (pid) => { mudos.has(+pid) ? mudos.delete(+pid) : mudos.add(+pid); pessoasPapo(true); listaPapo(); }, escrita: () => { escrita = !escrita; cast({ w: escrita ? 1 : 0 }); mostraPapo(); pessoasPapo(true); },
   anuncia(k) { const v = floor(+$("#pv" + k).value.replace(/\D/g, "") || 0); if (!v) return dizer("Diz o preço da placa."); if (v == V.neg[k].pv) return dizer("Já está com esse preço."); agora({ t: "placa", k: +k, v }, V.neg[k].d); }, desanuncia(k) { agora({ t: "placa", k: +k, v: 0 }, V.neg[k].d); },
   poeplaca(k) { const v = floor(+$("#pv").value.replace(/\D/g, "") || 0); if (!v) return dizer("Diz o preço da placa."); fechar(); agora({ t: "placa", k: +k, v }, V.neg[k].d); }, tiraplaca(k) { fechar(); agora({ t: "placa", k: +k, v: 0 }, V.neg[k].d); }, levar(k) { const v = V.neg[k].pv; fechar(); agora({ t: "leva", k: +k, v }, eu1()); },
   negs: () => telaMesa(), ver: (i) => telaMesa(+i), casa1: (k) => telaCasa(+k), re: reagir,
@@ -3705,13 +3744,57 @@ cv.addEventListener("pointerup", (e) => {
   if (k < 0) return; ligarSom(); if (brilho?.includes(k)) return agora({ t: "ir", k }); telaCasa(k);
 });
 document.addEventListener("contextmenu", (e) => { if (!e.target.closest("#story")) e.preventDefault(); });
-addEventListener("keydown", (e) => { if (e.target.matches?.("input") || e.repeat) return; if (e.code == "Space" && vezDeRolar()) { e.preventDefault(); segura(); } if (e.code == "Escape" && X) return ACOES.fpopup(); if (e.code == "Escape" && V) { if (!$("#story").hidden) ACOES.fstory(); else if (tela.hidden) ACOES.sair(); else if (V.fase != "fim") fechar(); } });
+addEventListener("keydown", (e) => { if (e.target.matches?.("input") || e.repeat) return; if (e.code == "Space" && vezDeRolar()) { e.preventDefault(); segura(); } if (e.code == "Escape" && X) return ACOES.fpopup(); if (e.code == "Escape" && papoAberto) return abrePapo(false); if (e.code == "Escape" && V) { if (!$("#story").hidden) ACOES.fstory(); else if (tela.hidden) ACOES.sair(); else if (V.fase != "fim") fechar(); } });
 addEventListener("keyup", (e) => { if (e.code == "Space") largar(); });
 addEventListener("resize", medir); medir(); document.fonts?.load('20px "Lilita One"').then(() => carimbos.clear()).catch(() => {});
 // O relógio anda no tempo de verdade, mesmo em aparelho lento.
 let ant = 0; function quadro(t) { requestAnimationFrame(quadro); const v = (t - ant) / 1000 || 0.016, dt = min(0.05, v); ant = t; dtReal = min(1, v); passar(dt); dtReal = 0; desenhar(dt); vitrineViva(); }
 // Aba escondida: o desenho para, mas a partida de quem criou a sala continua.
 let ulta = performance.now(); setInterval(() => { const t = performance.now(); if (document.hidden && V) passar(min(1.2, (t - ulta) / 1000)); ulta = t; }, 500);
+
+// ---- Chat da sala ----
+// Só na sala online. Passa pelo juiz, que confere tamanho e ritmo. Nada fica salvo: some quando a pessoa sai da sala.
+const FRASES = ["Égua!", "Te mete!", "Paga, mana!", "Me vende esse!", "Baixa o preço!", "Fechado!", "Nem pensar!", "Bora logo!", "Que sorte!", "Boa jogada!", "Só mais uma!", "Já volto!"];
+let papo = [], papoAberto = false, naoLidas = 0, escrita = true, ultFala = -9; const mudos = new Set(), ritmo = {};
+$("#papof").innerHTML = FRASES.map((t, v) => `<button data-a="frase" data-v="${v}">${t}</button>`).join("");
+const limpaFala = (t) => Array.from(String(t ?? "").slice(0, 400).replace(/[\u0000-\u001f\u007f-\u009f\u200b\u200e\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g, " ").replace(/\s+/g, " ").trim()).slice(0, 80).join("");
+const papoAoLado = () => getComputedStyle($("#papo")).getPropertyValue("--lado").trim() == "1"; // no computador e na TV ele fica sempre aberto
+function mostraPapo() {
+  const on = !!V && online(); $("#papo").hidden = !on; $("#bpapo").hidden = !on || ehTv; if (!on) return;
+  $("#papoe").hidden = !escrita || ehTv; $("#papog").textContent = tipo == "host" ? "Ajustes" : "Silenciar"; $("#bpapo").dataset.n = naoLidas ? min(99, naoLidas) : ""; if (!papo.length) listaPapo();
+}
+function listaPapo() {
+  const l = $("#papol"), fim = l.scrollHeight - l.scrollTop - l.clientHeight < 60, vis = papo.filter((m) => !mudos.has(m.pid));
+  l.innerHTML = vis.length ? vis.map((m, k) => `<p${m.pid === meuPid ? ' class="meu"' : ""}>${k && vis[k - 1].pid === m.pid ? "" : `<b style="--c:${cor(m.i)}">${m.pid === meuPid ? "Tu" : esc(m.n)}</b>`}<span>${esc(m.t)}</span></p>`).join("") : `<p class="vazio">${ehTv ? "As mensagens da turma aparecem aqui." : "Manda a primeira mensagem!"}</p>`;
+  if (fim || vis[vis.length - 1]?.pid === meuPid) l.scrollTop = l.scrollHeight;
+}
+function abrePapo(s) { papoAberto = s; $("#papo").classList.toggle("aberto", s); abreReacoes(false); if (s) { naoLidas = 0; $("#papol").scrollTop = 1e6; } else { pessoasPapo(false); $("#papot").blur(); } mostraPapo(); listaPapo(); $("#papol").scrollTop = 1e6; avisaVez(); }
+function avisaVez() { $("#papov").hidden = !(papoAberto && V && !animando && V.fase != "fim" && ator(V) != null && meu(ator(V))); }
+function chegaFala({ pid, i, n, t }) { // mensagem já conferida pelo juiz
+  if (!V || typeof t != "string" || mudos.has(pid)) return; papo.push({ pid, i, n: String(n), t: limpaFala(t) }); if (papo.length > 80) papo.shift(); listaPapo();
+  const lado = papoAoLado(); if (pid !== meuPid) { som("reacao"); if (!lado && !papoAberto) naoLidas++; } if (!lado && !papoAberto) { const c = Array.from(t); diz(i, c.length > 24 ? c.slice(0, 23).join("") + "…" : t); } mostraPapo();
+}
+function repassaFala(i, d) { // só o juiz: confere e manda para todos
+  const p = J?.ps[i]; if (!p || p.bot) return; const t = d.f != null ? FRASES[d.f] : escrita ? limpaFala(d.t) : ""; if (!t) return;
+  const a = performance.now(), r = (ritmo[p.pid] = (ritmo[p.pid] || []).filter((x) => a - x < 10000)); if (r.length >= 6 || a - (r[r.length - 1] ?? -1e9) < 500) return; r.push(a);
+  const m = { pid: p.pid, i, n: p.n, t }; chegaFala(m); cast({ fala: m });
+}
+function falar(d) {
+  if (!V || ehTv || !online()) return false; const i = eu1(); if (i == null || V.ps[i].bot) return false;
+  if (tempo - ultFala < 1.2) { dizer("Calma! Espera um pouquinho."); return false; }
+  if (tipo == "guest" && !link) { dizer("Sem conexão agora. Tenta de novo já já."); return false; }
+  ultFala = tempo; tipo == "host" ? repassaFala(i, d) : mandar(link, { fala: d }); return true;
+}
+function pessoasPapo(s) {
+  const c = $("#papop"); c.hidden = !s; $("#papol").hidden = s; $("#papof").hidden = s; $("#papog").classList.toggle("on", s); if (!s || !V) return;
+  const l = V.ps.map((p, i) => ({ p, i })).filter(({ p }) => p.pid >= 0 && p.pid !== meuPid && !p.bot);
+  c.innerHTML = (tipo == "host" ? `<button data-a="escrita" class="lin">Escrever no chat: <b>${escrita ? "liberado" : "só frases prontas"}</b></button>` : "") + (l.length ? l.map(({ p, i }) => `<button data-a="mudo" data-v="${p.pid}" class="lin" aria-pressed="${mudos.has(p.pid)}"><i style="--c:${cor(i)}"></i>${esc(p.n)}<b>${mudos.has(p.pid) ? "Silenciado" : "Silenciar"}</b></button>`).join("") : "<p>Não tem outra pessoa na partida agora.</p>");
+}
+function limpaPapo() { papo = []; naoLidas = 0; escrita = true; mudos.clear(); papoAberto = false; $("#papo").classList.remove("aberto"); $("#papot").value = ""; pessoasPapo(false); mostraPapo(); }
+$("#papoe").addEventListener("submit", (e) => { e.preventDefault(); const c = $("#papot"), t = limpaFala(c.value); if (t && falar({ t })) c.value = ""; });
+// No computador o chat ocupa o que sobra acima do painel; no celular, sobe junto com o teclado.
+new ResizeObserver(() => document.body.style.setProperty("--hp", $("#painel").offsetHeight + "px")).observe($("#painel"));
+if (window.visualViewport) { const f = () => { const v = visualViewport; document.body.style.setProperty("--kb", max(0, innerHeight - v.height - v.offsetTop) + "px"); document.body.style.setProperty("--vh", v.height + "px"); }; visualViewport.addEventListener("resize", f); visualViewport.addEventListener("scroll", f); f(); }
 
 // Caminhos da sala por WebSocket seguro.
 // 1) Servidor da Ousadia (classe Casa), na porta 443, a mesma de qualquer site.
@@ -3836,7 +3919,7 @@ class Rele {
 
 // ---------- Sala online ----------
 // O celular de quem cria a sala é o juiz: recebe as jogadas, sorteia e avisa todos.
-const PASTA = "Banco-Verde", SITE = "https://ousadiamarketing.com.br/jogos/" + PASTA + "/", VERSAO = 7, PREFIXO = "faturar-ousadia-v1-", LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ";
+const PASTA = "Banco-Verde", SITE = "https://ousadiamarketing.com.br/jogos/" + PASTA + "/", VERSAO = 8, PREFIXO = "faturar-ousadia-v1-", LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ";
 // Se ele sai ou cai, o próximo da fila (`herdeiros`) vira o juiz com o último estado recebido, e um robô fica no lugar.
 // `reino` conta as trocas: se dois se acharem juiz, vale o número maior e o outro volta como convidado.
 let reino = 1, chefe = null, herdeiros = [], mesaId = "", espiam = [], ausentes = new Map(), quedas = {}, avisaChefe = null;
@@ -3850,7 +3933,7 @@ function mandar(l, m) { try { if (l?.open) l.send(m); } catch {} }
 function cast(m) { for (const l of pares) mandar(l, m); }
 function sairSala() {
   clearTimeout(salaRel); clearInterval(pulso); const n = rede; if (n && tipo == "host") passaSala(); else mandar(link, { tchau: 1 });
-  rede = link = null; pares = []; espiam = []; membros = []; herdeiros = []; chefe = avisaChefe = null; ausentes.clear(); quedas = {}; if (n) desligar(n);
+  rede = link = null; pares = []; espiam = []; membros = []; herdeiros = []; chefe = avisaChefe = null; ausentes.clear(); quedas = {}; limpaPapo(); if (n) desligar(n);
   try { trava?.release(); } catch {} trava = null; try { if (n && /^#sala-/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); } catch {}
 }
 function desligar(n) { for (const q of n.reles) q.fechar(); setTimeout(() => { try { n.p2p?.destroy(); } catch {} }, 300); }
@@ -3892,7 +3975,7 @@ function abrirMesa() { // liga este celular como juiz da sala
     if (n !== rede) return; const t = performance.now();
     // Se foi este celular que ficou sem internet, não derruba ninguém: espera voltar.
     if (t - ult < 4000 && (n.reles.some((q) => q.ok) || pares.some((l) => t - (l.visto || t) < 5000))) for (const l of [...pares, ...espiam]) if (t - (l.visto || t) > 12000) { try { l.close(); } catch {} saiu(l); }
-    ult = t; const eu3 = { c: meuPid, r: reino, id: mesaId };
+    ult = t; const eu3 = { c: meuPid, r: reino, id: mesaId, w: escrita ? 1 : 0 };
     cast({ hb: 1, n: J ? J.n : 0, m: membros.length, s: fila2(), ...eu3 });
     for (const q of n.reles) q.publicar(T + "/h", { reino, id: mesaId, pid: meuPid });
     for (const l of espiam) { mandar(l, { hb: 1, esp: 1, ...eu3 }); mandaVagas(l, true); }
@@ -3953,7 +4036,8 @@ function ouvir(l, d) {
   if (l.tv) return;
   if (d.obj != null) return trocarObjeto(l.pid, d.obj);
   const i = J ? J.ps.findIndex((q) => q.pid == l.pid) : -1; if (i < 0) return;
-  if (d.re != null && REACOES[d.re]) { diz(i, REACOES[d.re]); return cast({ re: [i, +d.re] }); }
+  if (d.re != null && REACOES[d.re]) { const a = performance.now(); if (a - (l.ultRe ?? -1e9) < 600) return; l.ultRe = a; if (!mudos.has(l.pid)) reage(i, +d.re); return cast({ re: [i, +d.re] }); }
+  if (d.fala && typeof d.fala == "object") return repassaFala(i, d.fala);
   if (d.pausa) { if (ator(V) == i && ator(J) == i) pausar(); return; }
   if (d.rasc !== undefined) { // proposta sendo montada: todos acompanham
     const r = d.rasc, ks = (l) => (Array.isArray(l) ? l.map(Number).filter((k) => NEG.includes(k)).slice(0, NEG.length) : []); if (ator(J) != i || !/rolar|troca/.test(J.fase)) return;
@@ -4059,6 +4143,8 @@ function receber(d) {
     if (chefe != null && d.c !== chefe) avisaChefe = chefe; chefe = d.c; reino = d.r; mesaId = d.id; if (d.s) herdeiros = d.s;
     if (avisaChefe != null && V && tela.dataset.t != "ligando") { const x = V.ps.find((p) => p.pid === avisaChefe), y = V.ps.find((p) => p.pid === chefe); dizer(avisaChefe === meuPid ? `Voltaste! Agora a sala está com ${y?.n || "outra pessoa"}.` : `${x?.n || "Quem criou a sala"} saiu. A partida continua.`); avisaChefe = null; }
   }
+  if (d.w != null && !!d.w != escrita) { escrita = !!d.w; if (V) { mostraPapo(); if (!escrita && !ehTv) dizer("Agora o chat está só com frases prontas."); } }
+  if (d.fala) return chegaFala(d.fala);
   if (d.vagas) return telaVagas(d);
   if (d.tarde) return dizer("Esse robô já foi assumido. Escolhe outro.");
   if (d.mb && !d.J) { membros = d.mb; return; }
@@ -4072,7 +4158,7 @@ function receber(d) {
   if (d.eu != null) { meuPid = d.eu; return; }
   if (d.sala) { membros = d.sala; salaRobos = d.rb; salaDur = d.dr; salaTv = d.tv; ger++; J = V = null; fila = []; esperas.length = 0; animando = false; meuObjeto(); return lobby(); }
   if (d.J) { if (d.mb) membros = d.mb; if (d.nao) { dizer("Não deu, a situação mudou."); if (V && !animando && d.J.n == ultN) { mandando = 0; return painel(); } } if (!V || d.J.n != ultN || tela.dataset.t == "ligando") assumir(d.J, d.t); return; }
-  if (d.re) return diz(d.re[0], REACOES[d.re[1]] || "");
+  if (d.re) { if (d.re[0] !== eu1() && !mudos.has(V?.ps[d.re[0]]?.pid)) reage(d.re[0], d.re[1]); return; }
   if (d.mais) { resta = limite = d.mais; if (d.acabou) { mostraRasc(null); fimDoRascunho(); } return; }
   if (d.rasc !== undefined) return mostraRasc(d.rasc);
   if (d.j) { if (!V) return mandar(link, { falta: 1 }); if (d.j.n > ultN) aplicar(d.j); }
