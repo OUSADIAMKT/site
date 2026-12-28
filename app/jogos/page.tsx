@@ -64,7 +64,7 @@ export default function JogosPage() {
                 {/* Fora do <a>: botão dentro de link não é HTML válido. */}
                 {jogo.trailer && (
                   <div className="absolute left-32 bottom-3.5">
-                    <TrailerJogo id={jogo.trailer} jogo={jogo.nome} />
+                    <TrailerJogo id={jogo.trailer} jogo={jogo.nome} vertical={jogo.trailerVertical} />
                   </div>
                 )}
               </Reveal>

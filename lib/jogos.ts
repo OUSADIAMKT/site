@@ -16,6 +16,8 @@ export type Jogo = {
   etiquetas: string[];
   /** ID do trailer no YouTube (o trecho depois de `v=`). Com ele, o card ganha o botão "Trailer". */
   trailer?: string;
+  /** O trailer foi gravado em pé (9:16). */
+  trailerVertical?: boolean;
 };
 
 export const JOGOS: Jogo[] = [
@@ -26,7 +28,8 @@ export const JOGOS: Jogo[] = [
     descricao:
       "Corrida em pistas da Amazônia, com nitro, armas e oficina. Dispute uma temporada inteira contra os robôs ou chame até 8 pessoas.",
     etiquetas: ["Corrida", "1 a 8 pessoas", "Celular e computador"],
-    trailer: "9aZOaZcPN_8",
+    trailer: "MRMUnK_ebY8",
+    trailerVertical: true,
   },
   {
     nome: "Égua da Tacada!",

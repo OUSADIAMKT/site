@@ -10,7 +10,7 @@ import { Clapperboard, X } from "lucide-react";
  * fechar, o que também para o som. `<dialog>` nativo: já cuida do foco, do Esc
  * e de bloquear o fundo.
  */
-export function TrailerJogo({ id, jogo }: { id: string; jogo: string }) {
+export function TrailerJogo({ id, jogo, vertical = false }: { id: string; jogo: string; vertical?: boolean }) {
   const janela = useRef<HTMLDialogElement>(null);
   const [aberto, setAberto] = useState(false);
 
@@ -33,7 +33,10 @@ export function TrailerJogo({ id, jogo }: { id: string; jogo: string }) {
         onClose={() => setAberto(false)}
         // Clique fora do vídeo fecha: o alvo só é o próprio dialog no fundo.
         onClick={(e) => e.target === e.currentTarget && janela.current?.close()}
-        className="m-auto w-[min(94vw,64rem)] overflow-visible bg-transparent p-0 backdrop:bg-black/80"
+        className={`m-auto overflow-visible bg-transparent p-0 backdrop:bg-black/80 ${
+          // Em pé, quem manda é a altura da tela (sobra espaço para o botão de fechar).
+          vertical ? "w-[min(90vw,calc((100dvh-6rem)*9/16))]" : "w-[min(94vw,64rem)]"
+        }`}
       >
         <button
           type="button"
@@ -45,7 +48,7 @@ export function TrailerJogo({ id, jogo }: { id: string; jogo: string }) {
         </button>
         {aberto && (
           <iframe
-            className="aspect-video w-full rounded-xl bg-black"
+            className={`w-full rounded-xl bg-black ${vertical ? "aspect-9/16" : "aspect-video"}`}
             src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
             title={`Trailer de ${jogo}`}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
