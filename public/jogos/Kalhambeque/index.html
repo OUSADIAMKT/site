@@ -5765,7 +5765,7 @@ function painel(a, w, h, dupla, T) {
   c.restore();
   let baixa = h < 300; // dupla no computador: uma tela sobre a outra
   classificacao(a, baixa ? (esq + 215) * z : esq * z, y0 + (baixa ? 4 : 142) * z, dupla ? 0.86 * z : 1);
-  minimapa(a, T, w - (dupla == 1 && tatil ? 34 : 14 + margem), y0 + 84 * z, dupla ? 104 : 148);
+  minimapa(a, T, w - (dupla == 1 && tatil ? 34 : 14 + margem), y0 + 84 * z, dupla ? 104 : 142);
   if (!dupla) label(Math.round((a.v / VMAX) * 165) + " km/h • " + (a.z > 0 ? "No ar!" : a.fora ? "Fora da pista" : a.solo == LAMA_FUNDA && T.barranco ? "Caiu no barranco!" : SOLOS[a.solo || 0].nome), w / 2, h - 16, 21, cream, 6);
   desenharPlaca(a, T, w, h, dupla);
   // Escolha chegando: mostra o nome do que está na faixa do carro.
@@ -5840,8 +5840,8 @@ function classificacao(a, x, y, z) {
   c.restore();
 }
 function minimapa(a, T, dir, y, t) {
-  let m = 15, lw = t + m * 2, lh = t * T.altura + m * 2, x = dir - lw, em = (b) => { let p = T.mapa[Math.floor(mod(b.d, T.L) / SEG)]; return [x + m + p[0] * t, y + m + p[1] * t]; };
-  caixaPainel(x, y, lw, lh);
+  let lw = t + 30, dupla = t < 120; t = Math.min(t, 114 / T.altura); let m = 15, lh = t * T.altura + m * 2, x0 = dir - lw, x = x0 + (lw - 30 - t) / 2, em = (b) => { let p = T.mapa[Math.floor(mod(b.d, T.L) / SEG)]; return [x + m + p[0] * t, y + m + p[1] * t]; };
+  caixaPainel(x0, y, lw, lh);
   c.beginPath(); T.mapa.forEach((p, i) => i % 6 == 0 && c.lineTo(x + m + p[0] * t, y + m + p[1] * t)); c.closePath();
   paint(null, ink, 11); paint(null, "#e9e2c4", 6);
   // Trechos especiais no mapa: lama, ponte e água.
@@ -5849,24 +5849,21 @@ function minimapa(a, T, dir, y, t) {
   // Linha de chegada, atravessada na pista.
   let [p, q] = [T.mapa[0], T.mapa[8]], g = Math.atan2(q[1] - p[1], q[0] - p[0]);
   c.save(); c.translate(x + m + p[0] * t, y + m + p[1] * t); c.rotate(g); rect(-2.5, -9, 5, 18, "#ff3b30"); c.restore();
-  // Cada piloto com a inicial e a cor dele. O seu é maior. Carros colados
-  // saem para o lado da pista, com um risco até o ponto real.
-  let postos = [];
-  for (let b of [a, ...ordem().filter((o) => o != a)]) {
-    let n = Math.floor(mod(b.d, T.L) / SEG), [bx, by] = em(b), u = T.mapa[(n + 10) % T.N], v = T.mapa[(n - 10 + T.N) % T.N],
-      ang = Math.atan2(u[1] - v[1], u[0] - v[0]) + Math.PI / 2, r = (b == a ? 12 : 9.5) * (S.ps.length > 5 ? 0.9 : 1), pos;
-    for (let k of [0, 20, -20, 38, -38, 56, -56, 74, -74]) {
-      let q = [clamp(bx + cos(ang) * k, x + r + 2, x + lw - r - 2), clamp(by + sin(ang) * k, y + r + 2, y + lh - r - 2)];
-      if (postos.every((o) => Math.hypot(o.q[0] - q[0], o.q[1] - q[1]) > o.r + r - 1)) { pos = q; break; }
-    }
-    postos.push({ b, r, base: [bx, by], q: pos || [bx, by] });
-  }
-  for (let { b, r, base, q } of postos.reverse()) {
-    if (Math.hypot(base[0] - q[0], base[1] - q[1]) > 4) line([...base, ...q], colors[b.id], 3);
-    if (b == a) dot(q[0], q[1], r + 4 + 2 * sin(S.time * 6), "#ffffff55", null);
-    dot(q[0], q[1], r, colors[b.id], b == a ? "#ffffff" : ink, b == a ? 3 : 2.5);
-    label(siglas[b.id], q[0], q[1] + r * 0.38, r * 1.08, ink, 0);
-  }
+  // Só dois no mapa: o carro de quem joga e o líder (ou o 2º, quando quem joga está na frente).
+  let fila = ordem(), eu = fila[0] == a, b = fila[eu ? 1 : 0]; if (!b) return;
+  let falta = Math.abs(b.d - a.d), [ax, ay] = em(a), [bx, by] = em(b), cor = colors[b.id];
+  // o trecho que separa os dois, pintado na cor do outro
+  if (falta > SEG * 3 && !b.out && !a.out && S.time > 0) { let de = Math.min(a.d, b.d), n = Math.floor(Math.min(falta, T.L * 0.98) / SEG); c.beginPath(); for (let i = 0; i <= n; i += 3) { let p = T.mapa[Math.floor(mod(de + i * SEG, T.L) / SEG)]; c.lineTo(x + m + p[0] * t, y + m + p[1] * t); } paint(null, cor, 5); }
+  // pino do outro: a ponta fica no lugar exato, o rosto em cima (ou embaixo, se faltar espaço)
+  let r = 12.5, lado = by - 38 < y - 8 ? 1 : -1, px = clamp(bx, x0 + r + 1, dir - r - 1), py = by + lado * 24;
+  path([px - 8, py - lado * 6, bx, by, px + 8, py - lado * 6], cor, ink, 2.5); dot(px, py, r, cor, ink, 2.5); TURMA.cabeca(c, QUEM[b.id], px, py + 1.5, 9.6);
+  dot(px + 11, py - 9, 7.5, eu ? "#dfe7ec" : gold, ink, 2); label(eu ? "2" : "1", px + 11, py - 5, 10.5, ink, 0);
+  // quem joga: o próprio carro, num disco branco que pulsa
+  dot(ax, ay, 18 + 2.5 * sin(S.time * 6), "#ffffff44", null); dot(ax, ay, 14.5, "#ffffff", colors[a.id], 3.5); let im = perfil(a.k, a.id), l = 27; c.drawImage(im, ax - l / 2, ay - (l * im.height) / im.width * 0.62, l, (l * im.height) / im.width);
+  // distância: ao lado do mapa, sempre no mesmo lugar; na dupla, embaixo. 165 km/h no velocímetro = VMAX.
+  let mt = (falta / VMAX) * 45.8, txt = S.time <= 0 ? "–" : b.out && !a.out ? "chegou" : (mt < 50 ? Math.round(mt) : Math.round(mt / 5) * 5) + " m", tit = eu ? "2º A" : "LÍDER A", c1 = eu ? cream : gold, c2 = eu ? "#83ee74" : cream;
+  if (dupla) { caixaPainel(x0, y + lh + 4, lw, 28, "#0b1a26d8"); label(tit, x0 + 8, y + lh + 23, 12, c1, 0, "left"); label(txt, dir - 8, y + lh + 25, 18, c2, 0, "right"); }
+  else { caixaPainel(x0 - 98, y, 94, 52, "#0b1a26d8"); label(tit, x0 - 51, y + 17, 13, c1, 0); label(txt, x0 - 51, y + 42, txt.length > 5 ? 21 : 25, c2, 0); }
 }
 function desenharCorrida() {
   if (naIntro()) return desenharIntro();
@@ -6008,8 +6005,8 @@ class Rele {
 // cada convidado dirige o próprio carro e manda a posição dele.
 const LONGE = 24000; // até aqui a diferença se corrige andando, sem pulo
 const SITE = "https://ousadiamarketing.com.br/jogos/Kalhambeque/",
-  VERSAO = 26,
-  PREFIXO = "ccm-ousadia-v26-",
+  VERSAO = 27,
+  PREFIXO = "ccm-ousadia-v27-",
   LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ",
   MAXSALA = 8;
 let timer, link, ultimoNet = 0, robos = true, placar = {}, meuPid = -1, prazo = 0, trava = null, corrida = 0, tempSala = true, emEspera = false, abrindo = null;
