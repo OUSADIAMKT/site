@@ -26,8 +26,8 @@ export const JOGOS: Jogo[] = [
     pasta: "Kalhambeque",
     capa: "capa-21.jpg",
     descricao:
-      "Corrida em pistas da Amazônia, com nitro, armas e oficina. Dispute uma temporada inteira contra os robôs ou chame até 8 pessoas.",
-    etiquetas: ["Corrida", "1 a 8 pessoas", "Celular e computador"],
+      "Corrida em pistas da Amazônia, com nitro, armas e oficina. Dispute uma temporada inteira contra os robôs ou chame até 10 pessoas.",
+    etiquetas: ["Corrida", "1 a 10 pessoas", "Celular e computador"],
     trailer: "MRMUnK_ebY8",
     trailerVertical: true,
   },
