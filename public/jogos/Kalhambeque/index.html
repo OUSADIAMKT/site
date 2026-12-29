@@ -561,6 +561,25 @@ body:has(main .box) #pads.corrida .pad { visibility: hidden; }
 .garage button { font-size: 9.5px; } .oito button { min-height: 0; }
 @media (max-height: 420px) { .box:has(.oito) { padding-block: 1.6vh; } .box:has(.oito).col { gap: 1.3vh; } }
 .pilotos, .carros { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; } .pilotos button { font-size: 11.5px; padding-inline: 3px; } .carros button { font-size: 10px; }
+
+/* Versão 29 */
+.chefoes { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; } .chefoes span { display: flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 0.6em; background: #3a1016; border: 1.5px dashed var(--c); font-size: 0.76em; min-width: 0; white-space: nowrap; } .chefoes .cara { height: 1.9em; width: 1.9em; margin: 0; } .chefoes i { background: #ff4a3d; color: #fff; font-style: normal; font-weight: 900; font-size: 0.72em; padding: 1px 5px; border-radius: 4px; } .chefoes b { color: var(--c); } .chefoes small { margin-left: auto; font-size: 0.85em; overflow: hidden; text-overflow: ellipsis; }
+.placar .ganho u { text-decoration: none; color: #ffca32; } .placar li { grid-template-columns: 1.9em 2em minmax(0, 1.5fr) minmax(0, 1.15fr) 5.2em 3.6em; }
+
+/* Gente, robôs, reações e chat */
+.gente { display: flex; gap: 14px; align-items: center; justify-content: center; margin: 0; font-size: 14px; } .gente button { min-height: 32px; padding: 2px 12px; font-size: 12px; } .dois .robos { background: #2b3a52; }
+.pilotos .ocupado small, .pilotos .sel small { font-weight: 800; }
+#reacoes { position: fixed; z-index: 6; left: max(25vw, 205px); bottom: max(6px, env(safe-area-inset-bottom)); display: flex; gap: 5px; align-items: center; touch-action: none; } #reacoes[hidden], #abrepapo[hidden], #papo [hidden] { display: none !important; }
+#reacoes button { width: 42px; height: 42px; min-height: 0; padding: 0; border-radius: 13px; border: 2px solid #ffffff55; background: #0b1a26d8; color: #fff; font: 800 13px/1 Arial, sans-serif; display: grid; place-items: center; overflow: hidden; box-shadow: none; } #reacoes .abre, #reacoes .emo { font-size: 24px; } #reacoes .fala { width: auto; padding: 0 8px; background: #fff7e0; color: #142832; } #reacoes img { width: 44px; height: 44px; }
+#reacoes > div { display: none; gap: 5px; } #reacoes.aberta > div { display: flex; } #reacoes.aberta .abre { display: none; }
+#abrepapo { position: fixed; z-index: 7; left: max(1vw, env(safe-area-inset-left)); top: 1.6vh; min-height: 44px; padding: 4px 12px; border-radius: 14px; border: 0; background: #7a4bd1; color: #fff; font: 800 14px/1 Arial, sans-serif; box-shadow: 0 3px 0 #0a1e29; } #abrepapo[data-n]:not([data-n=""])::after { content: attr(data-n); position: absolute; right: -7px; top: -7px; min-width: 20px; height: 20px; border-radius: 10px; background: #ff3b30; font: 800 12px/20px Arial, sans-serif; }
+#papo { display: none; position: fixed; z-index: 8; right: 6px; top: 6px; width: min(420px, 62vw); height: calc(var(--vh, 100vh) - 12px); flex-direction: column; gap: 6px; padding: 8px 10px; background: #0f2735fa; border: 2px solid #7a4bd1; border-radius: 18px; color: #fff; font-family: Arial, sans-serif; } #papo.aberto { display: flex; }
+#papo button { min-height: 38px; border: 0; border-radius: 10px; background: #234958; color: #fff; font: 700 13px/1.1 Arial, sans-serif; padding: 2px 10px; } #papo header { display: flex; align-items: center; gap: 6px; } #papo header b { flex: 1; font-size: 17px; }
+#papol, #papop { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; } #papol { display: flex; flex-direction: column; gap: 3px; background: #0a1a25; border-radius: 12px; padding: 6px 8px; } #papol > :first-child { margin-top: auto; } #papol p { margin: 0; max-width: 90%; align-self: flex-start; font-size: 15px; line-height: 1.22; overflow-wrap: anywhere; text-align: left; } #papol b { display: flex; align-items: center; gap: 3px; color: var(--c); font-size: 12.5px; margin-top: 4px; } #papol .cara { height: 20px; width: 20px; margin: 0; } #papol span { display: inline-block; background: #234958; border-radius: 10px; padding: 4px 9px; } #papol .meu { align-self: flex-end; } #papol .meu b { justify-content: flex-end; } #papol .meu span { background: #1c6b45; } #papol .vazio { align-self: center; opacity: 0.7; margin-bottom: auto; }
+#papof { display: flex; gap: 5px; overflow-x: auto; touch-action: pan-x; flex: none; padding-bottom: 2px; } #papof button { flex: none; background: #7a4bd1; white-space: nowrap; } #papoe { display: flex; gap: 6px; flex: none; margin: 0; } #papot { flex: 1; min-width: 0; height: 42px; border: 0; border-radius: 10px; padding: 0 10px; font: 700 16px Arial, sans-serif; background: #fff; color: #142832; margin: 0; } #papoe button { background: #ffca32; color: #142832; }
+#papop .lin { display: flex; align-items: center; gap: 8px; width: 100%; margin-bottom: 5px; } #papop .lin b { margin-left: auto; color: #ffca32; } #papop .cara { height: 26px; width: 26px; margin: 0; }
+#papot { text-transform: none; letter-spacing: 0; text-align: left; }
+#papop p { font-size: 14px; line-height: 1.3; margin: 4px 0 8px; }
 .ousadia { color: #fff7d6; font-size: 0.85em; text-align: center; padding: 0.35em; min-height: 30px; text-shadow: 0 2px 3px #0a1e29, 0 0 6px #0a1e29; }
 </style></head><body>
 <canvas id="scene"></canvas><button id="som" onclick="mudarSom()">Som ligado</button><button id="cheia" onclick="alternarCheia()"></button><main></main><div id="pads"></div><div id="toast"></div><div id="turn"><div><strong>↻</strong><h2>Vire o celular</h2><br>O Kalhambeque se joga com o celular deitado. Desative o bloqueio de rotação.</div></div>
@@ -5201,7 +5220,9 @@ function rel(a, b) { let L = pista(S.map).L; return mod(b - a + L / 2, L) - L / 
 function tempo(t) { if (!t) return "–"; let m = Math.floor(t / 60), s = (t % 60).toFixed(1); return m + ":" + (s < 10 ? "0" : "") + s; }
 function ordem() { return S.ps.slice().sort((a, b) => (a.out && b.out ? S.order.indexOf(a.id) - S.order.indexOf(b.id) : a.out ? -1 : b.out ? 1 : b.d - a.d)); }
 function posicao(a) { return ordem().indexOf(a) + 1; }
-const GRID = 850; // distância entre as filas da largada
+// Lugar que vale ponto: os chefes correm, mas não contam.
+function lugarDe(a) { return a.chefe ? 0 : ordem().filter((b) => !b.chefe).indexOf(a) + 1; }
+const GRID = 850, passoGrid = () => clamp(6800 / S.ps.length, 600, GRID); // distância entre as filas da largada: com mais carros, mais juntas
 function prepararCorrida() {
   clarao = { t: -9, em: -1 }; festaRec = -99;
   if (net && !guest) cast({ rc: recordes });
@@ -5209,7 +5230,7 @@ function prepararCorrida() {
   // Largada invertida: quem venceu a última sai atrás. Na primeira, os robôs saem na frente.
   let ult = ultimaOrdem, pos = (a) => (ult && ult.includes(a.id) ? -ult.indexOf(a.id) : 1);
   S.ps.slice().sort((a, b) => (a.chefe ? (a.imb ? -1 : 1) : 0) - (b.chefe ? (b.imb ? -1 : 1) : 0) || (ult ? pos(a) - pos(b) : 0) || !!b.bot - !!a.bot).forEach((a, i) =>
-    Object.assign(a, { d: (i + 1) * -GRID, x: i % 2 ? 0.45 : -0.45, giros: 0, saida: 0, v: 0, st: 0, volta: 0, ini: 0, melhor: 0, turbo: 0, tv: 0, nitro: Math.min(1, 0.5 + peca(a, "t") * 0.1), qn: 0, vacuo: 0, raspou: 0, bala: 3 + (peca(a, "a") >> 1), ab: 0, solo: 0, drift: 0, giro: 0, alvo: 0, troca: 0, largada: 0, z: 0, vz: 0, moe: 0, pego: {}, raio: 0, nr: 0, pod: a.k == 7 ? [4] : [], np: 0, pt: 0, portao: {}, afoga: 0, usoB: 0, choque: 0, ultP: null, tfim: 0, fora: false, bate: 0, nh: 0, ug: 0, uv: 1, nf: 0, nt: 0, espelho: 0, cego: 0, rm: 0, fx_: 0, pediu: false, ad: 0, ax: 0, ult: null }));
+    Object.assign(a, { d: (i + 1) * -passoGrid(), x: i % 2 ? 0.45 : -0.45, giros: 0, saida: 0, v: 0, st: 0, volta: 0, ini: 0, melhor: 0, turbo: 0, tv: 0, nitro: Math.min(1, 0.5 + peca(a, "t") * 0.1), qn: 0, vacuo: 0, raspou: 0, bala: 3 + (peca(a, "a") >> 1), ab: 0, solo: 0, drift: 0, giro: 0, alvo: 0, troca: 0, largada: 0, z: 0, vz: 0, moe: 0, pego: {}, raio: 0, nr: 0, pod: a.k == 7 ? [4] : [], np: 0, pt: 0, portao: {}, afoga: 0, usoB: 0, choque: 0, ultP: null, tfim: 0, fora: false, bate: 0, nh: 0, ug: 0, uv: 1, nf: 0, nt: 0, espelho: 0, cego: 0, rm: 0, fx_: 0, pediu: false, ad: 0, ax: 0, ult: null }));
   S.ps.forEach((a) => { a.ad = a.d; a.ax = a.x; });
 }
 // Quem simula o carro neste aparelho. Na sala, cada convidado dirige o seu.
@@ -5418,7 +5439,7 @@ function eventos(a, antes, T, fim) {
           if (net) cast({ rc: recordes });
         }
         a.bala = Math.max(a.bala, 3 + (peca(a, "a") >> 1)); a.turbo++;
-        if (a.d >= fim) { a.out = true; a.tfim = S.time; S.order.push(a.id); aviso(a, S.order.length + "º lugar!"); }
+        if (a.d >= fim) { a.out = true; a.tfim = S.time; S.order.push(a.id); aviso(a, a.chefe ? "Cheguei!" : semFrank(S.order).length + "º lugar!"); }
         else aviso(a, a.volta == S.voltas - 1 ? "ÚLTIMA VOLTA! + nitro" : "+ nitro e munição");
       }
     }
@@ -5826,16 +5847,17 @@ function carroTras(a, p, eu) {
   if (a.shield) dot(0, -alt * 0.45, larg * 0.58, "#70ffff33", "#b9ffff", 3);
   if (a.espelho > 0 && (a.espelho > 1.5 || Math.floor(S.time * 8) % 2)) { dot(0, -alt * 0.45, larg * 0.62, "#ffb34722", "#ffcf7a", Math.max(2, larg * 0.03)); for (let i = 0; i < 6; i++) { let g = S.time * 2.4 + i * 1.047; line([cos(g) * larg * 0.55, -alt * 0.45 + sin(g) * larg * 0.55, cos(g + 0.35) * larg * 0.68, -alt * 0.45 + sin(g + 0.35) * larg * 0.68], "#fff3d0", Math.max(1.5, larg * 0.02)); } }
   if (!eu && larg > 26 && rei(a.id)) coroinha(0, -alt - 10 - clamp(larg * 0.16, 11, 20), clamp(larg * 0.007, 0.5, 0.95));
-  if (!eu && larg > 26) label(names[a.id], 0, -alt - 6, clamp(larg * 0.16, 11, 20), colors[a.id], 4);
+  if (!eu && larg > 26) { let tn = clamp(larg * 0.16, 11, 20); label(names[a.id], 0, -alt - 6, tn, colors[a.id], 4); if (net) marcaGente(a, -c.measureText(names[a.id]).width / 2 - tn * 0.6, -alt - 6 - tn * 0.34, tn * 0.34); }
+  if (net && larg > 20) desenharReacao(a.id, 0, -alt - (eu ? 34 : 44), clamp(larg / 130, 0.75, 1.15));
   c.restore();
 }
 let folgaCheia = 0;
 function painel(a, w, h, dupla, T) {
-  let z = dupla ? clamp(w / 520, 0.72, 1) : 1, pos = posicao(a), y0 = dupla ? 6 : 10;
+  let z = dupla ? clamp(w / 520, 0.72, 1) : 1, pos = lugarDe(a), y0 = dupla ? 6 : 10;
   c.save(); c.translate(0, y0); c.scale(z, z); let W2 = w / z;
   let esq = (dupla ? (dupla == 2 ? 40 : 14) : 78) + (dupla == 2 ? 0 : margem / z); // espaço para o botão de pausa
   label(pos + "º", esq, 50, 58, pos == 1 ? gold : cream, 9, "left");
-  label("de " + S.ps.length, esq + 74, 50, 18, cream, 5, "left");
+  label("de " + S.ps.filter((b) => !b.chefe).length, esq + 74, 50, 18, cream, 5, "left");
   // nitro
   { let v = clamp(a.nitro || 0, 0, 1), q = a.quei; rect(esq, 66, 154, 22, ink); rect(esq + 3, 69, 148, 16, "#12303f"); rect(esq + 3, 69, 148 * v, 16, dg(69, 85, q ? "#ffffff" : "#bdf4ff", q ? "#5fd8ff" : "#2fa8f0", "#0f62b8")); for (let j = 1; j < 4; j++) rect(esq + 3 + 37 * j - 1, 69, 2, 16, "#0b1a2688"); label("NITRO", esq + 77, 83, 14, v > 0.5 ? "#06202e" : "#cfefff"); }
   if (a.vacuo > 0.3) label("VÁCUO", esq + 162, 83, 14, "#8ff0ff", 4, "left");
@@ -5915,7 +5937,10 @@ function caixaPainel(x, y, w, h, cor = "#0b1a26b8") {
 }
 const linhas = {}; // posição animada de cada nome, para a ultrapassagem deslizar
 function classificacao(a, x, y, z) {
-  let lista = ordem(), lider = lista[0], alt = lista.length > 9 ? 21 : lista.length > 5 ? 23 : 27, fz = alt / 27;
+  let toda = ordem(), lider = toda[0], aqui = toda.indexOf(a), lista = toda;
+  // Com 12 na pista, o painel mostra 10: os 3 da frente e quem está perto de você.
+  if (toda.length > 10) { let fora = toda.map((_, i) => i).filter((i) => i > 2 && i != aqui).sort((p, q) => Math.abs(q - aqui) - Math.abs(p - aqui)).slice(0, toda.length - 10); lista = toda.filter((_, i) => !fora.includes(i)); }
+  let alt = lista.length > 9 ? 21 : lista.length > 5 ? 23 : 27, fz = alt / 27;
   c.save(); c.translate(x, y); c.scale(z, z);
   caixaPainel(-4, 0, 206, lista.length * alt + 8);
   for (let b of lista) {
@@ -5924,9 +5949,10 @@ function classificacao(a, x, y, z) {
     let ly = 4 + linhas[id] * alt;
     if (b == a) caixaPainel(0, ly + 1, 198, alt - 2, gold);
     let cor = b == a ? ink : cream;
-    label(i + 1 + "º", 9, ly + 20 * fz, 18 * fz, cor, 0, "left");
+    label(b.chefe ? "💀" : lugarDe(b) + "º", b.chefe ? 7 : 9, ly + 20 * fz, (b.chefe ? 15 : 18) * fz, cor, 0, "left");
     dot(48, ly + 13.5 * fz, 10.5 * fz, colors[b.id], ink, 1.5); TURMA.cabeca(c, QUEM[b.id], 48, ly + 14.5 * fz, 7.6 * fz); if (rei(b.id)) coroinha(48, ly + 7 * fz, 0.42);
     label(b.id == LENE ? "Lene" : names[b.id].split(" ")[0], 62, ly + 20 * fz, 17 * fz, cor, 0, "left");
+    if (net) { marcaGente(b, 136, ly + 13.5 * fz, 4.2 * fz); desenharReacao(b.id, 232, ly + 12 * fz, 0.62); }
     // Diferença em segundos para o líder, estimada pela velocidade média.
     let dif = b.out ? tempo(b.tfim) : S.time <= 0 ? "" : b == lider ? "líder" : lider.out ? "" : "+" + ((lider.d - b.d) / (VMAX * 0.93)).toFixed(1) + "s";
     label(dif, 191, ly + 19 * fz, 14 * fz, b == a ? ink : "#9fe9dd", 0, "right");
@@ -5951,11 +5977,11 @@ function minimapa(a, T, dir, y, t) {
   // pino do outro: a ponta fica no lugar exato, o rosto em cima (ou embaixo, se faltar espaço)
   let r = 12.5, lado = by - 38 < y - 8 ? 1 : -1, px = clamp(bx, x0 + r + 1, dir - r - 1), py = by + lado * 24;
   path([px - 8, py - lado * 6, bx, by, px + 8, py - lado * 6], cor, ink, 2.5); dot(px, py, r, cor, ink, 2.5); TURMA.cabeca(c, QUEM[b.id], px, py + 1.5, 9.6);
-  dot(px + 11, py - 9, 7.5, eu ? "#dfe7ec" : gold, ink, 2); label(eu ? "2" : "1", px + 11, py - 5, 10.5, ink, 0);
+  dot(px + 11, py - 9, 7.5, eu ? "#dfe7ec" : gold, ink, 2); label(b.chefe ? "!" : String(lugarDe(b)), px + 11, py - 5, 10.5, ink, 0);
   // quem joga: o próprio carro, num disco branco que pulsa
   dot(ax, ay, 18 + 2.5 * sin(S.time * 6), "#ffffff44", null); dot(ax, ay, 14.5, "#ffffff", colors[a.id], 3.5); let im = perfil(a.k, a.id), l = 27; c.drawImage(im, ax - l / 2, ay - (l * im.height) / im.width * 0.62, l, (l * im.height) / im.width);
   // distância: ao lado do mapa, sempre no mesmo lugar; na dupla, embaixo. 165 km/h no velocímetro = VMAX.
-  let mt = (falta / VMAX) * 45.8, txt = S.time <= 0 ? "–" : b.out && !a.out ? "chegou" : (mt < 50 ? Math.round(mt) : Math.round(mt / 5) * 5) + " m", tit = eu ? "2º A" : "LÍDER A", c1 = eu ? cream : gold, c2 = eu ? "#83ee74" : cream;
+  let mt = (falta / VMAX) * 45.8, txt = S.time <= 0 ? "–" : b.out && !a.out ? "chegou" : (mt < 50 ? Math.round(mt) : Math.round(mt / 5) * 5) + " m", tit = b.chefe ? "CHEFE A" : eu ? lugarDe(b) + "º A" : "LÍDER A", c1 = eu ? cream : gold, c2 = eu ? "#83ee74" : cream;
   if (dupla) { caixaPainel(x0, y + lh + 4, lw, 28, "#0b1a26d8"); label(tit, x0 + 8, y + lh + 23, 12, c1, 0, "left"); label(txt, dir - 8, y + lh + 25, 18, c2, 0, "right"); }
   else { caixaPainel(x0 - 98, y, 94, 52, "#0b1a26d8"); label(tit, x0 - 51, y + 17, 13, c1, 0); label(txt, x0 - 51, y + 42, txt.length > 5 ? 21 : 25, c2, 0); }
 }
@@ -6095,14 +6121,14 @@ class Rele {
   fechar() { this.vivo = this.ok = false; clearTimeout(this.volta); clearInterval(this.ping); let w = this.w; setTimeout(() => { try { w.close(); } catch {} }, 200); }
 }
 
-// Sala da família: até 8 celulares. O celular que cria a sala apita a corrida;
+// Sala da família: até 10 celulares. O celular que cria a sala apita a corrida;
 // cada convidado dirige o próprio carro e manda a posição dele.
 const LONGE = 24000; // até aqui a diferença se corrige andando, sem pulo
 const SITE = "https://ousadiamarketing.com.br/jogos/Kalhambeque/",
-  VERSAO = 28,
-  PREFIXO = "ccm-ousadia-v28-",
+  VERSAO = 29,
+  PREFIXO = "ccm-ousadia-v29-",
   LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ",
-  MAXSALA = 8;
+  MAXSALA = 10;
 let timer, link, ultimoNet = 0, robos = true, placar = {}, meuPid = -1, prazo = 0, trava = null, corrida = 0, tempSala = true, emEspera = false, abrindo = null;
 let relogio = null, escondeu = 0, lat = 0, pulso = null, cid = "";
 // `net` reúne os dois caminhos: ligação direta (p2p) e servidores de passagem (reles).
@@ -6139,7 +6165,7 @@ function online() {
   stopNet();
   page(
     "online",
-    "<h2>Sala da família</h2><p>Cada um joga no próprio celular, até 8 pilotos. Uma pessoa cria a sala e as outras entram com o código.</p>" +
+    "<h2>Sala da família</h2><p>Cada um joga no próprio celular, até 10 pilotos. Uma pessoa cria a sala e as outras entram com o código.</p>" +
       row(B("Criar sala", "criarSala()", "gold")) +
       row('<input id="code" placeholder="Código" maxlength="4" autocomplete="off" autocapitalize="characters" aria-label="Código da sala">' + B("Entrar", "entrarSala($('#code').value)", "aqua")) +
       "<small>Funciona no Wi-Fi ou no 4G. Quem cria a sala precisa deixar o jogo aberto na tela.</small>",
@@ -6210,7 +6236,7 @@ function difundir(m, todos) {
   for (let q of usados) q.publicar(RAIZ + room + "/t", m);
 }
 function correndoAgora() { return !!S && (screen == "play" || screen == "podio" || screen == "result" || screen == "oficina"); }
-function dadosSala() { return { rc: recordes, pt: pintura, sk: skins, cr: coroa, l: roster.filter((v) => !v.caiu).map(({ id, k }) => ({ id, k })), m: circuito, vt: voltas, c: correndoAgora() ? 1 : 0, tp: tempSala ? nTemp : 0, rt: nRota, aj: ajudaOn ? 1 : 0, d: names[who], ...(correndoAgora() ? { bz: robosLivres() } : {}) }; }
+function dadosSala() { return { rc: recordes, pt: pintura, sk: skins, cr: coroa, l: roster.filter((v) => !v.caiu).map(({ id, k }) => ({ id, k })), m: circuito, vt: voltas, c: correndoAgora() ? 1 : 0, tp: tempSala ? nTemp : 0, rt: nRota, aj: ajudaOn ? 1 : 0, rb: robos ? 1 : 0, ew: escrita ? 1 : 0, d: names[who], ...(correndoAgora() ? { bz: robosLivres() } : {}) }; }
 // ---- Entrar com a corrida andando: quem chega escolhe um robô e assume o carro dele ----
 const VOLTANDO = 25000; // quem caiu tem este tempo para voltar antes de o carro ficar livre
 const guardaVaga = (id) => roster.some((v) => v.id == id && v.caiu && performance.now() - (v.caiuEm || 0) < VOLTANDO);
@@ -6240,7 +6266,7 @@ function ouvirConvidado(l, d) {
     let antiga = peers.find((v) => v.pid >= 0 && v.pid === d.id);
     if (antiga) { peers = peers.filter((v) => v != antiga); try { antiga.close(); } catch {} }
     let volta = roster.find((v) => v.id === d.id && (v.caiu || antiga));
-    if (!volta && peers.length >= MAXSALA - 1) return mandar(l, { err: "A sala já tem 8 pessoas." });
+    if (!volta && peers.length >= MAXSALA - 1) return mandar(l, { err: "A sala já tem 10 pessoas." });
     peers.push(l);
     if (volta) {
       volta.caiu = false; l.pid = d.id;
@@ -6253,7 +6279,9 @@ function ouvirConvidado(l, d) {
   }
   if (!peers.includes(l)) return mandar(l, { novo: 1 });
   if (d.rc) { if (juntarRecordes(d.rc)) cast({ rc: recordes }); return; }
-  if ("tn" in d) { if (l.pid >= 0) { receberTintas(pintura.map((v, i) => (i == l.pid ? d.tn : v))); if (Number.isInteger(d.sk)) skins[l.pid] = d.sk & 15; cast({ pt: pintura, sk: skins, cr: coroa }); } return; }
+  if ("tn" in d) { if (l.pid >= 0) { receberTintas(pintura.map((v, i) => (i == l.pid ? d.tn : v))); if (Number.isInteger(d.sk)) skins[l.pid] = d.sk & 4095; cast({ pt: pintura, sk: skins, cr: coroa }); } return; }
+  if (d.re != null) return repassaReacao(l, d.re);
+  if (d.fala) return repassaFala(l.pid, d.fala);
   if (d.b) return efetivar(l.pid, d.b);
   if (d.pr) { prontos.add(l.pid); cast({ te: temp, pr: [...prontos] }); if (screen == "oficina") oficina(); conferirProntos(); return; }
   if (d.q) {
@@ -6268,7 +6296,7 @@ function ouvirConvidado(l, d) {
     if (roster.filter((v) => !v.caiu).length >= MAXSALA && l.pid < 0) return mandar(l, { t: "A sala está cheia", nao: 1, eu: l.pid, ...dadosSala() });
     roster = roster.filter((v) => v.id != l.pid && v.id != id);
     l.pid = id; if (Number.isInteger(t) && t >= -1 && t < TINTAS.length) pintura[id] = t;
-    if (Number.isInteger(sk)) skins[id] = sk & 15; receberCoroa(cr);
+    if (Number.isInteger(sk)) skins[id] = sk & 4095; receberCoroa(cr);
     roster.push({ id, k, rem: true });
     if (correndoAgora()) { cast(dadosSala()); if (robo) assumirRobo(l, robo); } else lobby();
     return;
@@ -6285,7 +6313,7 @@ function ouvirConvidado(l, d) {
     a.ultP = { t: agora, d: p[1] }; a.aus = false;
     a.ad = novo; a.z = Math.max(0, p[10] || 0); a.vz = p[11] || 0;
     // Poder escolhido no aparelho do convidado: ele sabe em que faixa passou.
-    if (p[13] > (a.np || 0)) { a.np = p[13]; if (p[14] >= 1 && p[14] <= 6 && Number.isInteger(p[14])) pegarPoder(a, p[14]); }
+    if (p[13] > (a.np || 0)) { a.np = p[13]; if (p[14] >= 1 && p[14] < PODERES.length && Number.isInteger(p[14])) pegarPoder(a, p[14]); }
     for (let n = p[8] - (a.nt || 0); n > 0 && n < 9; n--) trocar(a);
     a.nt = Math.max(a.nt || 0, p[8]);
     if (p[12] > (a.moe || 0)) a.moe = p[12];
@@ -6449,12 +6477,15 @@ function ouvirAnfitriao(d) {
     if (Object.keys(d).length == 1) return;
   }
   if (d.te) { temp = d.te; prontos = new Set(d.pr); if (S) S.temp = temp; if (d.of) { oficinaDe = temp.i + "/" + S?.round + "/" + corrida; abrirRelogio(d.of); if (screen == "result" || screen == "podio") return oficina(); } if (screen == "oficina") oficina(); return; }
+  if (d.rx) { if (d.rx[0] !== meuPid) mostrarReacao(d.rx[0], d.rx[1]); return; }
+  if (d.fala) return chegaFala(d.fala);
+  if (d.ew != null && !d.l) { escrita = !!d.ew; if (papoAberto) listarPapo(); say(escrita ? "Chat liberado para escrever." : "Agora o chat está só com frases prontas."); return; }
   if (d.g) { if (S) msg(d.g); return; }
   if (d.v) { if (S) aviso(S.ps[me], d.v); return; }
   if (d.pt && !d.l && !d.s) { let eu = pintura[meuPid], sk = skins[meuPid]; receberTintas(d.pt); receberSkins(d.sk); receberCoroa(d.cr); if (meuPid >= 0) { pintura[meuPid] = eu; skins[meuPid] = sk; } return; }
   if (d.l) {
     { let eu = pintura[meuPid], sk = skins[meuPid]; receberTintas(d.pt); receberSkins(d.sk); receberCoroa(d.cr); if (meuPid >= 0 && screen == "lobby") { pintura[meuPid] = eu; skins[meuPid] = sk; } }
-    roster = d.l; circuito = d.m; voltas = d.vt; dono = d.d; tempSala = !!d.tp; if (d.tp) nTemp = d.tp; nRota = ROTAS[d.rt] ? d.rt : 0; ajudaOn = d.aj !== 0; emEspera = !!d.c; robosSala = d.bz || [];
+    roster = d.l; circuito = d.m; voltas = d.vt; dono = d.d; tempSala = !!d.tp; if (d.tp) nTemp = d.tp; nRota = ROTAS[d.rt] ? d.rt : 0; ajudaOn = d.aj !== 0; robos = d.rb !== 0; escrita = d.ew === 1; emEspera = !!d.c; robosSala = d.bz || [];
     if (d.fim) S = null;
     if (!roster.some((v) => v.id === meuPid)) meuPid = -1;
     if (S && screen == "play") return;
@@ -6532,7 +6563,7 @@ function lobby() {
     pilotos = '<div class="pilotos">' + names.slice(0, NP).map((n, i) => {
       let r = gente.find((v) => v.id == i), meu = i === eu;
       let z = guest && emEspera && !r && robosSala.find((q) => q[0] == i);
-      return '<button style="--cor:' + colors[i] + '" class="' + (meu ? "sel" : r ? "ocupado" : z && !z[2] ? "robo" : "") + '" onclick="escolher(' + i + "," + (r ? r.k : z ? z[1] : garage[i]) + ')"' + ((r && !meu) || z?.[2] == 2 ? " disabled" : "") + ">" + cara(i) + n + "<small>" + (meu ? "você" : r ? cars[r.k][0] : z ? [cars[z[1]][0] + " ▸", "já chegou", "voltando…"][z[2]] : "livre") + "</small></button>";
+      return '<button style="--cor:' + colors[i] + '" class="' + (meu ? "sel" : r ? "ocupado" : z && !z[2] ? "robo" : "") + '" onclick="escolher(' + i + "," + (r ? r.k : z ? z[1] : garage[i]) + ')"' + ((r && !meu) || z?.[2] == 2 ? " disabled" : "") + ">" + cara(i) + n + "<small>" + (meu ? "👤 você" : r ? "👤 na sala" : z ? ["🤖 assumir", "já chegou", "voltando…"][z[2]] : robos ? "🤖 robô" : "livre") + "</small></button>";
     }).join("") + "</div>",
     carros = eu >= 0 ? '<div class="carros">' + cars.map((_, i) => '<button class="' + (garage[eu] == i ? "sel" : "") + '" onclick="escolher(' + eu + "," + i + ')"><img alt="" src="' + retrato(i, eu) + '">' + cars[i][0] + "</button>").join("") + "</div>" + paleta(eu, (t) => "pintar(" + eu + "," + t + ");escolher(" + eu + "," + garage[eu] + ")") + vitrine(eu, (m) => "usarSkin(" + eu + "," + m + ");escolher(" + eu + "," + garage[eu] + ")") + ficha(garage[eu], eu) : "",
     pistaTxt = tempSala ? (nRota ? ROTAS[nRota].nome + " • " : "Temporada ") + nomeTemp().toLowerCase() : maps[circuito] + " · " + txtVoltas(voltasDe(circuito, voltas)),
@@ -6543,14 +6574,14 @@ function lobby() {
       (guest ? "" : '<b id="estado"></b>' + qr(url)) +
       '<a class="zap" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent("Bora correr no Clube Kalhambeque Maluco! Entra na sala " + room + ": " + url) + '">Chamar no WhatsApp</a>' +
       (guest ? "<p>" + pistaTxt + "</p>" + botaoAjuda("lobby()") : B("Largar!", "largarSala()", "red", !robos && gente.length < 2)) + "</div><div class=\"col\">" +
-      "<h3>" + (eu < 0 ? (emEspera && robosSala.some((q) => !q[2]) ? "Corrida em andamento: assuma um robô" : "Quem é você?") : gente.length + " na sala") + "</h3>" + pilotos + (guest ? carros : "") +
+      "<h3>" + (eu < 0 ? (emEspera && robosSala.some((q) => !q[2]) ? "Corrida em andamento: assuma um robô" : "Quem é você?") : gente.length + " na sala") + "</h3>" + linhaGente() + pilotos + (guest ? carros : "") +
       (guest
         ? "<p>" + (eu < 0 ? (emEspera && robosSala.some((q) => !q[2]) ? "Toque num robô <b>em verde</b> e o carro dele passa a ser teu na hora, com a posição, as peças e os pontos." : "Toque no seu nome para entrar.") : emEspera ? "Corrida em andamento. Você entra na próxima." : "Tudo pronto. Esperando " + (dono || "o anfitrião") + " largar…") + "</p>"
         : row(B("Temporada", "tempSala=true;lobby()", tempSala ? "sel" : "") + B("Corrida avulsa", "tempSala=false;lobby()", tempSala ? "" : "sel")) +
           (tempSala ? row(ROTAS.map((q, i) => B(q.nome, "escolherRota(" + i + ");lobby()", i == nRota ? "sel" : "")).join("")) + row(tamanhos().map((n) => B((NOMES_TEMP[n] || "") + "<small>" + n + " corridas</small>", "nTemp=" + n + ";lobby()", "tam" + (n == nTemp ? " sel" : ""))).join("")) : "") +
           (tempSala && salvaSala() ? row(B("Continuar a salva (" + salvaSala().quando + ")", "continuarSala()", "aqua larga")) : "") +
           (tempSala ? "" : row(B("Pista • " + maps[circuito] + " <small>trocar ›</small>", "telaPistas('lobby()')", "larga aqua")) + row(B("Clima • " + (climaEsc < 0 ? "da pista" : CLIMAS[climaEsc].nome), "climaEsc=climaEsc>=CLIMAS.length-1?-1:climaEsc+1;lobby()") + B(txtVoltas(voltasDe(circuito, voltas)), "voltas=voltas==3?5:voltas==5?2:3;lobby()"))) +
-          row(B(robos ? "Robôs completam 8" : "Sem robôs", "robos=!robos;lobby()") + B("Robôs • " + ["Fácil", "Médio", "Difícil"][level], "level=(level+1)%3;lobby()", "", !robos)) + botaoAjuda("lobby()") + carros) +
+          row(B(robos ? "Robôs completam 10" : "Sem robôs", "robos=!robos;lobby()") + B("Robôs • " + ["Fácil", "Médio", "Difícil"][level], "level=(level+1)%3;lobby()", "", !robos)) + botaoAjuda("lobby()") + carros) +
       (guest ? "" : '<p>Pode ir ao WhatsApp mandar o código, mas volte para esta tela: a sala só funciona com ela aberta.</p>') +
       B("Sair da sala", "limparEndereco();home()") + "</div></div>",
     null,
@@ -6770,7 +6801,7 @@ function voo(t, T, tour) {
 }
 // ---- 2. Pilotos: cada carro entra grande, derrapando, e pousa na ficha dele ----
 function pilotos(t) {
-  let G = gridIntro(), n = G.length, col = n > 4 ? 4 : n, lin = Math.ceil(n / col), esp = 12, mx = Math.max(16, margem), lw = Math.min(262, (W - mx * 2 - esp * (col - 1)) / col), lh = lin > 1 ? 180 : 210, x0 = (W - col * lw - (col - 1) * esp) / 2, y0 = lin > 1 ? 88 : 150, voando = [];
+  let G = gridIntro(), n = G.length, col = n > 8 ? 5 : n > 4 ? 4 : n, lin = Math.ceil(n / col), esp = 12, mx = Math.max(16, margem), lw = Math.min(262, (W - mx * 2 - esp * (col - 1)) / col), lh = lin > 1 ? 180 : 210, x0 = (W - col * lw - (col - 1) * esp) / 2, y0 = lin > 1 ? 88 : 150, voando = [];
   for (let i = 0; i < 7; i++) facho(W * (i / 6), -20, Math.PI / 2 + 0.3 * sin(t * 1.1 + i * 1.7), H * 1.25, 6, 74, i % 2 ? "#28d7ff" : "#ffb84a", 0.2);
   G.forEach((a, i) => {
     let ini = 0.05 + i * 0.27, e = maciez((t - ini) / 0.3); if (e <= 0) return;
@@ -6780,7 +6811,7 @@ function pilotos(t) {
     let q = x - 80 + mod(t * 210 - i * 60, lw + 620), b = c.createLinearGradient(q, 0, q + 60, 24); b.addColorStop(0, "#ffffff00"); b.addColorStop(0.5, "#ffffff2a"); b.addColorStop(1, "#ffffff00"); rect(x, y, lw, lh, b); c.restore();
     if (eu) { caixaPainel(x, y, lw, lh, null); c.strokeStyle = gold; c.lineWidth = 4; c.stroke(); }
     path([x + 12, y + 8, x + lw - 12, y + 8, x + lw - 12, y + 13, x + 12, y + 13], cor, null);
-    label(i + 1 + "º", x + 12, y + 45, 31, i == 0 ? gold : cream, 5, "left"); label(names[a.id], x + 60, y + 34, 21, colors[a.id], 4, "left"); label(cars[a.k][0], x + 60, y + 51, 13, "#c4dade", 0, "left");
+    label(i + 1 + "º", x + 12, y + 45, 31, i == 0 ? gold : cream, 5, "left"); label(names[a.id], x + (i > 8 ? 66 : 60), y + 34, Math.min(21, (lw - 116) / (names[a.id].length * 0.58)), colors[a.id], 4, "left"); label(cars[a.k][0], x + (i > 8 ? 66 : 60), y + 51, Math.min(13, (lw - 116) / (cars[a.k][0].length * 0.56)), "#c4dade", 0, "left");
     TURMA.cabeca(c, QUEM[a.id], x + lw - 32, y + 40, 19 + 4 * bate, eu || bate > 0.2 ? "festa" : "ok");
     let itens = ev ? [["PNEU", "p"], ["TURBO", "t"], ["MOTOR", "m"], ["ARMA", "a"]].map(([nome, k]) => [nome, ev.up[k], ev.novo[k]]) : [["VELOC.", cars[a.k][1] / 2], ["FORÇA", cars[a.k][2] / 2], ["BLIND.", cars[a.k][3] / 2], ["AGIL.", cars[a.k][4] / 2]], enche = maciez((t - ini - 0.35) / 0.5);
     itens.forEach(([nome, v, novo], j) => {
@@ -6788,6 +6819,7 @@ function pilotos(t) {
       for (let k = 0; k < 5; k++) { let cheio = clamp(v - k, 0, 1), fresco = novo && k >= v - novo && k < v, xx = x + 60 + k * 11; rect(xx, yy, 8.5, 12, "#05131a"); if (cheio) rect(xx, yy, 8.5 * cheio, 12, fresco ? (sin(t * 9) > 0 ? "#b6ffc4" : "#4ade80") : dg(yy, yy + 12, "#ffc45a", "#ff8a1e")); }
       if (novo) label("+" + novo, x + 119, yy + 11, 13, "#4ade80", 0, "left");
     });
+    seloFicha(a, x + lw - 10, y + lh - 78);
     if (ev) { label(ev.pts + " pts", x + lw - 12, y + 76, 17, gold, 4, "right"); if (ev.sobe) label((ev.sobe > 0 ? "▲ " : "▼ ") + Math.abs(ev.sobe), x + lw - 12, y + 94, 14, ev.sobe > 0 ? "#4ade80" : "#ff8a78", 4, "right"); }
     else if (placar[a.id]) label(placar[a.id] + " pts", x + lw - 12, y + 76, 17, gold, 4, "right");
     c.restore(); voando.push([a, x + lw - 68, y + lh - 15, pousa, i, bate]);
@@ -6985,7 +7017,7 @@ function cartoesPremio(chefe, t, x0, y, larg) {
 }
 
 // Temporada: 4, 8, 20 ou 40 corridas, prêmio em dinheiro, oficina e largada invertida.
-const PREMIOS = [2700, 2850, 3000, 3150, 3300, 3400, 3500, 3600], // invertido de leve: quem chega na frente já leva os pontos
+const PREMIOS = [2700, 2850, 3000, 3150, 3300, 3400, 3500, 3600, 3700, 3800], // invertido de leve: quem chega na frente já leva os pontos
   ABATE = 500, // por carro destruído
   PRECOS = [1500, 2500, 4000, 6000, 9000],
   PECAS = {
@@ -7034,7 +7066,7 @@ function continuarTemp() {
 }
 function novaTemporada() {
   let lista = net ? gradeSala() : roster;
-  temp = { nasceu: Date.now(), i: 0, feita: false, lista: ROTAS[nRota].cal[nTemp] || CALENDARIO[4], p: lista.map(({ id, k, bot }) => ({ id, k, bot: !!bot })), din: {}, up: {}, pts: {}, ab: {} };
+  temp = { nasceu: Date.now(), tab: 2, i: 0, feita: false, lista: ROTAS[nRota].cal[nTemp] || CALENDARIO[4], p: lista.map(({ id, k, bot }) => ({ id, k, bot: !!bot })), din: {}, up: {}, pts: {}, ab: {} };
   for (let { id } of temp.p) { temp.din[id] = 0; temp.pts[id] = 0; temp.ab[id] = 0; temp.up[id] = { p: 0, t: 0, m: 0, a: 0 }; }
   ultimaOrdem = null; lojaDe = net ? meuPid : who;
   largarEtapa();
@@ -7071,7 +7103,8 @@ function fecharEtapa() {
     a.premio = Math.round((PREMIOS[pos] * mult) / 50) * 50 + (a.matador || 0) * PREMIO_FRANK;
     a.extra = (a.ab || 0) * ABATE; a.din = (a.moe || 0) * MOEDA;
     temp.din[a.id] += a.premio + a.extra + a.din;
-    a.pontos = pontos(8)[pos] + (a.matador || 0) * BONUS_FRANK; temp.pts[a.id] += a.pontos;
+    a.lugarPts = (temp.tab == 2 ? pontos(temp.p.length) : [15, 12, 10, 8, 6, 4, 2, 1])[pos] || 0; // temporada começada antes da versão 29 termina na tabela antiga
+    a.pontos = a.lugarPts + (a.matador || 0) * BONUS_FRANK; temp.pts[a.id] += a.pontos;
     if (a.matador) (temp.mat ||= {})[a.id] = (temp.mat[a.id] || 0) + a.matador;
     temp.ab[a.id] += a.ab || 0;
   }
@@ -7116,11 +7149,11 @@ function resultadoTemporada() {
     });
     return;
   }
-  let ordemP = S.order.map((id) => S.ps.find((a) => a.id == id));
+  let ordemP = semFrank(S.order).map((id) => S.ps.find((a) => a.id == id));
   telaResultado({
-    titulo: names[S.order[0]] + "<em>venceu a corrida!</em>", sub: "Corrida " + (temp.i + 1) + " de " + temp.lista.length + " • " + maps[S.map], topo: ordemP[0],
-    selos: selosCorrida().concat([S.chefe ? ["💀", "Chefes", fraseFrank()] : ["↕", "Próxima", "quem vence larga em último"]]),
-    linhas: ordemP.map((a) => ({ id: a.id, k: a.k, eu: a.id == eu, info: (a.tfim ? tempo(a.tfim) : "não completou") + (a.chefe ? "" : "<small>" + reais(a.premio + a.extra + (a.din || 0)) + (a.ab ? " • " + a.ab + " 💥" : "") + "</small>"), ganho: a.chefe ? "chefe" : "+" + a.pontos + (a.matador ? " 💀" : ""), total: a.chefe ? null : temp.pts[a.id] })),
+    titulo: names[ordemP[0].id] + "<em>venceu a corrida!</em>", sub: "Corrida " + (temp.i + 1) + " de " + temp.lista.length + " • " + maps[S.map], topo: ordemP[0],
+    selos: selosCorrida().concat([S.chefe ? ["💀", "", fraseFrank()] : ["↕", "Próxima", "quem vence larga em último"]]), chefes: chefesNoFim(),
+    linhas: ordemP.map((a) => ({ id: a.id, k: a.k, eu: a.id == eu, info: (a.tfim ? tempo(a.tfim) : "não completou") + "<small>" + reais(a.premio + a.extra + (a.din || 0)) + (a.ab ? " • " + a.ab + " 💥" : "") + "</small>", ganho: ganhoTxt(a), total: temp.pts[a.id] })),
     rodape: premioTxt(), botoes: row(B('Ir para a oficina <span id="tempo"></span>', "oficina()", "gold")),
   });
   // O resultado também não espera para sempre.
@@ -7196,7 +7229,7 @@ function abrirPodio() {
   podioDe = S; podioT = performance.now();
   let fim = mode == 3 && S.final && S.temp;
   if (mode == 3) temp = S.temp;
-  podioLista = (fim ? classTemp().map((q) => ({ id: q.id, k: q.k, txt: temp.pts[q.id] + " pts" })) : S.order.map((id) => { let a = S.ps.find((v) => v.id == id); return { id, k: a.k, txt: (a.tfim ? tempo(a.tfim) : "não completou") + " • " + (a.chefe ? "chefão" : "+" + (a.ganho || 0) + " pts") }; })).slice(0, 3);
+  podioLista = (fim ? classTemp().map((q) => ({ id: q.id, k: q.k, txt: temp.pts[q.id] + " pts" })) : semFrank(S.order).map((id) => { let a = S.ps.find((v) => v.id == id); return { id, k: a.k, txt: (a.tfim ? tempo(a.tfim) : "não completou") + " • +" + (a.ganho || 0) + " pts" }; })).slice(0, 3);
   podioTitulo = fim ? "CAMPEÕES DA TEMPORADA" : "PÓDIO • " + maps[S.map].toUpperCase();
   let mv = !fim && melhorVolta(); podioVolta = mv ? { id: mv.id, t: mv.melhor } : null;
   podioSub = S.chefe ? "💀 " + fraseFrank() : "";
@@ -7342,10 +7375,15 @@ function podioEpico(agora) {
 // ---- Tela de resultado: campeão de um lado, classificação do outro ----
 const carroImg = (k, id) => { let ch = "res" + k + "|" + id + "|" + pintura[id] + chaveSkin(id); return (guardados[ch] ||= (() => { let v = document.createElement("canvas"), o = c; v.width = 480; v.height = 250; c = v.getContext("2d"); c.translate(232, 226); semPiloto = false; semFogo = true; try { car(k, 0, 0, 2.75, 0, 1, id, 0); } finally { c = o; semFogo = false; } return { url: v.toDataURL() }; })()).url; };
 // linhas: { id, k, info, ganho, total, un, eu, chefe }
-function telaResultado({ titulo, sub, selos = [], linhas, topo, botoes, rodape = "", rotulo = ["Pontos"] }) {
+// Os chefes não ocupam lugar na tabela: aparecem numa faixa só deles.
+function chefesNoFim() {
+  let fila = semFrank(S.order); return S.ps.filter((a) => a.chefe).sort((a, b) => S.order.indexOf(a.id) - S.order.indexOf(b.id)).map((a) => { let n = fila.filter((id) => S.order.indexOf(id) < S.order.indexOf(a.id)).length; return { id: a.id, txt: (a.tfim ? tempo(a.tfim) : "não completou") + " • " + (n ? n + (n > 1 ? " passaram" : " passou") : "ninguém") }; });
+}
+const ganhoTxt = (a) => "+" + (a.lugarPts ?? a.ganho ?? 0) + (a.matador ? " <u>+" + a.matador * BONUS_FRANK + "💀</u>" : "");
+function telaResultado({ titulo, sub, selos = [], chefes = [], linhas, topo, botoes, rodape = "", rotulo = ["Pontos"] }) {
   let max = Math.max(1, ...linhas.map((l) => l.total || 0)), v = topo;
   page("result", '<div class="res" style="--cv:' + colors[v.id] + '"><section class="heroi"><i class="raios"></i><h2>' + titulo + "</h2>" + '<div class="figura"><img class="rosto" src="' + TURMA.busto(QUEM[v.id], colors[v.id], "festa") + '" alt=""><img class="carro" src="' + carroImg(v.k, v.id) + '" alt=""></div><small>' + sub + "</small></section>" +
-    '<section class="placar">' + (selos.length ? '<div class="selos">' + selos.map(([i, t, x]) => "<span><b>" + i + " " + t + "</b> " + x + "</span>").join("") + "</div>" : "") + '<ol>' + linhas.map((l, i) => '<li class="' + (i < 3 ? "m" + (i + 1) : "") + (l.eu ? " eu" : "") + '" style="--c:' + colors[l.id] + ";--d:" + i * 70 + "ms;--p:" + Math.round((100 * (l.total || 0)) / max) + '%"><b class="pos">' + (i + 1) + "</b>" + cara(l.id, i ? "ok" : "festa") + '<span class="nome">' + names[l.id] + "<small>" + cars[l.k][0] + '</small></span><span class="info">' + (l.info || "") + '</span><span class="ganho' + (/^−/.test(l.ganho) ? " menos" : "") + '">' + (l.ganho || "") + '</span><span class="total">' + (l.total == null ? "–" : l.total) + "<small>" + (l.total == null ? "" : l.un || (l.total == 1 ? "pt" : "pts")) + "</small></span></li>").join("") + "</ol></section>" +
+    '<section class="placar">' + (selos.length ? '<div class="selos">' + selos.map(([i, t, x]) => "<span><b>" + i + " " + t + "</b> " + x + "</span>").join("") + "</div>" : "") + (chefes.length ? '<div class="chefoes">' + chefes.map((q) => '<span style="--c:' + colors[q.id] + '">' + cara(q.id) + "<i>CHEFE</i><b>" + names[q.id] + "</b><small>" + q.txt + "</small></span>").join("") + "</div>" : "") + '<ol>' + linhas.map((l, i) => '<li class="' + (i < 3 ? "m" + (i + 1) : "") + (l.eu ? " eu" : "") + '" style="--c:' + colors[l.id] + ";--d:" + i * 70 + "ms;--p:" + Math.round((100 * (l.total || 0)) / max) + '%"><b class="pos">' + (i + 1) + "</b>" + cara(l.id, i ? "ok" : "festa") + '<span class="nome">' + names[l.id] + "<small>" + cars[l.k][0] + (quemDirige(l.id) ? " • " + quemDirige(l.id) : "") + '</small></span><span class="info">' + (l.info || "") + '</span><span class="ganho' + (/^−/.test(l.ganho) ? " menos" : "") + '">' + (l.ganho || "") + '</span><span class="total">' + (l.total == null ? "–" : l.total) + "<small>" + (l.total == null ? "" : l.un || (l.total == 1 ? "pt" : "pts")) + "</small></span></li>").join("") + "</ol></section>" +
     '<footer>' + rodape + botoes + "</footer></div>", null);
 }
 function selosCorrida() { let l = [], m = melhorVolta(); if (S.recorde && recordes[S.map]) l.push(["🏁", "Novo recorde da pista", recTxt(S.map)]); if (m) l.push(["⚡", "Melhor volta", '<i style="color:' + colors[m.id] + '">' + names[m.id] + "</i> " + tempo(m.melhor) + (m.bot ? " (robô)" : "")]); return l; }
@@ -7391,14 +7429,14 @@ function desenharIntro() {
   rect(0, 0, W, 24, "#05090d"); rect(0, H - 24, W, 24, "#05090d");
 }
 function cartoes(t) {
-  let G = gridIntro(), n = G.length, col = n > 4 ? 4 : n, lin = Math.ceil(n / col), esp = 12, mx = Math.max(16, margem), lw = Math.min(262, (W - mx * 2 - esp * (col - 1)) / col), lh = lin > 1 ? 180 : 210, x0 = (W - col * lw - (col - 1) * esp) / 2, y0 = lin > 1 ? 88 : 150;
+  let G = gridIntro(), n = G.length, col = n > 8 ? 5 : n > 4 ? 4 : n, lin = Math.ceil(n / col), esp = 12, mx = Math.max(16, margem), lw = Math.min(262, (W - mx * 2 - esp * (col - 1)) / col), lh = lin > 1 ? 180 : 210, x0 = (W - col * lw - (col - 1) * esp) / 2, y0 = lin > 1 ? 88 : 150;
   G.forEach((a, i) => {
     let e = clamp((t - 0.1 - i * 0.24) / 0.32, 0, 1); if (e <= 0) return;
     let s = 1 - (1 - e) ** 3, x = x0 + (i % col) * (lw + esp), y = y0 + Math.floor(i / col) * (lh + 12) + 46 * (1 - s), eu = !a.bot && (net ? a.id == S.ps[me]?.id : true), cor = corDoCarro(a.k, a.id), ev = S.evo?.[a.id];
     c.save(); c.globalAlpha = s;
     caixaPainel(x, y, lw, lh, eu ? "#24485af7" : "#0e2431f2"); if (eu) { c.strokeStyle = gold; c.lineWidth = 4; c.stroke(); }
     path([x + 12, y + 8, x + lw - 12, y + 8, x + lw - 12, y + 13, x + 12, y + 13], cor, null);
-    label(i + 1 + "º", x + 12, y + 45, 31, i == 0 ? gold : cream, 0, "left"); label(names[a.id], x + 60, y + 34, 21, colors[a.id], 0, "left"); label(cars[a.k][0], x + 60, y + 51, 13, "#a9c4c9", 0, "left");
+    label(i + 1 + "º", x + 12, y + 45, 31, i == 0 ? gold : cream, 0, "left"); label(names[a.id], x + (i > 8 ? 66 : 60), y + 34, Math.min(21, (lw - 116) / (names[a.id].length * 0.58)), colors[a.id], 0, "left"); label(cars[a.k][0], x + (i > 8 ? 66 : 60), y + 51, Math.min(13, (lw - 116) / (cars[a.k][0].length * 0.56)), "#a9c4c9", 0, "left");
     TURMA.cabeca(c, QUEM[a.id], x + lw - 30, y + 38, 17, eu ? "festa" : "ok");
     c.save(); c.beginPath(); c.rect(x, y, lw, lh); c.clip(); car(a.k, x + lw - 56 + 130 * (1 - s), y + lh - 14, 0.6, 0, 1, a.id, t * 6 * (1 - s)); c.restore();
     let itens = ev ? [["PNEU", "p"], ["TURBO", "t"], ["MOTOR", "m"], ["ARMA", "a"]].map(([nome, q]) => [nome, ev.up[q], ev.novo[q]]) : [["VELOC.", cars[a.k][1] / 2], ["FORÇA", cars[a.k][2] / 2], ["BLIND.", cars[a.k][3] / 2], ["AGIL.", cars[a.k][4] / 2]];
@@ -7407,6 +7445,7 @@ function cartoes(t) {
       for (let q = 0; q < 5; q++) { let cheio = clamp(v - q, 0, 1), fresco = novo && q >= v - novo && q < v, xx = x + 60 + q * 11; rect(xx, yy, 8.5, 12, "#05131a"); if (cheio) rect(xx, yy, 8.5 * cheio, 12, fresco ? (sin(t * 9) > 0 ? "#b6ffc4" : "#4ade80") : "#ff9a2e"); }
       if (novo) label("+" + novo, x + 119, yy + 11, 13, "#4ade80", 0, "left");
     });
+    seloFicha(a, x + lw - 10, y + lh - 88);
     if (ev) { label(ev.pts + " pts", x + lw - 12, y + 72, 18, gold, 0, "right"); if (ev.sobe) label((ev.sobe > 0 ? "▲ " : "▼ ") + Math.abs(ev.sobe), x + lw - 12, y + 91, 14, ev.sobe > 0 ? "#4ade80" : "#ff8a78", 0, "right"); }
     else if (placar[a.id]) label(placar[a.id] + " pts", x + lw - 12, y + 72, 18, gold, 0, "right");
     c.restore();
@@ -7565,7 +7604,7 @@ function telaLista() {
 }
 function largarLista() {
   let n = Math.min(ULT - 1, feitos(who)), rival = rivais(who)[n]; mode = 1; kind = 0; if (nivelAntes == null) nivelAntes = level; level = n < 4 ? 0 : 1; ultimaOrdem = null;
-  let ids = [who, ...(rival < NP ? [rival] : [])]; for (let i of [...Array(NP).keys()].sort(() => Math.random() - 0.5)) if (ids.length < 8 && !ids.includes(i)) ids.push(i);
+  let ids = [who, ...(rival < NP ? [rival] : [])]; for (let i of [...Array(NP).keys()].sort(() => Math.random() - 0.5)) if (!ids.includes(i)) ids.push(i);
   roster = ids.map((id, j) => ({ id, k: garage[id], bot: j > 0 }));
   S = { mode, voltas: 2, round: -1, nivel: Math.round(n * 0.6), lista: { n, rival }, ps: roster.map((a) => ({ ...a, score: 0, ...(a.id == rival && n > 2 ? { up: { p: 1, t: 1, m: 1, a: 1 } } : {}) })) };
   if (rival >= NP) { S.chefe = 1; S.chefes = [rival]; S.ps.push(pilotoChefe(rival, 1, false)); }
@@ -7577,7 +7616,7 @@ function resultadoLista() {
   if (novo) { listaMat[who] = n + 1; let [k, v] = TROFEUS[n]; vestir(who, k, v); try { localStorage.setItem("ccmLista", JSON.stringify(listaMat)); } catch {} S.lista.ganhou = nomeTrofeu(TROFEUS[n]); }
   let eu = S.ps.find((a) => a.id == who), dif = (a) => (a.tfim ? tempo(a.tfim) : "não completou");
   telaResultado({ titulo: passou ? names[who] + "<em>passou " + names[rival] + "!</em>" : names[rival] + "<em>ainda manda aqui</em>", sub: passou ? (n == ULT - 1 ? "Nº 1 da Lista do Matador!" : "Agora és o nº " + (ULT - n) + " da lista") : "Falta chegar na frente. Tenta de novo!", topo: passou ? eu : S.ps.find((a) => a.id == rival), selos: selosCorrida(),
-    linhas: S.order.map((id) => S.ps.find((a) => a.id == id)).filter(Boolean).map((a) => ({ id: a.id, k: a.k, eu: a.id == who, info: dif(a), ganho: a.id == rival ? "rival" : "", total: a.chefe ? null : a.ganho || 0 })),
+    chefes: chefesNoFim(), linhas: semFrank(S.order).map((id) => S.ps.find((a) => a.id == id)).filter(Boolean).map((a) => ({ id: a.id, k: a.k, eu: a.id == who, info: dif(a), ganho: a.id == rival ? "rival" : "", total: a.lugarPts ?? a.ganho ?? 0 })),
     rodape: S.lista.ganhou ? '<p class="premio">🎁 <b>Peça nova!</b> ' + S.lista.ganhou + ", já no teu carro.</p>" : "", botoes: row(B("Lista", "telaLista()") + (passou && feitos(who) < ULT ? B("Próximo: " + names[rivais(who)[feitos(who)]], "largarLista()", "gold") : B("De novo", "largarLista()", "gold"))) });
 }
 function vitrineVisual(p, volta) {
@@ -7596,6 +7635,95 @@ function pecasCostas(k, p) {
   if (visualDe(p, "aero") && k != 5) { let y = [-126, -112, -108, -98, -104, 0, -102, -102, -100, -118][k], l = [104, 78, 82, 70, 92, 0, 90, 94, 92, 82][k]; for (let s of [-1, 1]) line([s * l * 0.5, y + 24, s * l * 0.5, y + 4], ink, 8); path([-l, y - 7, l, y - 7, l - 4, y + 6, -l + 4, y + 6], "#ff3b30", ink, 4); rect(-l + 8, y - 4, l * 2 - 16, 3, "#ffffff88"); for (let s of [-1, 1]) path([s * l - 5, y - 16, s * l + 5, y - 16, s * l + 5, y + 14, s * l - 5, y + 14], "#20262f", ink, 3); }
 }
 const corDaRoda = (p, cor) => { let v = visualDe(p, "roda"); return v == 1 ? "#ffc83a" : v == 2 ? "#39f0ff" : v == 3 ? "#ff3b30" : cor; };
+
+// ---- Sala: quem é gente, quem é robô, reações na corrida e chat fora dela ----
+// Nada fica salvo. Quem criou a sala confere tamanho e ritmo de tudo antes de repassar.
+const REACOES = ["😂", "😭", "🔥", "👏", "festa", "triste", "Égua!", "Te mete!"], N_EMOJI = 4, N_CARA = 6, DURA_REACAO = 2600;
+const FRASES = ["Égua!", "Te mete!", "Bora logo!", "Me espera!", "Foi mal!", "Que sorte!", "Boa corrida!", "Quero revanche!", "Olha o raio!", "Só mais uma!", "Já volto!"];
+// ---- Gente ou robô ----
+const gentePista = () => S.ps.filter((a) => !a.bot && !a.chefe).length, robosPista = () => S.ps.filter((a) => a.bot && !a.chefe).length;
+const qtd = (n, um, muitos) => n + " " + (n == 1 ? um : muitos);
+const quemDirige = (id) => { let a = S?.ps?.find((q) => q.id == id); return !a || a.chefe ? "" : a.bot ? "🤖 robô" : net ? "👤 pessoa" : ""; };
+const EXPLICA_GENTE = '<div class="dois"><div class="sim"><h3>👤 Pessoa</h3><p>Alguém da sala, dirigindo no próprio celular. Aparece com a <b>bolinha verde</b> ao lado do nome.</p><p>Só gente manda reação e escreve no chat.</p></div><div class="robos"><h3>🤖 Robô</h3><p>O jogo dirige sozinho para completar os ' + 10 + ' carros. Aparece com o <b>🤖</b> ao lado do nome.</p><p>Entrou alguém? Toca no nome de um robô e <b>assume o carro dele</b>, com a posição, as peças e os pontos.</p></div></div>';
+function explicarGente(volta) { page("ajuda", "<h2>Quem é gente e quem é robô?</h2>" + EXPLICA_GENTE + "<small>Se alguém cair da internet, um robô segura o carro. Quando a pessoa volta, ela pega o volante de novo.</small>" + row(B("Entendi", volta, "gold")), volta); }
+function linhaGente() {
+  let n = roster.filter((v) => !v.caiu).length, falta = robos ? MAXSALA - n : 0;
+  return '<p class="gente"><span>👤 <b>' + n + "</b> " + (n == 1 ? "pessoa" : "pessoas") + "</span><span>🤖 <b>" + falta + "</b> " + (falta == 1 ? "robô" : "robôs") + "</span>" + B("Como funciona?", "explicarGente('lobby()')") + "</p>";
+}
+// Marca ao lado do nome, em cima do carro e no painel: bolinha verde é gente.
+function marcaGente(a, x, y, r) { if (!net || a.chefe) return; if (a.bot) label("🤖", x, y + r * 0.8, r * 2.3, cream, 0); else dot(x, y, r, "#39e08a", ink, Math.max(1.2, r * 0.35)); }
+function seloFicha(a, x, y) { let eu = !a.bot && (net ? a.id == S.ps[me]?.id : true), t = a.bot ? "ROBÔ" : eu ? "VOCÊ" : "PESSOA", w = 12 + t.length * 7.4; if (!a.bot || net) { path([x - w, y - 11, x, y - 11, x, y + 5, x - w, y + 5], a.bot ? "#33475a" : eu ? "#ffca32" : "#1fa862", null); label(t, x - w / 2, y + 1.5, 11, eu ? ink : "#ffffff", 0); } }
+// ---- Reações: um toque, sem tirar o olho da pista ----
+const reagindo = new Map(), ritmoRe = {}; let ultRe = -9999, bandeja = null;
+function mostrarReacao(id, v) { if (!REACOES[v] || mudos.has(id)) return; reagindo.set(id, { v, t: performance.now() }); if (screen == "play") bip(520, 900, 0.12, 0.14, "triangle"); }
+function reagir(v) {
+  abrirReacoes(false); let t = performance.now(), a = S?.ps[me]; if (!net || !a || t - ultRe < 900) return; ultRe = t; mostrarReacao(a.id, v);
+  if (guest) mandar(link, { re: v }); else cast({ rx: [a.id, v] });
+}
+function repassaReacao(l, v) { if (!Number.isInteger(v) || !REACOES[v] || l.pid < 0) return; let t = performance.now(); if (t - (ritmoRe[l.pid] || -9999) < 700) return; ritmoRe[l.pid] = t; mostrarReacao(l.pid, v); cast({ rx: [l.pid, v] }); }
+function abrirReacoes(s) { clearTimeout(bandeja); caixaRe.classList.toggle("aberta", s); if (s) { let p = meuPid >= 0 ? meuPid : 0; caixaRe.querySelectorAll("img").forEach((k) => (k.src = TURMA.busto(QUEM[p], colors[p], k.dataset.h))); bandeja = setTimeout(() => abrirReacoes(false), 5000); } }
+// Desenha a reação num balão, com o tamanho pedido.
+function desenharReacao(id, x, y, z) {
+  let q = reagindo.get(id); if (!q) return; let t = (performance.now() - q.t) / DURA_REACAO; if (t >= 1) return void reagindo.delete(id);
+  let e = t < 0.08 ? t / 0.08 : 1, r = REACOES[q.v], pula = Math.abs(sin(t * 14)) * 4 * (1 - t), w = q.v < N_CARA ? 23 : 12 + r.length * 6.6;
+  c.save(); c.globalAlpha *= Math.min(1, (1 - t) * 5); c.translate(x, y - pula * z); c.scale(z * e, z * e);
+  path([-7, 18, 7, 18, 0, 29], "#fff7e0", ink, 3); c.beginPath(); c.roundRect(-w, -22, w * 2, 42, 14); c.fillStyle = "#fff7e0"; c.fill(); c.lineWidth = 3; c.strokeStyle = colors[id]; c.stroke();
+  if (q.v < N_EMOJI) label(r, 0, 11, 29, ink, 0); else if (q.v < N_CARA) TURMA.cabeca(c, QUEM[id], 0, 0, 17, r); else label(r, 0, 7, 20, ink, 0);
+  c.restore();
+}
+// ---- Chat: sala de espera, pódio, resultado e oficina ----
+let papo = [], papoAberto = false, naoLidas = 0, escrita = false, ultFala = -9999; const mudos = new Set(), ritmoFala = {};
+const limpaFala = (t) => Array.from(String(t ?? "").slice(0, 400).replace(/[\u0000-\u001f\u007f-\u009f\u200b\u200e\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g, " ").replace(/\s+/g, " ").trim()).slice(0, 80).join("");
+const semTag = (t) => String(t).replace(/[&<>"']/g, (q) => "&#" + q.charCodeAt(0) + ";");
+document.body.insertAdjacentHTML("beforeend",
+  '<div id="reacoes" hidden><button class="abre" aria-label="Mandar uma reação">😄</button><div>' + REACOES.map((t, v) => '<button data-v="' + v + '" class="' + (v < N_EMOJI ? "emo" : v < N_CARA ? "rosto" : "fala") + '"' + (v >= N_EMOJI && v < N_CARA ? ' aria-label="Minha cara ' + (t == "festa" ? "rindo" : "chorando") + '"><img alt="" data-h="' + t + '">' : ">" + t) + "</button>").join("") + "</div></div>" +
+  '<button id="abrepapo" hidden onclick="abrirPapo(!papoAberto)">💬 Chat</button><section id="papo" aria-label="Chat da sala"><header><b>Chat da sala</b><button id="papog" onclick="ajustesPapo($(\'#papop\').hidden)"></button><button onclick="abrirPapo(false)">Fechar</button></header><div id="papol" role="log"></div><div id="papop" hidden></div><div id="papof">' + FRASES.map((t, v) => '<button onclick="falar({f:' + v + '})">' + t + "</button>").join("") + '</div><form id="papoe"><input id="papot" maxlength="80" enterkeyhint="send" autocomplete="off" placeholder="Escreve aqui" aria-label="Mensagem"><button>Enviar</button></form></section>');
+const caixaRe = $("#reacoes");
+// No toque, vale o primeiro contato: funciona com o outro polegar segurando a curva.
+caixaRe.addEventListener("pointerdown", (e) => { let b = e.target.closest("button"); if (!b) return; e.preventDefault(); b.dataset.v ? reagir(+b.dataset.v) : abrirReacoes(!caixaRe.classList.contains("aberta")); });
+caixaRe.addEventListener("click", (e) => { let b = e.target.closest("button"); if (b && !e.detail && e.pointerType !== "touch" && e.pointerType !== "mouse") b.dataset.v ? reagir(+b.dataset.v) : abrirReacoes(!caixaRe.classList.contains("aberta")); });
+$("#papoe").addEventListener("submit", (e) => { e.preventDefault(); let q = $("#papot"), t = limpaFala(q.value); if (t && falar({ t })) q.value = ""; });
+const papoCabe = () => !!net && meuPid >= 0 && ["lobby", "podio", "result", "oficina", "ajuda", "pistas"].includes(screen);
+function cuidarPapo() {
+  let on = papoCabe(), corre = !!net && screen == "play" && !!S?.race && S.time > -SEMAFORO && !ui.querySelector(".box");
+  if (caixaRe.hidden == corre) { caixaRe.hidden = !corre; if (!corre) caixaRe.classList.remove("aberta"); }
+  $("#abrepapo").hidden = !on || papoAberto; $("#abrepapo").dataset.n = naoLidas ? Math.min(99, naoLidas) : "";
+  if (!on && papoAberto) abrirPapo(false);
+  if (!net && papo.length) limparPapo();
+}
+setInterval(cuidarPapo, 250);
+function limparPapo() { papo = []; naoLidas = 0; escrita = false; mudos.clear(); reagindo.clear(); $("#papot").value = ""; if (papoAberto) abrirPapo(false); }
+function abrirPapo(s) { papoAberto = s && papoCabe(); $("#papo").classList.toggle("aberto", papoAberto); ajustesPapo(false); if (papoAberto) { naoLidas = 0; listarPapo(); $("#papol").scrollTop = 1e6; } else $("#papot").blur(); $("#abrepapo").hidden = !papoCabe() || papoAberto; }
+function listarPapo() {
+  let l = $("#papol"), fim = l.scrollHeight - l.scrollTop - l.clientHeight < 60, vis = papo.filter((m) => !mudos.has(m.i));
+  l.innerHTML = vis.length ? vis.map((m, k) => '<p class="' + (m.i === meuPid ? "meu" : "") + '">' + (k && vis[k - 1].i === m.i ? "" : '<b style="--c:' + colors[m.i] + '">' + cara(m.i) + (m.i === meuPid ? "Tu" : names[m.i]) + "</b>") + "<span>" + semTag(m.t) + "</span></p>").join("") : '<p class="vazio">Manda a primeira mensagem!</p>';
+  if (fim || vis.at(-1)?.i === meuPid) l.scrollTop = l.scrollHeight;
+  $("#papoe").hidden = !escrita || !$("#papop").hidden; $("#papog").textContent = guest ? "Silenciar" : "Ajustes";
+}
+function chegaFala(m) { // mensagem já conferida por quem criou a sala
+  if (!m || !names[m.i] || m.i >= NP || typeof m.t != "string" || mudos.has(m.i)) return;
+  let t = limpaFala(m.t); if (!t) return; papo.push({ i: m.i, t }); if (papo.length > 60) papo.shift();
+  if (papoAberto) listarPapo(); else if (m.i !== meuPid) { naoLidas++; if (papoCabe()) say(names[m.i] + ": " + t); }
+  if (m.i !== meuPid && screen != "play") bip(620, 980, 0.1, 0.12, "triangle");
+}
+function repassaFala(i, d) { // só quem criou a sala: confere e manda para todos
+  if (!(i >= 0) || !d || !roster.some((v) => v.id == i && !v.caiu)) return; let t = d.f != null ? FRASES[d.f] : escrita ? limpaFala(d.t) : ""; if (!t) return;
+  let a = performance.now(), r = (ritmoFala[i] = (ritmoFala[i] || []).filter((x) => a - x < 10000)); if (r.length >= 6 || a - (r.at(-1) ?? -9999) < 500) return; r.push(a);
+  chegaFala({ i, t }); cast({ fala: { i, t } });
+}
+function falar(d) { let t = performance.now(); if (!papoCabe()) return false; if (t - ultFala < 1200) { say("Calma! Espera um pouquinho."); return false; } ultFala = t; guest ? mandar(link, { fala: d }) : repassaFala(meuPid, d); return true; }
+function ajustesPapo(s) {
+  let p = $("#papop"); p.hidden = !s; $("#papol").hidden = $("#papof").hidden = s; $("#papoe").hidden = s || !escrita; if (!s) return;
+  let l = roster.filter((v) => !v.caiu && v.id !== meuPid);
+  p.innerHTML = (guest ? "" : '<button class="lin" onclick="liberarEscrita()">Escrever no chat: <b>' + (escrita ? "liberado" : "só frases prontas") + "</b></button>") + (l.length ? l.map(({ id }) => '<button class="lin" onclick="silenciar(' + id + ')">' + cara(id) + names[id] + " <b>" + (mudos.has(id) ? "Silenciado" : "Silenciar") + "</b></button>").join("") : "<p>Não tem outra pessoa na sala agora.</p>");
+}
+function silenciar(id) { mudos.has(id) ? mudos.delete(id) : mudos.add(id); listarPapo(); ajustesPapo(true); }
+// Escrever livre começa desligado: tem criança jogando. Só quem criou a sala libera, com um adulto confirmando.
+function liberarEscrita(ok) {
+  if (!escrita && !ok) { $("#papop").innerHTML = '<p><b>Liberar para escrever?</b><br>Qualquer pessoa com o código da sala vai poder escrever mensagens. Libere só se conhece todo mundo e há um adulto responsável acompanhando as crianças.</p><button class="lin" onclick="liberarEscrita(true)">Sou adulto e libero</button><button class="lin" onclick="ajustesPapo(true)">Deixar só frases prontas</button>'; return; }
+  escrita = !escrita; cast({ ew: escrita ? 1 : 0 }); listarPapo(); ajustesPapo(true); }
+// No celular, o chat sobe junto com o teclado.
+if (globalThis.visualViewport) { let f = () => { let v = visualViewport, s = document.body.style; s.setProperty("--kb", Math.max(0, innerHeight - v.height - v.offsetTop) + "px"); s.setProperty("--vh", v.height + "px"); }; visualViewport.addEventListener("resize", f); visualViewport.addEventListener("scroll", f); f(); }
 
 // Como jogar: cartões com cenas desenhadas pelo próprio jogo.
 let folha = 0;
@@ -7620,11 +7748,11 @@ const LICOES = [
     () => tres([() => cena(6, 5, (a, T) => { let z = T.zonas.find((q) => q.tipo == LAMA_FUNDA); por_(a, z.i0 + 5, -z.livre); fila(a, [[1500, z.livre]]); }), () => cena(7, 0, (a, T) => { por_(a, T.zonas.find((q) => q.tipo == PONTE).i0 + 5, 0); }), () => cena(3, 1, (a, T) => { por_(a, T.zonas.find((q) => q.tipo == LAGO).i0 + 6, 0); })], ["Atoleiro", "Ponte", "Água"])],
   ["Ninguém foge", "O <b>raio</b> parte o líder ao meio: <b>3 segundos</b> perdidos. Com a Ajuda ligada, quem está em último ganha um raio de tempos em tempos.", "Disparou na frente? O <b>Frank Matador</b> manda o raio dele, e escudo não segura. Quem fica para trás ganha velocidade.",
     () => cena(9, 6, (a) => { por_(a, 150, 0); let b = S.ps[1]; b.d = a.d + 1500; b.x = 0.35; b.choque = 1.8; clarao = { t: S.time - 0.08, em: b.id }; }, () => { balao("Caiu no 1º lugar", W / 2 + 230, 225); })],
-  ["Temporada", "Curta (4 corridas), média (8), longa (20) ou completa (40). Todos pontuam, do 1º ao último: <b>15, 12, 10, 8, 6, 4, 2 e 1</b>. Quem chega na frente leva mais pontos; quem chega atrás leva um pouco mais de dinheiro.", "Entre as corridas há <b>15 segundos de oficina</b> . <b>Motor</b> pede pneu e <b>turbo</b> pede blindagem: peça sozinha cobra preço na curva, na retomada e no dano.",
+  ["Temporada", "Curta (4 corridas), média (8), longa (20) ou completa (40). Os 10 correm e os 10 pontuam: <b>15, 12, 10, 9, 7, 6, 4, 3, 2 e 1</b>. Quem chega na frente leva mais pontos; quem chega atrás leva um pouco mais de dinheiro.", "Entre as corridas há <b>15 segundos de oficina</b> . <b>Motor</b> pede pneu e <b>turbo</b> pede blindagem: peça sozinha cobra preço na curva, na retomada e no dano.",
     () => cena(4, 4, () => {}, () => { let g = [podioLista, podioT, podioTitulo]; podioLista = [0, 1, 2].map((i) => ({ id: i, k: garage[i], txt: ["1:12.4", "1:13.1", "1:13.9"][i] })); podioT = performance.now() - 5200; podioTitulo = "OS 3 PRIMEIROS SOBEM NO PÓDIO"; desenharPodio(performance.now()); [podioLista, podioT, podioTitulo] = g; })],
-  ["Os chefes", "<b>Frank Matador</b> vem no Maverick preto e é o mais rápido. <b>Dona Lene</b> vem no Prisma prata e fecha quem tenta passar. Na <b>1ª corrida</b> dá para passar deles nas primeiras voltas, mas na última eles ficam blindados; depois aparecem a cada 4, e no meio e no fim vêm juntos.", "Eles <b>não tiram ponto</b> de ninguém. Cada chefe que ficar atrás de ti vale <b>+5 pontos</b> e R$&nbsp;1.000. Cada vitória sobre eles libera um <b>prêmio</b> para usar na Garagem, e quem passa os dois juntos vira o <b>Dono da Área</b>, de coroa e carro dourado.",
+  ["Os chefes", "<b>Frank Matador</b> vem no Maverick preto e é o mais rápido. <b>Dona Lene</b> vem no Prisma prata e fecha quem tenta passar. Na <b>1ª corrida</b> dá para passar deles nas primeiras voltas, mas na última eles ficam blindados; depois aparecem a cada 4, e no meio e no fim vêm juntos.", "Eles <b>não ocupam lugar</b> na tabela nem tiram ponto de ninguém. Cada chefe que ficar atrás de ti vale <b>+5 pontos</b> e R$&nbsp;1.000. Cada vitória sobre eles libera um <b>prêmio</b> para usar na Garagem, e quem passa os dois juntos vira o <b>Dono da Área</b>, de coroa e carro dourado.",
     () => cena(9, 4, () => {}, () => { rect(0, 0, W, H, "#120709"); let g = c.createRadialGradient(W / 2, H * 0.7, 20, W / 2, H * 0.7, W * 0.6); g.addColorStop(0, "#7d1410"); g.addColorStop(1, "#0a0608"); rect(0, 0, W, H, g); rect(0, H * 0.8, W, 4, "#ff3b30"); car(0, W * 0.4, H * 0.86, 3, 0, 1, FRANK, 0.4); TURMA.cabeca(c, 8, W * 0.72, H * 0.36, 66, "ok"); TURMA.cabeca(c, 9, W * 0.88, H * 0.5, 66, "ok"); })],
-  ["Sala da família", "Cada um no próprio celular, até <b>8 pilotos</b>. Uma pessoa cria a sala e manda o código, o link ou o QR code.", "Quem criou a sala precisa ficar com o jogo aberto na tela.",
+  ["Sala da família", "Cada um no próprio celular, até <b>10 pilotos</b>. Uma pessoa cria a sala e manda o código, o link ou o QR code.", "<b>Bolinha verde</b> é gente; <b>🤖</b> é robô. Quem chega no meio toca num robô e assume o carro. Na corrida, <b>😄</b> manda reação; fora dela, tem o <b>chat</b>, que começa só com frases prontas.",
     () => cena(3, 2, (a) => { por_(a, 200, 0); }, () => { rect(0, 0, W, H, "#0b1f2ccc"); for (let i = 0; i < 3; i++) { let x = W / 2 + (i - 1) * 250, y = 235 + (i == 1 ? -20 : 20); c.save(); c.translate(x, y); c.rotate((i - 1) * 0.06); path([-108, -66, 108, -66, 108, 66, -108, 66], "#0a1017", "#dfe7ec", 5); rect(-98, -56, 196, 112, ["#ffb27a", "#5a3a8a", "#1088d0"][i]); rect(-98, 14, 196, 42, ["#2f8f5b", "#3a3f60", "#e6c077"][i]); c.drawImage(traseira(garage[i], i), -62, -48, 124, 100); c.restore(); label(names[i], x, y + 106, 24, colors[i], 5); } label("CÓDIGO  KBQE", W / 2, 90, 42, gold, 7); })],
 ];
 function por_(a, seg, x) { a.d = seg * SEG; a.x = x; }
@@ -7673,7 +7801,7 @@ let mode = 1,
   other = 1,
   garage = [0, 4, 2, 1, 6, 3, 5, 7, 8, 9],
   editing = 0,
-  field = 8,
+  field = 10,
   voltas = 3,
   circuito = 0,
   espera = 0,
@@ -7754,7 +7882,7 @@ function home() {
   ui.innerHTML =
     '<div class="home col">' +
     B("Temporada <span>★</span>", "mode=3;setup(0)", "gold") +
-    B("Sala da família <span>8P</span>", "online()", "sala8") +
+    B("Sala da família <span>10P</span>", "online()", "sala8") +
     '<div class="row">' + B("Corrida", "mode=1;setup(0)", "red") + B("Dupla", "mode=3;setup(1)", "aqua") + "</div>" +
     B("Lista do Matador <span>💀</span>", "telaLista()", "listam") +
     '<div class="row quatro">' +
@@ -7842,7 +7970,7 @@ function setup(k) {
         : "") +
       (k < 2
         ? row(
-            B(field + " pilotos", "field=field>=8?2:field+(field<4?1:2);setup(" + k + ")") +
+            B(field + " pilotos", "field=field>=NP?2:field+(field<4?1:2);setup(" + k + ")") +
               B(
                 "Robôs • " + ["Fácil", "Médio", "Difícil"][level],
                 "level=(level+1)%3;setup(" + k + ")",
@@ -7869,7 +7997,8 @@ function localGame() {
 }
 
 const keys = Array(9).fill(0),
-  pontos = (n) => (n > 4 ? [15, 12, 10, 8, 6, 4, 2, 1] : [10, 7, 4, 1]);
+  PONTOS = [15, 12, 10, 9, 7, 6, 4, 3, 2, 1], // do 1º ao 10º: ninguém sai zerado
+  pontos = (n) => (n > 4 ? PONTOS : [10, 7, 4, 1]);
 function begin() {
   if (mode == 3) return novaTemporada();
   S = { mode, voltas: mode == 2 ? 2 : voltasDe(circuito, voltas), round: -1, nivel: level * 2, ps: (net ? gradeSala() : roster).map((a) => ({ ...a, score: 0 })) };
@@ -7934,6 +8063,7 @@ function play() {
   touches.clear();
   controls();
   if (S.race) aquecer();
+  if (net && !guest && S.race && S.time < -SEMAFORO) { let esta = S; setTimeout(() => { if (net && S === esta) msg("👤 " + qtd(gentePista(), "pessoa", "pessoas") + " e 🤖 " + qtd(robosPista(), "robô", "robôs") + " na pista"); }, (1.2 - S.time) * 1000); }
   botaoPular();
 }
 // Prepara os desenhos antes da contagem: nada trava na hora do VAI.
@@ -8456,7 +8586,7 @@ function encerrar(ordemFinal) {
     (mode == 2 && S.round >= 5) ||
     (mode == 0 && S.ps.some((a) => a.score >= 3));
   if (mode == 3) fecharEtapa();
-  if (S.race) for (let a of S.ps) a.ganho = a.chefe ? 0 : pontos(S.ps.length)[ultimaOrdem.indexOf(a.id)] + (a.matador || 0) * BONUS_FRANK;
+  if (S.race) for (let a of S.ps) { a.lugarPts = a.chefe ? 0 : pontos(ultimaOrdem.length)[ultimaOrdem.indexOf(a.id)] || 0; a.ganho = a.lugarPts + (a.matador || 0) * BONUS_FRANK; }
   if (net || mode == 1) for (let a of S.ps) placar[a.id] = (placar[a.id] || 0) + (a.ganho || 0);
   result();
   if (net) cast({ s: S, n: corrida, pl: placar });
@@ -8501,7 +8631,7 @@ function result() {
     titulo: (S.final ? "🏆 " : "") + names[win] + "<em>" + (S.final ? "levou o troféu!" : "venceu a etapa!") + "</em>",
     sub: (S.final ? (mode == 2 ? "Campeão da Copa" : maps[S.map]) : (mode == 2 ? "Etapa " + (S.round + 1) + " de 6 • " : "") + maps[S.map]),
     selos: S.race ? selosCorrida() : [], topo: S.ps.find((a) => a.id == win), botoes,
-    linhas: (mode == 1 ? S.order.map((id) => S.ps.find((a) => a.id == id)) : rank).map((a) => ({ id: a.id, k: a.k, eu: !a.bot && (net ? a.id == S.ps[me]?.id : true), info: S.race ? (a.tfim ? tempo(a.tfim) : "não completou") : "", ganho: S.race ? "+" + (a.ganho || 0) : "", total: mode == 1 ? placar[a.id] || 0 : a.score, un: mode == 0 ? "vit." : "" })),
+    linhas: (mode == 1 ? S.order.map((id) => S.ps.find((a) => a.id == id)) : rank).map((a) => ({ id: a.id, k: a.k, eu: !a.bot && (net ? a.id == S.ps[me]?.id : true), info: S.race ? (a.tfim ? tempo(a.tfim) : "não completou") : "", ganho: S.race ? ganhoTxt(a) : "", total: mode == 1 ? placar[a.id] || 0 : a.score, un: mode == 0 ? "vit." : "" })),
   });
 }
 
