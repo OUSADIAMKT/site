@@ -3727,7 +3727,7 @@ function menu() {
 const TELAS = {
   solo() { abrir("solo", `<div class="caixa"><h2>Contra os robôs</h2>${quem()}${opc("Robôs", "rob", [1, 2, 3, 5, 7].map((n) => [n, n]), cfg.rob)}${opc("Nível", "niv", [[0, "Fácil"], [1, "Normal"], [2, "Difícil"]], cfg.niv)}${duracao(cfg.rob + 1)}<div class="fim">${B("Voltar", "casa", "cl")}${B("Jogar", "irsolo", "am")}</div></div>`); },
   celular() { const n = cfg.gente; cfg.extra = min(cfg.extra, 8 - n); abrir("celular", `<div class="caixa"><h2>Mesmo celular</h2>${opc("Pessoas", "gente", [2, 3, 4, 5, 6, 7, 8].map((x) => [x, x]), n)}${n < 8 ? opc("Robôs", "extra", [0, 1, 2, 3].filter((x) => x + n < 9).map((x) => [x, x]), cfg.extra) : ""}${duracao(n + cfg.extra)}<p>Toca no rosto ou no objeto para escolher.</p><div class="lista">${Array.from({ length: n }, (_, i) => `<div class="pessoa" style="--c:${cor(i)}"><button data-a="escolha" data-v="p:${i}" aria-label="Escolher personagem">${cara(cfg.tipos[i], i)}</button><button data-a="escolha" data-v="o:${i}" aria-label="Escolher objeto">${obj(cfg.objs[i])}</button><input id="nome${i}" maxlength="12" autocomplete="off" aria-label="Nome da pessoa ${i + 1}" value="${esc(cfg.nomes[i] || "")}" placeholder="${PESSOAS[cfg.tipos[i]].n}"></div>`).join("")}</div><div class="fim">${B("Voltar", "casa", "cl")}${B("Jogar", "ircelular", "am")}</div></div>`); },
-  sala() { abrir("sala", `<div class="caixa"><h2>Sala online</h2>${quem()}<div class="fim">${B("Criar sala", "criar", "am")}</div><div class="entrar"><input id="codigo" maxlength="4" placeholder="Código" autocomplete="off" autocapitalize="characters" aria-label="Código da sala">${B("Entrar", "entrar", "az")}</div><small>De 2 a 8 pessoas, cada uma no próprio celular. Se alguém sair, até quem criou, um robô assume e a partida continua. Quem chega depois pode entrar no lugar de um robô.</small><div class="usatv"><p><b>Vai jogar com uma TV ou computador grande?</b> Abre o jogo nela, põe o código em cima e toca aqui. Ela só mostra o tabuleiro e não ocupa vaga.</p>${B("Usar como TV", "tv", "cl")}</div><div class="fim">${B("Voltar", "casa", "cl")}</div></div>`); if (convite) $("#codigo").value = convite; },
+  sala() { abrir("sala", `<div class="caixa"><h2>Sala online</h2>${quem()}<div class="fim">${B("Criar sala", "criar", "am")}</div><div class="entrar"><input id="codigo" maxlength="6" placeholder="Código" autocomplete="off" autocapitalize="characters" aria-label="Código da sala">${B("Entrar", "entrar", "az")}</div><small>De 2 a 8 pessoas, cada uma no próprio celular. Se alguém sair, até quem criou, um robô assume e a partida continua. Quem chega depois pode entrar no lugar de um robô.</small><div class="usatv"><p><b>Vai jogar com uma TV ou computador grande?</b> Abre o jogo nela, põe o código em cima e toca aqui. Ela só mostra o tabuleiro e não ocupa vaga.</p>${B("Usar como TV", "tv", "cl")}</div><div class="fim">${B("Voltar", "casa", "cl")}</div></div>`); if (convite) $("#codigo").value = convite; },
   // Cada objeto é de uma pessoa só: a janela mostra com quem está cada um. i: posição no Mesmo celular; "s": sala.
   // Janela para escolher personagem (p) ou objeto (o). i: posição na lista do Mesmo celular.
   escolha(q, i = null) {
@@ -3816,7 +3816,7 @@ const ACOES = {
   avende: () => telaVender(), svende(v) { const [k, a] = v.split(":"); if (VD[k] == a) delete VD[k]; else VD[k] = a; telaVender(1); }, vende() { const x = Object.entries(VD), f = (a) => x.filter((e) => e[1] == a).map((e) => +e[0]); fechar(); agora({ t: "vende", ks: f("v"), hs: f("h") }); },
   entrega() { fechar(); agora({ t: "entrega" }); }, leiloa(k) { fechar(); agora({ t: "leiloa", k: +k }); }, hipoteca(k) { fechar(); agora({ t: "hipoteca", k: +k }); }, banco: () => telaBanco(), quita(k) { fechar(); agora({ t: "quita", k: +k }); },
   placas: () => telaPlacas(), reagir() { abreReacoes($("#reacoes").hidden); },
-  papo: () => abrePapo(true), papox: () => abrePapo(false), papog: () => pessoasPapo($("#papop").hidden), frase: (v) => falar({ f: +v }), mudo: (pid) => { mudos.has(+pid) ? mudos.delete(+pid) : mudos.add(+pid); pessoasPapo(true); listaPapo(); }, escrita: () => { escrita = !escrita; cast({ w: escrita ? 1 : 0 }); mostraPapo(); pessoasPapo(true); },
+  papo: () => abrePapo(true), papox: () => abrePapo(false), papog: () => pessoasPapo($("#papop").hidden), frase: (v) => falar({ f: +v }), mudo: (pid) => { mudos.has(+pid) ? mudos.delete(+pid) : mudos.add(+pid); pessoasPapo(true); listaPapo(); }, papog2: () => pessoasPapo(true), escrita: (v) => { if (!escrita && v != "sim") { $("#papop").innerHTML = `<p><b>Liberar para escrever?</b><br>Qualquer pessoa com o código da sala vai poder escrever mensagens. Libera só se conhece todo mundo e há um adulto responsável acompanhando as crianças.</p><button data-a="escrita" data-v="sim" class="lin">Sou adulto e libero</button><button data-a="papog2" class="lin">Deixar só frases prontas</button>`; return; } escrita = !escrita; cast({ w: escrita ? 1 : 0 }); mostraPapo(); pessoasPapo(true); },
   anuncia(k) { const v = floor(+$("#pv" + k).value.replace(/\D/g, "") || 0); if (!v) return dizer("Diz o preço da placa."); if (v == V.neg[k].pv) return dizer("Já está com esse preço."); agora({ t: "placa", k: +k, v }, V.neg[k].d); }, desanuncia(k) { agora({ t: "placa", k: +k, v: 0 }, V.neg[k].d); },
   poeplaca(k) { const v = floor(+$("#pv").value.replace(/\D/g, "") || 0); if (!v) return dizer("Diz o preço da placa."); fechar(); agora({ t: "placa", k: +k, v }, V.neg[k].d); }, tiraplaca(k) { fechar(); agora({ t: "placa", k: +k, v: 0 }, V.neg[k].d); }, levar(k) { const v = V.neg[k].pv; fechar(); agora({ t: "leva", k: +k, v }, eu1()); },
   negs: () => telaMesa(), ver: (i) => telaMesa(+i), casa1: (k) => telaCasa(+k), re: reagir,
@@ -3853,7 +3853,7 @@ let ulta = performance.now(); setInterval(() => { const t = performance.now(); i
 // ---- Chat da sala ----
 // Só na sala online. Passa pelo juiz, que confere tamanho e ritmo. Nada fica salvo: some quando a pessoa sai da sala.
 const FRASES = ["Égua!", "Te mete!", "Paga, mana!", "Me vende esse!", "Baixa o preço!", "Fechado!", "Nem pensar!", "Bora logo!", "Que sorte!", "Boa jogada!", "Só mais uma!", "Já volto!"];
-let papo = [], papoAberto = false, naoLidas = 0, escrita = true, ultFala = -9; const mudos = new Set(), ritmo = {};
+let papo = [], papoAberto = false, naoLidas = 0, escrita = false, ultFala = -9; const mudos = new Set(), ritmo = {};
 $("#papof").innerHTML = FRASES.map((t, v) => `<button data-a="frase" data-v="${v}">${t}</button>`).join("");
 const limpaFala = (t) => Array.from(String(t ?? "").slice(0, 400).replace(/[\u0000-\u001f\u007f-\u009f\u200b\u200e\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g, " ").replace(/\s+/g, " ").trim()).slice(0, 80).join("");
 const papoAoLado = () => getComputedStyle($("#papo")).getPropertyValue("--lado").trim() == "1"; // no computador e na TV ele fica sempre aberto
@@ -3888,24 +3888,38 @@ function pessoasPapo(s) {
   const l = V.ps.map((p, i) => ({ p, i })).filter(({ p }) => p.pid >= 0 && p.pid !== meuPid && !p.bot);
   c.innerHTML = (tipo == "host" ? `<button data-a="escrita" class="lin">Escrever no chat: <b>${escrita ? "liberado" : "só frases prontas"}</b></button>` : "") + (l.length ? l.map(({ p, i }) => `<button data-a="mudo" data-v="${p.pid}" class="lin" aria-pressed="${mudos.has(p.pid)}"><i style="--c:${cor(i)}"></i>${esc(p.n)}<b>${mudos.has(p.pid) ? "Silenciado" : "Silenciar"}</b></button>`).join("") : "<p>Não tem outra pessoa na partida agora.</p>");
 }
-function limpaPapo() { papo = []; naoLidas = 0; escrita = true; mudos.clear(); papoAberto = false; $("#papo").classList.remove("aberto"); $("#papot").value = ""; pessoasPapo(false); mostraPapo(); }
+function limpaPapo() { papo = []; naoLidas = 0; escrita = false; mudos.clear(); papoAberto = false; $("#papo").classList.remove("aberto"); $("#papot").value = ""; pessoasPapo(false); mostraPapo(); }
 $("#papoe").addEventListener("submit", (e) => { e.preventDefault(); const c = $("#papot"), t = limpaFala(c.value); if (t && falar({ t })) c.value = ""; });
 // No computador o chat ocupa o que sobra acima do painel; no celular, sobe junto com o teclado.
 new ResizeObserver(() => document.body.style.setProperty("--hp", $("#painel").offsetHeight + "px")).observe($("#painel"));
 if (window.visualViewport) { const f = () => { const v = visualViewport; document.body.style.setProperty("--kb", max(0, innerHeight - v.height - v.offsetTop) + "px"); document.body.style.setProperty("--vh", v.height + "px"); }; visualViewport.addEventListener("resize", f); visualViewport.addEventListener("scroll", f); f(); }
 
 // Caminhos da sala por WebSocket seguro.
-// 1) Servidor da Ousadia (classe Casa), na porta 443, a mesma de qualquer site.
-// 2) Reserva: servidores públicos (classe Rele), que falam MQTT 3.1.1.
+// Servidor da Ousadia (classe Casa), na porta 443, a mesma de qualquer site.
+// Sem servidores de terceiros: a reserva é a ligação direta entre os celulares.
 const CASA = globalThis.CASA_TESTE || "wss://crm.ousadiamarketing.com.br/api/jogo-sala",
-  RELES = globalThis.RELES_TESTE || ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt"],
   TOPICO = "faturar/";
-function abrirReles(assina, ouvir, pronto) {
-  return [new Casa(CASA, assina, ouvir, pronto), ...RELES.map((u) => new Rele(u, assina.map((s) => "faturar1/" + s), (t, d, q) => ouvir(t.slice(9), d, q), pronto))];
+// Tudo que chega de outro aparelho passa por aqui antes de o jogo usar: texto perde os
+// sinais que virariam código na página, e a mensagem tem limite de tamanho.
+const TROCA_SINAL = { "<": "‹", ">": "›", "&": "＆", '"': "”", "'": "’", "`": "’", "\\": "/" };
+function limpaRede(v) {
+  let n = 0;
+  const L = (x, d) => {
+    if (++n > 60000 || d > 14) throw 0;
+    if (typeof x == "string") return x.slice(0, 600).replace(/[<>&"'`\\]/g, (q) => TROCA_SINAL[q]);
+    if (typeof x == "number") return Number.isFinite(x) ? x : 0;
+    if (Array.isArray(x)) return x.map((y) => L(y, d + 1));
+    if (x && typeof x == "object") { const o = {}; for (const k of Object.keys(x)) if (k.length < 40 && !/[<>&"'`]|^(__proto__|constructor|prototype)$/.test(k)) o[k] = L(x[k], d + 1); return o; }
+    return typeof x == "boolean" ? x : null;
+  };
+  try { return L(v, 0); } catch { return null; }
 }
+const sorteia = (n, letras) => Array.from(crypto.getRandomValues(new Uint32Array(n)), (v) => letras[v % letras.length]).join("");
+const novoSegredo = () => sorteia(20, "abcdefghjkmnpqrstuvwxyz23456789");
+function abrirReles(assina, ouvir, pronto, segredo, negado) { return [new Casa(CASA, assina, ouvir, pronto, segredo, negado)]; }
 class Casa {
-  constructor(url, assina, ouvir, pronto) {
-    Object.assign(this, { url, assina, ouvir, pronto, casa: true, vivo: true, ok: false, espera: 700, vazio: 0 });
+  constructor(url, assina, ouvir, pronto, segredo, negado) {
+    Object.assign(this, { url, assina, ouvir, pronto, segredo, negado, casa: true, vivo: true, ok: false, espera: 700, vazio: 0 });
     this.abrir();
   }
   abrir() {
@@ -3913,7 +3927,7 @@ class Casa {
     clearTimeout(this.volta); clearInterval(this.ping);
     let w, faltam = this.assina.length, visto = Date.now();
     try { w = this.w = new WebSocket(this.url); } catch { return this.caiu(); }
-    w.onopen = () => { for (let s of this.assina) w.send("S " + s); };
+    w.onopen = () => { for (let s of this.assina) w.send("S " + s + (this.segredo && s.endsWith("/h") ? "\n" + this.segredo : "")); };
     w.onmessage = (e) => {
       if (this.w !== w || !this.vivo) return;
       visto = Date.now();
@@ -3921,8 +3935,10 @@ class Casa {
       if (t == "K") { if (--faltam == 0) { this.ok = true; this.espera = 700; this.pronto?.(this); } return; }
       if (t == "N") { this.vazio = visto; return; }
       if (t == "!") return;
+      if (t == "X") { this.vivo = false; clearInterval(this.ping); try { w.close(); } catch {} return this.negado?.(); } // a sala já é de outra pessoa
       let i = t.indexOf("\n"), dado;
-      try { dado = JSON.parse(t.slice(i + 1)); } catch { return; }
+      try { dado = limpaRede(JSON.parse(t.slice(i + 1))); } catch { return; }
+      if (!dado) return;
       this.vazio = 0;
       this.ouvir(t.slice(0, i), dado, this);
     };
@@ -3955,69 +3971,9 @@ class Casa {
   }
   fechar() { this.vivo = this.ok = false; clearTimeout(this.volta); clearInterval(this.ping); let w = this.w; setTimeout(() => { try { w.close(); } catch {} }, 200); }
 }
-const cod = new TextEncoder(), decod = new TextDecoder();
-class Rele {
-  constructor(url, assina, ouvir, pronto) {
-    Object.assign(this, { url, assina, ouvir, pronto, vivo: true, ok: false, espera: 1000 });
-    this.abrir();
-  }
-  abrir() {
-    if (!this.vivo) return;
-    clearTimeout(this.volta);
-    let w, buf = new Uint8Array(0);
-    try { w = this.w = new WebSocket(this.url, "mqtt"); } catch { return this.caiu(); }
-    w.binaryType = "arraybuffer";
-    let limite = setTimeout(() => { if (!this.ok || this.w !== w) try { w.close(); } catch {} }, 12000);
-    w.onopen = () => this.enviar(0x10, [...this.texto("MQTT"), 4, 2, 0, 30, ...this.texto("kb" + Math.random().toString(36).slice(2, 14))]);
-    w.onmessage = (e) => {
-      if (this.w !== w) return;
-      let n = new Uint8Array(e.data), t = new Uint8Array(buf.length + n.length);
-      t.set(buf); t.set(n, buf.length); buf = t;
-      for (;;) {
-        let i = 1, m = 1, tam = 0, b;
-        do { if (i >= buf.length) return; b = buf[i++]; tam += (b & 127) * m; m *= 128; } while (b & 128);
-        if (buf.length < i + tam) return;
-        let tipo = buf[0] >> 4, corpo = buf.slice(i, i + tam);
-        buf = buf.slice(i + tam);
-        if (tipo == 2) { if (corpo[1]) { w.close(); return; } this.enviar(0x82, [0, 1, ...this.assina.flatMap((s) => [...this.texto(s), 0])]); }
-        else if (tipo == 9) { clearTimeout(limite); this.ok = true; this.espera = 1000; clearInterval(this.ping); this.ping = setInterval(() => this.w === w && w.readyState == 1 && this.enviar(0xc0, []), 15000); this.pronto?.(this); }
-        else if (tipo == 3) { let lt = corpo[0] * 256 + corpo[1], p = 2 + lt, dado; try { dado = JSON.parse(decod.decode(corpo.slice(p))); } catch { continue; } if (this.vivo) this.ouvir(decod.decode(corpo.slice(2, 2 + lt)), dado, this); }
-      }
-    };
-    w.onclose = () => { clearTimeout(limite); if (this.w === w) this.caiu(); };
-    w.onerror = () => {};
-  }
-  caiu() {
-    this.ok = false; clearInterval(this.ping);
-    if (!this.vivo) return;
-    this.volta = setTimeout(() => this.abrir(), this.espera);
-    this.espera = Math.min(8000, this.espera * 1.6);
-  }
-  texto(s) { let b = cod.encode(s); return [b.length >> 8, b.length & 255, ...b]; }
-  enviar(cab, corpo) {
-    let n = corpo.length, t = [cab];
-    do { let b = n % 128; n = Math.floor(n / 128); t.push(n ? b | 128 : b); } while (n);
-    let u = new Uint8Array(t.length + corpo.length); u.set(t); u.set(corpo, t.length);
-    try { if (this.w.readyState == 1) this.w.send(u); } catch {}
-  }
-  publicar(topico, m) {
-    if (!this.ok) return;
-    let a = this.texto("faturar1/" + topico), b = cod.encode(JSON.stringify(m)), u = new Uint8Array(a.length + b.length);
-    u.set(a); u.set(b, a.length); this.enviar(0x30, u);
-  }
-  get cheio() { return (this.w?.bufferedAmount || 0) > 30000; }
-  acordar(forca) {
-    if (!this.vivo || (!forca && this.w?.readyState < 2)) return;
-    let w = this.w; this.w = null; this.ok = false; this.espera = 1000; clearInterval(this.ping);
-    try { w?.close(); } catch {}
-    this.abrir();
-  }
-  fechar() { this.vivo = this.ok = false; clearTimeout(this.volta); clearInterval(this.ping); let w = this.w; setTimeout(() => { try { w.close(); } catch {} }, 200); }
-}
-
 // ---------- Sala online ----------
 // O celular de quem cria a sala é o juiz: recebe as jogadas, sorteia e avisa todos.
-const PASTA = "Banco-Verde", SITE = "https://ousadiamarketing.com.br/jogos/" + PASTA + "/", VERSAO = 9, PREFIXO = "faturar-ousadia-v1-", LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ";
+const PASTA = "Banco-Verde", SITE = "https://ousadiamarketing.com.br/jogos/" + PASTA + "/", VERSAO = 10, PREFIXO = "faturar-ousadia-v1-", LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ";
 // Se ele sai ou cai, o próximo da fila (`herdeiros`) vira o juiz com o último estado recebido, e um robô fica no lugar.
 // `reino` conta as trocas: se dois se acharem juiz, vale o número maior e o outro volta como convidado.
 let reino = 1, chefe = null, herdeiros = [], mesaId = "", espiam = [], ausentes = new Map(), quedas = {}, avisaChefe = null;
@@ -4045,7 +4001,7 @@ const ligando = (t) => abrir("ligando", `<div class="caixa"><h2>${t}</h2><p>Sala
 function criarSala() {
   if (semRede()) return dizer("A sala online só funciona no site da Ousadia.");
   sairSala(); tipo = "host"; meuPid = 0; ultPid = 0; reino = 1; chefe = 0; mesaId = Math.random().toString(36).slice(2, 10); membros = [{ pid: 0, h: digital(ficha), n: nomeEu(), p: eu.p, o: eu.o }];
-  sala = Array.from({ length: 4 }, () => um([...LETRAS])).join(""); try { history.replaceState(null, "", "#sala-" + sala); } catch {} ligando("Abrindo a sala…"); abrirMesa();
+  sala = sorteia(6, LETRAS); segredo = novoSegredo(); try { history.replaceState(null, "", "#sala-" + sala); } catch {} ligando("Abrindo a sala…"); abrirMesa();
 }
 function abrirMesa() { // liga este celular como juiz da sala
   const n = (rede = { reles: [], p2p: null }), T = TOPICO + sala, virtuais = new Map();
@@ -4061,11 +4017,11 @@ function abrirMesa() { // liga este celular como juiz da sala
     }
     l.rele = rele; l.visto = performance.now(); ouvir(l, d);
   };
-  n.reles = abrirReles([T + "/h"], porRele, abriu);
+  n.reles = abrirReles([T + "/h"], porRele, abriu, segredo, () => { if (n !== rede) return; if (tela.dataset.t == "ligando" && !J && reino == 1) criarSala(); else abdicar(); });
   const direto = () => { try {
     if (n !== rede) return; const q = (n.p2p = novoPeer(PREFIXO + sala)); q.on("open", abriu); q.on("error", (e) => { if (e?.type == "unavailable-id") { try { q.destroy(); } catch {} setTimeout(direto, 8000); } });
     q.on("disconnected", () => setTimeout(() => { try { if (n === rede && !q.destroyed && !document.hidden) q.reconnect(); } catch {} }, 1500));
-    q.on("connection", (l) => { l.on("data", (d) => { if (n !== rede || !d) return; l.visto = performance.now(); ouvir(l, d); }); l.on("close", () => n === rede && saiu(l)); l.on("error", () => n === rede && saiu(l)); });
+    q.on("connection", (l) => { l.on("data", (d) => { d = limpaRede(d); if (n !== rede || !d) return; l.visto = performance.now(); ouvir(l, d); }); l.on("close", () => n === rede && saiu(l)); l.on("error", () => n === rede && saiu(l)); });
   } catch {} }; direto();
   // Batimento: mostra que a sala vive e deixa o convidado perceber se perdeu alguma mensagem.
   let ult = performance.now();
@@ -4086,7 +4042,7 @@ function abdicar() { // outro celular já cuida da sala: volta para ela como con
   tipo = "guest"; pares = []; espiam = []; herdeiros = []; ausentes.clear(); religar("Voltando para a sala…");
 }
 function assumirSala() { // este celular passa a ser o juiz
-  const velho = rede, ex = chefe; clearInterval(pulso); link = null; tipo = "host"; reino++; chefe = meuPid; avisaChefe = null; if (velho) desligar(velho); pares = []; espiam = []; quedas = {}; mandando = 0;
+  const velho = rede, ex = chefe; clearInterval(pulso); link = null; tipo = "host"; reino++; chefe = meuPid; escrita = false; avisaChefe = null; if (velho) desligar(velho); pares = []; espiam = []; quedas = {}; mandando = 0;
   ultPid = max(ultPid, ...membros.map((m) => m.pid), ...(J ? J.ps.map((p) => p.pid ?? 0) : [0])); ausentes = new Map(); const ate = performance.now() + 12000;
   for (const m of membros) if (m.pid !== meuPid && m.pid !== ex && (!J || J.ps.some((p) => p.pid === m.pid && !p.bot))) ausentes.set(m.pid, ate);
   if (!J) { membros = membros.filter((m) => m.pid !== ex); cfg.dur = salaDur; abrirMesa(); lobby(); return dizer("Agora a sala está contigo."); }
@@ -4105,7 +4061,7 @@ function meuObjeto() { // confere o que a sala confirmou e avisa se outra pessoa
   if (m.o !== quis) { const d = comObjeto(quis, meuPid); dizer(`${OBJETOS[quis]} já está com ${d ? d.n : "outra pessoa"}. Teu objeto é: ${OBJETOS[m.o]}.`); }
   eu.o = m.o; salvar();
 }
-let ultTv = 0, salaTv = 0;
+let ultTv = 0, salaTv = 0, segredo = "";
 function ouvir(l, d) {
   if (d.oi) {
     if (d.oi != VERSAO) return mandar(l, { err: "Versões diferentes. Recarregue a página do jogo." });
@@ -4122,7 +4078,7 @@ function ouvir(l, d) {
       if (membros.length >= 8) return mandar(l, { err: "A sala já tem 8 pessoas." });
       l.pid = ++ultPid; membros.push({ pid: l.pid, h, n: limpo(d.n) || "Visitante", p: PESSOAS[d.p] ? +d.p : 0, o: objetoLivre(d.o) });
     }
-    pares.push(l); mandar(l, { eu: l.pid });
+    pares.push(l); mandar(l, { eu: l.pid, ...(l.tv ? {} : { sg: segredo }) });
     if (jogando) { const i = J.ps.findIndex((q) => q.pid == l.pid); if (J.ps[i]?.caiu) { J.ps[i].bot = J.ps[i].caiu = false; aviso([{ e: "voltou", i }], i); } emDia(l); }
     else lobby();
     return;
@@ -4154,11 +4110,11 @@ function ocupar(l, i) {
   const p = J?.ps[i]; if (!livre(p)) { mandar(l, { tarde: 1 }); return mandaVagas(l); }
   const d = l.oi, de = p.n; espiam = espiam.filter((q) => q !== l); if (p.pid >= 0) membros = membros.filter((m) => m.pid !== p.pid);
   l.pid = ++ultPid; const m = { pid: l.pid, h: digital(d.tk || ""), n: limpo(d.n) || "Visitante", p: PESSOAS[d.p] ? +d.p : p.p, o: p.o }; membros.push(m); Object.assign(p, { pid: m.pid, n: m.n, p: m.p, bot: false, caiu: false, lento: 0 });
-  pares.push(l); mandar(l, { eu: l.pid }); cast({ mb: membros }); aviso([{ e: "assumiu", i, n: m.n, p: m.p, de }], i); emDia(l);
+  pares.push(l); mandar(l, { eu: l.pid, ...(l.tv ? {} : { sg: segredo }) }); cast({ mb: membros }); aviso([{ e: "assumiu", i, n: m.n, p: m.p, de }], i); emDia(l);
 }
 // Reenvia o estado inteiro para quem perdeu alguma coisa.
 const cadastro = () => ({ sala: membros, c: meuPid, r: reino, id: mesaId, rb: salaRobos, dr: cfg.dur, tv: pares.filter((q) => q.tv).length });
-function emDia(l, nao) { mandar(l, { eu: l.pid }); if (J) mandar(l, { J, t: resta, nao, mb: membros }); else mandar(l, cadastro()); }
+function emDia(l, nao) { mandar(l, { eu: l.pid, ...(l.tv ? {} : { sg: segredo }) }); if (J) mandar(l, { J, t: resta, nao, mb: membros }); else mandar(l, cadastro()); }
 // Alguém caiu ou voltou: vale como acontecimento, para todos animarem na ordem.
 // Só mexe no relógio se for a vez dessa pessoa.
 function aviso(ev, i) { J.n++; publicar(ev, ator(J) == i || J.fase == "leilao" ? undefined : resta); }
@@ -4191,7 +4147,7 @@ function copiarLink() { const u = (location.protocol.startsWith("http") ? locati
 // ---- Convidado ----
 const apresenta = () => (ehTv ? { oi: VERSAO, tk: ficha, tv: 1 } : { oi: VERSAO, tk: ficha, n: nomeEu(), p: eu.p, o: eu.o });
 function entrarSala(cod, tv = false) {
-  cod = String(cod || "").trim().toUpperCase(); if (!/^[A-Z]{4}$/.test(cod)) return dizer(tv ? "Põe o código da sala primeiro." : "O código tem 4 letras.");
+  cod = String(cod || "").trim().toUpperCase(); if (!/^[A-Z]{6}$/.test(cod)) return dizer(tv ? "Põe o código da sala primeiro." : "O código tem 6 letras.");
   if (semRede()) return dizer("A sala online só funciona no site da Ousadia.");
   sairSala(); sala = cod; tipo = "guest"; J = null; meuPid = -1; expira = Date.now() + 40000; convite = ""; ehTv = tv; document.body.classList.toggle("tv", tv); try { history.replaceState(null, "", (tv ? "#tv-" : "#sala-") + cod); } catch {} ligando("Entrando na sala…"); tentar();
 }
@@ -4205,10 +4161,10 @@ function tentar() {
     const q = (n.p2p = novoPeer()); q.on("error", () => {});
     q.on("open", () => {
       if (n !== rede || link) return; const l = q.connect(PREFIXO + sala, { reliable: true, serialization: "json" });
-      l.on("open", () => { if (!adotar(l)) try { l.close(); } catch {} }); l.on("close", () => n === rede && link === l && religar()); l.on("data", (d) => chegou(d, l));
+      l.on("open", () => { if (!adotar(l)) try { l.close(); } catch {} }); l.on("close", () => n === rede && link === l && religar()); l.on("data", (d) => chegou(limpaRede(d), l));
     });
   } catch {}
-  // Caminho 2: servidor da Ousadia, assim que responder; servidores públicos só depois de 3 s.
+  // Caminho 2: servidor da Ousadia, assim que responder.
   const virtual = (rele) => (rele.elo ||= { open: true, rele, send(x) { rele.publicar(T + "/h", { id, d: x }); }, close() {} });
   n.reles = abrirReles([T + "/c/" + id], (_, d, rele) => { if (n !== rede) return; if (d.ola) { if (!link) { if (rele.casa) adotar(virtual(rele)); else achou ||= rele; } return; } chegou(d, virtual(rele)); });
   pulso = setInterval(() => {
@@ -4253,7 +4209,7 @@ function receber(d) {
     atraso = fora ? atraso + 1 : 0; if (atraso > 1) { atraso = 0; mandar(link, { falta: 1 }); } return;
   }
   if (d.err) return falha(d.err);
-  if (d.eu != null) { meuPid = d.eu; return; }
+  if (d.eu != null) { meuPid = +d.eu; if (d.sg) segredo = String(d.sg); return; }
   if (d.sala) { membros = d.sala; salaRobos = d.rb; salaDur = d.dr; salaTv = d.tv; ger++; J = V = null; fila = []; esperas.length = 0; animando = false; meuObjeto(); return lobby(); }
   if (d.J) { if (d.mb) membros = d.mb; if (d.nao) { dizer("Não deu, a situação mudou."); if (V && !animando && d.J.n == ultN) { mandando = 0; return painel(); } } if (!V || d.J.n != ultN || tela.dataset.t == "ligando") assumir(d.J, d.t); return; }
   if (d.re) { if (d.re[0] !== eu1() && !mudos.has(V?.ps[d.re[0]]?.pid)) reage(d.re[0], d.re[1]); return; }
@@ -4261,7 +4217,7 @@ function receber(d) {
   if (d.rasc !== undefined) return mostraRasc(d.rasc);
   if (d.j) { if (!V) return mandar(link, { falta: 1 }); if (d.j.n > ultN) aplicar(d.j); }
 }
-function peloEndereco() { const tv = /^#tv-([a-z]{4})$/i.exec(location.hash || ""); if (tv && !J && !rede) return entrarSala(tv[1], true); const m = /^#sala-([a-z]{4})$/i.exec(location.hash || ""); if (m && !J && !rede) { convite = m[1].toUpperCase(); TELAS.sala(); dizer("Escolhe personagem e objeto e toca em Entrar."); } }
+function peloEndereco() { const tv = /^#tv-([a-z]{6})$/i.exec(location.hash || ""); if (tv && !J && !rede) return entrarSala(tv[1], true); const m = /^#sala-([a-z]{6})$/i.exec(location.hash || ""); if (m && !J && !rede) { convite = m[1].toUpperCase(); TELAS.sala(); dizer("Escolhe personagem e objeto e toca em Entrar."); } }
 addEventListener("hashchange", peloEndereco);
 addEventListener("pagehide", () => { if (tipo == "host" && rede) passaSala(); else mandar(link, { tchau: 1 }); });
 menu(); if (mudo) $("#bsom").classList.add("off"); peloEndereco(); requestAnimationFrame(quadro);

@@ -3986,7 +3986,7 @@ const TELAS = {
   solo() { abrir("solo", `<div class="caixa"><h2>Contra o robô</h2>${quem()}${opc("Robôs", "rob", [[1, "1"], [2, "2"], [3, "3"]], cfg.rob)}${opc("Nível", "niv", [[0, "Fácil"], [1, "Normal"], [2, "Difícil"]], cfg.niv)}<div class="fim">${B("Voltar", "casa", "cl")}${B("Escolher campo", "campo", "am", "irsolo")}</div></div>`); caras(); },
   celular() { abrir("celular", `<div class="caixa"><h2>Mesmo celular</h2>${opc("Pessoas", "gente", [[2, "2"], [3, "3"], [4, "4"]], cfg.gente)}<div class="lista">${Array.from({ length: cfg.gente }, (_, i) => `<div class="pessoa" style="--c:${CORES[i]}"><button data-a="girar" data-v="${i}" aria-label="Trocar personagem"><canvas width="150" height="150" data-p="${cfg.tipos[i]}" data-c="${i}"></canvas></button><input id="nome${i}" maxlength="12" autocomplete="off" aria-label="Nome da pessoa ${i + 1}" value="${esc(cfg.nomes[i])}" placeholder="${TIPOS[cfg.tipos[i]].nome}"></div>`).join("")}</div><small>Toque no boneco para trocar.</small><div class="fim">${B("Voltar", "casa", "cl")}${B("Escolher campo", "campo", "am", "ircelular")}</div></div>`); caras(); },
   campo() { abrir("campo", `<div class="caixa"><h2>Escolha o campo</h2>${opFases()}<div class="fim">${B("Voltar", ida == "irsolo" ? "solo" : "celular", "cl")}${B("Jogar", ida, "am")}</div></div>`); caras(); },
-  sala() { abrir("sala", `<div class="caixa"><h2>Sala online</h2>${quem()}<div class="fim">${B("Criar sala", "criar", "am")}</div><div class="entrar"><input id="codigo" maxlength="4" placeholder="Código" autocomplete="off" autocapitalize="characters" aria-label="Código da sala">${B("Entrar", "entrar", "az")}</div><small>Até 4 pessoas, cada uma no próprio celular. Quem cria a sala precisa deixar o jogo aberto na tela.</small><div class="fim">${B("Voltar", "casa", "cl")}</div></div>`); caras(); if (convite) $("#codigo").value = convite; },
+  sala() { abrir("sala", `<div class="caixa"><h2>Sala online</h2>${quem()}<div class="fim">${B("Criar sala", "criar", "am")}</div><div class="entrar"><input id="codigo" maxlength="6" placeholder="Código" autocomplete="off" autocapitalize="characters" aria-label="Código da sala">${B("Entrar", "entrar", "az")}</div><small>Até 4 pessoas, cada uma no próprio celular. Quem cria a sala precisa deixar o jogo aberto na tela.</small><div class="fim">${B("Voltar", "casa", "cl")}</div></div>`); caras(); if (convite) $("#codigo").value = convite; },
   regras() { abrir("regras", `<div class="caixa"><h2>Como jogar</h2><ol><li><b>Toque</b> para travar a seta no ângulo que quiser.</li><li><b>Segure</b> para encher a força e <b>solte</b> para bater.</li><li><b>Toque no ar</b> uma vez para a bola frear e cair.</li><li>Joga primeiro quem está <b>mais longe do buraco</b>. No fim, <b>menos tacadas</b> vence.</li></ol><h3>Tacos</h3><ul><li><b>Longo:</b> vai longe, por baixo ou por cima.</li><li><b>Curto:</b> sobe e para onde cai. É ele que segura a bola no gramado; o longo chega quente e passa.</li><li><b>Rasteiro:</b> no gramado, a câmera sobe e você joga visto de cima. As setinhas mostram a descida.</li></ul><p>O jogo sugere longo ou curto; toque no botão para trocar.</p><h3>Campo</h3><ul><li><b>Rios:</b> Tapajós é o mais manso, Xingu tem pedra e queda-d'água, Amazonas é o mais brabo. A Mistura sorteia campos dos três.</li><li><b>Vento:</b> sopra sempre e muda a cada tacada. A seta redonda mostra para onde ele leva a bola.</li><li><b>Chuva:</b> o chão molhado faz a bola quicar menos e escorregar mais.</li><li><b>Rio:</b> custa 1 tacada, e a bola volta para a margem por onde entrou. Jacaré, boiúna, pirarucu e pororoca valem como rio.</li><li><b>Vitória-régia e trapiche:</b> são ilhas. A bola para e você joga dali.</li><li><b>Areia e lama:</b> a próxima tacada sai mais fraca.</li><li><b>Macaco:</b> pega a bola e larga no pé da árvore. <b>Urubu:</b> se trombar, a bola cai.</li><li><b>Bola do rival:</b> se for tocada, volta para o lugar.</li><li><b>Limite:</b> 8 a 10 tacadas por fase, conforme a meta.</li><li><b>Regras Raiz:</b> cipó pede tacada baixa, paredão pede tacada alta e força no vermelho sobe mais e pega mais vento.</li></ul><h3>Poderes</h3><p>Pegue as frutas com a bola. Cabem 3 na sacola. No Passeio, você ainda usa 1 livre por fase.</p><div class="pods">${Object.entries(PODERES).map(([k, p]) => `<div style="--c:${p.cor}"><i>${icone(k)}</i><p><b>${p.n}</b>${p.d}</p></div>`).join("")}</div><small>No computador: barra de espaço para travar, segurar e soltar.</small><div class="fim">${B("Voltar", "casa", "am")}</div></div>`); },
 };
 // No jogo completo, as colunas são os 9 campos do rio atual; na virada de rio e no fim, os três rios.
@@ -4055,17 +4055,31 @@ let ant = 0;
 function quadro(t) { const dt = Math.min(0.05, (t - ant) / 1000 || 0.016); ant = t; passar(dt); camera(dt); desenhar(); requestAnimationFrame(quadro); }
 
 // Caminhos da sala por WebSocket seguro.
-// 1) Servidor da Ousadia (classe Casa), na porta 443, a mesma de qualquer site.
-// 2) Reserva: servidores públicos (classe Rele), que falam MQTT 3.1.1.
+// Servidor da Ousadia (classe Casa), na porta 443, a mesma de qualquer site.
+// Sem servidores de terceiros: a reserva é a ligação direta entre os celulares.
 const CASA = globalThis.CASA_TESTE || "wss://crm.ousadiamarketing.com.br/api/jogo-sala",
-  RELES = globalThis.RELES_TESTE || ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt"],
   TOPICO = "egua/";
-function abrirReles(assina, ouvir, pronto) {
-  return [new Casa(CASA, assina, ouvir, pronto), ...RELES.map((u) => new Rele(u, assina.map((s) => "ousadia6/" + s), (t, d, q) => ouvir(t.slice(9), d, q), pronto))];
+// Tudo que chega de outro aparelho passa por aqui antes de o jogo usar: texto perde os
+// sinais que virariam código na página, e a mensagem tem limite de tamanho.
+const TROCA_SINAL = { "<": "‹", ">": "›", "&": "＆", '"': "”", "'": "’", "`": "’", "\\": "/" };
+function limpaRede(v) {
+  let n = 0;
+  const L = (x, d) => {
+    if (++n > 60000 || d > 14) throw 0;
+    if (typeof x == "string") return x.slice(0, 600).replace(/[<>&"'`\\]/g, (q) => TROCA_SINAL[q]);
+    if (typeof x == "number") return Number.isFinite(x) ? x : 0;
+    if (Array.isArray(x)) return x.map((y) => L(y, d + 1));
+    if (x && typeof x == "object") { const o = {}; for (const k of Object.keys(x)) if (k.length < 40 && !/[<>&"'`]|^(__proto__|constructor|prototype)$/.test(k)) o[k] = L(x[k], d + 1); return o; }
+    return typeof x == "boolean" ? x : null;
+  };
+  try { return L(v, 0); } catch { return null; }
 }
+const sorteia = (n, letras) => Array.from(crypto.getRandomValues(new Uint32Array(n)), (v) => letras[v % letras.length]).join("");
+const novoSegredo = () => sorteia(20, "abcdefghjkmnpqrstuvwxyz23456789");
+function abrirReles(assina, ouvir, pronto, segredo, negado) { return [new Casa(CASA, assina, ouvir, pronto, segredo, negado)]; }
 class Casa {
-  constructor(url, assina, ouvir, pronto) {
-    Object.assign(this, { url, assina, ouvir, pronto, casa: true, vivo: true, ok: false, espera: 700, vazio: 0 });
+  constructor(url, assina, ouvir, pronto, segredo, negado) {
+    Object.assign(this, { url, assina, ouvir, pronto, segredo, negado, casa: true, vivo: true, ok: false, espera: 700, vazio: 0 });
     this.abrir();
   }
   abrir() {
@@ -4073,7 +4087,7 @@ class Casa {
     clearTimeout(this.volta); clearInterval(this.ping);
     let w, faltam = this.assina.length, visto = Date.now();
     try { w = this.w = new WebSocket(this.url); } catch { return this.caiu(); }
-    w.onopen = () => { for (let s of this.assina) w.send("S " + s); };
+    w.onopen = () => { for (let s of this.assina) w.send("S " + s + (this.segredo && s.endsWith("/h") ? "\n" + this.segredo : "")); };
     w.onmessage = (e) => {
       if (this.w !== w || !this.vivo) return;
       visto = Date.now();
@@ -4081,8 +4095,10 @@ class Casa {
       if (t == "K") { if (--faltam == 0) { this.ok = true; this.espera = 700; this.pronto?.(this); } return; }
       if (t == "N") { this.vazio = visto; return; }
       if (t == "!") return;
+      if (t == "X") { this.vivo = false; clearInterval(this.ping); try { w.close(); } catch {} return this.negado?.(); } // a sala já é de outra pessoa
       let i = t.indexOf("\n"), dado;
-      try { dado = JSON.parse(t.slice(i + 1)); } catch { return; }
+      try { dado = limpaRede(JSON.parse(t.slice(i + 1))); } catch { return; }
+      if (!dado) return;
       this.vazio = 0;
       this.ouvir(t.slice(0, i), dado, this);
     };
@@ -4115,70 +4131,10 @@ class Casa {
   }
   fechar() { this.vivo = this.ok = false; clearTimeout(this.volta); clearInterval(this.ping); let w = this.w; setTimeout(() => { try { w.close(); } catch {} }, 200); }
 }
-const cod = new TextEncoder(), decod = new TextDecoder();
-class Rele {
-  constructor(url, assina, ouvir, pronto) {
-    Object.assign(this, { url, assina, ouvir, pronto, vivo: true, ok: false, espera: 1000 });
-    this.abrir();
-  }
-  abrir() {
-    if (!this.vivo) return;
-    clearTimeout(this.volta);
-    let w, buf = new Uint8Array(0);
-    try { w = this.w = new WebSocket(this.url, "mqtt"); } catch { return this.caiu(); }
-    w.binaryType = "arraybuffer";
-    let limite = setTimeout(() => { if (!this.ok || this.w !== w) try { w.close(); } catch {} }, 12000);
-    w.onopen = () => this.enviar(0x10, [...this.texto("MQTT"), 4, 2, 0, 30, ...this.texto("kb" + Math.random().toString(36).slice(2, 14))]);
-    w.onmessage = (e) => {
-      if (this.w !== w) return;
-      let n = new Uint8Array(e.data), t = new Uint8Array(buf.length + n.length);
-      t.set(buf); t.set(n, buf.length); buf = t;
-      for (;;) {
-        let i = 1, m = 1, tam = 0, b;
-        do { if (i >= buf.length) return; b = buf[i++]; tam += (b & 127) * m; m *= 128; } while (b & 128);
-        if (buf.length < i + tam) return;
-        let tipo = buf[0] >> 4, corpo = buf.slice(i, i + tam);
-        buf = buf.slice(i + tam);
-        if (tipo == 2) { if (corpo[1]) { w.close(); return; } this.enviar(0x82, [0, 1, ...this.assina.flatMap((s) => [...this.texto(s), 0])]); }
-        else if (tipo == 9) { clearTimeout(limite); this.ok = true; this.espera = 1000; clearInterval(this.ping); this.ping = setInterval(() => this.w === w && w.readyState == 1 && this.enviar(0xc0, []), 15000); this.pronto?.(this); }
-        else if (tipo == 3) { let lt = corpo[0] * 256 + corpo[1], p = 2 + lt, dado; try { dado = JSON.parse(decod.decode(corpo.slice(p))); } catch { continue; } if (this.vivo) this.ouvir(decod.decode(corpo.slice(2, 2 + lt)), dado, this); }
-      }
-    };
-    w.onclose = () => { clearTimeout(limite); if (this.w === w) this.caiu(); };
-    w.onerror = () => {};
-  }
-  caiu() {
-    this.ok = false; clearInterval(this.ping);
-    if (!this.vivo) return;
-    this.volta = setTimeout(() => this.abrir(), this.espera);
-    this.espera = Math.min(8000, this.espera * 1.6);
-  }
-  texto(s) { let b = cod.encode(s); return [b.length >> 8, b.length & 255, ...b]; }
-  enviar(cab, corpo) {
-    let n = corpo.length, t = [cab];
-    do { let b = n % 128; n = Math.floor(n / 128); t.push(n ? b | 128 : b); } while (n);
-    let u = new Uint8Array(t.length + corpo.length); u.set(t); u.set(corpo, t.length);
-    try { if (this.w.readyState == 1) this.w.send(u); } catch {}
-  }
-  publicar(topico, m) {
-    if (!this.ok) return;
-    let a = this.texto("ousadia6/" + topico), b = cod.encode(JSON.stringify(m)), u = new Uint8Array(a.length + b.length);
-    u.set(a); u.set(b, a.length); this.enviar(0x30, u);
-  }
-  get cheio() { return (this.w?.bufferedAmount || 0) > 30000; }
-  acordar(forca) {
-    if (!this.vivo || (!forca && this.w?.readyState < 2)) return;
-    let w = this.w; this.w = null; this.ok = false; this.espera = 1000; clearInterval(this.ping);
-    try { w?.close(); } catch {}
-    this.abrir();
-  }
-  fechar() { this.vivo = this.ok = false; clearTimeout(this.volta); clearInterval(this.ping); let w = this.w; setTimeout(() => { try { w.close(); } catch {} }, 200); }
-}
-
 // ---------- Sala online ----------
 // O celular de quem cria a sala é o juiz: recebe as tacadas, sorteia e avisa todos.
-const PASTA = "Egua-da-Tacada", SITE = "https://ousadiamarketing.com.br/jogos/" + PASTA + "/", VERSAO = 8, PREFIXO = "egua-ousadia-v2-", LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ";
-let rede = null, link = null, pares = [], meuPid = 0, sala = "", membros = [], salaRobos = false, salaFases = 3, salaRio = 0, salaModo = "passeio", relogio = 0, expira = 0, ultPid = 0, trava = null, convite = "", ultimo = 0, pulso = 0;
+const PASTA = "Egua-da-Tacada", SITE = "https://ousadiamarketing.com.br/jogos/" + PASTA + "/", VERSAO = 9, PREFIXO = "egua-ousadia-v2-", LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ";
+let rede = null, link = null, pares = [], meuPid = 0, sala = "", membros = [], salaRobos = false, salaFases = 3, salaRio = 0, salaModo = "passeio", relogio = 0, expira = 0, ultPid = 0, trava = null, convite = "", ultimo = 0, pulso = 0, segredo = "";
 // `rede` reúne os dois caminhos: ligação direta (p2p) e servidores de passagem (reles).
 const ficha = (() => { try { let v = sessionStorage.getItem("egua:tk"); if (!v) sessionStorage.setItem("egua:tk", (v = Math.random().toString(36).slice(2))); return v; } catch { return Math.random().toString(36).slice(2); } })();
 function mandar(l, m) { try { if (l?.open) l.send(m); } catch {} }
@@ -4199,7 +4155,7 @@ const ligando = (t) => abrir("ligando", `<div class="caixa"><h2>${t}</h2><p>Sala
 function criarSala() {
   if (semRede()) return dizer("A sala online só funciona no site da Ousadia.");
   sairSala(); tipo = "host"; meuPid = 0; ultPid = 0; membros = [{ pid: 0, n: nomeEu(), p: eu.p }];
-  sala = Array.from({ length: 4 }, () => um([...LETRAS])).join(""); ligando("Abrindo a sala…");
+  sala = sorteia(6, LETRAS); segredo = novoSegredo(); ligando("Abrindo a sala…");
   const n = (rede = { reles: [], p2p: null }), T = TOPICO + sala, virtuais = new Map();
   // Basta um caminho responder para a sala abrir. Os outros continuam tentando.
   const abriu = () => { if (n !== rede || tela.dataset.t != "ligando") return; clearTimeout(relogio); acesa(); lobby(); };
@@ -4213,11 +4169,11 @@ function criarSala() {
     }
     l.rele = rele; l.visto = performance.now(); ouvir(l, d);
   };
-  n.reles = abrirReles([T + "/h"], porRele, abriu);
+  n.reles = abrirReles([T + "/h"], porRele, abriu, segredo, () => n === rede && (J ? falha("A sala foi encerrada.") : criarSala()));
   try {
     const q = (n.p2p = novoPeer(PREFIXO + sala)); q.on("open", abriu); q.on("error", () => {});
     q.on("disconnected", () => setTimeout(() => { try { if (n === rede && !q.destroyed && !document.hidden) q.reconnect(); } catch {} }, 1500));
-    q.on("connection", (l) => { l.on("data", (d) => { if (n !== rede || !d) return; l.visto = performance.now(); ouvir(l, d); }); l.on("close", () => n === rede && saiu(l)); l.on("error", () => n === rede && saiu(l)); });
+    q.on("connection", (l) => { l.on("data", (d) => { d = limpaRede(d); if (n !== rede || !d) return; l.visto = performance.now(); ouvir(l, d); }); l.on("close", () => n === rede && saiu(l)); l.on("error", () => n === rede && saiu(l)); });
   } catch {}
   // Batimento: mostra que a sala vive e deixa o convidado perceber se perdeu alguma mensagem.
   let ult = performance.now();
@@ -4277,7 +4233,7 @@ function lobby() {
 function copiarLink() { const u = (location.protocol.startsWith("http") ? location.origin + location.pathname : SITE) + "#sala-" + sala, t = "Bora jogar Égua da Tacada! Entra na minha sala: " + u; if (navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)) navigator.share({ text: t }).catch(() => {}); else navigator.clipboard?.writeText(t).then(() => dizer("Link copiado!"), () => dizer(u)); }
 // ---- Convidado ----
 function entrarSala(cod) {
-  cod = String(cod || "").trim().toUpperCase(); if (!/^[A-Z]{4}$/.test(cod)) return dizer("O código tem 4 letras.");
+  cod = String(cod || "").trim().toUpperCase(); if (!/^[A-Z]{6}$/.test(cod)) return dizer("O código tem 6 letras.");
   if (semRede()) return dizer("A sala online só funciona no site da Ousadia.");
   sairSala(); sala = cod; tipo = "guest"; J = null; meuPid = -1; expira = Date.now() + 40000; convite = ""; try { history.replaceState(null, "", "#sala-" + cod); } catch {} ligando("Entrando na sala…"); tentar();
 }
@@ -4291,10 +4247,10 @@ function tentar() {
     const q = (n.p2p = novoPeer()); q.on("error", () => {});
     q.on("open", () => {
       if (n !== rede || link) return; const l = q.connect(PREFIXO + sala, { reliable: true, serialization: "json" });
-      l.on("open", () => { if (!adotar(l)) try { l.close(); } catch {} }); l.on("close", () => n === rede && link === l && religar()); l.on("data", (d) => chegou(d, l));
+      l.on("open", () => { if (!adotar(l)) try { l.close(); } catch {} }); l.on("close", () => n === rede && link === l && religar()); l.on("data", (d) => chegou(limpaRede(d), l));
     });
   } catch {}
-  // Caminho 2: servidor da Ousadia, assim que responder; servidores públicos só depois de 3 s.
+  // Caminho 2: servidor da Ousadia, assim que responder.
   const virtual = (rele) => (rele.elo ||= { open: true, rele, send(x) { rele.publicar(T + "/h", { id, d: x }); }, close() {} });
   n.reles = abrirReles([T + "/c/" + id], (_, d, rele) => { if (n !== rede) return; if (d.ola) { if (!link) { if (rele.casa) adotar(virtual(rele)); else achou ||= rele; } return; } chegou(d, virtual(rele)); });
   pulso = setInterval(() => {
@@ -4323,7 +4279,7 @@ function receber(d) {
   if (d.freio) return void receberFreio(d.freio);
   if (d.err) return falha(d.err);
   if (d.eu != null) { meuPid = d.eu; return; }
-  if (d.sala) { membros = d.sala; salaRobos = d.rb; salaFases = d.fs; salaModo = d.md; salaRio = d.ri; J = null; W = null; fase = "menu"; h = BURACOS[0]; $("#dica").hidden = true; return lobby(); }
+  if (d.sala) { membros = d.sala.map((m) => ({ pid: +m.pid, n: String(m.n), p: TIPOS[m.p] ? +m.p : 0 })); salaRobos = !!d.rb; salaFases = +d.fs || 3; salaModo = d.md; salaRio = +d.ri || 0; J = null; W = null; fase = "menu"; h = BURACOS[0]; $("#dica").hidden = true; return lobby(); }
   if (d.quem && J) { d.quem.forEach((b, i) => J.ps[i] && (J.ps[i].bot = b)); if (fase == "remoto" || fase == "robo") { fase = vez().bot ? "robo" : ehMeu(vez()) ? "angulo" : "remoto"; hud(); dica(); } return; }
   if (d.J) {
     if (J && d.J.n < J.n) return;
@@ -4334,7 +4290,7 @@ function receber(d) {
   }
   if (d.tiro && J && d.tiro.n == J.n) executar(d.tiro);
 }
-function peloEndereco() { const m = /^#sala-([a-z]{4})$/i.exec(location.hash || ""); if (m && !J && !rede) { convite = m[1].toUpperCase(); TELAS.sala(); dizer("Escolha seu boneco e toque em Entrar."); } }
+function peloEndereco() { const m = /^#sala-([a-z]{6})$/i.exec(location.hash || ""); if (m && !J && !rede) { convite = m[1].toUpperCase(); TELAS.sala(); dizer("Escolha seu boneco e toque em Entrar."); } }
 addEventListener("hashchange", peloEndereco);
 addEventListener("pagehide", () => mandar(link, { tchau: 1 }));
 casa(); if (mudo) $("#bsom").classList.add("off"); peloEndereco(); requestAnimationFrame(quadro);
