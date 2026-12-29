@@ -1,0 +1,15 @@
+name: Teste sala
+on:
+  push:
+    branches: [claude/teste-sala]
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults: { run: { working-directory: crm } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci --omit=dev --no-audit --no-fund
+      - run: node scripts/testar-sala.js
