@@ -43,4 +43,4 @@ api.radio=(o={})=>{const J={t:0,a:-1.9,al:0,p:0,fase:0},alvo=-.9+Math.random()*2
   EL(g,X,Y,K*1.32,K*1.32,'#fff6df');EL(g,X,Y,K*1.32-5,K*1.32-5,'#0b7f86');for(let i=0;i<=20;i++){const a=-2.3+i*.23-Math.PI/2;LI(g,[[X+Math.cos(a)*K*1.22,Y+Math.sin(a)*K*1.22],[X+Math.cos(a)*K*(i%5?1.12:1.05),Y+Math.sin(a)*K*(i%5?1.12:1.05)]],'#fff6df',i%5?2.5:5)}g.beginPath();g.arc(X,Y,K*1.32+9,-Math.PI/2,-Math.PI/2+TAU*J.p);g.strokeStyle='#ffc93c';g.lineWidth=10;g.lineCap='round';g.stroke();
   EL(g,X,Y+4,K,K,'#10302f');EL(g,X,Y,K*.95,K*.95,'#e4472e');EL(g,X-K*.1,Y-K*.14,K*.7,K*.64,'#ff6a4c55');const a=J.a-Math.PI/2;LI(g,[[X+Math.cos(a)*K*.38,Y+Math.sin(a)*K*.38],[X+Math.cos(a)*K*.84,Y+Math.sin(a)*K*.84]],'#fff6df',11);if(!J.fase&&J.t<4&&!pt){const b=-1.9+Math.sin(J.t*2)*.7-Math.PI/2+1;EL(g,X+Math.cos(b)*K*.7,Y+Math.sin(b)*K*.7,17,17,'#ffffffaa')}};
  return roda(J)};
-return api})();
+Object.assign(api,{roda,botoes,g,cab(a,b){h2.textContent=a;p_.textContent=b}});Object.defineProperties(api,{W:{get:()=>W},H:{get:()=>H}});return api})();
