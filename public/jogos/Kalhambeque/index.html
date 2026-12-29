@@ -587,6 +587,12 @@ body:has(main .box) #pads.corrida .pad { visibility: hidden; }
 #saida { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; background: #06121ccc; } #saida[hidden] { display: none; } #saida .box { max-width: min(560px, 92vw); max-height: 94vh; overflow-y: auto; }
 #saida .quem { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .home .sala8 { white-space: nowrap; justify-content: center; text-align: center; padding-inline: 0.3em; }
+
+/* Versão 32: tipo de pista e barra do chão */
+.tipo { display: inline-block; padding: 1px 8px; border-radius: 8px; background: var(--t); color: #142832 !important; font-size: 0.72em !important; font-weight: 900; } .pistas button em { display: block; width: 100%; }
+.chaob { display: flex; gap: 2px; height: 8px; width: 100%; border-radius: 5px; overflow: hidden; margin-top: 4px; } .chaob u { display: block; }
+.legenda { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: center; margin: 0; font-size: 12px; } .legenda span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; background: var(--t); }
+.briga { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; } .briga span { font-size: 10.5px; text-align: center; padding: 2px 0; border-radius: 6px; background: #0a1a25; } .briga b { display: block; font-size: 13px; }
 .ousadia { color: #fff7d6; font-size: 0.85em; text-align: center; padding: 0.35em; min-height: 30px; text-shadow: 0 2px 3px #0a1e29, 0 0 6px #0a1e29; }
 </style></head><body>
 <canvas id="scene"></canvas><button id="som" onclick="mudarSom()">Som ligado</button><button id="cheia" onclick="alternarCheia()"></button><main></main><div id="pads"></div><div id="toast"></div><div id="turn"><div><strong>↻</strong><h2>Vire o celular</h2><br>O Kalhambeque se joga com o celular deitado. Desative o bloqueio de rotação.</div></div>
@@ -3691,23 +3697,26 @@ function desenharTraseira(k, p, g = 0) {
 }
 // Textos da escolha do veículo.
 const FICHAS = [
-  ["Muscle car", "O mais veloz no asfalto e o mais bruto. Demora a embalar depois de curva fechada, pancada ou água.", "Retas e empurrão", "Pesado: empurra todo mundo"],
-  ["Gaiola 4x4", "Todo-terreno de verdade. Na terra, na lama e no atoleiro, está em casa.", "Terrenos difíceis", "Tração 4x4 na lama e na terra"],
-  ["Buggy de praia", "Na areia, anda quase como no asfalto. Faz a curva escorregando e sai dela com nitro.", "Curvas e drift", "Drift enche 50% mais nitro"],
+  ["Muscle car", "O rei do asfalto e o mais bruto. Na lama, patina. Demora a embalar depois de curva fechada ou pancada.", "Retas e empurrão", "Pesado: empurra todo mundo"],
+  ["Gaiola 4x4", "Todo-terreno de verdade. Na lama e na terra ninguém segura. No asfalto liso, falta motor.", "Terrenos difíceis", "Tração 4x4 na lama e na terra"],
+  ["Buggy de praia", "O dono da areia. Faz a curva escorregando e sai dela com nitro.", "Curvas e drift", "Drift enche 50% mais nitro"],
   ["Chassi pelado", "Só assoalho, dois bancos e motor. Nem teto tem. Leve, cola na traseira de quem está na frente e passa. Sem lataria, tudo dói.", "Ultrapassagem", "Vácuo vale em dobro"],
-  ["Picape", "A mais resistente do jogo. Atravessa a água sem afogar e aguenta tiro, mina e desaforo.", "Resistência", "Escudo dura quase o dobro"],
-  ["Moto", "Fina e ágil. Levanta na hora depois de um tombo, mas qualquer tiro derruba.", "Agilidade e retomada", "Volta da pancada na metade do tempo"],
-  ["Hatch", "Não é o mais rápido, mas tem o maior nitro do jogo e passa bem pela água.", "Nitro", "Tanque de nitro gigante"],
+  ["Picape", "A mais resistente do jogo. Forte na lama, atravessa a água sem afogar e aguenta tiro, mina e desaforo.", "Resistência", "Escudo dura quase o dobro"],
+  ["Moto", "Fina e ágil, voa no asfalto. Levanta na hora depois de um tombo, mas na lama sofre e qualquer tiro derruba.", "Agilidade e retomada", "Volta da pancada na metade do tempo"],
+  ["Hatch", "Tem o maior nitro do jogo, anda bem na areia e passa fácil pela água.", "Nitro", "Tanque de nitro gigante"],
   ["Sedã", "O equilibrado: não brilha em nada e não passa vergonha em lugar nenhum. Anda igual em qualquer chão.", "Regularidade", "Larga com um escudo guardado no porta-malas"],
-  ["Hatch esportivo", "Baixo e firme, gosta de curva bem feita. Entra aberto, encosta no meio e sai voando. Lata fina: não pode apanhar.", "Traçado", "Traçado perfeito vale o dobro de nitro"],
-  ["Compacto", "O mais baixinho de velocidade, mas embala num estalo e passa onde ninguém cabe.", "Brechas e retomada", "Passar raspando vale o dobro de nitro"],
+  ["Hatch esportivo", "Baixo e firme, feito para o asfalto. Entra aberto, encosta no meio e sai voando. Na areia, raspa o fundo.", "Traçado", "Traçado perfeito vale o dobro de nitro"],
+  ["Compacto", "Bom de estrada de terra. Embala num estalo e passa onde ninguém cabe.", "Brechas e retomada", "Passar raspando vale o dobro de nitro"],
 ];
-// Resumo de terreno: onde o carro vai bem e onde sofre.
+// Onde cada um leva vantagem, medido em simulação: [asfalto, terra, areia, lama]. + forte, - sofre. Na mista, todos empatam.
+const FORCA = [[2, -1, -1, -2], [-2, 1, 0, 2], [-1, 0, 3, 0], [1, 0, -1, 0], [-2, 0, -1, 2], [2, 0, -1, -2], [0, 0, 2, 0], [0, 0, 0, 0], [2, 0, -2, 0], [-1, 1, 0, 0]], NOMES_CHAO = ["asfalto", "terra", "areia", "lama"];
 function terrenos(k) {
-  let g = [["terra", 1], ["areia", 2], ["lama", 3], ["água", 6]], q = (f) => g.filter(([, i]) => f(CHAO[k][i])).map((x) => x[0]).join(", ");
-  let bom = q((v) => v >= 0.2), ruim = q((v) => v <= -0.2);
-  return '<small class="chao">' + (bom ? '<span class="bom">Bom em: ' + bom + "</span>" : "") + (ruim ? '<span class="ruim">Sofre em: ' + ruim + "</span>" : "") + "</small>";
+  let q = (f) => FORCA[k].map((v, i) => [v, i]).filter(([v]) => f(v)).sort((a, b) => Math.abs(b[0]) - Math.abs(a[0])).map(([, i]) => NOMES_CHAO[i]).join(", "), bom = q((v) => v > 0), ruim = q((v) => v < 0);
+  return '<small class="chao">' + (bom ? '<span class="bom">Forte em: ' + bom + "</span>" : '<span class="bom">Igual em qualquer chão</span>') + (ruim ? '<span class="ruim">Sofre em: ' + ruim + "</span>" : "") + "</small>";
 }
+// Como o carro vai na próxima pista: 1 forte, 0 na média, -1 sofre.
+function vaiBem(k, m) { let t = tipoDe(m); if (t == "mista") return 0; let p = partesDoChao(pista(m)), v = FORCA[k].reduce((a, f, i) => a + f * p[i], 0); return v > 0.45 ? 1 : v < -0.45 ? -1 : 0; }
+const avisoCarro = (k, m) => (tipoDe(m) == "mista" ? "Pista mista: nenhum carro leva vantagem." : cars[k][0] + (vaiBem(k, m) > 0 ? ": é o chão dele. Aproveita!" : vaiBem(k, m) < 0 ? ": sofre aqui. Capricha no pneu e no nitro." : ": vai na média aqui."));
 function ficha(k, p) {
   let a = cars[k], barra = (n, v) => "<span>" + n + '</span><i class="barra"><u style="width:' + v * 10 + '%"></u></i>';
   return '<div class="ficha"><img alt="" src="' + retrato(k, p) + '"><div><b>' + a[0] + "</b> <em>" + FICHAS[k][0] + "</em><p>" + FICHAS[k][1] + "</p><small><b>" + FICHAS[k][3] + "</b> • Melhor em: " + FICHAS[k][2] + "</small>" + terrenos(k) + '</div><div class="barras">' + barra("Velocidade", a[1]) + barra("Força", a[2]) + barra("Blindagem", a[3]) + barra("Agilidade", a[4]) + barra("Retomada", RETOMADA[k]) + barra("Nitro", TANQUE[k]) + "</div></div>";
@@ -4058,29 +4067,31 @@ const SOLOS = [
   LAMA_FUNDA = 4, PONTE = 5, LAGO = 6,
   // Trechos especiais: [tipo, posição na volta, segmentos, lado do atoleiro]
   especiais = [
-    [[5, 0.43, 80], [6, 0.68, 42]],
-    [[4, 0.24, 44, -1], [4, 0.66, 44, 1]],
-    [[4, 0.2, 44, 1], [5, 0.45, 90], [4, 0.66, 48, -1], [6, 0.88, 40]],
+    [], // só asfalto
+    [[4, 0.24, 44, -1], [6, 0.45, 46], [4, 0.66, 44, 1]],
+    [[4, 0.2, 44, 1], [4, 0.66, 48, -1]], // só terra
     [[6, 0.22, 46], [5, 0.45, 80], [6, 0.68, 46]],
-    [[5, 0.24, 80], [6, 0.66, 40]],
+    [], // só asfalto
     [[6, 0.15, 42], [4, 0.45, 40, -1], [5, 0.67, 70]],
-    [[4, 0.2, 48, 1], [6, 0.42, 50], [4, 0.66, 48, -1], [5, 0.88, 70]],
+    [[4, 0.2, 48, 1], [4, 0.44, 44, -1], [4, 0.68, 48, 1]], // só terra e lama
     [[5, 0.31, 80], [4, 0.46, 44, 1], [6, 0.67, 48]],
-    [[6, 0.44, 52], [5, 0.67, 80]],
+    [], // só areia
     [[4, 0.22, 44, -1], [6, 0.44, 45], [5, 0.66, 80], [4, 0.89, 40, 1]],
-    [[5, 0.27, 70], [5, 0.7, 80]],
+    [[5, 0.27, 70], [6, 0.7, 48]],
     [[6, 0.17, 48], [4, 0.33, 42, -1], [6, 0.5, 56], [4, 0.68, 42, 1], [6, 0.86, 46]],
   ],
   // Trechos que se repetem ao longo da volta: [solo, segmentos]
   terreno = [
-    [[0, 330], [1, 70]], [[1, 190], [0, 150]], [[1, 330], [3, 90]], [[0, 150], [2, 210]], [[0, 1]],
-    [[1, 150], [0, 160], [3, 60]], [[3, 260], [1, 110]], [[1, 170], [3, 120]], [[2, 330], [1, 80]], [[0, 170], [1, 90], [2, 80], [3, 80]],
-    [[1, 210], [2, 170]], [[3, 190], [1, 150]],
+    // Pistas de um chão só: asfalto (0 e 4), terra e lama (2 e 6) e areia (8). As outras são mistas:
+    // asfalto, terra, areia e água em toda volta, para nenhum carro ter a corrida inteira a favor.
+    [[0, 1]], [[0, 160], [1, 130], [2, 100]], [[1, 300], [3, 110]], [[2, 170], [0, 160], [1, 100]], [[0, 1]],
+    [[0, 150], [1, 130], [2, 80], [3, 60]], [[3, 230], [1, 150]], [[1, 140], [0, 130], [3, 70], [2, 80]], [[2, 1]], [[0, 150], [1, 100], [2, 90], [3, 80]],
+    [[1, 150], [2, 130], [0, 130]], [[3, 100], [1, 120], [0, 110], [2, 80]],
   ];
 // ceu, horizonte, chao claro/escuro, pista clara/escura, zebra, morros, objetos na beira
 const temas = [
   // Orla de Altamira: bloquete avermelhado, calçadão, praia de um lado e casario do outro.
-  { ceu: ["#1f9fc4", "#ffe9ad"], chao: ["#6f8f4c", "#678645"], via: ["#80594b", "#775245"], zebra: ["#f4f1de", "#d8c9a2"], morro: ["#4a7f86", "#1f5a52"], sol: "#fff4bc", lado: ["palmeira", "poste", "barco", "palmeira"], agua: -1, orla: true, rio: ["#2c6d93", "#33779c"], faixa: "#ffe08a" },
+  { ceu: ["#1f9fc4", "#ffe9ad"], chao: ["#6f8f4c", "#678645"], via: ["#5f6068", "#57585f"], zebra: ["#f4f1de", "#d8c9a2"], morro: ["#4a7f86", "#1f5a52"], sol: "#fff4bc", lado: ["palmeira", "poste", "barco", "palmeira"], agua: -1, orla: true, rio: ["#2c6d93", "#33779c"], faixa: "#ffe08a" },
   { ceu: ["#d9783a", "#ffd795"], chao: ["#8b6a48", "#7d5e3f"], via: ["#4a4a52", "#42424a"], zebra: ["#ffc83a", "#22252c"], morro: ["#a5694a", "#6d4538"], sol: "#fff0c0", lado: ["pneus", "sucata", "conteiner", "pneus"], faixa: "#ffc83a" },
   { ceu: ["#3e9fb8", "#f6e3b0"], chao: ["#1f6b41", "#1a5d38"], via: ["#c0673a", "#b35d33"], zebra: ["#8c4524", "#d98b56"], morro: ["#3a8068", "#134c3b"], sol: "#fff4c8", lado: ["mata", "mata", "placa", "mata"], faixa: null },
   { ceu: ["#22b1d8", "#fff0bd"], chao: ["#f0cd83", "#e6c077"], via: ["#5b6b78", "#53626f"], zebra: ["#ffffff", "#ff7a3c"], morro: ["#62b6a6", "#2c8b7c"], sol: "#ffffff", lado: ["guardasol", "palmeira", "barco", "palmeira"], agua: 1, faixa: "#ffffff" },
@@ -4090,31 +4101,31 @@ const temas = [
   { ceu: ["#58a8b8", "#ffe2a0"], chao: ["#4a7a35", "#42702f"], via: ["#5a5a60", "#515157"], zebra: ["#a8552c", "#e2a35a"], morro: ["#6f9a5c", "#3c6b3a"], sol: "#fff0b8", lado: ["cacau", "cacau", "cerca", "mata"], faixa: null },
   { ceu: ["#e58a4a", "#ffe6a8"], chao: ["#e3bd74", "#d9b168"], via: ["#6b6560", "#625c57"], zebra: ["#fff3d0", "#c9622f"], morro: ["#d9a25a", "#b87b3e"], sol: "#fff7d2", lado: ["palmeira", "guardasol", "sucata", "palmeira"], faixa: "#fff" },
   { ceu: ["#0a0a1c", "#7a1f2e"], chao: ["#26202c", "#201b26"], via: ["#3a3642", "#33303b"], zebra: ["#ffca32", "#ef3b2c"], morro: ["#33222f", "#1a121c"], sol: "#ff8a5c", lado: ["conteiner", "pneus", "faixa", "poste"], noite: true, faixa: "#ffca32" },
-  { ceu: ["#3e9fd0", "#f8e6bc"], chao: ["#6f8a3a", "#668134"], via: ["#c0673a", "#b35d33"], zebra: ["#a34f28", "#d58a55"], morro: ["#4f8a63", "#235c3c"], sol: "#fff4c8", lado: ["cerca", "castanheira", "cerca", "casaTabua", "porteira", "mata", "babacu"], faixa: null, mataLonge: true },
-  { ceu: ["#4d8aa8", "#f3dcae"], chao: ["#2d6b3c", "#286236"], via: ["#6d4b31", "#62432b"], zebra: ["#5a3d28", "#8d6a48"], morro: ["#3d7a62", "#154a38"], sol: "#fff4c8", lado: ["mata", "acai", "castanheira", "mata", "babacu", "acai", "palafita"], agua: 1, faixa: null, mataLonge: true },
+  { ceu: ["#3e9fd0", "#f8e6bc"], chao: ["#6f8a3a", "#668134"], via: ["#5f6066", "#57585e"], zebra: ["#a34f28", "#d58a55"], morro: ["#4f8a63", "#235c3c"], sol: "#fff4c8", lado: ["cerca", "castanheira", "cerca", "casaTabua", "porteira", "mata", "babacu"], faixa: null, mataLonge: true },
+  { ceu: ["#4d8aa8", "#f3dcae"], chao: ["#2d6b3c", "#286236"], via: ["#5a6064", "#52585c"], zebra: ["#5a3d28", "#8d6a48"], morro: ["#3d7a62", "#154a38"], sol: "#fff4c8", lado: ["mata", "acai", "castanheira", "mata", "babacu", "acai", "palafita"], agua: 1, faixa: null, mataLonge: true },
 ];
 // ---- Rio Amazonas: pistas 30 a 34 (e 35 a 39 no anti-horário) ----
 const LODO = ["#a67c4c", "#b48755"], LODO_FUNDO = ["#7d5a35", "#87633c"];
 const AMAZONAS = [
   { // Trapiche da Várzea: passarelas de madeira por cima do rio.
     l: [[130,0,0],[74,9.5,0],[110,0,0],[62,-7,0],[62,7,0],[130,0,0],[76,-10,0],[130,0,0],[110,4,0],[74,10,0],[130,0,0],[60,7.5,0],[60,-7.5,0],[120,0,0],[74,-10,0],[140,0,0]],
-    e: [[6, 0.24, 44], [6, 0.68, 48]], s: [[7, 240], [1, 70]],
+    e: [[6, 0.24, 44], [6, 0.68, 48]], s: [[7, 180], [1, 80], [2, 90]],
     t: { chao: ["#5d7f3c", "#557637"], via: ["#a8713f", "#8f5c31"], zebra: ["#6b4022", "#8f5c31"], morro: ["#4f8a63", "#1f5637"], lado: ["palafita"], agua: -1, aguas: true, margem: 1.2, corMar: ["#5f7a4a", "#688453"], corFunda: ["#465c37", "#4e653e"], corMad: ["#c6ab84", "#97805f", "#b59a74"], rioObj: ["palafita", "vitoria", "palafita", "caiaque", "vitoria", "navio", "acai", "palafita", "vitoria"] } },
   { // Terra Caída: a beira da estrada desmorona no rio.
     l: [[120,0,40],[74,-9.5,-30],[120,0,40],[110,4.5,-45],[76,10.5,0],[130,0,50],[62,-7.5,-25],[62,7.5,-30],[130,0,40],[78,-10.5,-40],[110,0,35],[100,4,-35],[74,10,0],[130,0,0],[72,-9.5,0],[120,0,0]],
-    e: [[4, 0.16, 50, 1], [4, 0.42, 54, 1], [4, 0.68, 54, 1], [5, 0.88, 70]], s: [[0, 110], [1, 150], [3, 80]],
+    e: [[4, 0.16, 50, 1], [4, 0.42, 54, 1], [4, 0.68, 54, 1], [6, 0.88, 46]], s: [[0, 130], [1, 120], [2, 80], [3, 60]],
     t: { chao: ["#4c7a35", "#44702f"], via: ["#5e5a58", "#55514f"], zebra: ["#7a3d20", "#c07a4c"], morro: ["#4f8a5a", "#1d5030"], lado: ["mata", "castanheira", "babacu", "casaTabua", "mata"], agua: 1, margem: 1.45, barranco: true, rioObj: ["troncoRio", "navio", null, "vitoria", null, "caiaque", null] } },
   { // Campo dos Búfalos: retas largas de capim alagado e a manada atravessando.
     l: [[160,0,0],[76,9,0],[160,0,10],[120,-4,-10],[74,-9.5,0],[170,0,0],[62,6.5,0],[62,-6.5,0],[160,0,0],[78,10,0],[150,0,0],[110,3.5,0],[74,-9.5,0],[150,0,0]],
-    e: [[4, 0.25, 44, -1], [6, 0.5, 50], [4, 0.76, 46, 1]], s: [[3, 150], [1, 210]],
-    t: { chao: ["#8fae45", "#86a53f"], via: ["#8a6238", "#7d5831"], zebra: ["#6b4a28", "#b08a55"], morro: ["#6fa05c", "#2f6b38"], lado: ["bufalo", "cerca", "garca", "babacu", "poca", "garca", "bufalo", "casaTabua"], agua: 0, manada: true } },
+    e: [[4, 0.25, 44, -1], [6, 0.5, 50], [4, 0.76, 46, 1]], s: [[1, 130], [0, 120], [3, 90], [2, 80]],
+    t: { chao: ["#8fae45", "#86a53f"], via: ["#62626a", "#595961"], zebra: ["#6b4a28", "#b08a55"], morro: ["#6fa05c", "#2f6b38"], lado: ["bufalo", "cerca", "garca", "babacu", "poca", "garca", "bufalo", "casaTabua"], agua: 0, manada: true } },
   { // Encontro das Águas: metade barrenta e pesada, metade escura e rasa.
     l: [[140,0,0],[120,4,0],[74,-9.5,0],[130,0,0],[76,10,0],[140,0,0],[120,-4.5,0],[62,7,0],[62,-7,0],[140,0,0],[76,-10.5,0],[130,0,0],[74,9.5,0],[140,0,0]],
-    e: [[6, 0.18, 64], [6, 0.46, 70], [6, 0.76, 66]], s: [[2, 180], [1, 160]],
-    t: { chao: ["#d9b877", "#cfad6b"], via: ["#a8713f", "#9a6537"], zebra: ["#f0dcae", "#a5834f"], morro: ["#5a9a7a", "#1f5a40"], lado: ["acai"], agua: 1, aguas: true, margem: 1.9, duas: 1, rioObj: ["navio", "acai", "vitoria", "caiaque", "palafita", "acai", null, null] } },
+    e: [[6, 0.18, 64], [6, 0.46, 70], [6, 0.76, 66]], s: [[2, 130], [0, 130], [1, 120]],
+    t: { chao: ["#d9b877", "#cfad6b"], via: ["#66625e", "#5d5955"], zebra: ["#f0dcae", "#a5834f"], morro: ["#5a9a7a", "#1f5a40"], lado: ["acai"], agua: 1, aguas: true, margem: 1.9, duas: 1, rioObj: ["navio", "acai", "vitoria", "caiaque", "palafita", "acai", null, null] } },
   { // Pororoca: a onda cruza a pista em ritmo certo.
     l: [[130,0,0],[72,10,0],[130,0,0],[74,-10.5,0],[140,0,0],[58,8,0],[56,-8,0],[58,8,0],[140,0,0],[78,-11,0],[140,0,0],[110,4.5,0],[72,10.5,0],[130,0,0],[70,-10,0],[130,0,0]],
-    e: [[9, 0.17, 58], [9, 0.45, 64], [6, 0.65, 40], [9, 0.86, 58]], s: [[0, 100], [1, 130], [3, 120], [2, 60]],
+    e: [[9, 0.17, 58], [9, 0.45, 64], [6, 0.65, 40], [9, 0.86, 58]], s: [[0, 130], [1, 110], [2, 90], [3, 80]],
     t: { chao: ["#7c8a48", "#738042"], via: ["#5a5a5c", "#515153"], zebra: ["#5d4429", "#b39566"], morro: ["#4a6f62", "#1d4438"], lado: ["mata", "acai", "castanheira", "palafita", "babacu"], agua: 1, margem: 1.7, rioObj: ["troncoRio", null, "vitoria", "navio", null, "acai"] } },
 ];
 AMAZONAS.forEach(({ l, e, s, t }, j) => { layouts[30 + j] = l; especiais[30 + j] = e; terreno[30 + j] = s; temas[30 + j] = { ceu: ["#4d8aa8", "#f3dcae"], sol: "#fff4c8", faixa: null, varzea: true, corMar: LODO, corFunda: LODO_FUNDO, ...t }; });
@@ -4178,7 +4189,7 @@ function emendar(m) {
   for (let z of T.zonas) for (let i = z.i0; i < z.i1; i++) T.zona[i] = z;
   T.curvas = [...A.curvas, ...B.curvas.map((q) => ({ ...q, i0: q.i0 + n, i1: q.i1 + n, meio: q.meio + n }))];
   T.muro = [...A.muro, ...B.muro]; montarTraco(T); emendarNovos(T, A, B, n);
-  T.solos = [...new Set((A.solos + ", " + B.solos).split(", "))].join(", ");
+  T.solos = [...new Set((A.solos + ", " + B.solos).split(", "))].join(", "); T.tipo = "mista";
   tracarMapa(T, 1);
   return (feitas[m] = T);
 }
@@ -4305,13 +4316,27 @@ function pista(m) {
     for (let l of [-1.42, 1.42]) (T.lado[i] ||= []).push(["avisoC" + q.nivel + (q.s > 0 ? "D" : "E"), l]);
   }
   for (let z of T.zonas) T.solos += ", " + (tema.barranco && z.tipo == LAMA_FUNDA ? "barranco" : tema.duas && z.tipo == LAGO ? "águas de duas cores" : SOLOS[z.tipo].nome.toLowerCase());
-  T.barranco = !!tema.barranco;
+  T.barranco = !!tema.barranco; T.tipo = tipoDe(m);
   montarRamos(T, m, b); montarFaixas(T, m);
   T.solos = [...new Set(T.solos.split(", "))].join(", ");
   return (feitas[m] = T);
 }
 // Solo sob o carro: o trecho especial vale mais que o chão comum.
-function soloEm(T, seg, x) { let z = T.zona[seg]; return z && x >= z.x0 && x <= z.x1 && z.tipo != 9 ? (z.duas && x * z.duas > 0 ? 8 : z.tipo) : noAtalho(T, seg, x) ? 3 : T.solo[seg] || 0; }
+function soloEm(T, seg, x) { let z = T.zona[seg]; return z && x >= z.x0 && x <= z.x1 && z.tipo != 9 ? (z.duas && x * z.duas > 0 ? 8 : z.tipo) : noAtalho(T, seg, x) ? CHAO_ATALHO[T.tipo] ?? 3 : T.solo[seg] || 0; }
+// ---- Que tipo de corrida é: um chão só ou mista ----
+// Dois pontos bonitos da pista para o voo da abertura. Pista de um chão só pode não ter trecho especial: aí mostra o caminho dividido e a curva mais forte.
+function vistasDe(T) {
+  if (T.zonas.length) return [T.zonas[0], T.zonas[1 % T.zonas.length]];
+  let r = T.ramo.findIndex((q) => q), k = 80; for (let i = 80; i < T.N - 80; i++) if (Math.abs(T.curva[i]) > Math.abs(T.curva[k])) k = i;
+  return [Math.max(60, r), k].map((i) => ({ i0: i, i1: Math.min(T.N - 1, i + 40), tipo: 0, livre: 0 }));
+}
+const TIPO_PISTA = { asfalto: ["Só asfalto", "#8d9bb0"], terra: ["Só terra e lama", "#d0703c"], areia: ["Só areia", "#efcb7e"], mista: ["Mista", "#4fc27c"] }, CHAO_ATALHO = { asfalto: 0, areia: 2 };
+function tipoDe(m) { if (emendada(m)) return "mista"; let g = new Set(terreno[m].map(([t]) => t)); return g.size == 1 && g.has(0) ? "asfalto" : g.size == 1 && g.has(2) ? "areia" : [...g].every((t) => t == 1 || t == 3) ? "terra" : "mista"; }
+const seloPista = (m) => '<b class="tipo" style="--t:' + TIPO_PISTA[tipoDe(m)][1] + '">' + TIPO_PISTA[tipoDe(m)][0] + "</b>";
+// Quanto de cada chão tem a volta: [asfalto ou madeira, terra, areia, lama, água], somando 1.
+const CORES_CHAO = ["#8d9bb0", "#d0703c", "#efcb7e", "#7a4c2a", "#3bb3d6"], GRUPO_CHAO = [0, 1, 2, 3, 3, 0, 4, 0, 4, 1];
+function partesDoChao(T) { if (T.partes) return T.partes; let p = [0, 0, 0, 0, 0]; for (let i = 0; i < T.N; i++) p[GRUPO_CHAO[T.zona[i] && T.zona[i].tipo != LAMA_FUNDA && T.zona[i].tipo != 9 ? T.zona[i].tipo : T.solo[i] || 0]] += 1 / T.N; return (T.partes = p); }
+const barraChao = (T) => '<span class="chaob">' + partesDoChao(T).map((v, i) => (v > 0.015 ? '<u style="flex:' + v.toFixed(3) + ";background:" + CORES_CHAO[i] + '"></u>' : "")).join("") + "</span>";
 // Obstáculos: mais numerosos e mais pesados conforme o nível da corrida.
 // O sorteio é fixo por pista e nível, então todos os celulares veem o mesmo.
 const TIPOS = {
@@ -5207,12 +5232,15 @@ const DIST = 165, // segmentos visíveis
   FOCO = 0.84, PLANO = 1360,
   tiros = [34, 30, 26, 20, 38, 22, 28, 28, 28, 22], // dano por carro
   ajuste = [1.057, 0.998, 0.980, 0.965, 1.013, 0.976, 1.008, 0.998, 0.994, 0.999], // equilíbrio medido em simulação
-  ajusteRio = [1.013, 0.990, 0.998, 0.995, 1.006, 1.007, 0.999, 0.991, 0.999, 0.999], // acerto fino só nas pistas do Amazonas
+  ajusteMista = [1.0158, 0.9963, 0.993, 1.0061, 0.9981, 1.0075, 0.9914, 0.9989, 0.996, 0.9966], // acerto fino nas pistas mistas: ali ninguém tem vantagem
+  ajusteRobo = [0.992, 1, 1.016, 1.004, 0.997, 0.997, 1, 0.999, 1, 1.009], // robô não sabe usar o truque de cada carro: acerto só para ele
+  // O terreno de cada um, em % de velocidade: [asfalto, terra, areia, lama, água]. Na pista mista, empata.
+  JEITO = [[-1.01, -3.71, -4.13, 1.51, -1], [0.54, 0.9, 0.02, -1.28, 0.5], [-0.32, 2.23, -1.06, -1.55, 0], [1.66, 2.4, 0.14, -3.48, -1], [0.65, -0.29, 0.87, 3.2, 2.5], [1.53, 2.85, 2.74, 0.03, -1.5], [-0.31, -0.86, 0.93, 1.92, 2], [0.37, 0.46, -1.01, -0.86, 0], [1.68, 0.92, -0.43, -0.24, -0.5], [-1.43, 1.47, -0.89, -3.62, 0]],
   xis = [-0.69, -0.23, 0.23, 0.69]; // as 4 faixas do ponto de escolha
 // Melhor volta de cada pista: { t, id do piloto, k do veículo }. A chave muda quando
 // as pistas mudam, para marca antiga não valer em traçado novo.
 let recordes = {};
-const CHAVE_REC = "ccmRecordes13", recOk = (q) => q && q.id < NP && Number.isFinite(q.t) && q.t > 15 && q.t < 900 && !!names[q.id] && !!cars[q.k];
+const CHAVE_REC = "ccmRecordes14", recOk = (q) => q && q.id < NP && Number.isFinite(q.t) && q.t > 15 && q.t < 900 && !!names[q.id] && !!cars[q.k];
 // Junta os recordes de outro aparelho: em cada pista fica o menor tempo.
 function juntarRecordes(o) {
   let mudou = false;
@@ -5543,7 +5571,7 @@ function tickCorrida(dt) {
     if (antesSolo == LAGO && a.solo != LAGO) a.afoga = Math.max(a.afoga || 0, clamp(-CHAO[a.k][LAGO] * 3, 0, 1));
     if (a.solo != antesSolo && a.solo >= 4 && a.solo != 7 && !a.bot && a.v > 4000) { vibrar(40); if (a.solo != PONTE) { a.bate = 0.25; tocar("salto", 0.25); } }
     let solo = SOLOS[a.solo], rec = clamp(peca(a, "p") * (solo.fixo ? 0.05 : 0.13) + CHAO[a.k][a.solo], -0.7, 0.92), molhado = clima().molhado && a.solo < 3 ? 0.9 : 1, ade = 1 - (1 - solo.ade * molhado) * (1 - rec), vsolo = 1 - (1 - solo.vel) * (1 - rec);
-    let max = VMAX * (0.94 + car_[1] * 0.006) * ajuste[a.k] * (S.map > 29 ? ajusteRio[a.k] : 1) * vsolo * (1 + peca(a, "m") * 0.009);
+    let max = VMAX * (0.94 + car_[1] * 0.006) * ajuste[a.k] * (a.bot && !a.chefe ? ajusteRobo[a.k] : 1) * (T.tipo == "mista" ? ajusteMista[a.k] : 1) * (1 + (a.chefe ? 0 : JEITO[a.k][GRUPO_CHAO[a.solo]] / 100)) * vsolo * (1 + peca(a, "m") * 0.009);
     if (a.chefe) max *= ((a.id == LENE ? RITMO_LENE : RITMO_FRANK)[level] + Math.min(2, a.chefe - 1) * APERTO_FRANK) * (1 - Math.abs(k) * 0.004) * (S.lista ? 0.962 : 1);
     else if (a.bot) {
       max *= [0.89, 0.935, 0.985][level] * (1 - clamp(Math.abs(k) - 4, 0, 8) * [0.02, 0.012, 0.005][level]);
@@ -6098,8 +6126,8 @@ class Casa {
 // cada convidado dirige o próprio carro e manda a posição dele.
 const LONGE = 24000; // até aqui a diferença se corrige andando, sem pulo
 const SITE = "https://ousadiamarketing.com.br/jogos/Kalhambeque/",
-  VERSAO = 31,
-  PREFIXO = "ccm-ousadia-v31-",
+  VERSAO = 32,
+  PREFIXO = "ccm-ousadia-v32-",
   LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ",
   MAXSALA = 10;
 let timer, link, ultimoNet = 0, robos = true, placar = {}, meuPid = -1, prazo = 0, trava = null, corrida = 0, tempSala = true, emEspera = false, abrindo = null;
@@ -6609,7 +6637,7 @@ function lobby() {
         : row(B("Temporada", "tempSala=true;lobby()", tempSala ? "sel" : "") + B("Corrida avulsa", "tempSala=false;lobby()", tempSala ? "" : "sel")) +
           (tempSala ? row(ROTAS.map((q, i) => B(q.nome, "escolherRota(" + i + ");lobby()", i == nRota ? "sel" : "")).join("")) + row(tamanhos().map((n) => B((NOMES_TEMP[n] || "") + "<small>" + n + " corridas</small>", "nTemp=" + n + ";lobby()", "tam" + (n == nTemp ? " sel" : ""))).join("")) : "") +
           (tempSala && salvaSala() ? row(B("Continuar a salva (" + salvaSala().quando + ")", "continuarSala()", "aqua larga")) : "") +
-          (tempSala ? "" : row(B("Pista • " + maps[circuito] + " <small>trocar ›</small>", "telaPistas('lobby()')", "larga aqua")) + row(B("Clima • " + (climaEsc < 0 ? "da pista" : CLIMAS[climaEsc].nome), "climaEsc=climaEsc>=CLIMAS.length-1?-1:climaEsc+1;lobby()") + B(txtVoltas(voltasDe(circuito, voltas)), "voltas=voltas==3?5:voltas==5?2:3;lobby()") + B(poderes ? "Com poderes" : "No braço", "poderes=!poderes;lobby()", poderes ? "" : "sel"))) +
+          (tempSala ? "" : row(B("Pista • " + maps[circuito] + " <small>" + TIPO_PISTA[tipoDe(circuito)][0] + " • trocar ›</small>", "telaPistas('lobby()')", "larga aqua")) + row(B("Clima • " + (climaEsc < 0 ? "da pista" : CLIMAS[climaEsc].nome), "climaEsc=climaEsc>=CLIMAS.length-1?-1:climaEsc+1;lobby()") + B(txtVoltas(voltasDe(circuito, voltas)), "voltas=voltas==3?5:voltas==5?2:3;lobby()") + B(poderes ? "Com poderes" : "No braço", "poderes=!poderes;lobby()", poderes ? "" : "sel"))) +
           row(B(robos ? "Robôs completam 10" : "Sem robôs", "robos=!robos;lobby()") + B("Robôs • " + ["Fácil", "Médio", "Difícil"][level], "level=(level+1)%3;lobby()", "", !robos)) + botaoAjuda("lobby()") + carros) +
       (guest ? "" : '<p>Pode ir ao WhatsApp mandar o código, mas volte logo: se demorar, outra pessoa assume o comando.</p>' + (gente.length > 1 ? B("Passar o comando", "escolherComando()") : "")) +
       B("Sair da sala", "sairSala()") + "</div></div>",
@@ -6814,7 +6842,7 @@ function letreiro(txt, x, y, tam, cor, t, o = {}) {
 }
 // ---- 1. Voo pela pista ----
 function voo(t, T, tour) {
-  let m = t < tour / 2 ? 0 : 1, u = (t % (tour / 2)) / (tour / 2), z = T.zonas[m % T.zonas.length], q = 1 - (1 - u) ** 1.6;
+  let m = t < tour / 2 ? 0 : 1, u = (t % (tour / 2)) / (tour / 2), z = vistasDe(T)[m], q = 1 - (1 - u) ** 1.6;
   telaCorrida(camera((z.i0 - 60 + 74 * q) * SEG, (m ? -0.75 : 0.75) * cos(u * 2.4), 3400 - 2500 * q), 0, 0, W, H, 0);
   // nuvem que abre do meio para os lados, em cada corte
   let ab = maciez(u * 1.7); if (ab < 1) { let C = clima(), cor = C.farol ? "#8a97b8" : misturar(C.ceu[1], "#ffffff", 0.55); for (let i = 0; i < 26; i++) { let l = i % 2 ? 1 : -1, r = 130 + 130 * sorte(i + 3); fumo(W / 2 + l * (W * 0.42 * sorte(i + 9) + ab * W * 0.7), H * (0.08 + 0.9 * sorte(i + 20)), r, (1 - ab) * 0.95, cor); } }
@@ -6824,7 +6852,7 @@ function voo(t, T, tour) {
   let sub = mode == 3 ? "CORRIDA " + (S.temp.i + 1) + " DE " + S.temp.lista.length + (S.limpa ? " • NO BRAÇO, SEM PODERES" : "") : mode == 2 ? "COPA • ETAPA " + (S.round + 1) + " DE 6" + (S.limpa ? " • NO BRAÇO, SEM PODERES" : "") : S.limpa ? "CORRIDA NO BRAÇO, SEM PODERES" : "CORRIDA", x = 40 + margem;
   c.save(); c.globalAlpha = maciez((t - 0.15) / 0.3); label(sub, x, 324, 19, "#8ff0ff", 4, "left"); c.restore();
   letreiro(maps[S.map], x, 376, Math.min(50, 1060 / maps[S.map].length), cream, t - 0.2, { esq: true });
-  c.save(); c.globalAlpha = maciez((t - 0.45) / 0.3); label(clima().nome + " • " + txtVoltas(S.voltas), x, 408, 20, gold, 4, "left"); c.restore(); if (t > 0.3) faixaRecorde(x - 14, 232, 590, 44, maciez((t - 0.3) / 0.3));
+  c.save(); c.globalAlpha = maciez((t - 0.45) / 0.3); label(TIPO_PISTA[tipoDe(S.map)][0] + " • " + clima().nome + " • " + txtVoltas(S.voltas), x, 408, 20, gold, 4, "left"); c.restore(); if (t > 0.3) faixaRecorde(x - 14, 232, 590, 44, maciez((t - 0.3) / 0.3));
   // o traçado se desenha em neon, com uma luz correndo na ponta
   let tam = Math.min(210, 250 / T.altura), X = W - tam - 60 - margem, Y = 92 + (240 - tam * T.altura) / 2, n = Math.floor(T.mapa.length * maciez((t - 0.25) / 1.7)); if (n > 4) { let p = []; for (let i = 0; i < n; i += 5) p.push(X + T.mapa[i][0] * tam, Y + T.mapa[i][1] * tam); if (n >= T.mapa.length - 1) p.push(p[0], p[1]); fumo(X + tam / 2, Y + (tam * T.altura) / 2, tam * 1.05, 0.5, "#050b16"); c.lineJoin = c.lineCap = "round"; line(p, "#28d7ff40", 15); line(p, "#28d7ff", 6); line(p, "#eafcff", 2.2); luzSolta(p[p.length - 2], p[p.length - 1], 34, 34, "#8ff0ff", 1); dot(p[0], p[1], 6, gold, ink, 3); }
 }
@@ -7058,18 +7086,19 @@ const PREMIOS = [2700, 2850, 3000, 3150, 3300, 3400, 3500, 3600, 3700, 3800], //
   // [pista, voltas], da mais leve para a mais difícil
   // Etapas de 4 corridas. A quarta de cada etapa é corrida de chefe, e a primeira de todas também.
   CALENDARIO = {
-    4: [[0, 2], [30, 2], [10, 2], [9, 3]],
-    8: [[0, 2], [3, 2], [30, 2], [5, 3], [10, 2], [33, 2], [4, 2], [9, 3]],
-    20: [[0, 2], [3, 2], [10, 2], [5, 3], [30, 2], [7, 2], [2, 2], [1, 3], [24, 1], [12, 2], [32, 2], [34, 3], [15, 2], [22, 2], [33, 2], [17, 3], [4, 2], [11, 2], [8, 2], [9, 3]],
+    // Cada temporada mistura: poucas corridas de um chão só (asfalto, terra, areia) e a maioria mista.
+    4: [[0, 2], [2, 2], [30, 2], [9, 3]],
+    8: [[0, 2], [3, 2], [2, 2], [5, 3], [10, 2], [8, 2], [33, 2], [9, 3]],
+    20: [[0, 2], [3, 2], [2, 2], [5, 3], [30, 2], [7, 2], [8, 2], [1, 3], [24, 1], [4, 2], [32, 2], [34, 3], [15, 2], [22, 2], [6, 2], [17, 3], [33, 2], [11, 2], [31, 2], [9, 3]],
     // Completa: as 40 pistas.
-    40: [[0, 2], [3, 2], [10, 2], [5, 3], [30, 2], [7, 2], [2, 2], [1, 3], [24, 1], [12, 2], [32, 2], [34, 3], [15, 2], [22, 2], [33, 2], [17, 3], [4, 2], [11, 2], [8, 2], [29, 1], [31, 2], [6, 2], [25, 1], [13, 3], [35, 2], [27, 1], [14, 2], [39, 2], [16, 2], [37, 2], [19, 2], [21, 3], [23, 2], [20, 2], [38, 2], [28, 1], [18, 2], [36, 2], [26, 1], [9, 3]],
+    40: [[0, 2], [3, 2], [2, 2], [5, 3], [30, 2], [7, 2], [8, 2], [1, 3], [24, 1], [4, 2], [32, 2], [34, 3], [15, 2], [22, 2], [6, 2], [17, 3], [33, 2], [11, 2], [12, 2], [29, 1], [31, 2], [25, 1], [14, 2], [13, 3], [35, 2], [27, 1], [20, 2], [39, 2], [10, 2], [37, 2], [16, 2], [21, 3], [23, 2], [19, 2], [18, 2], [28, 1], [38, 2], [36, 2], [26, 1], [9, 3]],
   };
 const NOMES_TEMP = { 4: "Curta", 8: "Média", 20: "Longa", 40: "Completa" }, nomeTemp = () => (NOMES_TEMP[nTemp] ? NOMES_TEMP[nTemp] + " • " : "") + nTemp + " corridas";
 // Percursos: um rio só, ou o jogo completo.
 const ROTAS = [
   { nome: "Todas as pistas", cal: CALENDARIO },
-  { nome: "Rio Tapajós", cal: { 4: [[3, 2], [2, 2], [8, 2], [5, 3]], 8: [[3, 2], [2, 2], [8, 2], [5, 3], [15, 2], [14, 2], [20, 2], [17, 3]] } },
-  { nome: "Rio Xingu", cal: { 4: [[0, 2], [10, 2], [11, 2], [1, 3]], 8: [[0, 2], [7, 2], [11, 2], [13, 3], [4, 2], [10, 2], [12, 2], [1, 3]] } },
+  { nome: "Rio Tapajós", cal: { 4: [[3, 2], [2, 2], [8, 2], [5, 3]], 8: [[3, 2], [2, 2], [8, 2], [5, 3], [15, 2], [25, 1], [26, 1], [17, 3]] } },
+  { nome: "Rio Xingu", cal: { 4: [[0, 2], [10, 2], [11, 2], [1, 3]], 8: [[0, 2], [7, 2], [11, 2], [13, 3], [4, 2], [10, 2], [24, 1], [1, 3]] } },
   { nome: "Rio Amazonas", cal: { 4: [[30, 2], [32, 2], [33, 2], [34, 3]], 8: [[30, 2], [32, 2], [31, 2], [34, 3], [6, 2], [33, 2], [37, 2], [39, 3]] } },
 ];
 let nRota = 0;
@@ -7218,7 +7247,7 @@ function oficina() {
       '<div class="pecas">' + Object.entries(PECAS).map(([t, [n, d]]) => { let v = u[t], cheio = v >= 5, da = !cheio && din >= PRECOS[v]; return '<button class="' + (da ? "aqua" : "") + '" onclick="comprar(\'' + t + "')\"" + (da ? "" : " disabled") + "><b>" + n + '</b><i class="nv">' + [0, 1, 2, 3, 4].map((x) => "<u" + (x < v ? ' class="on"' : "") + "></u>").join("") + "</i><small>" + d + "</small><em>" + (cheio ? "No máximo" : reais(PRECOS[v])) + "</em></button>"; }).join("") + "</div>" +
       (() => { let l = []; if (u.m > u.p) l.push("<b>Motor " + (u.m - u.p) + " acima do pneu:</b> perde curva e retomada."); if (u.t > u.a) l.push("<b>Turbo " + (u.t - u.a) + " acima da blindagem:</b> sofre mais dano e roda mais."); return '<p class="aviso' + (l.length ? " ruim" : "") + '">' + (l.join("<br>") || "Carro equilibrado: nenhuma peça cobrando preço.") + "</p>"; })() +
       (!net && kind == 1 ? B("Oficina de " + names[lojaDe == who ? other : who] + " ›", "lojaDe=" + (lojaDe == who ? other : who) + ";oficina()") : "") + "</div>" +
-      '<div class="col"><h3>Corrida ' + (temp.i + 2) + " de " + temp.lista.length + (etapasDe(temp.lista) > 1 ? " • etapa " + etapaAtual(temp.i + 1, temp.lista) : "") + "</h3><p><b>" + maps[prox[0]] + "</b> • " + CLIMAS[climaDe(prox[0])].nome + "<br>" + prox[1] + (prox[1] == 1 ? " volta • " : " voltas • ") + T.solos + (larg ? "<br>Você larga em " + larg + "º" : "") + "</p>" + (noBraco(temp.i + 1, temp.lista) ? '<p class="braco"><b>Corrida no braço</b> Sem poderes, sem tiro e sem raio.</p>' : "") + (etapaFrank(temp.i + 1, temp.lista) ? ((l) => '<p class="chefe">' + l.map((id) => cara(id)).join("") + "<span><b>" + nomesChefes(l) + "</b><br>“" + avisoChefes(l) + "”</span></p>")(chefesDe(temp.i + 1, temp.lista)) : "") +
+      '<div class="col"><h3>Corrida ' + (temp.i + 2) + " de " + temp.lista.length + (etapasDe(temp.lista) > 1 ? " • etapa " + etapaAtual(temp.i + 1, temp.lista) : "") + "</h3><p><b>" + maps[prox[0]] + "</b> • " + CLIMAS[climaDe(prox[0])].nome + "<br>" + prox[1] + (prox[1] == 1 ? " volta • " : " voltas • ") + seloPista(prox[0]) + barraChao(T) + "<small>" + avisoCarro(temp.p.find((q) => q.id == id).k, prox[0]) + "</small>" + (larg ? "<br>Você larga em " + larg + "º" : "") + "</p>" + (noBraco(temp.i + 1, temp.lista) ? '<p class="braco"><b>Corrida no braço</b> Sem poderes, sem tiro e sem raio.</p>' : "") + (etapaFrank(temp.i + 1, temp.lista) ? ((l) => '<p class="chefe">' + l.map((id) => cara(id)).join("") + "<span><b>" + nomesChefes(l) + "</b><br>“" + avisoChefes(l) + "”</span></p>")(chefesDe(temp.i + 1, temp.lista)) : "") +
       '<div class="tabela">' + classTemp().map((q, i) => '<p class="lin' + (q.id == id ? " eu" : "") + '"><b>' + (i + 1) + 'º</b><span style="color:' + colors[q.id] + '">' + names[q.id] + (net && prontos.has(q.id) ? " ✓" : "") + "</span><span>" + temp.pts[q.id] + " pts</span></p>").join("") + "</div>" +
       (guest ? B(prontos.has(id) ? "Pronto! Esperando a largada…" : "Estou pronto", "mandar(link,{pr:1})", prontos.has(id) ? "" : "gold", prontos.has(id))
         : (net ? "<small>" + [...prontos].length + " de " + humanos.length + " prontos. Larga sozinho no zero.</small>" + linhaSala() : "") + (net ? B(prontos.has(id) ? "Esperando os outros…" : "Estou pronto", "anfitriaoPronto()", prontos.has(id) ? "" : "red", prontos.has(id)) : B("Próxima corrida", "proximaEtapa()", "red"))) +
@@ -7242,14 +7271,15 @@ function tracado(m) {
   let T = pista(m), p = T.mapa.filter((_, i) => i % 9 == 0).map(([x, y]) => (x * 60 + 5).toFixed(1) + " " + (y * 60 + 5).toFixed(1)), [x, y] = T.mapa[0];
   return (tracados[m] = '<svg viewBox="0 0 70 ' + (T.altura * 60 + 10).toFixed(0) + '" aria-hidden="true"><path d="M' + p.join("L") + 'Z"/><circle cx="' + (x * 60 + 5) + '" cy="' + (y * 60 + 5) + '" r="4.5"/></svg>');
 }
+const LEGENDA_CHAO = '<p class="legenda">' + ["Asfalto", "Terra", "Areia", "Lama", "Água"].map((n, i) => '<span style="--t:' + CORES_CHAO[i] + '">' + n + "</span>").join("") + "</p>";
 let voltaPistas = "home()";
 function telaPistas(volta) {
   voltaPistas = volta;
-  page("pistas", "<h2>Escolha a pista</h2>" + GRUPOS.map(([nome, lista]) => { let l = lista(); return "<h3>" + nome + " <small>" + l.length + "</small></h3><div class=\"pistas\">" + l.map((m) =>
-    '<button class="' + (m == circuito ? "sel" : "") + '" data-m="' + m + '" onclick="escolherPista(' + m + ')"><i></i><b>' + maps[m].replace(" • anti-horário", "") + "</b><small>" + (recordes[m] ? tempo(recordes[m].t) + " • " + names[recordes[m].id] : "sem recorde") + "</small></button>").join("") + "</div>"; }).join(""), "fecharPistas()");
+  page("pistas", "<h2>Escolha a pista</h2>" + LEGENDA_CHAO + GRUPOS.map(([nome, lista]) => { let l = lista(); return "<h3>" + nome + " <small>" + l.length + "</small></h3><div class=\"pistas\">" + l.map((m) =>
+    '<button class="' + (m == circuito ? "sel" : "") + '" data-m="' + m + '" onclick="escolherPista(' + m + ')"><i></i><b>' + maps[m].replace(" • anti-horário", "") + "</b>" + seloPista(m) + "<small>" + (recordes[m] ? tempo(recordes[m].t) + " • " + names[recordes[m].id] : "sem recorde") + "</small><em></em></button>").join("") + "</div>"; }).join(""), "fecharPistas()");
   ui.querySelector(".pistas .sel")?.scrollIntoView({ block: "center" });
   // Os desenhos entram aos poucos, para a tela abrir na hora.
-  let fila = [...ui.querySelectorAll(".pistas button")], ordemDes = () => { if (screen != "pistas") return; let ini = performance.now(); while (fila.length && performance.now() - ini < 10) { let b = fila.shift(); if (b.isConnected) b.firstChild.innerHTML = tracado(+b.dataset.m); } if (fila.length) setTimeout(ordemDes, 16); };
+  let fila = [...ui.querySelectorAll(".pistas button")], ordemDes = () => { if (screen != "pistas") return; let ini = performance.now(); while (fila.length && performance.now() - ini < 10) { let b = fila.shift(); if (b.isConnected) { b.firstChild.innerHTML = tracado(+b.dataset.m); b.lastChild.innerHTML = barraChao(pista(+b.dataset.m)); } } if (fila.length) setTimeout(ordemDes, 16); };
   fila.sort((a, b) => Math.abs(sentidoDe(+a.dataset.m) - sentidoDe(circuito)) - Math.abs(sentidoDe(+b.dataset.m) - sentidoDe(circuito))); setTimeout(ordemDes, 30);
 }
 function escolherPista(m) { circuito = m; fecharPistas(); }
@@ -7445,13 +7475,13 @@ function desenharIntro() {
   let t = S.time + ABERTURA, T = pista(S.map), tour = 2.4;
   if (t < tour && nivelFx()) voo(t, T, tour);
   else if (t < tour) {
-    let m = t < tour / 2 ? 0 : 1, u = (t % (tour / 2)) / (tour / 2), z = T.zonas[m % T.zonas.length];
+    let m = t < tour / 2 ? 0 : 1, u = (t % (tour / 2)) / (tour / 2), z = vistasDe(T)[m];
     telaCorrida(camera((z.i0 - 34 + 44 * u) * SEG, (m ? -0.5 : 0.5) * (1 - u), 2600 - 1500 * u), 0, 0, W, H, 0);
     let f = Math.min(1, u * 7, (1 - u) * 7); rect(0, 0, W, H, "rgba(7,16,28," + (0.85 * (1 - f)).toFixed(2) + ")");
     let e = 1 - (1 - clamp(t / 0.5, 0, 1)) ** 3, x = -W * 0.7 * (1 - e);
     path([x - 20, 300, x + W * 0.66, 300, x + W * 0.6, 420, x - 20, 420], "#0b1a26e6", null); path([x - 20, 420, x + W * 0.6, 420, x + W * 0.597, 428, x - 20, 428], gold, null);
     let sub = mode == 3 ? "CORRIDA " + (S.temp.i + 1) + " DE " + S.temp.lista.length + (S.limpa ? " • NO BRAÇO, SEM PODERES" : "") : mode == 2 ? "COPA • ETAPA " + (S.round + 1) + " DE 6" + (S.limpa ? " • NO BRAÇO, SEM PODERES" : "") : S.limpa ? "CORRIDA NO BRAÇO, SEM PODERES" : "CORRIDA";
-    label(sub, x + 46, 330, 20, "#8ff0ff", 0, "left"); label(maps[S.map], x + 46, 376, Math.min(46, 1000 / maps[S.map].length), cream, 0, "left"); label(clima().nome + " • " + txtVoltas(S.voltas), x + 46, 406, 20, gold, 0, "left");
+    label(sub, x + 46, 330, 20, "#8ff0ff", 0, "left"); label(maps[S.map], x + 46, 376, Math.min(46, 1000 / maps[S.map].length), cream, 0, "left"); label(TIPO_PISTA[tipoDe(S.map)][0] + " • " + clima().nome + " • " + txtVoltas(S.voltas), x + 46, 406, 20, gold, 0, "left");
     faixaRecorde(x + 26, 236, 620, 46);
   } else {
     let u = clamp((t - tour) / (ABERTURA - SEMAFORO - tour), 0, 1);
@@ -7582,7 +7612,7 @@ function roboNaFaixa(a, T, alvo) { if (a.hp > 62 && a.nitro > 0.5) return alvo; 
 // Pinta no chão as faixas e o trecho dividido, segmento por segmento.
 function chaoNovo(T, i, n, p1, p, y1, r1, r2, q, quad) {
   let r = T.ramo[i]; if (r && n < 120) {
-    let e = r.lado, par = Math.floor(i / 3) % 2; quad(p1.x + r1 * e * 0.56, y1, r1 * 0.45, p.x + r2 * e * 0.56, p.y, r2 * 0.45, q.solo[3]?.[par] || "#6d4b31"); if (i % 5 < 3) quad(p1.x + r1 * e * (0.4 + 0.3 * sorte(i)), y1, r1 * 0.09, p.x + r2 * e * (0.4 + 0.3 * sorte(i)), p.y, r2 * 0.09, "#3f2a1a88");
+    let e = r.lado, par = Math.floor(i / 3) % 2; quad(p1.x + r1 * e * 0.56, y1, r1 * 0.45, p.x + r2 * e * 0.56, p.y, r2 * 0.45, (T.tipo == "asfalto" ? q.via : T.tipo == "areia" ? q.solo[2] : q.solo[3])?.[par] || "#6d4b31"); if (i % 5 < 3) quad(p1.x + r1 * e * (0.4 + 0.3 * sorte(i)), y1, r1 * 0.09, p.x + r2 * e * (0.4 + 0.3 * sorte(i)), p.y, r2 * 0.09, T.tipo == "areia" || T.tipo == "asfalto" ? "#0000001a" : "#3f2a1a88");
     quad(p1.x, y1, r1 * 0.12, p.x, p.y, r2 * 0.12, par ? "#f4f1e6" : "#d9463a"); quad(p1.x, y1, r1 * 0.095, p.x, p.y, r2 * 0.095, q.chao[par]);
   }
   if (n < 90) for (let f of T.faixas) { let i0 = f.d0 / SEG, i1 = f.d1 / SEG; if (i < i0 || i >= i1) continue; let v = f.tipo == "vida", on = mod(i - Math.floor(S.time * 14), 4) < 2, cor = v ? (on ? "#39e08a" : "#0f8f55") : on ? "#5fd8ff" : "#1673c4"; quad(p1.x + r1 * f.x, y1, r1 * (f.l + 0.02), p.x + r2 * f.x, p.y, r2 * (f.l + 0.02), "#ffffffcc"); quad(p1.x + r1 * f.x, y1, r1 * f.l, p.x + r2 * f.x, p.y, r2 * f.l, cor); }
@@ -7876,6 +7906,8 @@ const LICOES = [
     () => cena(0, 0, (a, T) => { por_(a, 150, 0); fila(a, [[900, -0.5], [1500, 0.45], [2300, -0.1], [3000, 0.6]]); }, () => { balao("Ajuda ligada: todo mundo junto", W / 2, 215); })],
   ["Lista do Matador", "São <b>11 rivais</b>, um por vez, até Dona Lene e Frank Matador. Chegue na frente do rival da vez para subir na lista.", "Cada vitória libera uma peça para o teu carro: <b>neon</b>, <b>rodas</b>, <b>aerofólio</b>, <b>pintura</b> e <b>buzina</b>. Troque na Garagem.",
     () => cena(4, 4, (a) => { por_(a, 150, 0); let g = skins[0]; skins[0] = (g & 15) | (4 << 4) | (2 << 7) | (1 << 9) | (1 << 11); cena.volta = g; fila(a, [[1500, 0.5]]); }, () => { skins[0] = cena.volta; })],
+  ["Cada carro no seu chão", "Tem pista <b>só de asfalto</b>, <b>só de terra e lama</b> e <b>só de areia</b>. Nelas, cada carro tem o seu dia: o Maverick manda no asfalto, a gaiola na lama, o buggy na areia.", "A maioria é <b>mista</b>, com um pouco de tudo e água no meio: ali <b>ninguém leva vantagem</b>. O chão de cada pista aparece na escolha e na oficina.",
+    () => cena(3, 3, (a) => { por_(a, 60, 0); fila(a, [[1300, -0.5], [2100, 0.5]]); }, () => { let l = [["ASFALTO", 0, 0], ["LAMA", 3, 1], ["AREIA", 2, 2]]; l.forEach(([n, g, k], i) => { let x = W / 2 + (i - 1) * 250; path([x - 112, 70, x + 112, 70, x + 112, 250, x - 112, 250], "#0b1a26e6", CORES_CHAO[g], 5); c.drawImage(traseira(k, i), x - 66, 88, 132, 106); label(n, x, 234, 26, "#fff4d6", 4); }); })],
   ["Corrida no braço", "A cada 5 corridas da Temporada, uma é <b>sem poderes</b>: sem míssil, sem mina e sem raio. Só curva, drift, nitro e traçado. Na temporada curta, é a 3ª.", "Quer correr sempre assim? Em <b>Corrida</b> e na sala, troque <b>Com poderes</b> por <b>No braço</b>.",
     () => cena(5, 1, (a, T) => { S.limpa = true; a.pod = []; a.bala = 0; let i = T.curva.findIndex((v, j) => v > 4 && j > 80 && !T.zona[j]); por_(a, i, 0.2); a.st = 1; a.drift = 0.8; fila(a, [[1500, -0.3], [2600, 0.4]]); })],
   ["Rampas e moedas", "Suba na <b>rampa</b> para voar por cima da lama, da água e dos obstáculos. Quanto mais rápido, mais longe.", "Cada <b>moeda</b> enche um pouco o nitro. Na Temporada, também vale R$&nbsp;40.",
