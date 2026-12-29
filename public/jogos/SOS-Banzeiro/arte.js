@@ -40,6 +40,7 @@ function agua(g,W,y0,y1,env,cam,t){const E=ENV[env],q=g.createLinearGradient(0,y
 // ---------- gente ----------
 const GENTE={
  Jaci:{p:'piloto do barco',pele:'#a8643a',cab:'#23120d',est:'tranca',roupa:'#ef6a4c',calca:'#24506b',bone:'#ffc93c',f:'#7fd0c8'},
+ Breu:{p:'fica no quarto',pele:'#b9835c',cab:'#17131d',est:'franja',roupa:'#23222e',calca:'#1b1a24',fone:1,foneC:'#7a5cc0',capuz:1,f:'#5b4a8c'},
  Rosa:{p:'tua irmã, cuida do viveiro',pele:'#a8643a',cab:'#2a1711',est:'coque',roupa:'#2f8f74',calca:'#6b4a32',f:'#ffd98a'},
  Zeca:{p:'da associação da castanha',pele:'#7a4326',cab:'#cfc7b8',est:'curto',bigode:1,roupa:'#f2e3bd',calca:'#5a4a3c',chapeu:'#d8a94c',f:'#f3a582'},
  Dita:{p:'da casa de farinha',pele:'#5b2f1c',cab:'#1a0d0a',est:'lenco',lenco:'#e4472e',roupa:'#ffc93c',calca:'#8a3560',f:'#9ad6b0'},
@@ -53,6 +54,8 @@ function cabeca(g,o,piscar,boca=0,triste=0){ // raio ~ 20, centro 0,0
  if(o.est=='tranca'){EL(g,-3,3,23,24,o.cab);g.beginPath();g.moveTo(-17,10);g.quadraticCurveTo(-30,26,-20,44);g.strokeStyle=o.cab;g.lineWidth=9;g.lineCap='round';g.stroke();EL(g,-20,44,4,4,'#ffc93c')}
  if(o.est=='coque'){EL(g,-14,-17,11,10,o.cab);EL(g,-2,-2,22,21,o.cab)}
  if(o.est=='cacho')for(let i=0;i<11;i++){const a=Math.PI*.85+i*.42;EL(g,Math.cos(a)*19-1,Math.sin(a)*19,10,10,o.cab)}
+ if(o.capuz){EL(g,-6,17,21,13,mix(o.roupa,'#000000',.35))}
+ if(o.est=='franja'){EL(g,-3,1,23,23,o.cab);PO(g,[[-24,2],[-22,24],[-15,16],[-12,26],[-8,12]],o.cab)}
  if(o.est=='curto')EL(g,-1,-4,20.5,19,o.cab);
  if(o.est=='lenco'){EL(g,-14,-10,13,11,o.lenco);EL(g,-1,-5,22,20,o.lenco)}
  EL(g,-13,4,5,6,s);
@@ -64,13 +67,14 @@ function cabeca(g,o,piscar,boca=0,triste=0){ // raio ~ 20, centro 0,0
  if(piscar){LI(g,[[1,1],[6,1]],T,2);LI(g,[[11,1],[15,1]],T,2)}else{EL(g,3.5,0,3.7,4.2,'#fffaf0');EL(g,13,0,3.1,4.2,'#fffaf0');EL(g,4.6,.6,2.2,2.9,'#2a120c');EL(g,13.8,.6,2,2.9,'#2a120c');EL(g,5.3,-.6,.8,.8,'#fff');EL(g,14.4,-.6,.8,.8,'#fff')}
  const c=o.est=='coque'&&o.cab[1]=='e'?'#b9afa3':mix(o.cab,'#000000',.1);LI(g,triste?[[0,-6],[6,-8]]:[[0,-7],[6,-8]],c,2.4);LI(g,triste?[[11,-8],[16,-5]]:[[11,-8],[16,-7]],c,2.4);
  g.beginPath();g.moveTo(9,2);g.quadraticCurveTo(13,7,8.5,7.5);g.strokeStyle=s;g.lineWidth=2;g.stroke();
+ if(o.est=='franja'){g.beginPath();g.moveTo(-18,8);g.quadraticCurveTo(-20,-23,3,-23);g.quadraticCurveTo(20,-21,19,-6);g.lineTo(17,9);g.lineTo(13,3);g.lineTo(10,10);g.lineTo(8,-3);g.quadraticCurveTo(0,-9,-10,-4);g.lineTo(-13,9);g.closePath();g.fillStyle=o.cab;g.fill();LI(g,[[-1,-3.6],[7,-3.8]],'#17131d',2.6);LI(g,[[0,6],[6,6]],'#6a4a5a66',2)}
  if(o.bigode){EL(g,8,10,8,2.8,o.cab=='#cfc7b8'?'#cfc7b8':'#24140e')}
  if(boca)EL(g,8,13,3.6,1.4+boca*3,'#5a1616');else{g.beginPath();triste?(g.moveTo(4,14.5),g.quadraticCurveTo(8,11.5,12,14)):(g.moveTo(3,12),g.quadraticCurveTo(8,16,13,11.5));g.strokeStyle='#5a1f16';g.lineWidth=2;g.stroke()}
  if(o.oculos){g.strokeStyle='#3b2a3f';g.lineWidth=1.8;g.beginPath();g.arc(3.5,0,6,0,TAU);g.moveTo(18.5,0);g.arc(13.5,0,5,0,TAU);g.stroke()}
  if(o.oculosE){RR(g,-2,-4,10,7,3,'#1d2a30');RR(g,10,-4,8,7,3,'#1d2a30')}
  if(o.bone){g.beginPath();g.moveTo(-18,-6);g.quadraticCurveTo(-18,-26,2,-26);g.quadraticCurveTo(17,-25,17,-9);g.closePath();g.fillStyle=o.bone;g.fill();RR(g,6,-12,25,5,3,mix(o.bone,'#e4472e',.45));EL(g,5,-17,4,4,'#e4472e')}
  if(o.chapeu){EL(g,1,-13,32,6,mix(o.chapeu,'#3a1f10',.25));g.beginPath();g.moveTo(-16,-13);g.quadraticCurveTo(-13,-33,2,-31);g.quadraticCurveTo(17,-33,18,-13);g.fillStyle=o.chapeu;g.fill();LI(g,[[-15,-15],[17,-15]],'#6b3b22',3.5)}
- if(o.fone){g.beginPath();g.arc(-1,-2,24,Math.PI*.95,Math.PI*1.9);g.strokeStyle='#ffc93c';g.lineWidth=5;g.stroke();RR(g,-23,-5,10,17,5,'#e4472e')}}
+ if(o.fone){g.beginPath();g.arc(-1,-2,24,Math.PI*.95,Math.PI*1.9);g.strokeStyle=o.foneC||'#ffc93c';g.lineWidth=5;g.stroke();RR(g,-23,-5,10,17,5,o.foneC||'#e4472e')}}
 function pessoa(g,x,y,s,n,o={}){const p=GENTE[n]||n,a=o.fase||0,m=o.anda?Math.sin(a):0,b=o.anda?Math.abs(Math.cos(a))*2:Math.sin((o.t||0)*2+x)*.8,k=s*(p.peq||1),s2=mix(p.pele,'#2a0f10',.2);
  g.save();g.translate(x,y);if(!o.sombra)EL(g,0,0,24*k,5*k,'#10302f44');g.scale((o.vira?-1:1)*k,k);g.translate(0,-b);
  LI(g,[[-3,-34],[-4-m*11,-18],[-5-m*15,b-4]],mix(p.calca,'#000000',.2),10);LI(g,[[-5-m*15,b-3],[1-m*15,b-3]],'#5a3320',6);
