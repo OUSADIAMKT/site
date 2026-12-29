@@ -501,6 +501,19 @@ body:has(main .box) #pads.corrida .pad { visibility: hidden; }
 /* Menu neon da capa. */
 .home button { box-shadow: 0 3px 0 #0a0824, 0 0 0 1.5px var(--n, #28d7ff66), 0 0 14px var(--n, #28d7ff44); }
 .home .gold { --n: #ffca32aa; } .home .sala8 { --n: #a56bffbb; } .home .red { --n: #ff6a4aaa; } .home .aqua { --n: #4fe8d6aa; } .home .quatro button { background: #1b1648e6; }
+.versao { z-index: 5; pointer-events: auto; } .visual, .home ~ .versao .visual { all: unset; cursor: pointer; text-decoration: underline; padding: 6px 4px; }
+
+/* Setas 15% maiores e 20 px mais altas; a área que aceita o dedo passa bem do círculo. */
+#pads .setas { padding-bottom: 20px; }
+#pads .setas .seta { position: relative; width: clamp(62px, 19.55vh, 136px); height: clamp(62px, 19.55vh, 136px); }
+#pads .lado .setas .seta { width: clamp(55px, 16.7vh, 106px); height: clamp(55px, 16.7vh, 106px); }
+#pads .setas, #pads .losango { position: relative; pointer-events: auto; }
+#pads .setas::before { content: ""; position: absolute; inset: -56px -48px -40px -90px; }
+#pads .losango::after { content: ""; position: absolute; inset: -20px -90px -40px -20px; }
+#pads .losango button { z-index: 1; }
+#pads .lado .setas::before { inset: -40px -8px -40px -20px; }
+#pads .lado .losango::after { inset: -14px -8px -40px -8px; }
+@media (max-width: 700px) { #pads .setas .seta { width: 58px; height: 58px; } }
 .ousadia { color: #fff7d6; font-size: 0.85em; text-align: center; padding: 0.35em; min-height: 30px; text-shadow: 0 2px 3px #0a1e29, 0 0 6px #0a1e29; }
 </style></head><body>
 <canvas id="scene"></canvas><button id="som" onclick="mudarSom()">Som ligado</button><button id="cheia" onclick="alternarCheia()"></button><main></main><div id="pads"></div><div id="toast"></div><div id="turn"><div><strong>↻</strong><h2>Vire o celular</h2><br>O Kalhambeque se joga com o celular deitado. Desative o bloqueio de rotação.</div></div>
@@ -2872,6 +2885,7 @@ let lentos = 0;
 function medirQuadro(dt) {
   if (screen != "play" || dt > 0.25) return;
   lentos = clamp(lentos + (dt > 0.029 ? 1 : -0.6), 0, 100);
+  if (lentos > 55 && baixarFx()) lentos = 0; // primeiro alivia os efeitos, depois a resolução
   if (lentos > 80 && quali < 2) { quali++; lentos = 0; resize(); }
 }
 resize();
@@ -4418,7 +4432,7 @@ function fundoOrla(q, C) {
 function fundo(m) {
   m = baseDe(m);
   let k = S?.clima ?? 1;
-  return guardar("f" + m + "|" + k, FW, FH, () => {
+  return guardar("f" + (nivelFx() ? "v" : "") + m + "|" + k, FW, FH, () => {
     c.translate(-FW / 2, -FH);
     let q = visual(m, k), C = CLIMAS[k], g = c.createLinearGradient(0, 0, 0, FH);
     g.addColorStop(0, C.ceu[0]); g.addColorStop(0.55, misturar(C.ceu[0], C.ceu[1], 0.5)); g.addColorStop(0.92, C.ceu[1]);
@@ -4430,7 +4444,7 @@ function fundo(m) {
       if (!C.neblina) dot(x, C.y, C.r, C.sol, null);
       if (C.lua) { dot(x - 10, C.y - 8, 7, "#d3d8ee", null); dot(x + 12, C.y + 9, 5, "#d3d8ee", null); dot(x + 6, C.y - 14, 4, "#d3d8ee", null); }
     }
-    let nn = C.chuva ? 16 : 9;
+    let nn = nivelFx() ? 0 : C.chuva ? 16 : 9; // com efeitos, as nuvens têm camadas próprias (luz.js)
     for (let i = 0; i < nn; i++) { let x = 60 + (i * (FW - 90)) / nn, y = (C.chuva ? 40 : 70) + sorte(i + m) * 130, z = C.chuva ? 1.7 : 1; for (let j = -1; j <= 1; j++) dot(x + j * 36 * z, y, 46 * z, C.nuvem, null, 0, (j ? 10 : 20) * z); }
     if (q.orla) fundoOrla(q, C); else if (q.varzea) fundoVarzea(q, C);
     else for (let i = 0; i < 2; i++) {
@@ -4690,6 +4704,214 @@ function encostarMuro(a, T, seg, dt) {
   a.x += clamp(q - a.x, -3.2 * dt, 3.2 * dt); if (Math.abs(a.x) > 1.05) a.x = Math.sign(a.x) * 1.05;
   a.v *= 1 - dt * (0.55 + forte * 3); a.sujou = true;
   if (!a.bate) { a.bate = 0.25; if (!a.bot) { vibrar(25); bip(150, 70, 0.1, 0.2, "sawtooth"); } }
+}
+
+// ---- Efeitos visuais: partículas, brilho, desfoque de movimento e feixes de luz ----
+// Só desenho. Nada aqui muda velocidade, curva ou batida, e cada celular da sala pode usar um nível diferente.
+const NIVEIS_FX = ["Leve", "Bonito", "Máximo"], fxAutoLer = () => { try { return clamp(+(localStorage.ccmFxAuto ?? 2), 0, 2); } catch { return 2; } };
+let fxEsc = -1, fxAuto = fxAutoLer(); // fxEsc -1: automático, começa no Máximo e desce se o celular não acompanhar
+try { fxEsc = clamp(+(localStorage.ccmFx ?? -1), -1, 2); } catch {}
+const nivelFx = () => (fxEsc < 0 ? fxAuto : fxEsc), fxTxt = () => "Visual: " + (fxEsc < 0 ? "Auto" : NIVEIS_FX[fxEsc]);
+function mudarFx() { fxEsc = fxEsc >= 2 ? -1 : fxEsc + 1; if (fxEsc < 0) fxAuto = 2; try { localStorage.ccmFx = fxEsc; localStorage.ccmFxAuto = fxAuto; } catch {} document.querySelectorAll(".visual").forEach((b) => (b.textContent = fxTxt())); }
+function baixarFx() { if (fxEsc >= 0 || !fxAuto) return false; fxAuto--; try { localStorage.ccmFxAuto = fxAuto; } catch {} return true; }
+
+// ---- Partículas no espaço da pista: distância, faixa, altura ----
+const manchas = {};
+function mancha(cor) { // borrão macio, guardado por cor
+  if (manchas[cor]) return manchas[cor];
+  let v = document.createElement("canvas"); v.width = v.height = 64; let g = v.getContext("2d"), q = g.createRadialGradient(32, 32, 1, 32, 32, 31), [r, gg, b] = rgb(cor.slice(0, 7));
+  q.addColorStop(0, `rgba(${r},${gg},${b},1)`); q.addColorStop(0.45, `rgba(${r},${gg},${b},.55)`); q.addColorStop(1, `rgba(${r},${gg},${b},0)`); g.fillStyle = q; g.fillRect(0, 0, 64, 64); return (manchas[cor] = v);
+}
+// r: raio inicial, c: quanto cresce por segundo, g: gravidade, a: opacidade, luz: soma na tela
+const TIPO_PO = {
+  po: { r: 110, c: 640, g: -90, a: 0.78, vida: 0.8 }, fumaca: { r: 110, c: 760, g: -240, a: 0.72, vida: 1 }, nevoa: { r: 130, c: 640, g: -60, a: 0.4, vida: 0.75 },
+  gota: { r: 26, c: 0, g: 2600, a: 0.95, vida: 0.7, risco: true }, barro: { r: 34, c: 0, g: 2900, a: 1, vida: 0.7, risco: true },
+  faisca: { r: 9, c: 0, g: 2100, a: 1, vida: 0.55, risco: true, luz: true }, brasa: { r: 17, c: -12, g: -420, a: 0.9, vida: 0.6, luz: true }, vaga: { r: 42, c: 0, g: 0, a: 1, vida: 5, luz: true },
+};
+let pos_ = [], poT = -1, poDe = null, poAcum = {}, brilhos = [];
+const dado = (a, b) => a + (b - a) * Math.random();
+function soltar(tipo, d, x, z, vd, vx, vz, cor, esc = 1) { let teto = nivelFx() > 1 ? 340 : 170; if (pos_.length >= teto) pos_.splice(0, 8); let q = TIPO_PO[tipo], t = clima().tinta; if (t && !q.luz) cor = misturar(cor, t[0], t[1] * 0.85); /* poeira escurece à noite, como o chão */ pos_.push({ q, d, x, z, vd, vx, vz, cor, esc, t: 0, vida: q.vida * dado(0.75, 1.2) }); }
+function atualizarPo(eu) {
+  if (poDe != S) { poDe = S; pos_ = []; poT = S.time; poAcum = {}; }
+  let dt = Math.min(0.05, S.time - poT); if (dt <= 0) return; poT = S.time;
+  let T = pista(S.map), C = clima(), cheio = nivelFx() > 1 ? 1 : 0.55;
+  for (let p of pos_) { p.t += dt; p.vz -= p.q.g * dt; p.d += p.vd * dt; p.x += p.vx * dt; p.z += p.vz * dt; if (p.z < 0) { p.z = 0; p.vz *= -0.25; p.vx *= 0.6; if (p.q.g > 2000) p.t += 0.12; } p.vx *= 1 - dt * 1.2; }
+  pos_ = pos_.filter((p) => p.t < p.vida);
+  for (let a of S.ps) {
+    let meu_ = a == eu, g = mod(a.d - eu.d + T.L / 2, T.L) - T.L / 2; if (a.out || g < -900 || g > 15000) continue;
+    let forca = meu_ ? 1 : g < 6000 ? 0.5 : 0.22, roda = a.k == 5 ? 0.03 : 0.17, m = (poAcum[a.id] ||= {});
+    // taxa por segundo, sem depender de quantos quadros o celular faz
+    let jorro = (nome, taxa, f) => { m[nome] = Math.min(6, (m[nome] || 0) + taxa * forca * cheio * dt); while (m[nome] >= 1) { m[nome]--; f(Math.random() < 0.5 ? -1 : 1); } };
+    let tras = () => a.v * dado(0.78, 0.9), ar = a.z > 0, d0 = a.d - 70, solo = a.solo || 0, vel = a.v / VMAX;
+    if (!ar && a.v > 1400) {
+      let cor = (SOLOS[solo].po || "#caa27a").slice(0, 7);
+      if (solo == LAGO || solo == 8) { jorro("gota", 150, (l) => soltar("gota", d0 + dado(0, 300), a.x + l * dado(roda, roda + 0.08), 20, a.v * dado(0.86, 1), l * dado(0.25, 1.35), dado(600, 1650), Math.random() < 0.6 ? "#f4feff" : "#9fe6ee", dado(0.6, 1.8))); jorro("nevoa", 60, (l) => soltar("nevoa", d0 + 60, a.x + l * (roda + 0.05), 80, a.v * dado(0.86, 0.95), l * dado(0.2, 0.7), dado(260, 620), "#f2fdff", dado(1, 1.5))); }
+      else if (solo == 3 || solo == LAMA_FUNDA) { jorro("barro", 60 * vel + 20, (l) => soltar("barro", d0, a.x + l * dado(roda - 0.03, roda + 0.07), 30, a.v * dado(0.82, 1), l * dado(0, 0.7), dado(420, 1150), ["#7a5437", "#56381f", "#3a2412"][Math.floor(Math.random() * 3)], dado(0.6, 1.7))); jorro("po", 20 * vel, (l) => soltar("po", d0, a.x + l * roda, 40, tras(), l * 0.3, dado(60, 260), "#7c573a", 0.7)); }
+      else if (solo == 9) { jorro("gota", 34, (l) => soltar("gota", d0, a.x + l * roda, 20, a.v * 0.9, l * 0.6, dado(300, 760), "#f3ead2")); jorro("po", 14, (l) => soltar("po", d0, a.x + l * roda, 30, tras(), l * 0.2, 120, "#d8c39c", 0.8)); }
+      else if (solo && solo != PONTE && solo != 7 || a.fora) jorro("po", (a.drift ? 62 : 36) * vel, (l) => soltar("po", d0, a.x + l * dado(roda - 0.05, roda + 0.05), 30, tras(), l * dado(0, 0.35), dado(40, 260), misturar(a.fora && !solo ? "#caa27a" : cor, "#fff3dc", C.farol ? 0.05 : 0.3), dado(0.8, 1.4)));
+      if (C.molhado && !solo) jorro("nevoa", 44 * vel, (l) => soltar("nevoa", d0, a.x + l * roda, 40, tras(), l * 0.3, dado(120, 420), "#dfe9ee", dado(0.8, 1.4)));
+      if (a.drift && !solo && !a.fora) { jorro("fumaca", 58, (l) => soltar("fumaca", d0, a.x + l * roda, 30, tras(), l * dado(0, 0.3) - a.st * 0.25, dado(30, 170), C.farol ? "#aab4c6" : "#f4f7fa", dado(0.7, 1.25))); if (a.drift > 0.65) jorro("faisca", 46, (l) => soltar("faisca", d0, a.x + l * roda, 25, a.v * dado(0.82, 0.98), -a.st * dado(0.2, 1.2), dado(200, 760), a.drift > 1.2 ? "#7fe4ff" : "#ffc04a", dado(0.8, 1.4))); }
+    }
+    if (a.queima) jorro("fumaca2", 90, (l) => soltar("fumaca", d0, a.x + l * roda, 30, a.v * 0.7, l * dado(0, 0.5), dado(40, 260), "#f4f7fa", 1.3));
+    if (a.boost > 0 || a.quei) jorro("brasa", 52, (l) => soltar("brasa", d0, a.x + l * 0.07, dado(60, 130), a.v * dado(0.82, 0.93), l * dado(0, 0.3), dado(-40, 160), Math.random() < 0.6 ? "#ff8a2a" : "#ffe07a"));
+    if (a.giro > 0.86) { jorro("fogo", 70, (l) => soltar("brasa", d0, a.x + l * dado(0, 0.2), dado(60, 420), a.v, l * dado(0, 0.7), dado(100, 520), "#ff7a2a", 1.8)); jorro("preta", 46, (l) => soltar("fumaca", d0, a.x + l * dado(0, 0.16), dado(100, 420), a.v, l * 0.2, dado(160, 420), "#2b2a30", 1.5)); }
+    // batida: um punhado de faíscas de uma vez; pouso da rampa: poeira para os lados
+    if (a.bate > 0.05 && !(m.bate > 0.05)) for (let i = 0; i < (meu_ ? 26 : 9) * cheio; i++) soltar("faisca", a.d + dado(-60, 200), a.x + dado(-0.2, 0.2), dado(60, 330), a.v * dado(0.85, 1.12), dado(-1.5, 1.5), dado(100, 1050), i % 3 ? "#ffcf5a" : "#ffffff", dado(0.9, 1.7));
+    if (m.ar && !ar) for (let i = 0; i < 18 * cheio; i++) soltar(solo == LAGO || solo == 8 ? "gota" : "po", d0, a.x + dado(-0.2, 0.2), 20, a.v * 0.86, dado(-1.1, 1.1), dado(60, solo == LAGO ? 1100 : 300), solo == LAGO || solo == 8 ? "#e9fdff" : (SOLOS[solo].po || "#c9b79a").slice(0, 7), 1.3);
+    m.bate = a.bate; m.ar = ar;
+  }
+  // Vaga-lumes na beira da pista, só de noite e fora da cidade.
+  if (nivelFx() > 1 && C.farol && !C.chuva && !visual(S.map, S.clima ?? 1).orla && Math.random() < dt * 14) soltar("vaga", eu.d + dado(5000, 16000), (Math.random() < 0.5 ? -1 : 1) * dado(1.25, 3), dado(160, 900), 0, dado(-0.1, 0.1), dado(-40, 40), "#d8ff6a", dado(0.7, 1.2));
+}
+// Entram na mesma fila de profundidade dos carros: o carro da frente cobre a poeira de trás dele, e vice-versa.
+function porParticulas(por, camD) {
+  for (let p of pos_) por(p.d, (q) => {
+    let u = p.t / p.vida, r = Math.max(2, p.q.r + p.q.c * p.t) * p.esc * q.s, x = q.x + q.s * MEIA * p.x, y = q.y - p.z * q.s, al = p.q.a * (p.q == TIPO_PO.vaga ? Math.max(0, sin(p.t * 5 + p.x * 9)) * Math.min(1, (1 - u) * 4) : p.q.c > 0 ? Math.min(1, p.t * 14) * (1 - u) ** 1.3 : 1 - u * u);
+    if (r < 0.5 || al < 0.02 || x < -r || x > W + r) return;
+    let g0 = c.globalAlpha; c.globalAlpha = g0 * al; if (p.q.luz) c.globalCompositeOperation = "lighter";
+    if (p.q.risco) line([x, y, x - q.s * MEIA * p.vx * (p.q.luz ? 0.05 : 0.03), y + q.s * p.vz * (p.q.luz ? 0.05 : 0.03) + r * 0.6], p.cor, clamp(r, 1, p.q.luz ? 3.4 : 9)); else c.drawImage(mancha(p.cor), x - r, y - r, r * 2, r * 2);
+    if (p.q.luz && !p.q.c && r > 1) { let v = Math.min(r * 2.6, p.q.risco ? 9 : 40); c.globalAlpha *= 0.55; c.drawImage(mancha(p.cor), x - v, y - v, v * 2, v * 2); }
+    c.globalAlpha = g0; c.globalCompositeOperation = "source-over";
+  });
+}
+// ---- Luz: quem brilha avisa aqui enquanto é desenhado ----
+function brilhar(x, y, r, cor, forca = 0.6) { if (nivelFx() && r > 2 && brilhos.length < 60) { let m = c.getTransform(); brilhos.push([(m.a * x + m.c * y + m.e), (m.b * x + m.d * y + m.f), r * Math.hypot(m.a, m.b), cor, forca]); } }
+
+const telinhas = {};
+function telinha(nome, w, h) { let v = telinhas[nome]; w = Math.max(8, Math.round(w)); h = Math.max(8, Math.round(h)); if (!v) { v = telinhas[nome] = document.createElement("canvas"); v.g = v.getContext("2d"); } if (v.width != w || v.height != h) { v.width = w; v.height = h; } else { v.g.setTransform(1, 0, 0, 1, 0, 0); v.g.globalCompositeOperation = "copy"; v.g.globalAlpha = 1; } return v; }
+// Acabamento do quadro, antes do painel: uma leitura da tela, reduzida, serve para tudo.
+function acabamento(a, w, h, o) {
+  let n = nivelFx(), C = o.C; if (!n) { brilhos.length = 0; return; }
+  let m = c.getTransform(), k = m.a, sx = m.e, sy = m.f, L = 300, bw = L, bh = (L * h) / w, usaRastro = n > 0 && !a.cine;
+  // Farol: cone de luz no ar, mais forte com chuva.
+  if (C.farol && !a.cine && !a.out) { let px = o.px, y0 = h * 0.86, f = (C.chuva ? 0.3 : 0.2) * C.farol, hz = o.hy + 6; c.save(); c.globalCompositeOperation = "lighter"; if (a.z > 0) f *= 0.4; for (let l of [-1, 1]) for (let u of [1, 0.8, 0.6, 0.4]) { let g = c.createLinearGradient(0, y0, 0, hz), q = f / 3.4, X = w / 2 + (px - w / 2) * 0.3 + l * w * 0.05; g.addColorStop(0, `rgba(255,240,190,0)`); g.addColorStop(0.4, `rgba(255,240,190,${q})`); g.addColorStop(1, `rgba(255,240,190,0)`); path([px + l * 34 - 16 * u, y0, px + l * 34 + 16 * u, y0, X + w * 0.13 * u, hz, X - w * 0.13 * u, hz], g, null); } c.restore(); }
+  let mini = telinha("mini", bw, bh); mini.g.drawImage(c.canvas, sx, sy, w * k, h * k, 0, 0, bw, bh);
+  // Só o que é muito claro passa: queima as cores abaixo do limite e sobra a luz.
+  let luz = telinha("luz", bw, bh), lim = C.farol ? 0.42 : C.chuva ? 0.3 : 0.2; luz.g.drawImage(mini, 0, 0); luz.g.globalCompositeOperation = "color-burn"; let v = Math.round(255 * lim); luz.g.fillStyle = `rgb(${v},${v},${v})`; luz.g.fillRect(0, 0, bw, bh);
+  if (!C.farol && !C.chuva) { luz.g.globalCompositeOperation = "multiply"; luz.g.fillStyle = "#ffd06a"; luz.g.fillRect(0, 0, bw, bh); } // de dia a luz é quente: o azul do céu não vaza
+  let soma = telinha("soma", bw, bh); soma.g.fillStyle = "#000"; soma.g.fillRect(0, 0, bw, bh); soma.g.globalCompositeOperation = "lighter"; // junta feixe e brilho antes de ir para a tela
+  // Feixes de sol: a luz em volta do sol é esticada para fora. Árvore, prédio e carro na frente fazem sombra no feixe.
+  if (n > 1 && C.sol && !C.lua && o.sol && o.sol.x > -w * 0.25 && o.sol.x < w * 1.25) {
+    let e = bw / w, X = o.sol.x * e, Y = o.sol.y * e, R = bw * 0.34, f1 = telinha("feixe1", bw, bh), f2 = telinha("feixe2", bw, bh), g = f1.g.createRadialGradient(X, Y, 2, X, Y, R); f1.g.globalCompositeOperation = "copy"; f1.g.drawImage(luz, 0, 0); g.addColorStop(0, "#fff"); g.addColorStop(0.5, "#fff9"); g.addColorStop(1, "#fff0"); f1.g.globalCompositeOperation = "destination-in"; f1.g.fillStyle = g; f1.g.fillRect(0, 0, bw, bh);
+    let esticar = (de, para, passo) => { para.g.globalCompositeOperation = "copy"; para.g.globalAlpha = 0.3; para.g.drawImage(de, 0, 0); para.g.globalCompositeOperation = "lighter"; for (let i = 1; i < 6; i++) { let z = 1 + i * passo; para.g.globalAlpha = 0.3 * (1 - i / 7); para.g.drawImage(de, X - X * z, Y - Y * z, bw * z, bh * z); } para.g.globalAlpha = 1; };
+    esticar(f1, f2, 0.055); f1.g.globalAlpha = 1; esticar(f2, f1, 0.3);
+    soma.g.globalAlpha = C.neblina ? 0.9 : C.y < 200 ? 0.6 : 0.85; soma.g.drawImage(f1, 0, 0);
+  }
+  // Brilho: a luz escorre para os lados, em duas larguras.
+  { let l2 = telinha("luz2", bw / 3, bh / 3), l3 = telinha("luz3", bw / 9, bh / 9); l2.g.drawImage(luz, 0, 0, l2.width, l2.height); l3.g.drawImage(l2, 0, 0, l3.width, l3.height); let f = C.farol ? 0.55 : C.chuva ? 0.26 : 0.15; soma.g.globalAlpha = f; soma.g.drawImage(l2, 0, 0, bw, bh); soma.g.globalAlpha = f * 0.8; soma.g.drawImage(l3, 0, 0, bw, bh); c.save(); c.globalCompositeOperation = "screen"; c.drawImage(soma, 0, 0, w, h); c.restore(); }
+  if (brilhos.length) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.beginPath(); c.rect(sx, sy, w * k, h * k); c.clip(); c.globalCompositeOperation = "lighter"; for (let [x, y, r, cor, f] of brilhos) { c.globalAlpha = f * (C.farol ? 0.75 : 0.5); c.drawImage(mancha(cor), x - r, y - r, r * 2, r * 2); } c.restore(); brilhos.length = 0; }
+  // Desfoque: só nas bordas, e cresce com a velocidade e o nitro. O meio da pista fica nítido.
+  let forca = clamp((a.v / VMAX - 0.72) * 1.5, 0, 0.5) + (a.boost > 0.05 || a.quei ? 0.42 : 0); if (a.giro || a.choque) forca *= 0.3;
+  if (usaRastro && forca > 0.06) {
+    let r = telinha("rastro", bw, bh), cx = bw / 2, cy = bh * 0.5; r.g.drawImage(mini, 0, 0); let g = r.g.createRadialGradient(0, 0, 0.5, 0, 0, 1); g.addColorStop(0, "#0000"); g.addColorStop(0.1, "#0000"); g.addColorStop(1, "#000f"); r.g.globalCompositeOperation = "destination-in"; r.g.setTransform(bw * 0.62, 0, 0, bh * 0.78, cx, cy); r.g.fillStyle = g; r.g.fillRect(-2, -2, 4, 4);
+    let r2 = telinha("rastro2", bw, bh); r2.g.clearRect(0, 0, bw, bh); r2.g.globalCompositeOperation = "source-over"; let q = n > 1 ? 6 : 4; for (let i = 1; i <= q; i++) { let z = 1 + (0.14 * forca * i) / q; r2.g.globalAlpha = 1 / i; r2.g.drawImage(r, cx - cx * z, cy - cy * z, bw * z, bh * z); } c.save(); c.globalAlpha = Math.min(0.85, forca * 1.15); c.drawImage(r2, 0, 0, w, h); c.restore();
+  }
+  if (!o.dupla) lente(a, w, h, mini, C);
+}
+
+// ---- Luz e água: sombra direcional, reflexo, cáusticas, nuvens com volume e gotas na lente ----
+// Só desenho, como em efeitos.js. Nível 0 não usa nada daqui.
+const silhuetas = {};
+function silhueta(chave, im) { // a forma do objeto, toda preta, em tamanho pequeno
+  if (silhuetas[chave]) return silhuetas[chave];
+  let v = document.createElement("canvas"); v.width = Math.max(8, im.width / 4); v.height = Math.max(8, im.height / 4); let g = v.getContext("2d"); g.drawImage(im, 0, 0, v.width, v.height); g.globalCompositeOperation = "source-in"; g.fillStyle = "#0a1024"; g.fillRect(0, 0, v.width, v.height); return (silhuetas[chave] = v);
+}
+// Para onde a sombra cai: o sol tem lugar fixo no mundo, então ela gira junto com a pista.
+function rumoDoSol(C, sx, w, fw) { if (!C.sol || C.neblina || C.chuva) return null; let ang = ((sx - w / 2) / fw) * 6.283; return { lado: -sin(ang), frente: cos(ang), longe: C.lua ? 0.9 : C.y > 260 ? 1.9 : 0.55, forca: C.lua ? 0.2 : C.y > 260 ? 0.24 : 0.3 }; }
+const SEM_SOMBRA = { onda: 1, rampa: 1, buraco: 1, oleo: 1, poca: 1 };
+// Passada entre o chão e os objetos: tudo o que cai ou espelha no chão.
+function chaoVivo(o) {
+  let n0 = nivelFx(); if (!n0) return;
+  let { a, T, C, q, w, h, hy, pj, frac, camD, camY, camX, U, f, fh, fw, off, si, base, agua, molhada } = o, sol = rumoDoSol(C, o.sx, w, fw), t = S.time;
+  // 1. Céu e margem espelhados na água, em fatias que ondulam
+  if (molhada) {
+    c.save(); c.clip(agua); let passo = n0 > 1 ? 5 : 8, topo = hy - 2;
+    for (let d = 0; d < h - topo; d += passo) { let fy = FH - 10 - (d * 1.25 * FH) / fh; if (fy < 4) break; let x0 = -off + sin(t * 2.1 + d * 0.23) * (0.6 + d * 0.035), al = 0.5 * (1 - d / (h - topo)) + 0.06; c.globalAlpha = al; for (let x = x0 - fw; x < w; x += fw) if (x + fw > 0) c.drawImage(f, 0, fy, FW, 5, x, topo + d, fw + 1, passo + 0.6); }
+    c.globalAlpha = 1;
+    // rastro do sol (ou da lua) tremendo na água
+    if (C.sol && !C.neblina && o.sx > -60 && o.sx < w + 60) { c.globalCompositeOperation = "lighter"; for (let i = 0; i < (n0 > 1 ? 44 : 22); i++) { let u = (i + 0.5) / (n0 > 1 ? 44 : 22), y = topo + 4 + u * u * (h - topo) * 0.75, l = (8 + 46 * u) * (0.4 + 0.6 * Math.abs(sin(t * 3 + i * 2.3))); c.globalAlpha = 0.5 * (1 - u) * (C.lua ? 0.7 : 1); c.drawImage(mancha(C.sol), o.sx + sin(i * 5.1 + t * 1.3) * (6 + 34 * u) - l, y - 2 - 2 * u, l * 2, 4 + 5 * u); } }
+    c.restore(); c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
+  }
+  // 2. Chão molhado: brilho do céu perto do horizonte
+  if (C.molhado) { let g = c.createLinearGradient(0, hy, 0, h); g.addColorStop(0, C.ceu[1] + "88"); g.addColorStop(0.35, C.ceu[1] + "30"); g.addColorStop(1, C.ceu[1] + "10"); rect(0, hy, w, h, g); }
+  // 3. Sombra e reflexo de cada coisa, de longe para perto
+  let itens = [], lugar = (d) => { let z = mod(d - camD, T.L), n = Math.floor(z / SEG + frac); if (n < 1 || n > 88) return null; let u = clamp(z / SEG + frac - n, 0, 1), A = pj[n], B = pj[n + 1]; if (!A || !B || A.y > A.clip + 1) return null; return { x: A.x + (B.x - A.x) * u, y: A.y + (B.y - A.y) * u, s: (FOCO / Math.max(60, z)) * U, z, n }; };
+  let somar = (im, chave, p, ox, larg, alt, sobe, carro) => { let px = p.x + p.s * MEIA * ox; if (larg < 5 || px < -larg * 2 || px > w + larg * 2) return; itens.push({ im, chave, px, y: p.y, s: p.s, z: p.z, larg, alt, sobe, carro }); };
+  let coisa = (nome, p, ox) => { let b = objetos[nome]; if (!p || !b || SEM_SOMBRA[nome]) return; let larg = b[0] * p.s; somar(objeto(nome), nome + "|" + (S.clima ?? 1), p, ox, larg, (larg * b[2]) / b[1], 0, false); };
+  for (let n = Math.min(n0 > 1 ? 88 : 46, DIST - 3); n > 5; n--) { let i = si(base + n), A = pj[n], l = T.lado[i]; if (l && A.y <= A.clip + 1) for (let [nome, ox] of l) coisa(nome, { x: A.x, y: A.y, s: A.s, z: (n - frac) * SEG }, ox); }
+  obstaculos(T).forEach((b, j) => { if (!(S.off["c" + j] > t) || TIPOS[b.tipo].fixo) coisa(b.tipo, lugar(b.d), obsX(b)); });
+  for (let b of S.ps) { if (b.giro || b.choque) continue; let eu = b == a, p = eu ? { x: w / 2 + (FOCO / PLANO) * U * (o.cx0 - camX), y: hy + ((FOCO / PLANO) * U) * (camY - o.altP), s: (FOCO / PLANO) * U, z: PLANO } : lugar(b.d); if (!p || (eu && a.cine) || p.s > ((FOCO / PLANO) * U) * 1.12) continue; let larg = 1060 * p.s * (b.k == 5 ? 0.86 : 1); somar(traseira(b.k, b.id), "k" + b.k, p, b.x, larg, (larg * 210) / 260, (b.z || 0) * p.s, true); }
+  itens.sort((u, v) => v.z - u.z);
+  for (let b of itens) {
+    let desb = b.z > 12000 ? clamp((17600 - b.z) / 5600, 0, 1) : 1;
+    if (sol) { // o alto do objeto vai parar longe do pé, na direção contrária à do sol
+      let L = Math.min((b.alt / b.s) * sol.longe, b.z * 0.42, 5200), dy = (b.y - hy) * (sol.frente > 0 ? (L * sol.frente) / (b.z - L * sol.frente) : (L * sol.frente) / (b.z - L * sol.frente)), kx = b.s * L * sol.lado, alt0 = b.sobe ? b.sobe / Math.max(1, b.alt) : 0;
+      if (Math.abs(dy) < 1.5) dy = 1.5 * Math.sign(dy || 1);
+      c.save(); c.globalAlpha = sol.forca * desb * (b.sobe ? 0.7 : 1); c.transform(1, 0, -kx / b.alt, -dy / b.alt, b.px + kx * alt0, b.y + dy * alt0); c.drawImage(silhueta(b.chave, b.im), -b.larg / 2, -b.alt, b.larg, b.alt); c.restore();
+    }
+    let espelho = (al) => { c.save(); c.globalAlpha = al * desb; c.transform(1, 0, 0.05 * sin(t * 2.4 + b.px * 0.02), -0.82, b.px, b.y + b.sobe * 0.82); c.drawImage(b.im, 0, 0, b.im.width, b.im.height, -b.larg / 2, -b.alt, b.larg, b.alt); c.restore(); };
+    if (C.molhado && (b.carro || n0 > 1)) { espelho(b.carro ? 0.34 : 0.17); if (b.carro && b.larg > 12) { c.save(); c.globalCompositeOperation = "lighter"; for (let l of [-1, 1]) { c.globalAlpha = 0.5; c.drawImage(mancha("#ff3a24"), b.px + l * b.larg * 0.33 - b.larg * 0.07, b.y - b.larg * 0.05, b.larg * 0.14, b.larg * 0.75); } c.restore(); } }
+    else if (molhada && (b.carro || n0 > 1)) { c.save(); c.clip(agua); espelho(0.36); c.restore(); }
+  }
+  c.globalAlpha = 1;
+}
+// ---- Cáusticas: a malha de luz que dança no fundo raso ----
+let malhaLuz = null;
+function causticas() {
+  if (malhaLuz) return malhaLuz;
+  let L = 160, v = document.createElement("canvas"); v.width = v.height = L; let g = v.getContext("2d"), d = g.createImageData(L, L), ps = Array.from({ length: 22 }, (_, i) => [sorte(i + 900) * L, sorte(i + 950) * L]);
+  for (let y = 0; y < L; y++) for (let x = 0; x < L; x++) { let d1 = 1e9, d2 = 1e9; for (let [a, b] of ps) { let u = Math.abs(x - a), w = Math.abs(y - b); u = Math.min(u, L - u); w = Math.min(w, L - w); let r = Math.sqrt(u * u + w * w); if (r < d1) { d2 = d1; d1 = r; } else if (r < d2) d2 = r; } let k = clamp(1 - (d2 - d1) / 6.5, 0, 1), i = (y * L + x) * 4; d.data[i] = 225; d.data[i + 1] = 255; d.data[i + 2] = 245; d.data[i + 3] = 255 * k * k; }
+  g.putImageData(d, 0, 0); return (malhaLuz = v);
+}
+// Uma faixa do fundo da pista por segmento, com a malha andando em dois sentidos.
+function causticaNoTrecho(i, p1, p, y1, r1, r2, C) {
+  if (nivelFx() < 2 || C.chuva || y1 - p.y < 0.7) return;
+  let v = causticas(), L = 160, t = S.time, al = (C.farol ? 0.14 : 0.3) * clamp((y1 - p.y) / 5, 0.25, 1);
+  c.save(); c.globalCompositeOperation = "lighter";
+  for (let [k, vel, e] of [[1, 9, 0], [-1, 13, 61]]) { let sv = mod(i * 23 + k * t * vel + e, L - 24), m = (r1 + r2) / 2, desvio = k * sin(t * 0.7) * 0.05 * m; c.globalAlpha = al * (k > 0 ? 1 : 0.7); for (let u = -3; u < 3; u++) c.drawImage(v, 0, sv, L, 23, (p1.x + p.x) / 2 + desvio + u * m * 0.8, p.y, m * 0.8 + 0.5, y1 - p.y); }
+  c.restore();
+}
+// ---- Nuvens com volume: base na sombra, corpo macio e o lado do sol aceso ----
+function camadaNuvens(m, k, camada) {
+  return guardar("n" + camada + baseDe(m) + "|" + k, FW, 300, () => {
+    c.translate(-FW / 2, -300);
+    let C = CLIMAS[k], solx = FW * 0.62, cinza = C.chuva || C.neblina, luz = cinza ? misturar(C.ceu[1], "#ffffff", 0.18) : misturar(C.nuvem.slice(0, 7), C.sol || "#ffffff", C.farol ? 0.12 : 0.45), corpo = C.nuvem.slice(0, 7), base = misturar(corpo, C.ceu[0], C.chuva ? 0.42 : C.farol ? 0.55 : 0.5);
+    let qtd = (C.chuva ? 9 : C.neblina ? 5 : 6) + (camada ? 0 : 4), z = camada ? 1 : 0.5;
+    for (let i = 0; i < qtd; i++) {
+      let s = (n) => sorte(i * 31 + n + camada * 500 + baseDe(m) * 7), x = ((i + 0.2 + 0.6 * s(1)) * FW) / qtd, y = camada ? 60 + 90 * s(2) : 172 + 52 * s(2), l = (70 + 90 * s(3)) * z * (C.chuva ? 1.7 : 1), al = (28 + 22 * s(4)) * z * (C.chuva ? 1.2 : 1), dir = x < solx ? 1 : -1, tufos = [];
+      for (let j = 0; j < 26; j++) { let u = s(j + 10) * 2 - 1, v = s(j + 60), topo = (1 - u * u) * al; tufos.push([x + u * l, y - topo * v, (13 + 21 * s(j + 90)) * z * (1.15 - Math.abs(u) * 0.55) * (C.chuva ? 1.6 : 1)]); }
+      let borrao = (cor, a, dx, dy, e) => { c.globalAlpha = a; let im = mancha(cor); for (let [tx, ty, r] of tufos) for (let vx of [-FW, 0, FW]) { let X = tx + dx * r + vx; if (X > -r * 2 && X < FW + r * 2) c.drawImage(im, X - r * e, ty + dy * r - r * e, r * e * 2, r * e * 2); } };
+      borrao(base, camada ? 0.5 : 0.4, 0, 0.34, 1.5); borrao(corpo, camada ? 0.6 : 0.42, 0, 0, 1.3); borrao(luz, cinza ? 0.22 : 0.62, dir * 0.24, C.y > 260 ? 0.12 : -0.4, 0.86);
+    }
+    c.globalAlpha = 1;
+  });
+}
+function desenharNuvens(m, k, volta, ax, w, fw, fh) {
+  for (let n of nivelFx() > 1 ? [0, 1] : [1]) { let im = camadaNuvens(m, k, n), o = mod(volta * 2.2 * (n ? 1.18 : 1.05) + ax * (n ? 34 : 28) + S.time * (n ? 3.4 : 1.3), fw), h = (300 * fh) / FH; for (let x = -o; x < w; x += fw) c.drawImage(im, x, 0, fw + 1, h); }
+}
+// ---- Gotas na lente: cada gota mostra a cena de cabeça para baixo, como numa gota de verdade ----
+let gotas = [], gotaT = 0, gotaDe = null;
+function lente(a, w, h, mini, C) {
+  if (gotaDe != S || S.time < gotaT) { gotaDe = S; gotas = []; gotaT = S.time; }
+  let dt = Math.min(0.05, S.time - gotaT), n = nivelFx(), teto = n > 1 ? 13 : 6; gotaT = S.time;
+  let nova = (barro, r) => { if (gotas.length >= teto) return; let e = Math.random() < 0.5 ? -1 : 1, x = 0.5 + e * dado(0.25, 0.49), y = dado(0.06, 0.8); gotas.push({ x, y, r, t: 0, vida: barro ? dado(0.8, 1.5) : dado(1.4, 3.2), barro, v: dado(0, 1) < 0.3 ? dado(0.05, 0.2) : 0.006, f: dado(0.8, 1.2) }); };
+  if (dt > 0 && !a.cine) {
+    if (C.chuva && Math.random() < dt * (C.chuva > 60 ? 6 : 3.6)) nova(false, dado(8, 23));
+    if ((a.solo == LAGO || a.solo == 8 || a.solo == 9) && !a.z && a.v > 2500 && Math.random() < dt * 9) nova(false, dado(10, 27));
+    if ((a.solo == 3 || a.solo == LAMA_FUNDA) && !a.z && a.v > 3500 && Math.random() < dt * 4.5) nova(true, dado(4, 11));
+  }
+  for (let g of gotas) { g.t += dt; g.y += g.v * dt * (1 + g.t); }
+  gotas = gotas.filter((g) => g.t < g.vida && g.y < 1.05);
+  for (let g of gotas) {
+    let X = g.x * w, Y = g.y * h, u = g.t / g.vida, al = Math.min(1, g.t * 9) * Math.min(1, (1 - u) * 3), r = g.r * (0.7 + 0.3 * Math.min(1, g.t * 9)), ry = r * (g.v > 0.02 ? 1.3 : 1.05) * g.f;
+    c.save(); c.globalAlpha = al;
+    if (g.barro) { c.globalAlpha = al * 0.8; dot(X, Y, r, "#4a2f1c", null, 0, ry * 0.9); dot(X + r * 0.8, Y - r * 0.6, r * 0.4, "#5b3d27", null); dot(X - r * 0.9, Y + r * 0.5, r * 0.3, "#4a2f1c", null); c.restore(); continue; }
+    if (g.v > 0.02) { let c2 = c.createLinearGradient(0, Y - ry * 5, 0, Y); c2.addColorStop(0, "#ffffff00"); c2.addColorStop(1, "#ffffff2a"); rect(X - r * 0.45, Y - ry * 5, r * 0.9, ry * 5, c2); }
+    c.save(); c.beginPath(); c.ellipse(X, Y, r, ry, 0, 0, 7); c.clip(); c.translate(X, Y); c.scale(-1, -1); let e = mini.width / w, sw = Math.min(mini.width, r * 11 * e), sh = Math.min(mini.height, ry * 11 * e); c.drawImage(mini, clamp(X * e - sw / 2, 0, mini.width - sw), clamp(Y * e - sh / 2, 0, mini.height - sh), sw, sh, -r, -ry, r * 2, ry * 2); c.restore();
+    c.lineWidth = Math.max(1, r * 0.12); c.strokeStyle = "#0a182033"; c.beginPath(); c.ellipse(X, Y, r * 0.96, ry * 0.96, 0, 0, 7); c.stroke();
+    c.strokeStyle = "#ffffffaa"; c.beginPath(); c.ellipse(X, Y, r * 0.8, ry * 0.8, 0, 0.5, 1.7); c.stroke(); dot(X - r * 0.35, Y - ry * 0.4, r * 0.2, "#ffffffe0", null);
+    c.restore();
+  }
 }
 
 // Corrida com voltas, vista de trás. Bits: 1 ◀, 2 ▶, 4 derrapar/frear, 8 fogo, 16 nitro, 32 troca de poder. A aceleração é automática.
@@ -5115,6 +5337,7 @@ function esfera(t, x, y, r, brilho = 0) {
   let q = PODERES[t]; if (!q || r < 1.5) return;
   if (brilho) { let g = c.createRadialGradient(x, y, r * 0.6, x, y, r * (1.7 + brilho * 0.25)); g.addColorStop(0, q.cor + "aa"); g.addColorStop(1, q.cor + "00"); c.fillStyle = g; c.fillRect(x - r * 2, y - r * 2, r * 4, r * 4); }
   dot(x, y, r, "#0d1a28", q.cor, Math.max(1.5, r * 0.16));
+  if (brilho) brilhar(x, y, r * 2, q.cor, 0.35);
   if (r < 6) return dot(x, y, r * 0.5, q.cor, null);
   c.save(); c.translate(x, y); c.scale(r / 64, r / 64);
   let aberto = t == 2 || t == 6; svg(SIMBOLOS[t], aberto ? null : q.cor, aberto ? q.cor : "#fff8", aberto ? 9 : 5); c.restore();
@@ -5136,6 +5359,8 @@ function telaCorrida(a, X, Y, w, h, dupla) {
   let metade = (i) => (T.corte && i >= T.corte ? 1 : 0); q = qs[metade(p0)];
   let f = fundo(partesDe(S.map)[metade(p0)]), fh = hy + 34, fw = (FW * fh) / FH, off = mod(volta * 2.2 + a.x * 26, fw);
   for (let x = -off; x < w; x += fw) c.drawImage(f, x, 0, fw + 1, fh);
+  if (nivelFx()) desenharNuvens(partesDe(S.map)[metade(p0)], S.clima ?? 1, volta, a.x, w, fw, fh);
+  let agua_ = nivelFx() ? new Path2D() : null, temAgua = false, molhar = (...v) => { if (!agua_) return; temAgua = true; agua_.moveTo(v[0], v[1]); for (let j = 2; j < v.length; j += 2) agua_.lineTo(v[j], v[j + 1]); agua_.closePath(); };
   rect(0, fh - 1, w, h, q.chao[0]);
   c.translate(0, ty);
   let pj = [], maxy = h + 40, x = 0, dx = -T.curva[si(base)] * frac;
@@ -5154,20 +5379,22 @@ function telaCorrida(a, X, Y, w, h, dupla) {
     q = qs[metade(i)];
     let zn = T.zona[i], agua = zn && (zn.tipo == LAGO || zn.tipo == PONTE);
     rect(0, p.y, w, y1 - p.y, agua ? q.mar[par] : q.chao[par]);
+    if (agua) molhar(0, y1, 0, p.y, w, p.y, w, y1);
     if (agua && q.duas) { let m = p.x, e = q.duas; c.fillStyle = q.mar2[par]; c.beginPath(); c.moveTo(p1.x, y1); c.lineTo(m, p.y); c.lineTo(e > 0 ? w : 0, p.y); c.lineTo(e > 0 ? w : 0, y1); c.fill(); }
     if (q.orla && !agua) {
       // Rio, faixa de areia ou barranco, e calçadão dos dois lados.
       let fx = (a0, a1, cor) => { let o = (a0 + a1) / 2, l = Math.abs(a1 - a0) / 2; quad(p1.x + r1 * o, y1, r1 * l, p.x + r2 * o, p.y, r2 * l, cor); }, e = q.agua, ii = e > 0 ? T0N(T) - i : i, beira = 2.62 + 0.12 * sin(i * 0.21);
-      c.fillStyle = q.mar[par]; c.beginPath(); let bd = e < 0 ? 0 : w; c.moveTo(bd, y1); c.lineTo(bd, p.y); c.lineTo(p.x + e * beira * r2, p.y); c.lineTo(p1.x + e * beira * r1, y1); c.fill();
+      c.fillStyle = q.mar[par]; c.beginPath(); let bd = e < 0 ? 0 : w; c.moveTo(bd, y1); c.lineTo(bd, p.y); c.lineTo(p.x + e * beira * r2, p.y); c.lineTo(p1.x + e * beira * r1, y1); c.fill(); molhar(bd, y1, bd, p.y, p.x + e * beira * r2, p.y, p1.x + e * beira * r1, y1);
       if (temPraia(ii, T0N(T))) { fx(e * beira, e * 1.5, q.areia[par]); fx(e * (beira + 0.07), e * (beira - 0.02), q.brilho); }
       if (n < 90 && (i * 7 + Math.floor(S.time * 2)) % 11 == 0) fx(e * (5.2 + sorte(i) * 3), e * (4.4 + sorte(i) * 3), misturar(q.mar[0], "#ffffff", 0.22));
       fx(-1.5, -1.12, q.calcada[i % 2]); fx(1.12, 1.52, q.calcada[i % 2]);
-    } else if ((q.agua || q.aguas) && !agua) for (let e of q.aguas ? [-1, 1] : [q.agua]) { let mg = (q.margem || 2.5) + (q.margem ? 0.07 * sin(i * 0.31) : 0); c.fillStyle = q.duas && e == q.duas ? q.mar2[par] : q.mar[par]; c.beginPath(); let b = e < 0 ? 0 : w; c.moveTo(b, y1); c.lineTo(b, p.y); c.lineTo(p.x + e * r2 * mg, p.y); c.lineTo(p1.x + e * r1 * mg, y1); c.fill(); if (q.barranco) quad(p1.x + e * r1 * (mg - 0.03), y1, r1 * 0.05, p.x + e * r2 * (mg - 0.03), p.y, r2 * 0.05, q.zebra[0]); }
+    } else if ((q.agua || q.aguas) && !agua) for (let e of q.aguas ? [-1, 1] : [q.agua]) { let mg = (q.margem || 2.5) + (q.margem ? 0.07 * sin(i * 0.31) : 0); c.fillStyle = q.duas && e == q.duas ? q.mar2[par] : q.mar[par]; c.beginPath(); let b = e < 0 ? 0 : w; c.moveTo(b, y1); c.lineTo(b, p.y); c.lineTo(p.x + e * r2 * mg, p.y); c.lineTo(p1.x + e * r1 * mg, y1); c.fill(); molhar(b, y1, b, p.y, p.x + e * r2 * mg, p.y, p1.x + e * r1 * mg, y1); if (q.barranco) quad(p1.x + e * r1 * (mg - 0.03), y1, r1 * 0.05, p.x + e * r2 * (mg - 0.03), p.y, r2 * 0.05, q.zebra[0]); }
     let sl = T.solo[i];
     if (zn?.tipo == LAGO) {
       // Vau: a pista some sob a água, com ondas que andam.
       quad(p1.x, y1, r1 * 1.06, p.x, p.y, r2 * 1.06, q.funda[par]);
       if (q.duas) { let e = q.duas * 0.53; quad(p1.x + r1 * e, y1, r1 * 0.53, p.x + r2 * e, p.y, r2 * 0.53, q.funda2[par]); let on2 = 0.07 * sin(i * 0.6 + S.time * 2); quad(p1.x + r1 * on2, y1, r1 * 0.035, p.x + r2 * on2, p.y, r2 * 0.035, q.brilho); }
+      if (n < 60) causticaNoTrecho(i, p1, p, y1, r1, r2, C);
       let on = (i + Math.floor(S.time * 7)) % 5;
       if (!on) for (let j = 0; j < 5; j++) { let g = Math.floor(i / 5) * 5 + j, v = sorte(g * 3.1) * 3.4 - 1.7, u = 0.05 + 0.09 * sorte(g * 7.7), ym = y1 - (y1 - p.y) * 0.35; quad(p1.x + r1 * v, y1, r1 * u, p1.x + r1 * v, ym, r1 * u * 0.8, q.brilho); }
       if (i == zn.i0 || i == zn.i1 - 1) quad(p1.x, y1, r1 * 1.3, p.x, p.y, r2 * 1.3, misturar(q.brilho, q.mar[0], 0.35));
@@ -5205,6 +5432,7 @@ function telaCorrida(a, X, Y, w, h, dupla) {
     if (n > DIST * fd) { c.globalAlpha = Math.min(C.neblina ? 0.93 : 0.85, ((n / DIST - fd) / (1 - fd)) ** (C.neblina ? 0.75 : 2)); rect(0, p.y, w, y1 - p.y, q.ceu[1]); c.globalAlpha = 1; }
     maxy = p.y;
   }
+  { let sx = 0.62 * fw - off; if (sx < -fw * 0.2) sx += fw; chaoVivo({ a, T, C, q, w, h, hy, pj, frac, camD, camY, camX, U, f, fh, fw, off, si, base, agua: agua_, molhada: temAgua, sx, altP, cx0: 0 }); }
   // objetos por segmento, do fundo para a frente
   let lista = Array.from({ length: DIST }, () => []);
   let por = (d, fx) => { let z = mod(d - camD, T.L), n = Math.floor(z / SEG + frac); if (n >= 0 && n < DIST - 1) lista[n].push({ z, f: fx }); };
@@ -5231,13 +5459,14 @@ function telaCorrida(a, X, Y, w, h, dupla) {
   T.moedas.forEach((o, j) => { if (!(a.pego?.[j] > S.time)) por(o.d, (p) => { let t = objeto("moeda"), l = 330 * p.s, lx = l * Math.max(0.12, Math.abs(cos(S.time * 4 + j * 0.5))), y = p.y - (110 + o.z + 30 * sin(S.time * 3 + j)) * p.s; if (l > 2) { if (!o.z) dot(p.x + p.s * MEIA * o.x, p.y, l * 0.35, "#0b152444", null, 0, l * 0.08); c.drawImage(t, p.x + p.s * MEIA * o.x - lx / 2, y - l, lx, l); } }); });
   for (let o of S.oleo) por(o.d, (p) => { let r = 170 * p.s, px = p.x + p.s * MEIA * o.x, pisca = Math.floor(S.time * 6) % 2; if (r < 1) return; dot(px, p.y, r * (1.5 + 0.2 * sin(S.time * 8)), "#ff5fb833", "#ff5fb8", Math.max(1, r * 0.07), r * 0.42); dot(px, p.y - r * 0.35, r * 0.72, "#2a1626", "#ff5fb8", Math.max(1.5, r * 0.12), r * 0.5); dot(px, p.y - r * 0.62, r * 0.24, pisca ? "#ffffff" : "#ff2f8f", null); });
   for (let o of S.shots) por(o.d, (p) => { if (o.k == 10) { let r = p.s * 150, px = p.x + p.s * MEIA * o.x, y = p.y - p.s * 250; for (let i = 6; i > 0; i--) dot(px + (sorte(i + Math.floor(S.time * 30)) - 0.5) * r * 0.5, y + i * r * 0.32, r * (0.75 - i * 0.07), i > 3 ? "#ff7a1a55" : "#ff4040aa", null); esfera(1, px, y, r, 1); return; } let px = p.x + p.s * MEIA * o.x, r = p.s * 130; dot(px, p.y - p.s * 260, r * 1.7, gold + "66", null); dot(px, p.y - p.s * 260, r, colors[o.from], cream, 2); });
+  if (nivelFx()) { atualizarPo(a); porParticulas(por); }
   for (let b of S.ps) if (b != a) por(b.d, (p) => { // Quem vem atrás de você aparece esmaecido e some antes de tapar os botões.
     let perto = p.s / ((FOCO / PLANO) * U); if (perto > 1.7) return; if (perto > 1.12) c.globalAlpha = 0.5 * (1.7 - perto) / 0.58; carroTras(b, p, false); c.globalAlpha = 1; });
   let estampa = (nome, p, ox, sobe = 0) => {
     let o = objetos[nome], larg = o[0] * p.s, alt = (larg * o[2]) / o[1], px = p.x + p.s * MEIA * ox;
     if (px + larg < 0 || px - larg > w || larg < 2) return;
     c.drawImage(objeto(nome), px - larg / 2, p.y - alt - sobe * p.s, larg, alt);
-    if (C.farol && nome == "poste") { let z = larg * 2.6; c.drawImage(halo(), px + larg * 0.27 - z / 2, p.y - alt * 0.93 - z / 2, z, z); }
+    if (C.farol && nome == "poste") { let z = larg * 2.6; c.drawImage(halo(), px + larg * 0.27 - z / 2, p.y - alt * 0.93 - z / 2, z, z); brilhar(px + larg * 0.27, p.y - alt * 0.93, z * 0.6, "#ffd27a", 0.2); }
   };
   let feito = false; if (!T.prop) propaganda(T);
   let eu = () => { feito = true; if (a.cine) return; let z = PLANO, n = Math.floor(z / SEG + frac), t = z / SEG + frac - n, A = pj[n], B = pj[n + 1], s = (FOCO / z) * U; carroTras(a, { x: A.x + (B.x - A.x) * t, y: hy + s * (camY - altP), s }, true); };
@@ -5258,6 +5487,7 @@ function telaCorrida(a, X, Y, w, h, dupla) {
     }
     if (!feito && n * SEG - frac * SEG <= PLANO) eu();
   }
+  { let sx = 0.62 * fw - off; if (sx < -fw * 0.2) sx += fw; acabamento(a, w, h, { C, hy, dupla, px: w / 2 + (FOCO / PLANO) * U * (MEIA * a.x - camX), sol: C.sol ? { x: sx, y: (C.y * fh) / FH } : null }); }
   if (a.boost > 0.1) { c.globalAlpha = Math.min(0.5, a.boost); for (let i = 0; i < 16; i++) { let g = i * 2.4 + Math.floor(S.time * 30), r = w * (0.36 + 0.1 * sorte(g)); line([w / 2 + cos(g) * r, h * 0.5 + sin(g) * r * 0.8, w / 2 + cos(g) * r * 1.5, h * 0.5 + sin(g) * r * 1.2], cream, 2.5); } c.globalAlpha = 1; }
   if (C.raio) {
     // Relâmpago: um clarão curto e fraco, com pelo menos 7 s de intervalo.
@@ -5270,6 +5500,7 @@ function telaCorrida(a, X, Y, w, h, dupla) {
   if (!a.cine) painel(a, w, h, dupla, T);
   c.restore();
 }
+const C_FAROL = () => clima()?.farol;
 function carroTras(a, p, eu) {
   let px = p.x + p.s * MEIA * a.x, larg = 1060 * p.s * (a.k == 5 ? 0.86 : 1), alt = (larg * 210) / 260, y = p.y;
   if (larg < 3) return;
@@ -5278,7 +5509,7 @@ function carroTras(a, p, eu) {
   dot(0, -alt * 0.02, larg * 0.42 * (1 - Math.min(0.35, (a.z || 0) / 2200)), "#0b152466", null, 0, larg * 0.07);
   if (alto) c.translate(0, -alto);
   if (clarao.em == a.id && S.time - clarao.t < 0.45) {
-    let k = 1 - (S.time - clarao.t) / 0.45, pts = [larg * 0.3, -H * 0.9]; for (let j = 1; j < 8; j++) pts.push((sorte(j * 3 + clarao.t) - 0.5) * larg * 0.6 * (1 - j / 8), -H * 0.9 * (1 - j / 7)); c.globalAlpha = k; line(pts, "#6ad8ff", larg * 0.1); line(pts, "#ffffff", larg * 0.045); dot(0, 0, larg * 0.7, "#bff0ff66", null, 0, larg * 0.16); c.globalAlpha = 1;
+    let k = 1 - (S.time - clarao.t) / 0.45, pts = [larg * 0.3, -H * 0.9]; for (let j = 1; j < 8; j++) pts.push((sorte(j * 3 + clarao.t) - 0.5) * larg * 0.6 * (1 - j / 8), -H * 0.9 * (1 - j / 7)); brilhar(0, -alt * 0.4, larg * 1.9 * k, "#8fe4ff", k); c.globalAlpha = k; line(pts, "#6ad8ff", larg * 0.1); line(pts, "#ffffff", larg * 0.045); dot(0, 0, larg * 0.7, "#bff0ff66", null, 0, larg * 0.16); c.globalAlpha = 1;
   }
   let anda = a.v > 200 ? sin(S.time * 38 + a.id) * larg * 0.006 * (a.fora ? 3 : 1) : 0;
   if (a.flash && !a.giro && Math.floor(S.time * 14) % 2) c.globalAlpha *= 0.55;
@@ -5294,6 +5525,8 @@ function carroTras(a, p, eu) {
     c.drawImage(im, -larg / 2, -alt, larg, alt); c.restore();
   } else {
     let tomba = a.st * (a.k == 5 ? 0.24 : 0.05) + (a.drift ? a.st * 0.1 : 0);
+    if (a.boost > 0) brilhar(0, -larg * 0.05, larg * 0.5, "#ff8a2a", 0.62);
+    if (C_FAROL() && larg > 10) for (let l of [-1, 1]) brilhar(l * larg * 0.33, -alt * 0.36, larg * 0.15, "#ff3524", 0.55);
     if (a.boost > 0 && !a.z) for (let i of a.k == 5 ? [0] : [-1, 1]) { let g = larg * (0.2 + 0.09 * sorte(Math.floor(S.time * 40) + i)); path([i * larg * 0.15 - larg * 0.05, -larg * 0.07, i * larg * 0.15, g * 0.9, i * larg * 0.15 + larg * 0.05, -larg * 0.07], "#ff7a1a", null); path([i * larg * 0.15 - larg * 0.026, -larg * 0.07, i * larg * 0.15, g * 0.45, i * larg * 0.15 + larg * 0.026, -larg * 0.07], "#fff3a0", null); }
     c.save(); c.transform(1, tomba * 0.35, -a.st * 0.1 - (a.drift ? a.st * 0.26 : 0), 1, 0, anda); c.rotate(tomba);
     // Na água e no atoleiro o carro afunda um pouco.
@@ -5303,8 +5536,8 @@ function carroTras(a, p, eu) {
     if ((a.id === FRANK || tem(a.id, FOGO)) && larg > 14) { c.save(); c.scale(larg / 260, larg / 260); fogoCostas(a, a.k); c.restore(); }
     c.restore();
     if (fundo_) dot(0, 0, larg * 0.43, a.solo == LAGO || a.solo == 8 ? "#d6f8f6bb" : "#3a2414dd", null, 0, larg * 0.045);
-    if (a.solo >= 4 && a.solo != PONTE && a.solo != 7 && a.v > 1500) for (let i = 0; i < 12; i++) { let g = Math.floor(S.time * 22) + i * 5, l = i % 2 ? 1 : -1, al = sorte(g + 3); dot(l * larg * (0.38 + 0.34 * sorte(g)), -larg * 0.42 * al * Math.min(1, a.v / 6000), larg * (0.02 + 0.045 * sorte(g + 5)), SOLOS[a.solo].po, null); }
-    if (a.drift || ((a.fora || (a.solo && a.solo < 4)) && a.v > 3000)) for (let i = 0; i < 6; i++) { let g = Math.floor(S.time * 24) + i * 7, l = i % 2 ? 1 : -1, cor = a.fora && !a.solo ? "#caa27a99" : a.solo && a.solo < 4 && a.drift < 0.65 ? SOLOS[a.solo].po : "#e8edf0b0"; dot(l * larg * (0.34 + 0.18 * sorte(g)), -larg * 0.16 * sorte(g + 3), larg * (0.03 + 0.05 * sorte(g + 5)), cor, null); }
+    if (!nivelFx() && a.solo >= 4 && a.solo != PONTE && a.solo != 7 && a.v > 1500) for (let i = 0; i < 12; i++) { let g = Math.floor(S.time * 22) + i * 5, l = i % 2 ? 1 : -1, al = sorte(g + 3); dot(l * larg * (0.38 + 0.34 * sorte(g)), -larg * 0.42 * al * Math.min(1, a.v / 6000), larg * (0.02 + 0.045 * sorte(g + 5)), SOLOS[a.solo].po, null); }
+    if (!nivelFx() && (a.drift || ((a.fora || (a.solo && a.solo < 4)) && a.v > 3000))) for (let i = 0; i < 6; i++) { let g = Math.floor(S.time * 24) + i * 7, l = i % 2 ? 1 : -1, cor = a.fora && !a.solo ? "#caa27a99" : a.solo && a.solo < 4 && a.drift < 0.65 ? SOLOS[a.solo].po : "#e8edf0b0"; dot(l * larg * (0.34 + 0.18 * sorte(g)), -larg * 0.16 * sorte(g + 3), larg * (0.03 + 0.05 * sorte(g + 5)), cor, null); }
   }
   c.globalAlpha = 1;
   // Carro destruído: bola de fogo enquanto dura o giro longo.
@@ -5591,8 +5824,8 @@ class Rele {
 // cada convidado dirige o próprio carro e manda a posição dele.
 const LONGE = 24000; // até aqui a diferença se corrige andando, sem pulo
 const SITE = "https://ousadiamarketing.com.br/jogos/Kalhambeque/",
-  VERSAO = 21,
-  PREFIXO = "ccm-ousadia-v21-",
+  VERSAO = 23,
+  PREFIXO = "ccm-ousadia-v23-",
   LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ",
   MAXSALA = 8;
 let timer, link, ultimoNet = 0, robos = true, placar = {}, meuPid = -1, prazo = 0, trava = null, corrida = 0, tempSala = true, emEspera = false, abrindo = null;
@@ -6810,7 +7043,7 @@ function home() {
     B("Rádio", "radio()") +
     B("Como jogar", "help(0)") +
     '</div><a class="ousadia" href="/jogos/">Jogos da Ousadia ↗</a></div>';
-  ui.insertAdjacentHTML?.("beforeend", '<small class="versao">versão ' + VERSAO + "</small>");
+  ui.insertAdjacentHTML?.("beforeend", '<small class="versao">versão ' + VERSAO + ' • <button class="visual" onclick="mudarFx()">' + fxTxt() + "</button></small>");
 }
 function row(s) {
   return '<div class="row">' + s + "</div>";
@@ -6992,7 +7225,7 @@ function aquecer() {
 function controls() {
   function pad(i, list) {
     return (
-      '<div class="pad">' +
+      '<div class="pad' + (S.race ? " setas" : "") + '">' +
       list
         .map(
           ([b, t]) =>
@@ -7051,7 +7284,10 @@ function botoesPerto(e, grupo) {
   for (let b of grupo.querySelectorAll("[data-b]")) {
     let r = b.getBoundingClientRect(); if (!r.width) continue;
     let d = Math.hypot(e.clientX - r.x - r.width / 2, e.clientY - r.y - r.height / 2) / r.width;
-    if (d < 1.15) l.push([d, b]);
+    // Nas setas, vale a mais próxima em qualquer ponto da área: dedo grande não erra.
+    if (grupo.classList.contains("setas")) d = Math.abs(e.clientX - r.x - r.width / 2) / r.width;
+    else if (d >= 1.45) continue;
+    l.push([d, b]);
   }
   l.sort((a, b) => a[0] - b[0]);
   if (!l.length) return null;
@@ -7206,7 +7442,7 @@ function pauseGame() {
   if (net) {
     // Na sala a corrida não para: o aviso aparece por cima.
     keys.fill(0); teclas.fill(0); apertadas.clear(); touches.clear();
-    ui.innerHTML = '<div class="box col"><div class="sala">' + convite() + '<div class="col"><h2>Corrida em andamento</h2><p>Quem entrar agora assume um robô.</p>' + B("Continuar correndo", "ui.innerHTML=''", "gold") + row(B(ativo ? "Som ligado" : "Som desligado", "mudarSom();pauseGame()") + B(rotuloMusica(), "mudarMusica();pauseGame()")) + "<small>" + (guest ? "Se sair, um robô assume o seu carro." : "Você criou a sala. Se sair, ela fecha para todos.") + "</small>" + B("Sair", "limparEndereco();home()") + "</div></div></div>";
+    ui.innerHTML = '<div class="box col"><div class="sala">' + convite() + '<div class="col"><h2>Corrida em andamento</h2><p>Quem entrar agora assume um robô.</p>' + B("Continuar correndo", "ui.innerHTML=''", "gold") + row(B(ativo ? "Som ligado" : "Som desligado", "mudarSom();pauseGame()") + B(rotuloMusica(), "mudarMusica();pauseGame()") + B(fxTxt(), "mudarFx();pauseGame()")) + "<small>" + (guest ? "Se sair, um robô assume o seu carro." : "Você criou a sala. Se sair, ela fecha para todos.") + "</small>" + B("Sair", "limparEndereco();home()") + "</div></div></div>";
     return;
   }
   page(
@@ -7217,6 +7453,7 @@ function pauseGame() {
         B(ativo ? "Som ligado" : "Som desligado", "mudarSom();pauseGame()") +
           B(rotuloMusica(), "mudarMusica();pauseGame()"),
       ) +
+      B(fxTxt(), "mudarFx();pauseGame()") +
       row(B("Recomeçar", mode == 3 ? "largarEtapa()" : "begin()") + B("Sair", "home()")),
     null,
   );
