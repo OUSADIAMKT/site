@@ -4718,7 +4718,7 @@ const TIPO_PO = {
 };
 let pos_ = [], poT = -1, poDe = null, poAcum = {}, brilhos = [];
 const dado = (a, b) => a + (b - a) * Math.random();
-function soltar(tipo, d, x, z, vd, vx, vz, cor, esc = 1) { let teto = nivelFx() > 1 ? 340 : 170; if (pos_.length >= teto) pos_.splice(0, 8); let q = TIPO_PO[tipo]; pos_.push({ q, d, x, z, vd, vx, vz, cor, esc, t: 0, vida: q.vida * dado(0.75, 1.2) }); }
+function soltar(tipo, d, x, z, vd, vx, vz, cor, esc = 1) { let teto = nivelFx() > 1 ? 340 : 170; if (pos_.length >= teto) pos_.splice(0, 8); let q = TIPO_PO[tipo], t = clima().tinta; if (t && !q.luz) cor = misturar(cor, t[0], t[1] * 0.85); /* poeira escurece à noite, como o chão */ pos_.push({ q, d, x, z, vd, vx, vz, cor, esc, t: 0, vida: q.vida * dado(0.75, 1.2) }); }
 function atualizarPo(eu) {
   if (poDe != S) { poDe = S; pos_ = []; poT = S.time; poAcum = {}; }
   let dt = Math.min(0.05, S.time - poT); if (dt <= 0) return; poT = S.time;
