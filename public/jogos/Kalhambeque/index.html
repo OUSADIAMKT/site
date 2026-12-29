@@ -2883,7 +2883,7 @@ function resize() {
 // Celular que não acompanha baixa a resolução sozinho, para a corrida seguir lisa.
 let lentos = 0;
 function medirQuadro(dt) {
-  if (screen != "play" || dt > 0.25) return;
+  if (screen != "play" || dt > 0.25 || (S?.race && S.time < 1)) return; // a introdução não conta
   lentos = clamp(lentos + (dt > 0.029 ? 1 : -0.6), 0, 100);
   if (lentos > 55 && baixarFx()) lentos = 0; // primeiro alivia os efeitos, depois a resolução
   if (lentos > 80 && quali < 2) { quali++; lentos = 0; resize(); }
@@ -4559,8 +4559,9 @@ function cover(t) {
   let m = capa, by = m.batida, fala = Math.floor(t / 2600) % 4;
   c.drawImage(m.fundo, 0, 0, W, H);
   for (let [x, y, n, cor, f] of m.vivas) { let v = sin(t * 0.0016 + f); if (v > 0.2) { c.globalAlpha = v; rect(x - 1, y - 1, n + 1, n + 2, cor); } } c.globalAlpha = 1;
+  if (nivelFx()) capaCeu(m, t);
   c.save(); c.translate(m.x, by); c.rotate(t * 0.00012); let e = 1.12 + 0.06 * sin(t * 0.003); c.scale(e, e); c.drawImage(m.raios, -210, -210, 420, 420); c.restore();
-  for (let l of [-1, 1]) carroChefe(m, l, t);
+  capaViva = nivelFx() > 0; try { for (let l of [-1, 1]) carroChefe(m, l, t); } finally { capaViva = false; }
   // batida: estrela pulsando e faíscas
   for (let i = 0; i < 20; i++) { let u = (t / 1100 + sorte(i + 21)) % 1, a = sorte(i + 31) * 6.283, d = 26 + 120 * u, k = 12 * (1 - u); c.globalAlpha = 1 - u; line([m.x + cos(a) * d, by + sin(a) * d + 40 * u * u, m.x + cos(a) * (d + k), by + sin(a) * (d + k) + 40 * u * u], i % 3 ? "#ffd34d" : "#fff6d0", 2.6); } c.globalAlpha = 1;
   let p = 1 + 0.09 * sin(t * 0.012), estrela = (r) => { let o = []; for (let i = 0; i < 24; i++) { let a = (i / 24) * 6.283 + sin(t * 0.002) * 0.12, q = r * p * (i % 2 ? 0.5 : 0.86 + 0.3 * sorte(i + 3)); o.push(m.x + cos(a) * q, by + sin(a) * q); } return o; };
@@ -4568,7 +4569,9 @@ function cover(t) {
   for (let i of [0, 1]) { let dy = 2.5 * sin(t * 0.0022 + i * 2), id = 8 + i; c.globalAlpha = 0.86 + 0.14 * sin(t * 0.004 + i * 2); pedaco(m.luz[i], (i ? m.arte - m.canto : m.canto) - 64 * m.z, m.chao - 136 * m.z, 128 * m.z, 142 * m.z, dy); c.globalAlpha = 1; TURMA.desenhar(c, id, "#17191e", fala == i * 2 ? "fala" : "ok", t / 1000, "", i ? m.arte - m.canto : m.canto, m.chao + 8 + dy, m.z); }
   pedaco(m.frente, 0, 0, W, 190); pedaco(m.frente, 0, m.chao - 22, W, H);
   for (let i = 0; i < 16; i++) { let u = sorte(i + 70), v = 0.25 + 0.5 * u; rect(((W + 80) * (sorte(i + 80) + 9e3) - t * v) % (W + 80) - 60, m.chao + 16 + u * (H - m.chao - 22), 16 + 34 * u, 2, i % 2 ? "#28d7ff55" : "#ff4fb455"); }
-  for (let k = 0; k < 8; k++) c.drawImage(m.turma[k][Math.floor(t / 45 + k) % 6], m.passo * (k + 0.5) - 100 * m.tam, H - 28 - 138 * m.tam + sin(t * 0.007 + k * 2) * 1.3, 200 * m.tam, 150 * m.tam);
+  if (nivelFx()) capaChao(m, t);
+  for (let k = 0; k < 8; k++) { let q = nivelFx() ? capaArranque(k, t) : 0, X = m.passo * (k + 0.5) + q * m.passo * 0.3; if (q > 0.05) { capaViva = true; chama(X - 66 * m.tam, H - 40, 62 * m.tam * q, 26 * m.tam, Math.PI, k); capaViva = false; luzSolta(X - 80 * m.tam, H - 28, 80 * q, 16, "#ff8a2a", 0.8 * q); }
+    c.drawImage(m.turma[k][Math.floor(t / 45 + k) % 6], X - 100 * m.tam, H - 28 - 138 * m.tam + sin(t * 0.007 + k * 2) * 1.3, 200 * m.tam, 150 * m.tam); }
 }
 
 // Clima e hora do dia. Cada pista tem o seu; na corrida avulsa dá para trocar.
@@ -4713,7 +4716,8 @@ function encostarMuro(a, T, seg, dt) {
 const NIVEIS_FX = ["Leve", "Bonito", "Máximo"], fxAutoLer = () => { try { return clamp(+(localStorage.ccmFxAuto ?? 2), 0, 2); } catch { return 2; } };
 let fxEsc = -1, fxAuto = fxAutoLer(); // fxEsc -1: automático, começa no Máximo e desce se o celular não acompanhar
 try { fxEsc = clamp(+(localStorage.ccmFx ?? -1), -1, 2); } catch {}
-const nivelFx = () => (fxEsc < 0 ? fxAuto : fxEsc), fxTxt = () => "Visual: " + (fxEsc < 0 ? "Auto" : NIVEIS_FX[fxEsc]);
+let fxPreso = -1; // fundo escurecido das fichas: desenha no simples
+const nivelFx = () => (fxPreso >= 0 ? fxPreso : fxEsc < 0 ? fxAuto : fxEsc), fxTxt = () => "Visual: " + (fxEsc < 0 ? "Auto" : NIVEIS_FX[fxEsc]);
 function mudarFx() { fxEsc = fxEsc >= 2 ? -1 : fxEsc + 1; if (fxEsc < 0) fxAuto = 2; try { localStorage.ccmFx = fxEsc; localStorage.ccmFxAuto = fxAuto; } catch {} document.querySelectorAll(".visual").forEach((b) => (b.textContent = fxTxt())); }
 function baixarFx() { if (fxEsc >= 0 || !fxAuto) return false; fxAuto--; try { localStorage.ccmFxAuto = fxAuto; } catch {} return true; }
 
@@ -4754,6 +4758,7 @@ function atualizarPo(eu) {
       if (C.molhado && !solo) jorro("nevoa", 44 * vel, (l) => soltar("nevoa", d0, a.x + l * roda, 40, tras(), l * 0.3, dado(120, 420), "#dfe9ee", dado(0.8, 1.4)));
       if (a.drift && !solo && !a.fora) { jorro("fumaca", 58, (l) => soltar("fumaca", d0, a.x + l * roda, 30, tras(), l * dado(0, 0.3) - a.st * 0.25, dado(30, 170), C.farol ? "#aab4c6" : "#f4f7fa", dado(0.7, 1.25))); if (a.drift > 0.65) jorro("faisca", 46, (l) => soltar("faisca", d0, a.x + l * roda, 25, a.v * dado(0.82, 0.98), -a.st * dado(0.2, 1.2), dado(200, 760), a.drift > 1.2 ? "#7fe4ff" : "#ffc04a", dado(0.8, 1.4))); }
     }
+    if (naTensao() && !a.cine) jorro("espera", 16 + 40 * (a.giros || 0.3), (l) => soltar("fumaca", d0, a.x + l * roda, 30, -dado(100, 500), l * dado(0.1, 0.5), dado(20, 160), C.farol ? "#aab4c6" : "#eef2f5", dado(0.6, 1.1)));
     if (a.queima) jorro("fumaca2", 90, (l) => soltar("fumaca", d0, a.x + l * roda, 30, a.v * 0.7, l * dado(0, 0.5), dado(40, 260), "#f4f7fa", 1.3));
     if (a.boost > 0 || a.quei) jorro("brasa", 52, (l) => soltar("brasa", d0, a.x + l * 0.07, dado(60, 130), a.v * dado(0.82, 0.93), l * dado(0, 0.3), dado(-40, 160), Math.random() < 0.6 ? "#ff8a2a" : "#ffe07a"));
     if (a.giro > 0.86) { jorro("fogo", 70, (l) => soltar("brasa", d0, a.x + l * dado(0, 0.2), dado(60, 420), a.v, l * dado(0, 0.7), dado(100, 520), "#ff7a2a", 1.8)); jorro("preta", 46, (l) => soltar("fumaca", d0, a.x + l * dado(0, 0.16), dado(100, 420), a.v, l * 0.2, dado(160, 420), "#2b2a30", 1.5)); }
@@ -4940,11 +4945,11 @@ function fogos() {
   }));
 }
 function chama(x, y, tam, larg, ang, sem = 0) {
-  if (tam < 3) return; let F = fogos(), t = S?.time || 0, im = F[Math.floor(mod(t * 26 + sem * 4.7, F.length))], l = tam * (0.9 + 0.2 * sin(t * 23 + sem * 5)), a0 = c.globalAlpha;
+  if (tam < 3) return; let F = fogos(), t = capaViva || !S?.race ? performance.now() / 1000 : S.time, im = F[Math.floor(mod(t * 26 + sem * 4.7, F.length))], l = tam * (0.9 + 0.2 * sin(t * 23 + sem * 5)), a0 = c.globalAlpha;
   c.save(); c.translate(x, y); c.rotate(ang + Math.PI / 2 + 0.07 * sin(t * 15 + sem)); if (Math.floor(sem) % 2) c.scale(-1, 1);
   c.drawImage(im, -larg / 2, -l, larg, l * 1.04); c.globalCompositeOperation = "lighter"; c.globalAlpha = a0 * 0.45; c.drawImage(im, -larg / 2, -l, larg, l * 1.04); c.restore();
 }
-const fogoVivo = () => nivelFx() > 0 && screen == "play" && !!S?.race;
+const fogoVivo = () => nivelFx() > 0 && (capaViva || (screen == "play" && !!S?.race));
 // Nitro: base azul e chama comprida em cada escapamento.
 function fogoNitro(a, larg) {
   let f = clamp(a.boost * 3, 0.55, 1); for (let i of a.k == 5 ? [0] : [-1, 1]) { let x = i * larg * 0.15, y = -larg * 0.075; chama(x, y, larg * 0.36 * f, larg * 0.17, Math.PI / 2 + i * -0.12, a.id * 3 + i + 1); c.save(); c.globalCompositeOperation = "lighter"; c.globalAlpha *= 0.85; let r = larg * 0.045; c.drawImage(mancha("#4aa8ff"), x - r, y - r, r * 2, r * 2); c.restore(); }
@@ -4964,6 +4969,7 @@ function prepararLuz(o, sol) {
   if (sol) { let ang = ((o.sx - w / 2) / fw) * 6.283, frente = Math.max(0, cos(ang)); solQ = { sx: o.sx, dir: sin(ang) >= 0 ? 1 : -1, frente, cor: C.lua ? "#a9c4ff" : C.sol, f: (C.lua ? 0.5 : C.y > 260 ? 1 : 0.62) * (0.3 + 0.7 * frente) }; }
   let perto = (d) => { let g = mod(d - a.d + T.L / 2, T.L) - T.L / 2; return g > -900 && g < 12000; }, por = (d, x, cor, f, id = -1) => { if (emissores.length < 14 && perto(d)) emissores.push({ d, x, cor, f, id }); };
   for (let b of S.ps) { if (b.out || (b.z || 0) > 400) continue; if (b.giro > 0.86) por(b.d, b.x, "#ff6a1e", 1, b.id); else if (b.boost > 0 || b.quei) por(b.d - 120, b.x, "#ff8a2a", 0.85, b.id); else if (b.id === FRANK || tem(b.id, FOGO)) por(b.d - 60, b.x, "#ff7a22", 0.5, b.id); if (b.shield) por(b.d, b.x, "#5fe8ff", 0.45, b.id); if (b.choque || S.raio?.em == b.id) por(b.d, b.x, "#7fd8ff", 0.8, b.id); }
+  if (luzesAcesas()) por(a.d + 500, 0, "#ff3424", 0.3 + 0.23 * luzesAcesas(), -2); else if (S.time >= 0 && S.time < 0.6) por(a.d + 500, 0, "#4dff8a", 1 - S.time / 0.6, -2);
   for (let q of S.shots) por(q.d, q.x, q.k == 10 ? "#ff4a2a" : "#ffca32", 0.8, q.from);
   for (let q of S.oleo) por(q.d, q.x, "#ff4fb0", 0.4);
 }
@@ -5658,7 +5664,7 @@ function carroTras(a, p, eu) {
   if (clarao.em == a.id && S.time - clarao.t < 0.45) {
     let k = 1 - (S.time - clarao.t) / 0.45, pts = [larg * 0.3, -H * 0.9]; for (let j = 1; j < 8; j++) pts.push((sorte(j * 3 + clarao.t) - 0.5) * larg * 0.6 * (1 - j / 8), -H * 0.9 * (1 - j / 7)); brilhar(0, -alt * 0.4, larg * 1.9 * k, "#8fe4ff", k); c.globalAlpha = k; line(pts, "#6ad8ff", larg * 0.1); line(pts, "#ffffff", larg * 0.045); dot(0, 0, larg * 0.7, "#bff0ff66", null, 0, larg * 0.16); c.globalAlpha = 1;
   }
-  let anda = a.v > 200 ? sin(S.time * 38 + a.id) * larg * 0.006 * (a.fora ? 3 : 1) : 0;
+  let anda = naTensao() && nivelFx() ? sin(S.time * 62 + a.id * 2) * larg * 0.006 : a.v > 200 ? sin(S.time * 38 + a.id) * larg * 0.006 * (a.fora ? 3 : 1) : 0;
   if (a.flash && !a.giro && Math.floor(S.time * 14) % 2) c.globalAlpha *= 0.55;
   if (a.choque > 0) {
     // Partido ao meio: as metades se separam, tremem e se juntam no fim dos 3 segundos.
@@ -5674,6 +5680,7 @@ function carroTras(a, p, eu) {
     let tomba = a.st * (a.k == 5 ? 0.24 : 0.05) + (a.drift ? a.st * 0.1 : 0);
     if (a.boost > 0) brilhar(0, -larg * 0.05, larg * 0.5, "#ff8a2a", 0.62);
     if (C_FAROL() && larg > 10) for (let l of [-1, 1]) brilhar(l * larg * 0.33, -alt * 0.36, larg * 0.15, "#ff3524", 0.55);
+    if (naTensao() && fogoVivo() && larg > 12) fogoDeEspera(a, larg);
     if (a.boost > 0 && !a.z && nivelFx()) fogoNitro(a, larg); else if (a.boost > 0 && !a.z) for (let i of a.k == 5 ? [0] : [-1, 1]) { let g = larg * (0.2 + 0.09 * sorte(Math.floor(S.time * 40) + i)); path([i * larg * 0.15 - larg * 0.05, -larg * 0.07, i * larg * 0.15, g * 0.9, i * larg * 0.15 + larg * 0.05, -larg * 0.07], "#ff7a1a", null); path([i * larg * 0.15 - larg * 0.026, -larg * 0.07, i * larg * 0.15, g * 0.45, i * larg * 0.15 + larg * 0.026, -larg * 0.07], "#fff3a0", null); }
     c.save(); c.transform(1, tomba * 0.35, -a.st * 0.1 - (a.drift ? a.st * 0.26 : 0), 1, 0, anda); c.rotate(tomba);
     // Na água e no atoleiro o carro afunda um pouco.
@@ -5841,7 +5848,7 @@ function desenharCorrida() {
   } else telaCorrida(a, 0, 0, W, H, 0);
   let t = S.time;
   if (t < 0) desenharTensao();
-  else if (t < 1) label("VAI!", W / 2, 200, 96, "#83ee74", 13);
+  else if (t < 1) { clarearVai(t); label("VAI!", W / 2, 200, 96, "#83ee74", 13); }
   else if (S.time >= festaRec && S.time - festaRec < 4) { let u = S.time - festaRec; faixaRecorde(W / 2 - 250, 82, 500, 38, Math.min(1, u * 5, (4 - u) * 3), true); }
   else if (S.until > t && !(kind == 1 && tatil)) label(S.msg, W / 2, kind == 1 && !tatil ? H / 2 + 8 : 112, 21, gold, 6);
 }
@@ -5971,8 +5978,8 @@ class Rele {
 // cada convidado dirige o próprio carro e manda a posição dele.
 const LONGE = 24000; // até aqui a diferença se corrige andando, sem pulo
 const SITE = "https://ousadiamarketing.com.br/jogos/Kalhambeque/",
-  VERSAO = 24,
-  PREFIXO = "ccm-ousadia-v24-",
+  VERSAO = 25,
+  PREFIXO = "ccm-ousadia-v25-",
   LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ",
   MAXSALA = 8;
 let timer, link, ultimoNet = 0, robos = true, placar = {}, meuPid = -1, prazo = 0, trava = null, corrida = 0, tempSala = true, emEspera = false, abrindo = null;
@@ -6512,7 +6519,7 @@ function fraseFrank() {
 // ---- Fogo do Maverick: motor e escapamentos ----
 // Língua de fogo saindo de (x, y) na direção ang; tam é o comprimento.
 function lingua(x, y, tam, larg, ang, sem) {
-  if (fogoVivo()) return chama(x, y, tam * 1.5, larg * 3.6, ang, sem);
+  if (semFogo) return; if (fogoVivo()) return chama(x, y, tam * 1.5, larg * 3.6, ang, sem);
   let t = performance.now() / 1000, g = Math.floor(t * 22) + sem * 13, l = tam * (0.72 + 0.4 * sorte(g)), o = larg * 0.5 * sin(t * 17 + sem * 2);
   c.save(); c.translate(x, y); c.rotate(ang);
   for (let [k, cor] of [[1, "#ff3d12"], [0.72, "#ff8a1f"], [0.42, "#fff0a0"]]) { let q = larg * (0.45 + 0.55 * k), m = l * k; svg(`M0 ${-q} C${m * 0.35} ${-q * 1.35} ${m * 0.6} ${-q * 0.5 + o * 0.5} ${m} ${o} C${m * 0.6} ${q * 0.7 + o * 0.5} ${m * 0.35} ${q * 1.35} 0 ${q}Z`, cor, null); }
@@ -6573,11 +6580,197 @@ function sonsFrank(faz) {
   (S.chefes || [FRANK]).forEach((id, n) => {
     let z = -ABERTURA - entrada() + n * CENA, lene = id == LENE;
     if (lene) { faz(z + 0.05, "f0" + n, () => { bip(392, 392, 0.14, 0.3, "square"); bip(494, 494, 0.3, 0.26, "square"); vibrar(40); }); faz(z + 0.5, "f1" + n, () => bip(900, 260, 0.45, 0.2, "sawtooth")); }
-    else { faz(z + 0.05, "f0" + n, () => { bip(48, 40, 1.3, 0.9, "sawtooth"); bip(82, 30, 0.7, 1.3, "sine"); vibrar(50); }); faz(z + 0.4, "f1" + n, () => bip(70, 190, 0.6, 0.45, "sawtooth")); }
+    if (nivelFx()) { // motor ligando e a saída, no tempo da cena nova
+      if (!lene) { faz(z + 0.42, "g0" + n, () => bip(1400, 900, 0.05, 0.25, "square")); faz(z + 0.95, "g1" + n, () => { bip(55, 210, 0.55, 0.8, "sawtooth"); bip(40, 30, 0.6, 1.1, "sine"); vibrar(60); }); }
+      faz(z + 4.15, "g2" + n, () => bip(lene ? 140 : 80, lene ? 420 : 330, 0.7, lene ? 0.35 : 0.6, "sawtooth"));
+    }
+    if (!lene) { faz(z + 0.05, "f0" + n, () => { bip(48, 40, 1.3, 0.9, "sawtooth"); bip(82, 30, 0.7, 1.3, "sine"); vibrar(50); }); faz(z + 0.4, "f1" + n, () => bip(70, 190, 0.6, 0.45, "sawtooth")); }
     // voz: um toque por sílaba, grave para ele e aguda para ela
     falasDe(id).forEach((f, i) => { for (let j = 0; j < Math.min(9, f.length / 3.2); j++) faz(z + TEMPO_FALA[i] + j * 0.095, "v" + n + i + "." + j, () => (lene ? bip(330 + 110 * sorte(i * 9 + j), 290, 0.075, 0.2, "triangle") : bip(92 + 26 * sorte(i * 9 + j), 74, 0.075, 0.42, "sawtooth"))); });
   });
 }
+
+// ---- Versão 25: introduções com luz, fumaça e fogo ----
+// Mesma duração de antes. No nível Leve valem as versões simples, em intro.js e frank.js.
+const maciez = (v) => 1 - (1 - clamp(v, 0, 1)) ** 3, entre = (t, a, b) => clamp((t - a) / (b - a), 0, 1), acelera = (v) => clamp(v, 0, 1) ** 2;
+// Desenha numa tela auxiliar, nas medidas do jogo, para depois receber luz só em cima do desenho.
+function palco(nome, w, h, f) { let v = telinha(nome, w * scale, h * scale), o = c; v.g.globalCompositeOperation = "source-over"; v.g.clearRect(0, 0, v.width, v.height); c = v.g; c.save(); c.setTransform(scale, 0, 0, scale, 0, 0); try { f(); } finally { c.restore(); c = o; } return v; }
+function luzSolta(x, y, rx, ry, cor, al) { if (al <= 0.01) return; let a0 = c.globalAlpha; c.save(); c.globalAlpha = a0 * al; c.globalCompositeOperation = "lighter"; c.drawImage(mancha(cor), x - rx, y - ry, rx * 2, ry * 2); c.restore(); }
+function fumo(x, y, r, al, cor = "#aab0c0") { if (al <= 0.01) return; let a0 = c.globalAlpha; c.globalAlpha = a0 * al; c.drawImage(mancha(cor), x - r, y - r, r * 2, r * 2); c.globalAlpha = a0; }
+function facho(x, y, ang, comp, l0, l1, cor, al) { if (al <= 0.01) return; c.save(); c.translate(x, y); c.rotate(ang); c.globalCompositeOperation = "lighter"; for (let k of [1, 0.6]) { let g = c.createLinearGradient(0, 0, comp, 0), h = (v) => Math.round(255 * v * al).toString(16).padStart(2, "0"); g.addColorStop(0, cor + h(0.8)); g.addColorStop(0.35, cor + h(0.34)); g.addColorStop(1, cor + "00"); path([0, -l0 * k, comp, -l1 * k, comp, l1 * k, 0, l0 * k], g, null); } c.restore(); }
+function faixaPreta(h) { rect(0, 0, W, h, "#05070b"); rect(0, H - h, W, h, "#05070b"); }
+function cantos(al, cor = "#000000") { let g = c.createRadialGradient(W / 2, H * 0.5, H * 0.45, W / 2, H * 0.5, W * 0.62); g.addColorStop(0, cor + "00"); g.addColorStop(1, cor + Math.round(255 * al).toString(16).padStart(2, "0")); rect(0, 0, W, H, g); }
+// Carro de perfil com reflexo na lataria, sombra e espelho no chão.
+let semFogo = false;
+function carroPalco(k, p, x, y, z, o = {}) {
+  let { dir = 1, rot = 0, spin = 0, t = 0, cores = ["#ffffff", "#ffe3b0"], escuro = 0, espelho = 0.26, larg = 1, brilho = 0.62 } = o, w = 340 * z, h = 190 * z, a0 = c.globalAlpha;
+  let v = palco("carroP", w, h, () => {
+    c.translate(w / 2, 150 * z); car(k, 0, 0, z, rot, dir, p, spin); c.globalCompositeOperation = "source-atop"; c.save(); c.beginPath(); c.rect(-90 * z, -68 * z, 180 * z, 52 * z); c.clip();
+    let g = c.createLinearGradient(0, -64 * z, 0, -16 * z); g.addColorStop(0, "#ffffff66"); g.addColorStop(0.4, "#ffffff10"); g.addColorStop(0.72, "#00000000"); g.addColorStop(1, "#00000055"); rect(-90 * z, -68 * z, 180 * z, 52 * z, g);
+    for (let [i, cor] of cores.entries()) { let q = mod(t * 150 + i * 110, 300) - 150, l = (i ? 13 : 22) * z, X = q * z * dir, b = c.createLinearGradient(X - l, 0, X + l, 14 * z); b.addColorStop(0, cor + "00"); b.addColorStop(0.5, cor); b.addColorStop(1, cor + "00"); c.globalAlpha = brilho; rect(X - l * 2, -68 * z, l * 4, 52 * z, b); c.globalAlpha = 1; }
+    c.restore(); if (escuro > 0.01) { c.globalAlpha = escuro; rect(-w / 2, -150 * z, w, h, "#05060b"); c.globalAlpha = 1; }
+  });
+  c.globalAlpha = a0 * 0.6; c.drawImage(mancha("#000000"), x - 98 * z * larg, y - 13 * z, 196 * z * larg, 24 * z);
+  if (espelho) { c.save(); c.translate(x, y - 1); c.scale(larg, -0.5); c.globalAlpha = a0 * espelho; c.drawImage(v, -w / 2, -150 * z, w, h); c.restore(); }
+  c.globalAlpha = a0; c.drawImage(v, x - (w / 2) * larg, y - 150 * z, w * larg, h);
+}
+// Personagem: começa como sombra e a luz vai revelando, com um fio de cor na beirada.
+function figura(id, x, y, z, pose, t, acesa, cor, lado = 1) {
+  let w = 176 * z, h = 158 * z, v = palco("figura", w, h, () => {
+    TURMA.desenhar(c, id, "#17191e", pose, t, "", w / 2, 150 * z, z); c.globalCompositeOperation = "source-atop"; c.globalAlpha = 0.94 * (1 - acesa); rect(0, 0, w, h, "#05060b"); c.globalAlpha = 1;
+    let g = c.createLinearGradient(w / 2 + lado * 62 * z, 0, w / 2 + lado * 26 * z, 0); g.addColorStop(0, cor + "d0"); g.addColorStop(0.35, cor + "55"); g.addColorStop(1, cor + "00"); rect(0, 0, w, h, g);
+  });
+  c.drawImage(v, x - w / 2, y - 150 * z, w, h);
+}
+// Letreiro que acende e recebe um risco de luz.
+function letreiro(txt, x, y, tam, cor, t, o = {}) {
+  if (t <= 0) return; let e = maciez(t / 0.35), a0 = c.globalAlpha; c.save(); c.font = "italic 1000 " + tam + "px Arial,sans-serif"; let lw = c.measureText(txt).width + tam, h = tam * 1.7, esq = o.esq;
+  let v = palco("letra", lw, h, () => { label(txt, lw / 2, tam * 1.18, tam, cor, 0); c.globalCompositeOperation = "source-atop"; let g = c.createLinearGradient(0, tam * 0.35, 0, tam * 1.2); g.addColorStop(0, "#ffffffb0"); g.addColorStop(0.5, "#ffffff00"); g.addColorStop(1, "#7a002030"); rect(0, 0, lw, h, g); let q = ((t - 0.3) / 0.8) * (lw + 160) - 80, r = c.createLinearGradient(q - 50, 0, q + 50, 18); r.addColorStop(0, "#fff0"); r.addColorStop(0.5, "#ffffff"); r.addColorStop(1, "#fff0"); rect(0, 0, lw, h, r); c.globalCompositeOperation = "destination-over"; label(txt, lw / 2, tam * 1.18, tam, ink, tam * 0.22); });
+  c.globalAlpha = a0 * e; let z = 1.5 - 0.5 * e, cx = esq ? x + lw / 2 - tam / 2 : x; luzSolta(cx, y - tam * 0.35, lw * 0.62, tam * 1.5, cor, 0.32 + 0.3 * (1 - entre(t, 0.3, 0.9))); c.translate(cx, y - tam * 0.35); c.scale(z, z); c.drawImage(v, -lw / 2, -tam * 0.83, lw, h); c.restore();
+}
+// ---- 1. Voo pela pista ----
+function voo(t, T, tour) {
+  let m = t < tour / 2 ? 0 : 1, u = (t % (tour / 2)) / (tour / 2), z = T.zonas[m % T.zonas.length], q = 1 - (1 - u) ** 1.6;
+  telaCorrida(camera((z.i0 - 60 + 74 * q) * SEG, (m ? -0.75 : 0.75) * cos(u * 2.4), 3400 - 2500 * q), 0, 0, W, H, 0);
+  // nuvem que abre do meio para os lados, em cada corte
+  let ab = maciez(u * 1.7); if (ab < 1) { let C = clima(), cor = C.farol ? "#8a97b8" : misturar(C.ceu[1], "#ffffff", 0.55); for (let i = 0; i < 26; i++) { let l = i % 2 ? 1 : -1, r = 130 + 130 * sorte(i + 3); fumo(W / 2 + l * (W * 0.42 * sorte(i + 9) + ab * W * 0.7), H * (0.08 + 0.9 * sorte(i + 20)), r, (1 - ab) * 0.95, cor); } }
+  let sai = 1 - entre(u, 0.9, 1); if (sai < 1 && m) rect(0, 0, W, H, "rgba(5,8,14," + (0.7 * (1 - sai)).toFixed(2) + ")");
+  cantos(0.5, "#040810");
+  let g = c.createLinearGradient(0, 0, W * 0.72, 0); g.addColorStop(0, "#071220f0"); g.addColorStop(0.65, "#071220a0"); g.addColorStop(1, "#07122000"); let e = maciez(t / 0.45); rect(0, 292, W * 0.72 * e, 138, g); let g2 = c.createLinearGradient(0, 0, W * 0.6, 0); g2.addColorStop(0, gold); g2.addColorStop(1, gold + "00"); rect(0, 428, W * 0.6 * e, 4, g2); luzSolta(W * 0.6 * e, 430, 60, 8, gold, 0.8);
+  let sub = mode == 3 ? "CORRIDA " + (S.temp.i + 1) + " DE " + S.temp.lista.length : mode == 2 ? "COPA • ETAPA " + (S.round + 1) + " DE 6" : "CORRIDA", x = 40 + margem;
+  c.save(); c.globalAlpha = maciez((t - 0.15) / 0.3); label(sub, x, 324, 19, "#8ff0ff", 4, "left"); c.restore();
+  letreiro(maps[S.map], x, 376, Math.min(50, 1060 / maps[S.map].length), cream, t - 0.2, { esq: true });
+  c.save(); c.globalAlpha = maciez((t - 0.45) / 0.3); label(clima().nome + " • " + txtVoltas(S.voltas), x, 408, 20, gold, 4, "left"); c.restore(); if (t > 0.3) faixaRecorde(x - 14, 232, 590, 44, maciez((t - 0.3) / 0.3));
+  // o traçado se desenha em neon, com uma luz correndo na ponta
+  let tam = Math.min(210, 250 / T.altura), X = W - tam - 60 - margem, Y = 92 + (240 - tam * T.altura) / 2, n = Math.floor(T.mapa.length * maciez((t - 0.25) / 1.7)); if (n > 4) { let p = []; for (let i = 0; i < n; i += 5) p.push(X + T.mapa[i][0] * tam, Y + T.mapa[i][1] * tam); if (n >= T.mapa.length - 1) p.push(p[0], p[1]); fumo(X + tam / 2, Y + (tam * T.altura) / 2, tam * 1.05, 0.5, "#050b16"); c.lineJoin = c.lineCap = "round"; line(p, "#28d7ff40", 15); line(p, "#28d7ff", 6); line(p, "#eafcff", 2.2); luzSolta(p[p.length - 2], p[p.length - 1], 34, 34, "#8ff0ff", 1); dot(p[0], p[1], 6, gold, ink, 3); }
+}
+// ---- 2. Pilotos: cada carro entra grande, derrapando, e pousa na ficha dele ----
+function pilotos(t) {
+  let G = gridIntro(), n = G.length, col = n > 4 ? 4 : n, lin = Math.ceil(n / col), esp = 12, mx = Math.max(16, margem), lw = Math.min(262, (W - mx * 2 - esp * (col - 1)) / col), lh = lin > 1 ? 180 : 210, x0 = (W - col * lw - (col - 1) * esp) / 2, y0 = lin > 1 ? 88 : 150, voando = [];
+  for (let i = 0; i < 7; i++) facho(W * (i / 6), -20, Math.PI / 2 + 0.3 * sin(t * 1.1 + i * 1.7), H * 1.25, 6, 74, i % 2 ? "#28d7ff" : "#ffb84a", 0.2);
+  G.forEach((a, i) => {
+    let ini = 0.05 + i * 0.27, e = maciez((t - ini) / 0.3); if (e <= 0) return;
+    let x = x0 + (i % col) * (lw + esp), y = y0 + Math.floor(i / col) * (lh + 12), eu = !a.bot && (net ? a.id == S.ps[me]?.id : true), cor = corDoCarro(a.k, a.id), ev = S.evo?.[a.id], pousa = entre(t, ini, ini + 0.62), bate = Math.max(0, 1 - Math.abs(t - ini - 0.62) / 0.22);
+    c.save(); c.globalAlpha = e; caixaPainel(x, y, lw, lh, eu ? "#1d3f52f7" : "#0b1c28f4"); c.save(); c.beginPath(); c.rect(x + 3, y + 3, lw - 6, lh - 6); c.clip();
+    let g = c.createLinearGradient(x, y, x + lw, y + lh); g.addColorStop(0, "#ffffff00"); g.addColorStop(1, cor.slice(0, 7) + "70"); rect(x, y, lw, lh, g); luzSolta(x + lw - 70, y + lh - 26, 110, 60, colors[a.id].slice(0, 7), 0.32 + 0.6 * bate); rect(x, y + lh - 13, lw, 13, "#00000055");
+    let q = x - 80 + mod(t * 210 - i * 60, lw + 620), b = c.createLinearGradient(q, 0, q + 60, 24); b.addColorStop(0, "#ffffff00"); b.addColorStop(0.5, "#ffffff2a"); b.addColorStop(1, "#ffffff00"); rect(x, y, lw, lh, b); c.restore();
+    if (eu) { caixaPainel(x, y, lw, lh, null); c.strokeStyle = gold; c.lineWidth = 4; c.stroke(); }
+    path([x + 12, y + 8, x + lw - 12, y + 8, x + lw - 12, y + 13, x + 12, y + 13], cor, null);
+    label(i + 1 + "º", x + 12, y + 45, 31, i == 0 ? gold : cream, 5, "left"); label(names[a.id], x + 60, y + 34, 21, colors[a.id], 4, "left"); label(cars[a.k][0], x + 60, y + 51, 13, "#c4dade", 0, "left");
+    TURMA.cabeca(c, QUEM[a.id], x + lw - 32, y + 40, 19 + 4 * bate, eu || bate > 0.2 ? "festa" : "ok");
+    let itens = ev ? [["PNEU", "p"], ["TURBO", "t"], ["MOTOR", "m"], ["ARMA", "a"]].map(([nome, k]) => [nome, ev.up[k], ev.novo[k]]) : [["VELOC.", cars[a.k][1] / 2], ["FORÇA", cars[a.k][2] / 2], ["BLIND.", cars[a.k][3] / 2], ["AGIL.", cars[a.k][4] / 2]], enche = maciez((t - ini - 0.35) / 0.5);
+    itens.forEach(([nome, v, novo], j) => {
+      let yy = y + lh - 82 + j * 19; v *= enche; label(nome, x + 13, yy + 11, 12.5, "#cfe3e2", 0, "left");
+      for (let k = 0; k < 5; k++) { let cheio = clamp(v - k, 0, 1), fresco = novo && k >= v - novo && k < v, xx = x + 60 + k * 11; rect(xx, yy, 8.5, 12, "#05131a"); if (cheio) rect(xx, yy, 8.5 * cheio, 12, fresco ? (sin(t * 9) > 0 ? "#b6ffc4" : "#4ade80") : dg(yy, yy + 12, "#ffc45a", "#ff8a1e")); }
+      if (novo) label("+" + novo, x + 119, yy + 11, 13, "#4ade80", 0, "left");
+    });
+    if (ev) { label(ev.pts + " pts", x + lw - 12, y + 76, 17, gold, 4, "right"); if (ev.sobe) label((ev.sobe > 0 ? "▲ " : "▼ ") + Math.abs(ev.sobe), x + lw - 12, y + 94, 14, ev.sobe > 0 ? "#4ade80" : "#ff8a78", 4, "right"); }
+    else if (placar[a.id]) label(placar[a.id] + " pts", x + lw - 12, y + 76, 17, gold, 4, "right");
+    c.restore(); voando.push([a, x + lw - 68, y + lh - 15, pousa, i, bate]);
+  });
+  for (let [a, x, y, p, i, bate] of voando.sort((u, v) => v[3] - u[3])) {
+    let q = maciez(p), z = 0.74 + 1.5 * (1 - q), X = x + (W * 1.12 - x) * (1 - q) ** 1.5, Y = y + (H * 0.8 - y) * (1 - q);
+    if (p < 1) for (let j = 0; j < 7; j++) fumo(X + (60 + j * 26) * z, Y - (6 + 12 * sorte(j + i)) * z, (16 + j * 6) * z, 0.42 * (1 - j / 8), "#dfe6ee");
+    if (bate > 0) for (let l of [-1, 1]) fumo(x + l * (40 + 44 * (1 - bate)), y - 6, 30, 0.4 * bate, "#e6edf2");
+    carroPalco(a.k, a.id, X, Y, z, { dir: p < 1 ? -1 : -1, rot: -0.16 * sin(p * Math.PI), spin: t * 16 * (1 - q), t: t + i * 0.4, espelho: p < 1 ? 0 : 0.2, brilho: 0.46 });
+  }
+}
+// ---- 3. Largada: semáforo que ilumina os carros, motores tremendo e fogo no escapamento ----
+const luzesAcesas = () => (naTensao() ? Math.max(0, Math.min(3, 4 - Math.ceil(-S.time))) : 0);
+function fogoDeEspera(a, larg) {
+  let q = Math.floor(S.time * 9) + a.id * 5, f = sorte(q), g = 0.5 + (a.giros || 0.5); if (f < 0.42) return;
+  for (let i of a.k == 5 ? [0] : [-1, 1]) if (sorte(q + i + 2) > 0.3) chama(i * larg * 0.15, -larg * 0.075, larg * 0.24 * f * g, larg * 0.13, Math.PI / 2 - i * 0.12, a.id + i + 1);
+}
+function luzDoSemaforo(n, y) {
+  let p = 0.85 + 0.15 * sin(S.time * 24); for (let i = 0; i < n; i++) { let x = W / 2 - 78 + i * 78; luzSolta(x, y, 150 * p, 110 * p, "#ff3424", 0.55); luzSolta(x, y, 300, 10, "#ff7a5a", 0.5); }
+  if (n && nivelFx() > 1) facho(W / 2, y + 10, Math.PI / 2, H * 0.95, 90, 230, "#ff3a28", 0.12 + 0.05 * n);
+  if (n) luzSolta(W / 2, H * 0.98, W * 0.62, 120, "#ff2a1c", 0.09 * n);
+}
+function clarearVai(t) { if (!nivelFx() || t < 0 || t > 0.7) return; let u = 1 - t / 0.7; luzSolta(W / 2, 40, W * 0.7, 260, "#4dff8a", (clima().farol ? 0.5 : 0.24) * u * u); luzSolta(W / 2, H, W * 0.8, 130, "#4dff8a", 0.2 * u); }
+// ---- 4. Frank Matador: a garagem no escuro ----
+let cenarios = {};
+function cenario(nome, f) { let k = [can.width, can.height].join(); if (cenarios.k != k) cenarios = { k }; return (cenarios[nome] ||= emChapa(chapa(can.width, can.height), f)); }
+function garagem(base) {
+  return cenario("garagem", () => {
+    rect(0, 0, W, H, dg(0, base, "#0c0d13", "#231416", "#2c1614")); for (let y = 0, l = 0; y < base; y += 17, l++) for (let x = -20 + (l % 2) * 20; x < W; x += 40) { let v = sorte(l * 71 + x); rect(x + 1, y + 1, 38, 15, v > 0.5 ? "#2a191a" : "#241617"); if (v > 0.88) rect(x + 1, y + 1, 38, 15, "#3a2320"); }
+    // portão de enrolar, com luz vermelha escapando por baixo
+    let px = W * 0.52, pw = W * 0.42; rect(px - 14, 130, pw + 28, base - 130, "#0a0b10"); for (let y = 140; y < base - 16; y += 15) { rect(px, y, pw, 13, dg(y, y + 13, "#3f434e", "#1a1c24")); rect(px, y, pw, 2, "#5b616e"); } let g = c.createLinearGradient(0, base - 60, 0, base); g.addColorStop(0, "#ff3a2000"); g.addColorStop(1, "#ff4a28d0"); rect(px, base - 60, pw, 60, g); rect(px, base - 15, pw, 11, "#ffb08a");
+    // painel de ferramentas e pilha de pneus
+    let fx = W * 0.36; rect(fx, 150, W * 0.12, 116, "#171a21"); for (let i = 0; i < 6; i++) { let x = fx + 16 + (i % 3) * (W * 0.037), y = 166 + Math.floor(i / 3) * 52; c.save(); c.translate(x, y); c.rotate(0.15 * (i % 2 ? 1 : -1)); rect(-2.5, 0, 5, 34, "#6d7480"); dot(0, 0, 7, "#6d7480", null); dot(0, -3, 3.4, "#171a21", null); c.restore(); }
+    for (let [x, q] of [[W * 0.965, 4], [W * 0.44, 2]]) for (let i = 0; i < q; i++) { dot(x + 3 * (i % 2), base - 10 - i * 19, 38, "#0b0c10", "#262a33", 3, 12); dot(x + 3 * (i % 2), base - 14 - i * 19, 20, "#1b1e26", null, 0, 5); }
+    rect(0, base - 8, W, H, dg(base - 8, H, "#1c1519", "#07080c")); for (let i = 0; i < 9; i++) line([W * (i / 8 - 0.2) , base - 8, W * (i / 8 * 1.6 - 0.5), H], "#ffffff0a", 2); for (let i = 0; i < 5; i++) dot(W * sorte(i + 12), base + 18 + 46 * sorte(i + 4), 50 + 60 * sorte(i), "#ff4a2812", null, 0, 6);
+  });
+}
+function cenaFrank(t, base) {
+  let pisca = t > 0.42 && t < 0.52 ? 1 : t > 0.6 ? 1 : 0, liga = entre(t, 0.95, 1.1), foi = acelera((t - 4.15) / 0.75), luz = Math.max(0.12 * pisca, liga * (0.88 + 0.12 * sin(t * 37))), x = W * 0.745 - foi * W * 1.25, y = base + 16 + (liga && !foi ? sin(t * 74) * 1.3 : 0), z = 1.75;
+  rect(0, 0, W, H, "#07080c"); c.globalAlpha = 0.3 + 0.7 * luz; c.drawImage(garagem(base), 0, 0, W, H); c.globalAlpha = 1;
+  // lâmpada que balança
+  let b = 0.16 * sin(t * 2.1), lx = W * 0.62 + sin(b) * 120, ly = -8 + cos(b) * 34; line([W * 0.62, -10, lx, ly], "#000000", 3); facho(lx, ly, Math.PI / 2 - b, H, 7, 190, "#ffb070", 0.1 + 0.16 * luz); dot(lx, ly, 7, "#ffe0b0", null);
+  luzSolta(x, base - 40, 330, 190, "#ff5a1e", 0.42 * liga);
+  if (liga && !foi) for (let i = 0; i < 3; i++) fumo(x + 150 + i * 46, y - 26 - i * 14, 46 + i * 16, 0.32, "#4a4148");
+  semFogo = t < 0.95; carroPalco(0, FRANK, x, y, z, { dir: -1, rot: foi ? 0.05 : liga ? sin(t * 60) * 0.004 : 0, spin: -t * 20 * (foi > 0 ? 1 : 0), t, cores: ["#ffb06a", "#ff5a3c"], escuro: 0.86 * (1 - Math.max(liga, 0.35 * pisca)), brilho: 0.5 * luz + 0.12 }); semFogo = false;
+  if (pisca) { let fx = x - 74 * z, fy = y - 25 * z; facho(fx, fy, Math.PI + 0.05, W * 0.62, 9, 88, "#ffe7b0", 0.62); luzSolta(fx, fy, 86, 70, "#fff0c4", 1); luzSolta(fx, fy, 210, 7, "#ffe7b0", 0.85); luzSolta(fx - 130, base + 26, 210, 26, "#ffd890", 0.4); }
+  if (liga) { luzSolta(x - 46 * z, y - 74 * z, 92 + 14 * sin(t * 29), 100, "#ff7a22", 0.6); luzSolta(x, base + 30, 270, 34, "#ff6a22", 0.4); }
+  // fumaça baixa que rola pelo chão, e a que cobre a entrada dele
+  for (let i = 0; i < 16; i++) { let u = mod(sorte(i + 5) + t * 0.05 * (1 + sorte(i)), 1); fumo(W * (1.1 - 1.2 * u), base + 4 + 34 * sorte(i + 8), 60 + 50 * sorte(i + 2), 0.2 + 0.12 * luz, i % 3 ? "#5a4a50" : "#8a5a4a"); }
+  if (foi) for (let i = 0; i < 12; i++) fumo(W * 0.745 + 190 - i * (16 + 44 * foi), base + 6 - 40 * sorte(i) * (0.4 + foi), 26 + 50 * foi + 20 * sorte(i + 4), 0.36 * Math.min(1, foi * 9) * (1 - foi * 0.5), "#b9b2b4");
+  for (let i = 0; i < 34; i++) { let u = mod(t * (0.3 + 0.35 * sorte(i)) + sorte(i + 9), 1), X = W * (0.42 + 0.56 * sorte(i + 3)) + sin(t * 3 + i) * 16, Y = base - (base + 10) * u; if (liga) luzSolta(X, Y, 3 + 5 * sorte(i + 5), 3 + 5 * sorte(i + 5), i % 3 ? "#ff8a2a" : "#ffe07a", (1 - u) * liga); }
+}
+// ---- 5. Dona Lene: palco com globo de luz ----
+function palcoLene(base) {
+  return cenario("palco", () => {
+    rect(0, 0, W, H, "#2a0a22"); for (let i = 0; i < 34; i++) { let x = (i * W) / 33 - 20, l = W / 33 + 12, g = c.createLinearGradient(x, 0, x + l, 0); g.addColorStop(0, "#3d0b2c"); g.addColorStop(0.45, i % 2 ? "#b8245f" : "#a01c58"); g.addColorStop(1, "#3d0b2c"); path([x, 0, x + l, 0, x + l + 5 * sin(i), base, x + 5 * sin(i * 1.7), base], g, null); }
+    let g = c.createLinearGradient(0, 0, 0, base); g.addColorStop(0, "#12030ed0"); g.addColorStop(0.35, "#12030e30"); g.addColorStop(1, "#12030e80"); rect(0, 0, W, base, g);
+    for (let i = 0; i < 9; i++) { let x = ((i + 0.5) * W) / 9, r = W / 18 + 3; c.beginPath(); c.ellipse(x, 0, r, 34, 0, 0, Math.PI); c.fillStyle = dg(0, 34, "#5a0f3a", "#d23a78"); c.fill(); c.strokeStyle = "#ffcf6a"; c.lineWidth = 3; c.stroke(); }
+    rect(0, base - 8, W, H, dg(base - 8, H, "#6a1e58", "#1a0818")); c.save(); c.beginPath(); c.rect(0, base - 8, W, H); c.clip(); for (let i = -14; i <= 14; i++) line([W / 2 + i * 60, base - 8, W / 2 + i * 150, H + 10], "#ff9ad01c", 2); for (let i = 1; i < 6; i++) { let y = base - 8 + (H - base + 8) * (i / 6) ** 1.6; line([0, y, W, y], "#ff9ad01c", 2); } c.restore();
+  });
+}
+function cenaLene(t, base) {
+  let e = maciez(t / 0.5), foi = acelera((t - 4.15) / 0.75), giro = Math.PI * (0.5 - 0.5 * cos(Math.PI * entre(t, 0.7, 3.1))), x = W * 0.745 + foi * W * 0.7, y = base + 12, z = 1.7;
+  c.drawImage(palcoLene(base), 0, 0, W, H); for (let [i, cor] of ["#ff7ac0", "#ffd36a", "#8ad8ff"].entries()) facho(W * (0.42 + 0.27 * i), -10, Math.PI / 2 + 0.34 * sin(t * 1.3 + i * 2.1), H * 1.1, 8, 96, cor, 0.3 * e);
+  // globo de espelhos e os pontinhos de luz dele na parede e no chão
+  let gx = W * 0.352, gy = 66, r = 31; for (let i = 0; i < 46; i++) { let u = mod(sorte(i + 11) + t * 0.055 * (i % 2 ? 1 : -1), 1), v = sorte(i + 60), Y = v * H * 0.98, no = Y > base; luzSolta(u * W * 1.1 - W * 0.05, Y, no ? 17 : 8, no ? 4 : 8, ["#ffffff", "#ffc4e4", "#ffe6a8", "#bfe8ff"][i % 4], (0.45 + 0.4 * sin(t * 4 + i * 2)) * e); }
+  line([gx, 0, gx, gy - r], "#d8c0cc", 2.4); luzSolta(gx, gy, 110, 110, "#ffd0ec", 0.5); dot(gx, gy, r, "#6a5a78", "#1b0d18", 3); c.save(); c.beginPath(); c.arc(gx, gy, r - 1.5, 0, 7); c.clip(); for (let l = -4; l <= 4; l++) { let yy = gy + l * 7, lw = Math.sqrt(Math.max(0, r * r - (l * 7) ** 2)); for (let k = -5; k < 6; k++) { let a = (k + mod(t * 1.6, 1)) / 5; if (Math.abs(a) > 1) continue; let X = gx + lw * sin(a * 1.57), q = sorte(Math.floor(k + t * 1.6) * 0 + l * 13 + k * 7 + Math.floor(t * 5)); rect(X - 3 * cos(a * 1.5), yy - 3.2, 6 * cos(a * 1.5), 6.4, q > 0.8 ? "#ffffff" : q > 0.5 ? "#ffd3ec" : q > 0.25 ? "#b98ac0" : "#7a5f90"); } } c.restore(); dot(gx - 11, gy - 12, 5, "#ffffffd0", null);
+  // plataforma giratória com lâmpadas correndo
+  dot(W * 0.745, base + 15, 196, "#3a1230", "#ffcf6a", 4, 19); dot(W * 0.745, base + 11, 188, "#7d2a62", null, 0, 16); for (let i = 0; i < 22; i++) { let a = (i / 22) * 6.283 + giro, on = (i + Math.floor(t * 9)) % 3 == 0, X = W * 0.745 + cos(a) * 192, Y = base + 16 + sin(a) * 19; if (sin(a) > -0.15) { dot(X, Y, 3.2, on ? "#fff6cf" : "#b98a3a", null); if (on) luzSolta(X, Y, 15, 15, "#ffd36a", 0.8); } }
+  luzSolta(W * 0.745, base + 14, 190, 24, "#ff9ad4", 0.5);
+  let w = cos(giro), costas = Math.abs(w) < 0.36, tr = foi ? 0 : t > 3.5 ? sin(t * 70) * 1.2 : 0;
+  if (costas) { let im = traseira(7, LENE), l = 112 * z * (1 - 0.3 * Math.abs(w)), h = (l * 210) / 260; c.save(); c.globalAlpha = 0.25; c.translate(x, y); c.scale(1, -0.5); c.drawImage(im, -l / 2, -h, l, h); c.restore(); c.drawImage(im, x - l / 2, y - h, l, h); luzSolta(x, y - h * 0.55, l * 0.5, h * 0.4, "#ffd0ec", 0.35); }
+  else carroPalco(7, LENE, x, y + tr, z, { dir: w > 0 ? -1 : 1, larg: 0.5 + 0.5 * entre(Math.abs(w), 0.36, 0.95), t: t * 1.2, cores: ["#ffffff", "#ff9ad4"], brilho: 0.8, spin: foi ? t * 22 : 0, rot: foi ? -0.04 : 0 });
+  if (foi) for (let i = 0; i < 10; i++) fumo(W * 0.745 - 190 + i * (18 + 34 * foi), base + 8 - 40 * sorte(i) * (0.4 + foi), 24 + 44 * foi + 14 * sorte(i + 4), 0.36 * Math.min(1, foi * 9) * (1 - foi * 0.6), "#ffd6ea");
+  for (let i = 0; i < 9; i++) { let q = mod(t * 1.3 + sorte(i + 40), 1), X = W * 0.745 + (sorte(i + 41 + Math.floor(t * 1.3 + sorte(i + 40))) - 0.5) * 250, Y = base - 20 - 90 * sorte(i + 7); if (foi < 0.1) { let r2 = 13 * sin(q * 3.14); luzSolta(X, Y, r2 * 1.6, 2.2, "#ffffff", 1); luzSolta(X, Y, 2.2, r2 * 1.6, "#ffffff", 1); } }
+}
+function batom(px, t) { // retoca a boca olhando no espelho
+  let e = maciez((t - 2.35) / 0.35) * (1 - maciez((t - 3.55) / 0.3)); if (e <= 0.02) return; let v = t > 2.7 && t < 3.55 ? sin(t * 13) * 9 : 0, x = px + 20 + v + 150 * (1 - e), y = H - 146 + 210 * (1 - e);
+  c.save(); c.translate(x, y); c.rotate(0.62); line([0, 46, 30, 120], ink, 38); line([0, 46, 30, 120], "#f6d3bd", 30); rect(-8, 6, 16, 34, "#20131c"); rect(-7, 0, 14, 12, "#ffcf6a"); path([-5.5, 0, -5.5, -15, 5.5, -21, 5.5, 0], "#e0194a", ink, 2); for (let i = 0; i < 3; i++) dot(-9 + i * 9, 34 + i * 4, 9, "#f6d3bd", ink, 2.6); c.restore(); if (t > 3.3) { let q = sin(entre(t, 3.3, 3.8) * 3.14); luzSolta(px + 6, H - 150, 44 * q, 4, "#ffffff", 1); luzSolta(px + 6, H - 150, 4, 44 * q, "#ffffff", 1); }
+}
+function apresentarChefe() {
+  let L = S.chefes || [FRANK], tt = clamp(S.time + ABERTURA + entrada(), 0, entrada() - 0.001), n = Math.floor(tt / CENA), id = L[n], t = tt - n * CENA, lene = id == LENE, base = H * 0.73, some = clamp((CENA - t) / 0.22, 0, 1), cor = lene ? "#ff5a86" : "#ff3b30";
+  c.save(); let treme = !lene && t > 0.95 && t < 1.5 ? (1.5 - t) * 7 : 0; if (treme) c.translate(sin(t * 91) * treme, sin(t * 77) * treme); (lene ? cenaLene : cenaFrank)(t, base); c.restore();
+  let F = falasDe(id), j = TEMPO_FALA.findLastIndex((q) => t >= q), dt = j >= 0 ? t - TEMPO_FALA[j] : 0, letras = Math.floor(dt * 34), falando = j >= 0 && letras < F[j].length, px = Math.max(150, W * 0.18);
+  if (lene) px = -190 + (190 + px) * maciez((t - 0.15) / 0.45); luzSolta(px, H - 190, 250, 260, lene ? "#ff5aa8" : "#ff4a22", lene ? 0.34 : 0.4 * entre(t, 0.5, 1.2));
+  let acesa = lene ? 1 : maciez((t - 0.62) / 0.5); if (!lene) c.globalAlpha = maciez((t - 0.35) / 0.3);
+  figura(id, px, H + 4 + (falando ? sin(t * 26) * 2.5 : 0), 3.3, falando && sin(t * 24) > 0 ? "fala" : "ok", t, acesa, lene ? "#ffb0dc" : "#ff8a3c"); c.globalAlpha = 1;
+  if (!lene) for (let i = 0; i < 26; i++) { let u = maciez((t - 0.25) / 1.7); fumo(px + (((i * 0.618) % 1) - 0.42) * 560 * (0.7 + 0.6 * u), H - 20 - 330 * sorte(i + 6) * (0.5 + u * 0.8), 62 + 60 * sorte(i), 0.42 * (1 - u) + (i % 4 ? 0 : 0.1), "#7a6a70"); }
+  if (lene) { espelhinho(px - 122, H - 58, 1.15, t); batom(px, t); }
+  cantos(0.62, lene ? "#1a0414" : "#030306");
+  let cx = W * 0.62, a = maciez(t / 0.3); c.save(); c.globalAlpha = a; c.translate(cx, 46); c.scale(1.4 - 0.4 * a, 1.4 - 0.4 * a); luzSolta(0, -6, 230, 40, cor, 0.4); path([-170, -22, 176, -22, 164, 10, -180, 10], dg(-22, 10, lene ? "#ff86ac" : "#ff6a4a", lene ? "#d0285f" : "#c01a14"), null); label(S.imbativel ? "OS DONOS DA ÁREA" : "CORRIDA ESPECIAL", 0, 2, 24, cream, 0); c.restore();
+  letreiro(lene ? "DONA GILCILENE" : "FRANK MATADOR", cx, 104, Math.min(50, W / 17.5), lene ? "#ff8ab0" : "#ff5a48", t - (lene ? 0.4 : 0.95));
+  let q = etapasDe(S.temp?.lista || [0]); c.save(); c.globalAlpha = maciez((t - (lene ? 0.6 : 1.15)) / 0.3); label((lene ? "Boazinha, mas muito competitiva" : "O mais rápido da área") + (q > 1 && !S.imbativel ? " • duelo " + S.chefe + " de " + q : ""), cx, 130, 17, "#ffe0d8", 4); c.restore();
+  if (j >= 0) { let k = maciez(dt / 0.18), tam = 25; c.save(); c.font = "italic 1000 " + tam + "px Arial,sans-serif"; let lw = Math.min(W * 0.56, c.measureText(F[j]).width + 50); c.translate(cx, 172); c.scale(0.8 + 0.2 * k, 0.8 + 0.2 * k); path([-lw / 2 + 10, 10, -lw / 2 - 34, 44, -lw / 2 + 44, 20], cream, ink, 5); caixaPainel(-lw / 2, -27, lw, 54, cream); path([-lw / 2 + 12, 8, -lw / 2 - 24, 38, -lw / 2 + 40, 16], cream, null); label(F[j].slice(0, letras), 0, 8, tam, ink, 0); c.restore(); }
+  let x0 = Math.max(W * 0.35, 300); if (t > 0.6) { c.save(); c.globalAlpha = maciez((t - 0.6) / 0.3); cartoesPremio(id, t, x0, H - 74, W - x0 - 16); c.restore(); }
+  if (some < 1) rect(0, 0, W, H, "rgba(5,6,10," + (1 - some).toFixed(2) + ")"); if (t < 0.14) rect(0, 0, W, H, "rgba(5,6,10," + (1 - t / 0.14).toFixed(2) + ")");
+}
+// ---- 6. Capa viva: fogo de verdade, fachos no céu, chão que reflete e brasas ----
+let capaViva = false;
+function capaCeu(m, t) { for (let i = 0; i < 4; i++) facho(m.arte * (0.12 + 0.26 * i), m.chao - 20, -Math.PI / 2 + 0.42 * sin(t * 0.00045 + i * 1.9), H * 0.95, 5, 46, NEON[i % 2], 0.2); }
+function capaChao(m, t) {
+  let f = 0.8 + 0.2 * sin(t * 0.021) * sin(t * 0.013); luzSolta(m.x - 120, m.chao + 16, 170, 22, "#ff7a22", 0.5 * f); luzSolta(m.x, m.batida, 200, 150, "#ffb04a", 0.3 + 0.12 * sin(t * 0.012));
+  for (let i of [0, 1]) for (let j = 0; j < 7; j++) { let y = m.chao + 10 + j * 9, l = 60 - j * 3 + 14 * sin(t * 0.003 + j * 1.7 + i); luzSolta((i ? m.arte - m.canto : m.canto) + 8 * sin(t * 0.002 + j), y, l, 3.6, NEON[i], 0.42 * (1 - j / 8)); }
+  for (let i = 0; i < 26; i++) { let u = mod(t * 0.00016 * (1 + sorte(i)) + sorte(i + 9), 1), r = 2.5 + 3.5 * sorte(i + 5); luzSolta(m.arte * sorte(i + 3) + sin(t * 0.002 + i) * 14, m.chao - (m.chao + 10) * u, r, r, i % 3 ? "#ff9a3a" : "#ffe48a", 0.9 * (1 - u)); }
+}
+// Um da turma de cada vez puxa o nitro e avança na fila.
+function capaArranque(k, t) { let c0 = 2200, q = Math.floor(t / c0) % 8, u = (t % c0) / c0; return q == k ? sin(clamp(u / 0.8, 0, 1) * Math.PI) : 0; }
 
 // ---- Prêmios dos chefes: só visual. Guardados no aparelho de quem venceu ----
 const CAVEIRA = 1, OCULOS = 2, FOGO = 4, FLOR = 8, TINTA_FRANK = 7, TINTA_LENE = 8, TINTA_REI = 9;
@@ -6947,9 +7140,10 @@ function faixaRecorde(x, y, w, h, e = 1, novo = false) {
 function camera(d, x, z) { let a = S.ps[0]; return Object.assign(Object.create(a), { d, x, z, v: 0, st: 0, bate: 0, boost: 0, fora: false, choque: 0, cine: true }); }
 function gridIntro() { return S.ps.filter((a) => !a.chefe).sort((a, b) => b.d - a.d); }
 function desenharIntro() {
-  if (S.chefe && S.time < -ABERTURA) return desenharFrank();
+  if (S.chefe && S.time < -ABERTURA) return nivelFx() ? apresentarChefe() : desenharFrank();
   let t = S.time + ABERTURA, T = pista(S.map), tour = 2.4;
-  if (t < tour) {
+  if (t < tour && nivelFx()) voo(t, T, tour);
+  else if (t < tour) {
     let m = t < tour / 2 ? 0 : 1, u = (t % (tour / 2)) / (tour / 2), z = T.zonas[m % T.zonas.length];
     telaCorrida(camera((z.i0 - 34 + 44 * u) * SEG, (m ? -0.5 : 0.5) * (1 - u), 2600 - 1500 * u), 0, 0, W, H, 0);
     let f = Math.min(1, u * 7, (1 - u) * 7); rect(0, 0, W, H, "rgba(7,16,28," + (0.85 * (1 - f)).toFixed(2) + ")");
@@ -6960,8 +7154,8 @@ function desenharIntro() {
     faixaRecorde(x + 26, 236, 620, 46);
   } else {
     let u = clamp((t - tour) / (ABERTURA - SEMAFORO - tour), 0, 1);
-    telaCorrida(camera(-9000 + 5200 * u, 0.9 * (1 - u) - 0.3, 5200 - 2600 * u), 0, 0, W, H, 0);
-    rect(0, 0, W, H, "#071220a6"); cartoes(t - tour); faixaRecorde(W / 2 - 280, 40, 560, 40);
+    if (nivelFx()) fxPreso = 0; try { telaCorrida(camera(-9000 + 5200 * u, 0.9 * (1 - u) - 0.3, 5200 - 2600 * u), 0, 0, W, H, 0); } finally { fxPreso = -1; }
+    rect(0, 0, W, H, "#071220a6"); (nivelFx() ? pilotos : cartoes)(t - tour); faixaRecorde(W / 2 - 280, 40, 560, 40);
   }
   rect(0, 0, W, 24, "#05090d"); rect(0, H - 24, W, 24, "#05090d");
 }
@@ -6995,6 +7189,7 @@ function desenharTensao() {
   let e = 1 - (1 - clamp((t + SEMAFORO) / 0.35, 0, 1)) ** 3, y = 96 - 170 * (1 - e);
   path([W / 2 - 128, y - 50, W / 2 + 128, y - 50, W / 2 + 128, y + 50, W / 2 - 128, y + 50], "#0c141d", "#2c3a47", 5); line([W / 2 - 80, y - 50, W / 2 - 80, 0, W / 2 + 80, 0, W / 2 + 80, y - 50], "#2c3a47", 6);
   for (let i = 0; i < 3; i++) { let x = W / 2 - 78 + i * 78, on = i < n; if (on) { let h = c.createRadialGradient(x, y, 10, x, y, 62); h.addColorStop(0, "#ff3b30aa"); h.addColorStop(1, "#ff3b3000"); rect(x - 62, y - 62, 124, 124, h); } dot(x, y, 30, on ? "#ff3b30" : "#2a1519", "#05090d", 5); if (on) dot(x - 9, y - 10, 8, "#ffc9c2", null); }
+  if (nivelFx()) luzDoSemaforo(n, y);
   let falta = Math.ceil(-t), u = 1 - (-t - Math.floor(-t)); if (falta <= 3 && falta > 0) { c.save(); c.globalAlpha = clamp(1.6 * (1 - u), 0, 1); c.translate(W / 2, 262); c.scale(1.5 - 0.5 * Math.min(1, u * 3), 1.5 - 0.5 * Math.min(1, u * 3)); label(String(falta), 0, 34, 104, cream, 12); c.restore(); }
   // Conta-giros do arrancadão: um por piloto humano desta tela.
   let meus = kind == 1 ? [S.ps[0], S.ps[1]] : [S.ps[net ? me : 0]];
