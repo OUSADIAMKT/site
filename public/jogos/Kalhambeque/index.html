@@ -317,13 +317,13 @@ body:has(#pads:not(:empty)) #som {
 .pad .gold { width: clamp(56px, 18vh, 124px); height: clamp(56px, 18vh, 124px); }
 .pad button.on { transform: translateY(3px) scale(0.95); box-shadow: none; filter: brightness(1.3); }
 .exit { width: 46px; min-height: 44px; }
-.exit.esq { right: auto; left: max(1vw, env(safe-area-inset-left)); }
+.exit.esq { right: auto; left: max(1vw, calc(env(safe-area-inset-left) - 28px)); }
 .exit.meio { right: auto; left: calc(50% - 23px); }
 #pads:has(.pad + .pad .seta) .pad { gap: 0.7vw; }
 @media (max-width: 700px) { .pad .seta, .pad .gold { width: 50px; height: 50px; } .pad button { width: 48px; height: 48px; font-size: 0.72em; } }
 button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
-/* Sala da família */
+/* Jogar com os amigos */
 .home .sala8 { background: #7a4bd1; color: #fff; font-size: 1.15em; }
 .home.col { gap: 1.7vh; }
 .home button { padding-block: 0.62em; }
@@ -582,6 +582,11 @@ body:has(main .box) #pads.corrida .pad { visibility: hidden; }
 #papop p { font-size: 14px; line-height: 1.3; margin: 4px 0 8px; }
 #pads.limpa .losango [data-b="8"], #pads.limpa .losango [data-b="32"] { display: none; }
 .braco { margin: 0; padding: 6px 10px; border-radius: 10px; background: #14506a; font-size: 14px; } .braco b { color: #ffca32; }
+
+/* Versão 30 */
+#saida { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; background: #06121ccc; } #saida[hidden] { display: none; } #saida .box { max-width: min(560px, 92vw); max-height: 94vh; overflow-y: auto; }
+#saida .quem { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.home .sala8 { white-space: nowrap; justify-content: center; text-align: center; padding-inline: 0.3em; }
 .ousadia { color: #fff7d6; font-size: 0.85em; text-align: center; padding: 0.35em; min-height: 30px; text-shadow: 0 2px 3px #0a1e29, 0 0 6px #0a1e29; }
 </style></head><body>
 <canvas id="scene"></canvas><button id="som" onclick="mudarSom()">Som ligado</button><button id="cheia" onclick="alternarCheia()"></button><main></main><div id="pads"></div><div id="toast"></div><div id="turn"><div><strong>↻</strong><h2>Vire o celular</h2><br>O Kalhambeque se joga com o celular deitado. Desative o bloqueio de rotação.</div></div>
@@ -5878,7 +5883,7 @@ function painel(a, w, h, dupla, T) {
   if (S.limpa) { caixaPainel(W2 / 2 - 78, 8, 156, 32, "#0b1a26d8"); label("NO BRAÇO", W2 / 2, 32, 21, gold, 0); } else { let x = W2 / 2 - 58; for (let j = 0; j < 3; j++) { let t = a.pod?.[j], r = j ? 17 : 23, px = x + [0, 53, 98][j]; if (t) esfera(t, px, 28, r, j ? 0 : 0.5 + 0.5 * sin(S.time * 6)); else dot(px, 28, r * 0.8, "#0b1a2688", "#ffffff33", 2); } if (a.pod?.[0]) label(PODERES[a.pod[0]].nome, x, 68, 15, PODERES[a.pod[0]].cor, 5); }
   // Último colocado: o raio está carregando.
   if (!a.bot && !a.out && a.raio > 0.02) { let x = W2 / 2 - 60, y = 76; caixaPainel(x - 6, y - 4, 132, 18); rect(x + 24, y + 2, 92, 7, "#06101a"); rect(x + 24, y + 2, 92 * Math.min(1, a.raio), 7, "#ffe14a"); label("⚡", x + 10, y + 12, 15, "#ffe14a"); }
-  if (S.raio?.em == a.id) label((S.raio.de < 0 ? "FUGIU! " : "") + "RAIO EM " + S.raio.t.toFixed(1) + "s" + (S.raio.de < 0 ? "" : " • ESCUDO SEGURA"), W2 / 2, (dupla ? 0.3 : 0.27) * h / z, dupla ? 17 : 25, "#8ff0ff", 6);
+  if (S.raio?.em == a.id) label((S.raio.de < 0 ? "FUGIU! " : "") + "RAIO EM " + S.raio.t.toFixed(1) + "s" + (S.raio.de < 0 ? "" : " • ESCUDO SEGURA"), W2 / 2, dupla ? 0.3 * h / z : 139, dupla ? 17 : 25, "#8ff0ff", 6);
   botaoFogo(a); botaoDrift(a, T); if (!a.bot) avisoOnda(a, T, w / z);
   // energia
   rect(esq, 121, 126, 11, ink); rect(esq + 2, 123, 1.22 * clamp(a.hp, 0, 100), 7, a.hp > 50 ? "#83ee74" : a.hp > 25 ? gold : "#ff4b3a");
@@ -5896,7 +5901,8 @@ function painel(a, w, h, dupla, T) {
   desenharPlaca(a, T, w, h, dupla);
   // Escolha chegando: mostra o nome do que está na faixa do carro.
   if (!a.out && S.time > 0 && !S.semDica) { let j = portais(T).findIndex((d, i) => { let g = mod(d - a.d, T.L); return g < 6500 && !(a.portao?.[i] > S.time && g > T.L / 2); }); if (j >= 0) { let t = tipoOrbe(j, faixaDe(a.x)), z3 = dupla ? 0.62 : 1, b3 = dupla ? h * 0.25 + 60 : h; caixaPainel(w / 2 - 175 * z3, b3 - 92 * z3, 350 * z3, 46 * z3, "#0b1a26d8"); esfera(t, w / 2 - 145 * z3, b3 - 69 * z3, 17 * z3, 0.6); label(PODERES[t].nome, w / 2 - 118 * z3, b3 - 73 * z3, 18 * z3, PODERES[t].cor, 0, "left"); label(PODERES[t].diz, w / 2 - 118 * z3, b3 - 55 * z3, 13.5 * z3, cream, 0, "left"); } }
-  if (a.txtT > 0) label(a.txt, w / 2, h * 0.36, dupla ? 24 : 34, gold, 7);
+  // Aviso grande fica no céu, logo abaixo dos poderes: a pista e os carros da frente ficam livres.
+  if (a.txtT > 0 && S.raio?.em != a.id) label(a.txt, w / 2, dupla ? h * (baixa ? 0.36 : 0.33) : 149, dupla ? 21 : 27, gold, 6);
 }
 // ---- Placa da próxima curva ----
 // Avisa com ANTECEDENCIA segundos: lado, nível e o que fazer. Na hora, manda derrapar.
@@ -5921,14 +5927,14 @@ function botaoDrift(a, T) {
 }
 function desenharPlaca(a, T, w, h, dupla) {
   let m = a.placa; if (!m) return;
-  let { q, seg } = m, z = dupla ? 0.55 : 0.84, agora = seg < 0.3, x = w / 2 + q.s * (dupla ? 66 : 170), y = h * (dupla ? 0.3 : 0.235), entra = clamp((ANTECEDENCIA - seg) * 6, 0, 1), bate = agora && q.nivel > 1 ? 1 + 0.1 * Math.abs(sin(S.time * 14)) : 1;
+  let { q, seg } = m, z = dupla ? 0.55 : 0.66, agora = seg < 0.3, x = w / 2 + (dupla ? q.s * 66 : q.s > 0 ? 132 : -154), y = dupla ? h * (h < 300 ? 0.3 : 0.21) : 38, entra = clamp((ANTECEDENCIA - seg) * 6, 0, 1), bate = agora && q.nivel > 1 ? 1 + 0.1 * Math.abs(sin(S.time * 14)) : 1;
   c.save(); c.globalAlpha = entra * (a.drift ? 0.45 : 1); c.translate(x + q.s * 50 * (1 - entra), y); c.scale(z * bate, z * bate);
-  caixaPainel(-86, 47, 172, 64, "#0b1a26dd");
+  caixaPainel(-101, 47, 202, 66, "#0b1a26dd");
   placaCurva(0, 0, 46, q.nivel, q.s);
   // Barra que esvazia até a entrada da curva.
   rect(-50, 52, 100, 11, ink); rect(-47, 55, 94 * clamp(seg / ANTECEDENCIA, 0, 1), 5, COR_CURVA[q.nivel]);
-  label(agora && q.nivel > 1 ? "AGORA!" : DICA_CURVA[q.nivel][0], 0, 83, agora ? 21 : 16, agora ? "#ffffff" : cream, 5);
-  label(!agora && seg > 0.9 && q.nivel > 1 ? "ENTRE PELA " + (q.s > 0 ? "ESQUERDA" : "DIREITA") : DICA_CURVA[q.nivel][1], 0, 103, !agora && seg > 0.9 && q.nivel > 1 ? 14 : 17, q.nivel == 3 ? "#ff9384" : COR_CURVA[q.nivel], 0);
+  label(agora && q.nivel > 1 ? "AGORA!" : DICA_CURVA[q.nivel][0], 0, 84, agora ? 23 : 20, agora ? "#ffffff" : cream, 5);
+  label(!agora && seg > 0.9 && q.nivel > 1 ? "ENTRE PELA " + (q.s > 0 ? "ESQUERDA" : "DIREITA") : DICA_CURVA[q.nivel][1], 0, 106, !agora && seg > 0.9 && q.nivel > 1 ? 16.5 : 20, q.nivel == 3 ? "#ff9384" : COR_CURVA[q.nivel], 0);
   // Curva colada na seguinte: mostra também para que lado vem a próxima.
   let r = T.curvas[(m.j + 1) % T.curvas.length];
   if (r != q && mod(r.i0 - q.i1, T.N) < 22) { placaCurva(q.s * 74, -8, 22, r.nivel, r.s); label("DEPOIS", q.s * 74, 28, 11, cream, 4); }
@@ -6007,7 +6013,7 @@ function desenharCorrida() {
   if (t < 0) desenharTensao();
   else if (t < 1) { clarearVai(t); label("VAI!", W / 2, 200, 96, "#83ee74", 13); }
   else if (S.time >= festaRec && S.time - festaRec < 4) { let u = S.time - festaRec; faixaRecorde(W / 2 - 250, 82, 500, 38, Math.min(1, u * 5, (4 - u) * 3), true); }
-  else if (S.until > t && !(kind == 1 && tatil)) label(S.msg, W / 2, kind == 1 && !tatil ? H / 2 + 8 : 112, 21, gold, 6);
+  else if (S.until > t && !(kind == 1 && tatil) && (kind == 1 || !(a.txtT > 0 || S.raio?.em == a.id))) label(S.msg, W / 2, kind == 1 ? H / 2 + 8 : 142, 21, gold, 6);
 }
 
 // Caminhos da sala por WebSocket seguro.
@@ -6032,7 +6038,7 @@ class Casa {
     w.onopen = () => { for (let s of this.assina) w.send("S " + s); };
     w.onmessage = (e) => {
       if (this.w !== w || !this.vivo) return;
-      visto = Date.now();
+      visto = this.visto = Date.now();
       let t = String(e.data);
       if (t == "K") { if (--faltam == 0) { this.ok = true; this.espera = 700; this.pronto?.(this); } return; }
       if (t == "N") { this.vazio = visto; return; }
@@ -6069,7 +6075,7 @@ class Casa {
     try { w?.close(); } catch {}
     this.abrir();
   }
-  fechar() { this.vivo = this.ok = false; clearTimeout(this.volta); clearInterval(this.ping); let w = this.w; setTimeout(() => { try { w.close(); } catch {} }, 200); }
+  fechar(ms = 200) { this.vivo = this.ok = false; clearTimeout(this.volta); clearInterval(this.ping); let w = this.w; setTimeout(() => { try { w.close(); } catch {} }, ms); }
 }
 const cod = new TextEncoder(), decod = new TextDecoder();
 class Rele {
@@ -6128,34 +6134,34 @@ class Rele {
     try { w?.close(); } catch {}
     this.abrir();
   }
-  fechar() { this.vivo = this.ok = false; clearTimeout(this.volta); clearInterval(this.ping); let w = this.w; setTimeout(() => { try { w.close(); } catch {} }, 200); }
+  fechar(ms = 200) { this.vivo = this.ok = false; clearTimeout(this.volta); clearInterval(this.ping); let w = this.w; setTimeout(() => { try { w.close(); } catch {} }, ms); }
 }
 
-// Sala da família: até 10 celulares. O celular que cria a sala apita a corrida;
+// Jogar com os amigos: até 10 celulares. O celular que cria a sala apita a corrida;
 // cada convidado dirige o próprio carro e manda a posição dele.
 const LONGE = 24000; // até aqui a diferença se corrige andando, sem pulo
 const SITE = "https://ousadiamarketing.com.br/jogos/Kalhambeque/",
-  VERSAO = 29,
-  PREFIXO = "ccm-ousadia-v29-",
+  VERSAO = 30,
+  PREFIXO = "ccm-ousadia-v30-",
   LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ",
   MAXSALA = 10;
 let timer, link, ultimoNet = 0, robos = true, placar = {}, meuPid = -1, prazo = 0, trava = null, corrida = 0, tempSala = true, emEspera = false, abrindo = null;
 let relogio = null, escondeu = 0, lat = 0, pulso = null, cid = "";
 // `net` reúne os dois caminhos: ligação direta (p2p) e servidores de passagem (reles).
-function stopNet() {
+function stopNet(calado) {
   clearTimeout(timer); clearTimeout(abrindo); clearInterval(pulso);
   let n = net;
-  if (n && !guest) { cast({ err: "A sala foi encerrada." }); }
+  if (n && !guest && !calado) { cast({ err: "A sala foi encerrada." }); guardarDono(0); }
   if (n && guest && link?.rele) mandar(link, { tchau: 1 });
-  net = link = null; peers = []; emEspera = false; meuPid = -1; lat = 0;
-  if (n) desligar(n);
+  net = link = null; peers = []; emEspera = false; meuPid = -1; lat = 0; emTroca = 0; passaPara = -1;
+  if (n) desligar(n, calado ? 1500 : 200); // numa troca, dá tempo de o recado chegar
   try { trava?.release(); } catch {}
   trava = null;
 }
-function desligar(n) { for (let q of n.reles) q.fechar(); if (n.p2p) setTimeout(() => { try { n.p2p.destroy(); } catch {} }, 250); }
+function desligar(n, ms) { for (let q of n.reles) q.fechar(ms); if (n.p2p) setTimeout(() => { try { n.p2p.destroy(); } catch {} }, 250); }
 function fail(t) { limparEndereco(); home(); say(t); }
 function limparEndereco() { try { if (location.hash) history.replaceState(null, "", location.pathname + location.search); } catch {} }
-function mandar(l, m) { try { if (l?.open) l.send(m); } catch {} }
+function mandar(l, m) { if (quieto()) return; try { if (l?.open) l.send(m); } catch {} }
 // Dados de posição podem ser pulados se a conexão estiver cheia.
 function send(l, m) { if (l?.rele) { if (!l.rele.cheio) mandar(l, m); return; } if ((l?.bufferSize || 0) < 2 && (l?.dataChannel?.bufferedAmount || 0) < 60000) mandar(l, m); }
 function cast(m) { for (let l of peers) mandar(l, m); }
@@ -6166,6 +6172,7 @@ document.addEventListener("visibilitychange", () => {
   telaAcesa();
   // Foi ao WhatsApp mandar o código e voltou: o celular congela a conexão, então refaz.
   let forca = Date.now() - escondeu > 1500;
+  if (!guest && Date.now() - escondeu > 3000) net.quieto = performance.now() + CALMA;
   for (let q of net.reles) q.acordar(forca);
   try { if (net.p2p?.disconnected && !net.p2p.destroyed) net.p2p.reconnect(); } catch {}
 });
@@ -6175,34 +6182,41 @@ function online() {
   stopNet();
   page(
     "online",
-    "<h2>Sala da família</h2><p>Cada um joga no próprio celular, até 10 pilotos. Uma pessoa cria a sala e as outras entram com o código.</p>" +
+    "<h2>Jogar com os amigos</h2><p>Cada um joga no próprio celular, até 10 pilotos. Uma pessoa cria a sala e as outras entram com o código.</p>" +
       row(B("Criar sala", "criarSala()", "gold")) +
       row('<input id="code" placeholder="Código" maxlength="4" autocomplete="off" autocapitalize="characters" aria-label="Código da sala">' + B("Entrar", "entrarSala($('#code').value)", "aqua")) +
-      "<small>Funciona no Wi-Fi ou no 4G. Quem cria a sala precisa deixar o jogo aberto na tela.</small>",
+      "<small>Funciona no Wi-Fi ou no 4G. Se quem criou sair, outra pessoa assume o comando e a sala continua.</small>",
   );
 }
 // ---- Quem cria a sala ----
-function criarSala() {
+function criarSala(codigo, e) {
   stopNet();
-  guest = false; kind = 2; mode = 1; me = 0; placar = {};
-  room = Array.from({ length: 4 }, () => LETRAS[Math.floor(Math.random() * LETRAS.length)]).join("");
+  guest = false; kind = 2; mode = 1; me = 0; placar = {}; S = null; roster = []; epoca = (e || 0) + 1;
+  room = codigo || Array.from({ length: 4 }, () => LETRAS[Math.floor(Math.random() * LETRAS.length)]).join("");
+  try { history.replaceState(null, "", "#sala-" + room); } catch {}
   conectando("Abrindo a sala…");
-  let n = (net = { reles: [], p2p: null }), T = RAIZ + room;
   // Basta um caminho responder para a sala abrir. Os outros continuam tentando.
-  let abriu = () => {
-    if (n === net && screen == "lobby") estadoSala();
-    if (n !== net || screen != "conectando") return;
+  let n = ligarAnfitriao(() => {
+    if (screen == "lobby") estadoSala();
+    if (screen != "conectando") return;
     clearTimeout(timer);
-    meuPid = who;
-    roster = [{ id: who, k: garage[who] }];
+    meuPid = chefePid = who; guardarPid(who);
+    roster = [{ id: who, k: garage[who], ap: aparelho }];
     telaAcesa(); lobby();
-  };
+  });
   timer = setTimeout(() => n === net && screen == "conectando" && fail("Não consegui abrir a sala. Confira a internet."), 20000);
+}
+// Liga este celular como quem comanda a sala: serve para criar e para assumir.
+function ligarAnfitriao(aoAbrir) {
+  let n = (net = { reles: [], p2p: null }), T = RAIZ + room, abriu = () => n === net && aoAbrir();
+  hid = novoHid(); guardarDono(epoca);
   let porRele = (_, m, rele) => {
-    if (n !== net || !m?.id) return;
+    if (n !== net || !m) return;
+    if (Array.isArray(m.chefe)) return ouvirRival(m.chefe);
+    if (!m.id || quieto()) return;
     let d = m.d || {}, l = n.virtuais.get(m.id);
     // O convidado sonda todos os servidores e fica com o primeiro que responder.
-    if (d.ola) return rele.publicar(T + "/c/" + m.id, { ola: VERSAO });
+    if (d.ola) return rele.publicar(T + "/c/" + m.id, { ola: VERSAO, ep: epoca });
     if (!l || !l.open) {
       if (!d.oi) { if (!d.tchau) rele.publicar(T + "/c/" + m.id, { novo: 1 }); return; }
       l = { open: true, cid: m.id, rele, visto: 0, send(x) { this.rele.publicar(T + "/c/" + this.cid, x); }, close() { this.open = false; } };
@@ -6214,29 +6228,35 @@ function criarSala() {
   };
   n.virtuais = new Map();
   n.reles = abrirReles([T + "/h"], porRele, abriu);
-  try {
+  let direto = () => { try {
     let q = (n.p2p = novoPeer(PREFIXO + room));
     q.on("open", abriu);
-    q.on("error", () => {});
+    // Quem comandava antes ainda segura o endereço: tenta de novo daqui a pouco.
+    q.on("error", (e) => { if (e?.type == "unavailable-id") { try { q.destroy(); } catch {} setTimeout(() => n === net && direto(), 6000); } });
     q.on("disconnected", () => setTimeout(() => { try { if (n === net && !q.destroyed && !document.hidden) q.reconnect(); } catch {} }, 1500));
     q.on("connection", (l) => {
-      l.on("data", (d) => { if (n !== net || !d) return; l.visto = performance.now(); ouvirConvidado(l, d); });
+      l.on("data", (d) => { if (n !== net || !d || quieto()) return; l.visto = performance.now(); ouvirConvidado(l, d); });
       l.on("close", () => n === net && convidadoSaiu(l));
       l.on("error", () => n === net && convidadoSaiu(l));
     });
-  } catch {}
+  } catch {} };
+  direto();
   // Batimento: mostra que a sala vive e permite recuperar mensagem perdida.
   pulso = setInterval(() => {
     if (n !== net) return;
-    let t = performance.now();
-    if (t - (n.ultPulso || t) < 4000) for (let l of [...peers]) if (t - (l.visto || t) > 12000) { try { l.close(); } catch {} convidadoSaiu(l); }
+    let t = performance.now(), dormiu = t - (n.ultPulso || t) >= 4000;
+    if (dormiu && !quieto()) n.quieto = t + CALMA;
+    avisarChefe();
+    if (!dormiu && !quieto()) for (let l of [...peers]) if (t - (l.visto || t) > 12000) { try { l.close(); } catch {} convidadoSaiu(l); }
     n.ultPulso = t;
     if (screen == "lobby") estadoSala();
-    difundir({ hb: 1, n: corrida, e: screen == "play" ? 1 : correndoAgora() ? 2 : 0, i: roster.filter((v) => !v.caiu).map((v) => v.id) }, true);
+    difundir({ hb: 1, ep: epoca, dp: who, n: corrida, e: screen == "play" ? 1 : correndoAgora() ? 2 : 0, i: roster.filter((v) => !v.caiu).map((v) => v.id) }, true);
   }, 1500);
+  return n;
 }
 // Um só envio por servidor atende todos os convidados daquele caminho.
 function difundir(m, todos) {
+  if (quieto()) return;
   let usados = new Set();
   for (let l of peers) {
     if (!todos && l.pid < 0) continue;
@@ -6246,10 +6266,10 @@ function difundir(m, todos) {
   for (let q of usados) q.publicar(RAIZ + room + "/t", m);
 }
 function correndoAgora() { return !!S && (screen == "play" || screen == "podio" || screen == "result" || screen == "oficina"); }
-function dadosSala() { return { rc: recordes, pt: pintura, sk: skins, cr: coroa, l: roster.filter((v) => !v.caiu).map(({ id, k }) => ({ id, k })), m: circuito, vt: voltas, c: correndoAgora() ? 1 : 0, tp: tempSala ? nTemp : 0, rt: nRota, aj: ajudaOn ? 1 : 0, rb: robos ? 1 : 0, ew: escrita ? 1 : 0, d: names[who], ...(correndoAgora() ? { bz: robosLivres() } : {}) }; }
+function dadosSala() { return { rc: recordes, pt: pintura, sk: skins, cr: coroa, l: roster.filter((v) => !v.caiu).map(({ id, k, ap }) => ({ id, k, ap })), dp: who, lv: level, ce: climaEsc, pd: poderes ? 1 : 0, m: circuito, vt: voltas, c: correndoAgora() ? 1 : 0, tp: tempSala ? nTemp : 0, rt: nRota, aj: ajudaOn ? 1 : 0, rb: robos ? 1 : 0, ew: escrita ? 1 : 0, d: names[who], ...(correndoAgora() ? { bz: robosLivres() } : {}) }; }
 // ---- Entrar com a corrida andando: quem chega escolhe um robô e assume o carro dele ----
 const VOLTANDO = 25000; // quem caiu tem este tempo para voltar antes de o carro ficar livre
-const guardaVaga = (id) => roster.some((v) => v.id == id && v.caiu && performance.now() - (v.caiuEm || 0) < VOLTANDO);
+const guardaVaga = (id, ap) => roster.some((v) => v.id == id && !(ap && v.ap === ap) && v.caiu && performance.now() - (v.caiuEm || 0) < VOLTANDO);
 // [piloto, carro, situação]: 0 livre, 1 já chegou (entra na próxima), 2 guardado para quem caiu.
 function robosLivres() { return S.ps.filter((a) => a.bot && !a.chefe).map((a) => [a.id, a.k, guardaVaga(a.id) ? 2 : a.out && !S.done ? 1 : 0]); }
 function assumirRobo(l, a) {
@@ -6273,17 +6293,24 @@ function ouvirConvidado(l, d) {
     l.pid = -1;
     l.visto = performance.now();
     // Mesmo aparelho voltando: solta a conexão antiga, se ela ainda parecer viva.
-    let antiga = peers.find((v) => v.pid >= 0 && v.pid === d.id);
+    l.ap = typeof d.ap == "string" ? d.ap.slice(0, 8) : "";
+    let antiga = peers.find((v) => v.pid >= 0 && v.pid === d.id && mesmoAp(v.ap, l.ap));
     if (antiga) { peers = peers.filter((v) => v != antiga); try { antiga.close(); } catch {} }
-    let volta = roster.find((v) => v.id === d.id && (v.caiu || antiga));
+    let volta = roster.find((v) => v.id === d.id && v.id !== who && (v.caiu || antiga) && mesmoAp(v.ap, l.ap)) || roster.find((v) => v.caiu && l.ap && v.ap === l.ap);
     if (!volta && peers.length >= MAXSALA - 1) return mandar(l, { err: "A sala já tem 10 pessoas." });
     peers.push(l);
     if (volta) {
-      volta.caiu = false; l.pid = d.id;
-      let a = S?.ps.find((v) => v.id == d.id);
-      if (a && correndoAgora()) { a.bot = false; a.ad = a.d; a.ax = a.x; mandar(l, { s: S, n: corrida, pl: placar }); say(names[d.id] + " voltou!"); return; }
+      volta.caiu = false; volta.rem = true; volta.ap ||= l.ap; l.pid = volta.id;
+      let a = S?.ps.find((v) => v.id == l.pid);
+      if (a && correndoAgora()) {
+        a.bot = false; a.rem = true; a.aus = false; a.sinc = true; a.ultP = null; a.visto = performance.now(); a.ad = a.d; a.ax = a.x;
+        let q = temp?.p.find((v) => v.id == a.id); if (q) q.bot = false;
+        mandar(l, { ...dadosSala(), tu: l.pid }); mandar(l, { s: S, n: corrida, pl: placar });
+        if (screen == "oficina" && temp) { mandar(l, { te: temp, pr: [...prontos], of: Math.max(3, Math.round((fimTela - performance.now()) / 1000)) }); oficina(); }
+        say(names[l.pid] + " voltou!"); return;
+      }
     }
-    mandar(l, dadosSala());
+    mandar(l, volta ? { ...dadosSala(), tu: l.pid } : dadosSala());
     if (screen == "lobby") lobby();
     return;
   }
@@ -6297,7 +6324,7 @@ function ouvirConvidado(l, d) {
   if (d.q) {
     let { id, k, t, sk, cr } = d.q;
     if (!names[id] || id >= FRANK || !cars[k]) return;
-    if (l.pid != id && guardaVaga(id)) return mandar(l, { t: names[id] + " caiu e pode voltar. Escolha outro", nao: 1, eu: l.pid, ...dadosSala() });
+    if (l.pid != id && guardaVaga(id, l.ap)) return mandar(l, { t: names[id] + " caiu e pode voltar. Escolha outro", nao: 1, eu: l.pid, ...dadosSala() });
     // Já corre nesta corrida e tocou em outro nome: fica onde está.
     if (correndoAgora() && S.ps.some((a) => a.id == l.pid && !a.bot)) return;
     let robo = correndoAgora() && S.ps.find((a) => a.id == id && a.bot && (S.done || !a.out));
@@ -6307,7 +6334,7 @@ function ouvirConvidado(l, d) {
     roster = roster.filter((v) => v.id != l.pid && v.id != id);
     l.pid = id; if (Number.isInteger(t) && t >= -1 && t < TINTAS.length) pintura[id] = t;
     if (Number.isInteger(sk)) skins[id] = sk & 4095; receberCoroa(cr);
-    roster.push({ id, k, rem: true });
+    roster.push({ id, k, rem: true, ap: l.ap });
     if (correndoAgora()) { cast(dadosSala()); if (robo) assumirRobo(l, robo); } else lobby();
     return;
   }
@@ -6317,6 +6344,8 @@ function ouvirConvidado(l, d) {
     if (!a || a.bot || a.out) return;
     let agora = performance.now(), idade = clamp(S.time - p[9] / 1000, 0, 1), novo = p[1] + p[3] * idade, passou = a.ultP ? (agora - a.ultP.t) / 1000 : 9;
     a.visto = agora;
+    // Comando novo: os contadores deste celular já vinham andando.
+    if (a.sinc) { a.sinc = false; a.ultP = null; a.nf = p[7]; a.nt = p[8]; a.moe = Math.max(a.moe || 0, p[12] || 0); a.np = p[13] || 0; }
     // Só reenvia a corrida quando o aparelho ficou mesmo para trás (tela bloqueada
     // enquanto o robô dirigia) ou avançou mais do que é possível.
     if (novo < a.d - LONGE || (a.ultP && p[1] - a.ultP.d > VMAX * 2.2 * passou + 9000)) { if (agora - (a.reenvio || 0) > 1500) { a.reenvio = agora; a.ultP = null; mandar(l, { s: S, n: corrida, pl: placar }); } return; }
@@ -6374,7 +6403,7 @@ function sincronizar(t) {
     if (t - ultimoEnvio < (peers.some((l) => l.rele) ? 90 : 66)) return;
     ultimoEnvio = t;
     let off = {}; for (let k in S.off) if (S.off[k] > S.time) off[k] = +(S.off[k] - S.time).toFixed(1);
-    let m = { c: corrida, t: +S.time.toFixed(2), o: S.order, f: off,
+    let m = { c: corrida, ep: epoca, t: +S.time.toFixed(2), o: S.order, f: off,
       a: S.ps.map((a) => [a.d | 0, (a.x * 1000) | 0, a.v | 0, (a.st * 100) | 0, (a.boost * 10) | 0, (a.drift * 10) | 0, +a.flash.toFixed(1), +a.shield.toFixed(1), a.hp | 0, a.turbo, a.bala, a.volta, a.out ? 1 : 0, +a.melhor.toFixed(1), +a.tfim.toFixed(1), a.bot ? 1 : 0, a.nh || 0, +(a.ug || 0).toFixed(2), a.uv || 1, +a.giro.toFixed(2), a.ab || 0, a.z | 0, a.vz | 0, +(a.raio || 0).toFixed(2), +(a.choque || 0).toFixed(1), a.moe || 0, +a.pod.join(""), +(a.espelho || 0).toFixed(1)]),
       h: S.shots.map((h) => [h.d | 0, (h.x * 1000) | 0, h.from, h.k, h.v | 0, +h.life.toFixed(2)]),
       z: S.oleo.map((o) => [o.d | 0, (o.x * 1000) | 0, o.f, +o.t.toFixed(1), o.m || 0]) };
@@ -6399,7 +6428,7 @@ function guardado() { try { let v = sessionStorage.getItem("ccmPid:" + room); re
 function entrarSala(codigo) {
   codigo = String(codigo || "").trim().toUpperCase();
   if (!/^[A-Z]{4}$/.test(codigo)) return say("O código tem 4 letras");
-  stopNet();
+  stopNet(); epoca = 0; chefePid = -1; listaSala = [];
   room = codigo; guest = true; kind = 3; mode = 1; S = null; roster = []; placar = {};
   try { history.replaceState(null, "", "#sala-" + room); } catch {}
   prazo = Date.now() + 180000;
@@ -6414,12 +6443,18 @@ function tentar() {
   cid = Math.random().toString(36).slice(2, 12);
   let meu = cid, adotar = (l) => {
     if (n !== net || link) return false;
-    link = l; ultimoNet = performance.now(); clearTimeout(timer);
-    mandar(l, { oi: VERSAO, id: guardado() });
+    link = l; ultimoNet = performance.now(); clearTimeout(timer); guardarDono(0);
+    mandar(l, { oi: VERSAO, id: meuPid >= 0 ? meuPid : guardado(), ap: aparelho });
     telaAcesa();
     return true;
   };
-  let ouvir = (d, l) => { if (n !== net || link !== l || !d) return; ultimoNet = performance.now(); ouvirAnfitriao(d); };
+  let ouvir = (d, l) => {
+    if (n !== net || link !== l || !d) return;
+    // Mensagem de quem comandava antes da troca não vale mais.
+    if (d.ep != null) { if (d.ep < epoca) return; epoca = d.ep; }
+    if (d.dp != null) chefePid = d.dp;
+    ultimoNet = performance.now(); emTroca = 0; passaPara = -1; ouvirAnfitriao(d);
+  };
   // Ligação direta entre celulares: só entra se os servidores não responderem.
   let direto = () => { try {
     let q = (n.p2p = novoPeer());
@@ -6436,7 +6471,7 @@ function tentar() {
   n.reles = abrirReles([T + "/c/" + meu, T + "/t"], (topico, d, rele) => {
     if (n !== net) return;
     // O servidor da casa tem preferência: entra na hora em que a sala responde.
-    if (d.ola) { if (!link) { if (rele.casa) adotar(virtual(rele)); else achou ||= rele; } return; }
+    if (d.ola) { if ((d.ep || 0) < epoca) return; if (!link) { if (rele.casa) adotar(virtual(rele)); else achou ||= rele; } return; }
     ouvir(d, virtual(rele));
   }, (rele) => { if (n === net && !link) rele.publicar(T + "/h", { id: meu, d: { ola: 1 } }); });
   // Um só relógio cuida da sondagem, da troca de caminho e da queda.
@@ -6447,29 +6482,45 @@ function tentar() {
     ult = t;
     if (!link) {
       if (!n.p2p && t - t0 > 4000) direto();
+      if (!n.okEm && n.reles.some((q) => q.ok)) n.okEm = t;
       let casa = n.reles[0], vazia = Date.now() - casa.vazio < 2500;
-      passo(vazia ? "A sala " + room + " não está aberta agora. Peça para quem criou voltar ao jogo e deixar a tela dele aberta. Entramos sozinhos assim que ele voltar." : casa.ok || n.reles.some((q) => q.ok) ? (t - t0 > 5000 ? "O celular de quem criou a sala não está respondendo. Peça para deixar o jogo aberto na tela dele. Entramos sozinhos assim que ele voltar." : "Servidor ligado. Chamando a sala…") : t - t0 > 8000 ? "Sem resposta do servidor. Confira a internet deste aparelho." : "Ligando ao servidor…");
+      passo(vazia ? "A sala " + room + " não está aberta agora. Se alguém voltar ao jogo, entramos sozinhos." : casa.ok || n.reles.some((q) => q.ok) ? (t - t0 > 5000 ? "Procurando quem comanda a sala…" : "Servidor ligado. Chamando a sala…") : t - t0 > 8000 ? "Sem resposta do servidor. Confira a internet deste aparelho." : "Ligando ao servidor…");
       if (achou && t - t0 > 2500) return adotar(virtual(achou));
+      if (minhaVez(n, t, t0, vazia, achou)) return assumirComando();
+      if (emTroca && t - emTroca > 12000 && screen != "conectando" && S) conectando("Conexão caiu. Voltando para a sala…");
+      // Espera a troca de comando acontecer antes: uma corrida em andamento não pode se perder.
+      if (!emTroca && vazia && t - t0 > 11000 && eraDono()) return reabrirSala();
+      if (!emTroca && vazia && t - t0 > 11000 && guardado() != null && screen == "conectando" && !$("#reabrir")) $("#passo").insertAdjacentHTML("afterend", '<div id="reabrir">' + B("Abrir esta sala de novo", "reabrirSala()", "gold") + "</div>");
       if (Date.now() > prazo) return fail("Não achei a sala. Confira o código e se ela está aberta.");
       for (let q of n.reles) q.publicar(T + "/h", { id: meu, d: { ola: 1 } });
       return;
     }
     if (dormiu) { ultimoNet = t; for (let q of n.reles) q.acordar(); }
-    if (t - ultimoNet > 7000) return religar();
+    // Se o servidor responde e só quem comanda sumiu, a corrida não espera tanto.
+    let vivo = n.reles[0].ok && Date.now() - n.reles[0].visto < 3300;
+    if (t - ultimoNet > (vivo && S && !S.done ? 4000 : 7000)) return religar();
     if (!n.hb || t - n.hb > 1400) { n.hb = t; mandar(link, { hb: Math.round(t) || 1 }); }
   }, 500);
 }
 function religar() {
   link = null;
   prazo = Date.now() + 120000;
-  conectando("Conexão caiu. Voltando para a sala…");
+  // Quem já está jogando continua na tela dele enquanto o comando troca de mão.
+  if (meuPid >= 0 && (S || screen == "lobby")) { emTroca = performance.now(); let q = "Religando a sala…"; S && !S.done ? msg(q) : say(q); }
+  else conectando("Conexão caiu. Voltando para a sala…");
   tentar();
 }
 function ouvirAnfitriao(d) {
   // Metade do tempo de ida e volta corrige a posição dos carros.
   if (d.eco) { let v = clamp((performance.now() - d.eco) / 2, 0, 600); lat = lat ? Math.min(lat + 4, v) : v; return; }
-  if (d.novo) return mandar(link, { oi: VERSAO, id: meuPid >= 0 ? meuPid : guardado() });
+  if (d.novo) return mandar(link, { oi: VERSAO, id: meuPid >= 0 ? meuPid : guardado(), ap: aparelho });
+  if (d.passa != null) {
+    epoca = d.epn; passaPara = d.passa;
+    if (d.passa !== meuPid) return religar();
+    epoca--; return assumirComando(d.fica);
+  }
   if (d.hb) {
+    listaSala = d.i;
     // Perdeu a largada, o resultado ou a escolha do piloto? Pede de novo.
     let dentro = meuPid >= 0 && d.i.includes(meuPid);
     let falta = screen == "conectando" || (dentro && ((d.e && (!S || corrida != d.n) && !(emEspera && link.esperaN == d.n)) || (d.e == 2 && S && !S.done) || (!d.e && S)));
@@ -6478,7 +6529,8 @@ function ouvirAnfitriao(d) {
     return;
   }
   if (d.err) return fail(d.err);
-  if (d.nao) { meuPid = d.eu; try { if (d.eu < 0) sessionStorage.removeItem("ccmPid:" + room); else sessionStorage.setItem("ccmPid:" + room, d.eu); } catch {} }
+  if (d.nao) { meuPid = d.eu; guardarPid(d.eu); }
+  if (d.tu != null) { meuPid = d.tu; guardarPid(d.tu); }
   if (typeof d.t == "string") say(d.t);
   if (d.rc) {
     // Fica com os melhores tempos da sala e manda de volta os que só este aparelho tem.
@@ -6494,11 +6546,16 @@ function ouvirAnfitriao(d) {
   if (d.v) { if (S) aviso(S.ps[me], d.v); return; }
   if (d.pt && !d.l && !d.s) { let eu = pintura[meuPid], sk = skins[meuPid]; receberTintas(d.pt); receberSkins(d.sk); receberCoroa(d.cr); if (meuPid >= 0) { pintura[meuPid] = eu; skins[meuPid] = sk; } return; }
   if (d.l) {
+    listaSala = d.l.map((v) => v.id); estSala = { lv: d.lv, ce: d.ce, pd: d.pd };
     { let eu = pintura[meuPid], sk = skins[meuPid]; receberTintas(d.pt); receberSkins(d.sk); receberCoroa(d.cr); if (meuPid >= 0 && screen == "lobby") { pintura[meuPid] = eu; skins[meuPid] = sk; } }
     roster = d.l; circuito = d.m; voltas = d.vt; dono = d.d; tempSala = !!d.tp; if (d.tp) nTemp = d.tp; nRota = ROTAS[d.rt] ? d.rt : 0; ajudaOn = d.aj !== 0; robos = d.rb !== 0; escrita = d.ew === 1; emEspera = !!d.c; robosSala = d.bz || [];
     if (d.fim) S = null;
     if (!roster.some((v) => v.id === meuPid)) meuPid = -1;
+    { let q = meuPid < 0 && roster.find((v) => v.ap === aparelho); if (q) { meuPid = q.id; guardarPid(q.id); } }
     if (S && screen == "play") return;
+    // Recarregou a página ou voltou pelo mesmo link: pega de volta o próprio piloto, se estiver livre.
+    let meu_ = guardado();
+    if (meuPid < 0 && !d.c && d.nao == null && link && !link.auto && names[meu_] && meu_ < NP && !roster.some((v) => v.id == meu_)) { link.auto = 1; S = null; return escolher(meu_, garage[meu_]); }
     if (!d.c || !S) { S = d.c ? S : null; lobby(); }
     return;
   }
@@ -6509,10 +6566,11 @@ function ouvirAnfitriao(d) {
     // Mesma corrida: o carro deste aparelho continua onde está, sem pulo.
     let meuCarro = S && screen == "play" && corrida == d.n && !d.s.done && S.ps[me];
     if (meuCarro && Math.abs(meuCarro.d - d.s.ps[i].d) < LONGE) for (let k of ["d", "x", "v", "st", "z", "vz", "boost", "drift", "pego", "moe", "nt", "nf", "nr", "nh", "giro", "nitro", "tv", "saida", "largada", "np", "pt", "portao", "quei", "vacuo", "raspou"]) d.s.ps[i][k] = meuCarro[k];
-    let seguia = !!meuCarro;
+    let seguia = !!meuCarro, mesmoFim = S?.done && d.s.done && corrida == d.n && screen != "conectando", tinha = prontos;
     S = d.s; me = i; relogio = null; meuPid = S.ps[i].id; corrida = d.n; placar = d.pl || {}; mode = S.mode; circuito = S.map; temp = S.temp || null; prontos = new Set(); if (S.done) ultimaOrdem = S.order;
     for (let a of S.ps) { a.ad = a.d; a.ax = a.x; }
     if (!S.done) S.time += lat / 1000;
+    if (mesmoFim) { podioDe = S; S.contou = true; prontos = tinha; if (screen == "oficina") oficina(); else if (screen == "result") result(); return; }
     if (S.done) result(); else if (!seguia) play();
     return;
   }
@@ -6554,13 +6612,13 @@ function escolher(id, k) {
   if (guest) {
     if (id !== meuPid && roster.some((v) => v.id == id)) return say(names[id] + " já foi escolhido");
     garage[id] = k; meuPid = id;
-    try { sessionStorage.setItem("ccmPid:" + room, id); } catch {}
+    guardarPid(id);
     mandar(link, { q: { id, k, t: pintura[id], sk: skins[id], cr: coroa } });
     roster = roster.filter((v) => v.id != id);
   } else {
     if (id !== who && roster.some((v) => v.id == id)) return say(names[id] + " já foi escolhido");
     roster = roster.filter((v) => v.id != who);
-    who = meuPid = id; garage[id] = k; roster.unshift({ id, k });
+    who = meuPid = chefePid = id; guardarPid(id); garage[id] = k; roster.unshift({ id, k, ap: aparelho });
   }
   lobby();
 }
@@ -6592,8 +6650,8 @@ function lobby() {
           (tempSala && salvaSala() ? row(B("Continuar a salva (" + salvaSala().quando + ")", "continuarSala()", "aqua larga")) : "") +
           (tempSala ? "" : row(B("Pista • " + maps[circuito] + " <small>trocar ›</small>", "telaPistas('lobby()')", "larga aqua")) + row(B("Clima • " + (climaEsc < 0 ? "da pista" : CLIMAS[climaEsc].nome), "climaEsc=climaEsc>=CLIMAS.length-1?-1:climaEsc+1;lobby()") + B(txtVoltas(voltasDe(circuito, voltas)), "voltas=voltas==3?5:voltas==5?2:3;lobby()") + B(poderes ? "Com poderes" : "No braço", "poderes=!poderes;lobby()", poderes ? "" : "sel"))) +
           row(B(robos ? "Robôs completam 10" : "Sem robôs", "robos=!robos;lobby()") + B("Robôs • " + ["Fácil", "Médio", "Difícil"][level], "level=(level+1)%3;lobby()", "", !robos)) + botaoAjuda("lobby()") + carros) +
-      (guest ? "" : '<p>Pode ir ao WhatsApp mandar o código, mas volte para esta tela: a sala só funciona com ela aberta.</p>') +
-      B("Sair da sala", "limparEndereco();home()") + "</div></div>",
+      (guest ? "" : '<p>Pode ir ao WhatsApp mandar o código, mas volte logo: se demorar, outra pessoa assume o comando.</p>' + (gente.length > 1 ? B("Passar o comando", "escolherComando()") : "")) +
+      B("Sair da sala", "sairSala()") + "</div></div>",
     null,
   );
   $(".box").scrollTop = antes;
@@ -7203,7 +7261,7 @@ function oficina() {
       '<div class="tabela">' + classTemp().map((q, i) => '<p class="lin' + (q.id == id ? " eu" : "") + '"><b>' + (i + 1) + 'º</b><span style="color:' + colors[q.id] + '">' + names[q.id] + (net && prontos.has(q.id) ? " ✓" : "") + "</span><span>" + temp.pts[q.id] + " pts</span></p>").join("") + "</div>" +
       (guest ? B(prontos.has(id) ? "Pronto! Esperando a largada…" : "Estou pronto", "mandar(link,{pr:1})", prontos.has(id) ? "" : "gold", prontos.has(id))
         : (net ? "<small>" + [...prontos].length + " de " + humanos.length + " prontos. Larga sozinho no zero.</small>" + linhaSala() : "") + (net ? B(prontos.has(id) ? "Esperando os outros…" : "Estou pronto", "anfitriaoPronto()", prontos.has(id) ? "" : "red", prontos.has(id)) : B("Próxima corrida", "proximaEtapa()", "red"))) +
-      (net ? "" : B("Salvar e sair", "home()")) + "</div></div>",
+      (net ? B("Sair da sala", "sairSala()") : B("Salvar e sair", "home()")) + "</div></div>",
     null);
   $(".box").scrollTop = topo;
 }
@@ -7738,6 +7796,101 @@ function liberarEscrita(ok) {
 // No celular, o chat sobe junto com o teclado.
 if (globalThis.visualViewport) { let f = () => { let v = visualViewport, s = document.body.style; s.setProperty("--kb", Math.max(0, innerHeight - v.height - v.offsetTop) + "px"); s.setProperty("--vh", v.height + "px"); }; visualViewport.addEventListener("resize", f); visualViewport.addEventListener("scroll", f); f(); }
 
+// ---- Troca de comando: a sala continua quando quem criou sai, cai ou some ----
+// Cada troca aumenta a `epoca`. Vale sempre a mais alta: se quem criou voltar achando
+// que ainda comanda, percebe pela época e entra como piloto, no próprio carro.
+let epoca = 0, hid = "", chefePid = -1, listaSala = [], estSala = {}, passaPara = -1, emTroca = 0;
+const CALMA = 2500; // ao acordar, o anfitrião escuta antes de falar: outro pode ter assumido
+const novoHid = () => Math.random().toString(36).slice(2, 10);
+const aparelho = (() => { let v = ""; try { v = localStorage.getItem("ccmAp") || ""; if (!/^[a-z0-9]{8}$/.test(v)) localStorage.setItem("ccmAp", (v = novoHid().padEnd(8, "0"))); } catch {} return v || novoHid(); })();
+const mesmoAp = (a, b) => !a || !b || a === b;
+function guardarPid(id) { try { id >= 0 ? sessionStorage.setItem("ccmPid:" + room, id) : sessionStorage.removeItem("ccmPid:" + room); } catch {} }
+// Quem comandava e recarregou a página retoma a sala sozinho, se ninguém assumiu.
+function guardarDono(v) { try { v ? sessionStorage.setItem("ccmDono:" + room, v) : sessionStorage.removeItem("ccmDono:" + room); } catch {} }
+function eraDono() { try { return +sessionStorage.getItem("ccmDono:" + room) || 0; } catch { return 0; } }
+const quieto = () => !guest && net?.quieto > performance.now();
+function avisarChefe() { if (net && !guest) for (let q of net.reles) q.publicar(RAIZ + room + "/h", { chefe: [epoca, hid] }); }
+function ouvirRival([e, h]) {
+  if (!Number.isInteger(e) || typeof h != "string" || h === hid) return;
+  if (e > epoca || (e == epoca && h < hid)) return cederComando(e);
+  let t = performance.now(); if (t - (net.ultChefe || -9999) > 300) { net.ultChefe = t; avisarChefe(); }
+}
+// Outro celular já comanda esta sala: entra como piloto.
+function cederComando(e) {
+  let sala = room; guardarPid(who); guardarDono(0); fecharSaida();
+  stopNet(true); entrarSala(sala); epoca = e;
+  say("A sala seguiu com outra pessoa no comando. Voltando para o teu carro…");
+}
+// ---- Quem recebe o comando ----
+function minhaVez(n, t, t0, vazia, achou) {
+  if (!emTroca || achou || meuPid < 0 || !n.okEm || t - n.okEm < 700) return false;
+  let pos = listaSala.filter((id) => id !== chefePid && id !== passaPara).indexOf(meuPid); if (pos < 0) return false;
+  // Na sala de espera dá tempo de ir ao WhatsApp mandar o código e voltar.
+  let base = passaPara >= 0 ? 4500 : !S ? 22000 : vazia ? 2000 : 3000;
+  return t - t0 > base + pos * 3000;
+}
+function assumirComando(fica) {
+  let velho = net, foi = chefePid, agora = performance.now(), tela = screen, est = estSala;
+  clearInterval(pulso); clearTimeout(timer); if (velho) desligar(velho);
+  epoca++; guest = false; link = null; emTroca = 0; passaPara = -1; lat = 0; relogio = null; emEspera = false;
+  kind = 2; who = lojaDe = meuPid; chefePid = meuPid; escrita = false; // só um adulto libera a escrita, e de novo a cada comando
+  if (est.lv != null) level = est.lv; if (est.ce != null) climaEsc = est.ce; if (est.pd != null) poderes = !!est.pd;
+  let l = roster.filter((v) => v.id !== meuPid);
+  if (S) for (let a of S.ps) if (!a.bot && !a.chefe && a.id !== meuPid && !l.some((v) => v.id == a.id)) l.push({ id: a.id, k: a.k });
+  // Todo mundo tem alguns segundos para achar o novo comando.
+  roster = [{ id: meuPid, k: S?.ps[me]?.k ?? garage[meuPid], ap: aparelho }, ...l.map((v) => ({ ...v, rem: true, caiu: true, caiuEm: agora }))];
+  if (S) S.ps.forEach((a, i) => {
+    a.rem = !a.bot && !a.chefe && i != me; a.ult = a.d; a.ultP = null; a.sinc = true; a.visto = agora; a.pediu = false; a.aus = false;
+    if (a.id === foi && i != me && !a.out && !fica) a.bot = true;
+  });
+  prontos.delete(foi); peers = [];
+  ligarAnfitriao(() => { if (screen == "lobby") estadoSala(); });
+  telaAcesa(); setTimeout(tirarAusentes, 9000, net);
+  if (S && !S.done) { if (tela != "play") play(); msg("Agora tu comandas a sala!"); }
+  else {
+    if (!S) lobby(); else if (tela == "oficina") { if (!fimTela) abrirRelogio(10); oficina(); } else if (tela != "podio") result();
+    say("Agora tu comandas a sala!");
+  }
+}
+function tirarAusentes(n) {
+  if (n !== net || guest) return;
+  let foram = roster.filter((v) => v.caiu); if (!foram.length) return;
+  if (!correndoAgora()) { roster = roster.filter((v) => !v.caiu); return lobby(); }
+  for (let v of foram) { let a = S.ps.find((q) => q.id == v.id); if (a && !a.bot && !a.out) { a.bot = true; if (!S.done) msg("Robô assumiu o carro de " + names[v.id]); } }
+  conferirProntos();
+}
+// ---- Quem entrega o comando ----
+function sucessor() { return net && !guest ? peers.filter((l) => l.pid >= 0 && l.open !== false).sort((a, b) => (b.visto || 0) - (a.visto || 0))[0] : null; }
+function passarComando(l, fica, fechou) {
+  if (!l || !net || guest || quieto()) return false;
+  if (!fica) roster = roster.filter((v) => v.id != who || correndoAgora());
+  if (S) mandar(l, { s: S, n: corrida, pl: placar });
+  if (temp && screen == "oficina") mandar(l, { te: temp, pr: [...prontos] });
+  cast(dadosSala()); cast({ passa: l.pid, epn: epoca + 1, fica: fica ? 1 : 0, dp: who });
+  let sala = room, e = epoca + 1; guardarPid(who); if (!fechou) guardarDono(0); stopNet(true);
+  if (fica) { entrarSala(sala); epoca = e; }
+  return true;
+}
+function sairDeixando() { let l = sucessor(); fecharSaida(); if (l) passarComando(l); limparEndereco(); home(); if (l) say("A sala " + room + " continua. Volta pelo mesmo código."); }
+function encerrarSala() { fecharSaida(); limparEndereco(); home(); }
+document.body.insertAdjacentHTML("beforeend", '<div id="saida" hidden></div>');
+function fecharSaida() { $("#saida").hidden = true; }
+function painelSaida(t) { let e = $("#saida"); e.innerHTML = '<div class="box col">' + t + B("Voltar", "fecharSaida()") + "</div>"; e.hidden = false; }
+function sairSala() {
+  let l = sucessor();
+  if (!l) return encerrarSala();
+  painelSaida("<h2>Sair da sala?</h2><p><b>" + names[l.pid] + "</b> assume o comando e a sala continua com o código <b>" + room + "</b>. " + (correndoAgora() ? "Um robô segura o teu carro. " : "") + "Volta quando quiser pelo mesmo código.</p>" + B("Sair e deixar rolando", "sairDeixando()", "gold") + B("Encerrar para todos", "encerrarSala()", "red"));
+}
+function escolherComando() {
+  let l = peers.filter((v) => v.pid >= 0);
+  painelSaida("<h2>Passar o comando</h2><p>Quem recebe escolhe a pista e dá a largada. Tu continuas na sala.</p>" + '<div class="quem">' + l.map((v) => B(cara(v.pid) + names[v.pid], "darComando(" + v.pid + ")", "aqua")).join("") + "</div>");
+}
+function darComando(id) { fecharSaida(); if (!passarComando(peers.find((l) => l.pid == id), true)) say(names[id] + " não está mais na sala"); }
+// Sozinho e a página recarregou: abre a mesma sala, com o mesmo código.
+function reabrirSala() { let id = guardado(), sala = room, e = Math.max(epoca, eraDono()); if (names[id] && id < NP) who = id; criarSala(sala, e); }
+// Fechou a aba de vez: entrega o comando antes de sumir.
+addEventListener("pagehide", () => { let l = sucessor(); if (l) { passarComando(l, false, true); home(); } });
+
 // Como jogar: cartões com cenas desenhadas pelo próprio jogo.
 let folha = 0;
 const LICOES = [
@@ -7767,7 +7920,7 @@ const LICOES = [
     () => cena(4, 4, () => {}, () => { let g = [podioLista, podioT, podioTitulo]; podioLista = [0, 1, 2].map((i) => ({ id: i, k: garage[i], txt: ["1:12.4", "1:13.1", "1:13.9"][i] })); podioT = performance.now() - 5200; podioTitulo = "OS 3 PRIMEIROS SOBEM NO PÓDIO"; desenharPodio(performance.now()); [podioLista, podioT, podioTitulo] = g; })],
   ["Os chefes", "<b>Frank Matador</b> vem no Maverick preto e é o mais rápido. <b>Dona Lene</b> vem no Prisma prata e fecha quem tenta passar. Na <b>1ª corrida</b> dá para passar deles nas primeiras voltas, mas na última eles ficam blindados; depois aparecem a cada 4, e no meio e no fim vêm juntos.", "Eles <b>não ocupam lugar</b> na tabela nem tiram ponto de ninguém. Cada chefe que ficar atrás de ti vale <b>+5 pontos</b> e R$&nbsp;1.000. Cada vitória sobre eles libera um <b>prêmio</b> para usar na Garagem, e quem passa os dois juntos vira o <b>Dono da Área</b>, de coroa e carro dourado.",
     () => cena(9, 4, () => {}, () => { rect(0, 0, W, H, "#120709"); let g = c.createRadialGradient(W / 2, H * 0.7, 20, W / 2, H * 0.7, W * 0.6); g.addColorStop(0, "#7d1410"); g.addColorStop(1, "#0a0608"); rect(0, 0, W, H, g); rect(0, H * 0.8, W, 4, "#ff3b30"); car(0, W * 0.4, H * 0.86, 3, 0, 1, FRANK, 0.4); TURMA.cabeca(c, 8, W * 0.72, H * 0.36, 66, "ok"); TURMA.cabeca(c, 9, W * 0.88, H * 0.5, 66, "ok"); })],
-  ["Sala da família", "Cada um no próprio celular, até <b>10 pilotos</b>. Uma pessoa cria a sala e manda o código, o link ou o QR code.", "<b>Bolinha verde</b> é gente; <b>🤖</b> é robô. Quem chega no meio toca num robô e assume o carro. Na corrida, <b>😄</b> manda reação; fora dela, tem o <b>chat</b>, que começa só com frases prontas.",
+  ["Jogar com os amigos", "Cada um no próprio celular, até <b>10 pilotos</b>. Uma pessoa cria a sala e manda o código, o link ou o QR code.", "<b>Bolinha verde</b> é gente; <b>🤖</b> é robô. Quem chega no meio toca num robô e assume o carro. Se quem criou <b>sair</b>, outra pessoa assume o comando e a sala continua; para voltar, é só usar o mesmo código. Na corrida, <b>😄</b> manda reação; fora dela, tem o <b>chat</b>, que começa só com frases prontas.",
     () => cena(3, 2, (a) => { por_(a, 200, 0); }, () => { rect(0, 0, W, H, "#0b1f2ccc"); for (let i = 0; i < 3; i++) { let x = W / 2 + (i - 1) * 250, y = 235 + (i == 1 ? -20 : 20); c.save(); c.translate(x, y); c.rotate((i - 1) * 0.06); path([-108, -66, 108, -66, 108, 66, -108, 66], "#0a1017", "#dfe7ec", 5); rect(-98, -56, 196, 112, ["#ffb27a", "#5a3a8a", "#1088d0"][i]); rect(-98, 14, 196, 42, ["#2f8f5b", "#3a3f60", "#e6c077"][i]); c.drawImage(traseira(garage[i], i), -62, -48, 124, 100); c.restore(); label(names[i], x, y + 106, 24, colors[i], 5); } label("CÓDIGO  KBQE", W / 2, 90, 42, gold, 7); })],
 ];
 function por_(a, seg, x) { a.d = seg * SEG; a.x = x; }
@@ -7897,7 +8050,7 @@ function home() {
   ui.innerHTML =
     '<div class="home col">' +
     B("Temporada <span>★</span>", "mode=3;setup(0)", "gold") +
-    B("Sala da família <span>10P</span>", "online()", "sala8") +
+    B("Jogar com os amigos", "online()", "sala8") +
     '<div class="row">' + B("Corrida", "mode=1;setup(0)", "red") + B("Dupla", "mode=3;setup(1)", "aqua") + "</div>" +
     B("Lista do Matador <span>💀</span>", "telaLista()", "listam") +
     '<div class="row quatro">' +
@@ -8311,7 +8464,7 @@ function pauseGame() {
   if (net) {
     // Na sala a corrida não para: o aviso aparece por cima.
     keys.fill(0); teclas.fill(0); apertadas.clear(); touches.clear();
-    ui.innerHTML = '<div class="box col"><div class="sala">' + convite() + '<div class="col"><h2>Corrida em andamento</h2><p>Quem entrar agora assume um robô.</p>' + B("Continuar correndo", "ui.innerHTML=''", "gold") + row(B(ativo ? "Som ligado" : "Som desligado", "mudarSom();pauseGame()") + B(rotuloMusica(), "mudarMusica();pauseGame()") + B(fxTxt(), "mudarFx();pauseGame()")) + "<small>" + (guest ? "Se sair, um robô assume o seu carro." : "Você criou a sala. Se sair, ela fecha para todos.") + "</small>" + B("Sair", "limparEndereco();home()") + "</div></div></div>";
+    ui.innerHTML = '<div class="box col"><div class="sala">' + convite() + '<div class="col"><h2>Corrida em andamento</h2><p>Quem entrar agora assume um robô.</p>' + B("Continuar correndo", "ui.innerHTML=''", "gold") + row(B(ativo ? "Som ligado" : "Som desligado", "mudarSom();pauseGame()") + B(rotuloMusica(), "mudarMusica();pauseGame()") + B(fxTxt(), "mudarFx();pauseGame()")) + "<small>" + (guest ? "Se sair, um robô assume o seu carro." : sucessor() ? "Se sair, outra pessoa assume o comando e a corrida continua." : "Só tem você na sala. Se sair, ela fecha.") + "</small>" + B("Sair", "sairSala()") + "</div></div></div>";
     return;
   }
   page(
