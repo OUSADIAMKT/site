@@ -6,7 +6,8 @@ import { PGlite } from "@electric-sql/pglite";
 
 process.env.ORIGENS_DO_SITE = "https://ousadiamarketing.com.br";
 const { usarBanco } = await import("../api/_db.js");
-const { default: handler, feio, limpar, tituloDaCidade } = await import("../api/jogo-rank.js");
+const { default: rota, feio, limpar, tituloDaCidade, semanaDe } = await import("../api/jogo-rank.js");
+let handler = rota;
 const sql = readFileSync(new URL("../banco/06-jogo-rank.sql", import.meta.url), "utf8");
 
 async function banco() {
@@ -23,7 +24,7 @@ async function banco() {
         return { data: r.rows[0].d };
       } catch (error) { return { error }; }
     },
-    from: () => ({ delete: () => ({ eq: (_a, j) => ({ eq: async (_b, c) => { await pg.query("delete from jogo_rank where jogo=$1 and chave=$2", [j, c]); return {}; } }) }) }),
+    from: () => ({ delete: () => { const q = [], v = []; const f = (op) => (c, x) => { v.push(x); q.push(`${c} ${op} $${v.length}`); return o; }; const o = { eq: f("="), neq: f("<>"), like: f("like"), then: (a, b) => pg.query(`delete from jogo_rank where ${q.join(" and ")}`, v).then(() => ({}), (error) => ({ error })).then(a, b) }; return o; } }),
   });
   return pg;
 }
@@ -81,4 +82,31 @@ test("nomes comuns passam; sem a tabela responde 503", async () => {
   usarBanco({ rpc: async () => ({ error: { message: "relation does not exist" } }) });
   assert.equal((await chamar("GET", { jogo: "sos-banzeiro" })).codigo, 503);
   usarBanco(null);
+});
+
+test("semana zera na segunda de Belém, cidades somam os 5 melhores e apagar tira de tudo", async () => {
+  assert.equal(semanaDe(Date.parse("2026-12-28T02:59:00Z")), "2026w52", "domingo 23h59 em Belém");
+  assert.equal(semanaDe(Date.parse("2026-12-28T03:00:00Z")), "2026w53", "segunda 0h em Belém");
+  assert.equal(semanaDe(Date.parse("2027-01-04T12:00:00Z")), "2027w01");
+  // processo novo: a limpeza roda uma vez por semana em cada um
+  handler = (await import("../api/jogo-rank.js?novo")).default;
+  const pg = await banco();
+  try {
+    await pg.query("insert into jogo_rank(jogo,chave,nome,cidade,pontos) values ('sos-banzeiro-2020w01',$1,'Velha','Altamira',99)", [K(9)]);
+    for (let i = 1; i <= 6; i++) await chamar("POST", jogada(i, "Ana", i * 10));
+    let r = await chamar("POST", jogada(7, "Beto", 150, "santarém"));
+    assert.equal(r.corpo.semana.total, 7);
+    assert.equal(r.corpo.semana.eu.pos, 1);
+    assert.deepEqual(r.corpo.cidades.map((c) => [c.cidade, c.pontos, c.gente]), [["Altamira", 200, 6], ["Santarém", 150, 1]]);
+    const velhas = await pg.query("select count(*)::int n from jogo_rank where jogo = 'sos-banzeiro-2020w01'");
+    assert.equal(velhas.rows[0].n, 0, "semana passada não fica guardada");
+    await chamar("POST", { jogo: "sos-banzeiro", chave: K(7), apagar: true });
+    r = await chamar("GET", { jogo: "sos-banzeiro" });
+    assert.equal(r.corpo.total, 6);
+    assert.equal(r.corpo.semana.total, 6);
+    await pg.exec("reset role; drop function jogo_rank_cidades(text); set role service_role");
+    r = await chamar("GET", { jogo: "sos-banzeiro" });
+    assert.equal(r.codigo, 200, "sem a função de cidades o rank continua");
+    assert.equal(r.corpo.cidades, null);
+  } finally { usarBanco(null); await pg.close(); }
 });

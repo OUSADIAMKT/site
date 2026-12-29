@@ -52,9 +52,25 @@ begin
   return jogo_rank_lista(p_jogo, p_chave, 50);
 end $$;
 
+-- Cidade contra cidade: soma dos 5 melhores de cada uma, para cidade grande não
+-- ganhar só por ter mais gente.
+create or replace function public.jogo_rank_cidades(p_jogo text)
+returns jsonb language sql stable set search_path = public as $$
+  with r as (
+    select cidade, pontos, row_number() over (partition by cidade order by pontos desc, atingido_em) as n
+    from jogo_rank where jogo = p_jogo
+  ), c as (
+    select cidade, sum(pontos) filter (where n <= 5) as pontos, count(*) as gente from r group by cidade
+  ), o as (
+    select row_number() over (order by pontos desc, cidade) as pos, cidade, pontos, gente from c
+  )
+  select coalesce(jsonb_agg(jsonb_build_object('pos', pos, 'cidade', cidade, 'pontos', pontos, 'gente', gente) order by pos), '[]'::jsonb)
+  from o where pos <= 30
+$$;
+
 grant all on public.jogo_rank to service_role;
 revoke all on public.jogo_rank from anon, authenticated;
-revoke execute on function public.jogo_rank_lista(text, text, int), public.jogo_rank_salvar(text, text, text, text, int) from public, anon, authenticated;
-grant execute on function public.jogo_rank_lista(text, text, int), public.jogo_rank_salvar(text, text, text, text, int) to service_role;
+revoke execute on function public.jogo_rank_lista(text, text, int), public.jogo_rank_salvar(text, text, text, text, int), public.jogo_rank_cidades(text) from public, anon, authenticated;
+grant execute on function public.jogo_rank_lista(text, text, int), public.jogo_rank_salvar(text, text, text, text, int), public.jogo_rank_cidades(text) to service_role;
 
 select pg_notify('pgrst', 'reload schema');

@@ -498,7 +498,7 @@ certificado sozinho na primeira visita; ele só emite para domínio cadastrado
   `banco/03-permissoes.sql`, depois recarregar o cache do PostgREST
   (`sudo -u postgres psql -d crm -c "select pg_notify('pgrst', 'reload schema')"`).
   Os dois podem rodar de novo. Para desfazer o 05: `banco/05-ltv-reversao.sql` (apaga as tabelas novas).
-- **Rank dos jogos do site:** `banco/06-jogo-rank.sql` (tabela `jogo_rank`, fora do
+- **Rank dos jogos do site:** `banco/06-jogo-rank.sql` (tabela `jogo_rank`, com semana, geral e cidades, fora do
   resto do CRM), lido por `/api/jogo-rank`. É a exceção à regra acima: sem a
   tabela a rota responde 503 e o jogo mostra o rank do próprio celular. Aplicar:
   `sudo -u postgres psql -v ON_ERROR_STOP=1 --single-transaction -d crm -f /opt/ousadia-crm/atual/banco/06-jogo-rank.sql`.

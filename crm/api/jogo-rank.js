@@ -5,6 +5,10 @@
 //   POST {jogo, chave, nome, cidade, pontos, tempo}   entra ou melhora
 //   POST {jogo, chave, apagar: true} sai da lista
 //
+// A resposta traz a lista geral no topo e, junto, `semana` (mesmo formato, zera
+// toda segunda, no horário de Belém) e `cidades` (soma dos 5 melhores de cada).
+// A semana mora na mesma tabela, com o jogo escrito como "sos-banzeiro-2026w53".
+//
 // Porta pública, como /api/lead: confere origem, freia por IP e valida tudo.
 // O freio é folgado porque uma escola inteira sai pelo mesmo IP.
 // O placar vem do celular, então dá para trapacear. O teto por segundo de jogo
@@ -62,6 +66,33 @@ function excedeu(ip) {
   return r.contagem > LIMITE;
 }
 
+/** Semana ISO no horário de Belém (UTC-3): "2026w53". */
+export function semanaDe(ms = Date.now()) {
+  const d = new Date(ms - 3 * 3600_000);
+  d.setUTCHours(0, 0, 0, 0);
+  d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7)); // quinta da mesma semana
+  const ano = d.getUTCFullYear();
+  const n = Math.ceil(((d - Date.UTC(ano, 0, 1)) / 86400_000 + 1) / 7);
+  return `${ano}w${String(n).padStart(2, "0")}`;
+}
+
+let limpou = null;
+/** Nome e cidade não ficam guardados depois que a semana passa. */
+async function limparSemanas(jogo, atual) {
+  if (limpou === atual) return;
+  limpou = atual;
+  const d = await db().from("jogo_rank").delete().like("jogo", `${jogo}-%`).neq("jogo", atual);
+  if (d.error) throw d.error;
+}
+
+/** O que é enfeite não derruba o rank: se falhar, a resposta sai sem ele. */
+async function talvez(promessa) {
+  try {
+    const r = await promessa;
+    return r?.error ? null : r?.data ?? null;
+  } catch { return null; }
+}
+
 const origensPermitidas = () => String(process.env.ORIGENS_DO_SITE || "https://ousadiamarketing.com.br,https://www.ousadiamarketing.com.br")
   .split(",").map((o) => o.trim().replace(/\/$/, "")).filter(Boolean);
 
@@ -97,9 +128,10 @@ export default async function handler(req, res) {
   if (req.method === "POST" && !chave) return res.status(400).json({ error: "Falta a chave do jogador." });
 
   try {
-    let r;
+    let r, semana;
+    const jogoSemana = `${c.jogo}-${semanaDe()}`;
     if (req.method === "POST" && c.apagar === true) {
-      const d = await db().from("jogo_rank").delete().eq("jogo", c.jogo).eq("chave", chave);
+      const d = await db().from("jogo_rank").delete().like("jogo", `${c.jogo}%`).eq("chave", chave);
       if (d.error) throw d.error;
       return res.status(200).json({ ok: true });
     }
@@ -113,11 +145,17 @@ export default async function handler(req, res) {
         return res.status(400).json({ error: "Placar inválido." });
       }
       r = await db().rpc("jogo_rank_salvar", { p_jogo: c.jogo, p_chave: chave, p_nome: nome, p_cidade: tituloDaCidade(cidade), p_pontos: pontos });
+      if (!r.error) {
+        semana = await talvez(db().rpc("jogo_rank_salvar", { p_jogo: jogoSemana, p_chave: chave, p_nome: nome, p_cidade: tituloDaCidade(cidade), p_pontos: pontos }));
+        await limparSemanas(c.jogo, jogoSemana).catch((e) => console.error("[jogo-rank] limpeza:", e.message || e));
+      }
     } else {
       r = await db().rpc("jogo_rank_lista", { p_jogo: c.jogo, p_chave: chave, p_limite: 50 });
     }
     if (r.error) throw r.error;
-    return res.status(200).json(r.data);
+    semana ??= await talvez(db().rpc("jogo_rank_lista", { p_jogo: jogoSemana, p_chave: chave, p_limite: 50 }));
+    const cidades = await talvez(db().rpc("jogo_rank_cidades", { p_jogo: c.jogo }));
+    return res.status(200).json({ ...r.data, semana, cidades });
   } catch (e) {
     console.error("[jogo-rank]", e.message || e);
     return res.status(503).json({ error: "Rank fora do ar agora." });
