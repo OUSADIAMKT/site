@@ -83,3 +83,62 @@ test("canal inválido, mensagem gigante e rajada não derrubam nada", async () =
   assert.equal(s.sala.canais.size, 0);
   s.parar();
 });
+
+const SEG = "segredo12345", SEG2 = "outro1234567";
+const pede = async (base, texto) => {
+  const ws = new WebSocket(`ws://${base}${CAMINHO}`, { origin: ORIGEM });
+  ws.recebidas = [];
+  ws.on("message", (d) => ws.recebidas.push(d.toString()));
+  await once(ws, "open");
+  ws.send(texto);
+  await espera(40);
+  return ws;
+};
+
+test("só quem sabe o segredo comanda a sala", async () => {
+  const s = await subir({ guarda: 120 });
+  const dono = await pede(s.base, `S faturar/ABCDEF/h\n${SEG}`);
+  assert.deepEqual(dono.recebidas, ["K"]);
+  const conv = await pede(s.base, "S faturar/ABCDEF/c/aa");
+  const intruso = await pede(s.base, `S faturar/ABCDEF/h\n${SEG2}`);
+  assert.deepEqual(intruso.recebidas, ["X"]);
+  assert.deepEqual((await pede(s.base, "S faturar/ABCDEF/h")).recebidas, ["X"], "sem segredo também não");
+  // Convidado não fala no lugar de quem comanda.
+  const outro = await pede(s.base, "S faturar/ABCDEF/c/bb");
+  outro.send('P faturar/ABCDEF/c/aa\n{"mal":1}');
+  outro.send('P faturar/ABCDEF/t\n{"mal":1}');
+  dono.send('P faturar/ABCDEF/c/aa\n{"bem":1}');
+  await espera(50);
+  assert.deepEqual(conv.recebidas, ["K", 'faturar/ABCDEF/c/aa\n{"bem":1}']);
+  // Quem estava na sala assume com o mesmo segredo, inclusive logo depois de ela esvaziar.
+  dono.close();
+  await espera(40);
+  assert.deepEqual((await pede(s.base, `S faturar/ABCDEF/h\n${SEG2}`)).recebidas, ["X"], "vaga guardada");
+  const novo = await pede(s.base, `S faturar/ABCDEF/h\n${SEG}`);
+  assert.deepEqual(novo.recebidas, ["K"]);
+  novo.close();
+  await espera(200);
+  assert.deepEqual((await pede(s.base, `S faturar/ABCDEF/h\n${SEG2}`)).recebidas, ["K"], "depois do prazo, o código fica livre");
+  assert.deepEqual((await pede(s.base, "S faturar/QWERTY/h")).recebidas, ["X"], "sala nova exige segredo");
+  s.parar();
+});
+
+test("uma conexão, uma sala; e teto por internet", async () => {
+  const s = await subir({ porIp: 3, novasPorMinuto: 6 });
+  const a = await pede(s.base, "S egua/ABCDEF/t");
+  a.send("S egua/GHJKLM/t");
+  await once(a, "close");
+  const dono = await pede(s.base, `S egua/ABCDEF/h\n${SEG}`);
+  const b = await pede(s.base, "S egua/GHJKLM/t");
+  b.send("P egua/ABCDEF/h\n1");
+  await espera(40);
+  assert.deepEqual(dono.recebidas, ["K"], "não fala com sala em que não está");
+  await pede(s.base, "S egua/ABCDEF/t");
+  const cheio = async () => { const ws = new WebSocket(`ws://${s.base}${CAMINHO}`, { origin: ORIGEM }); ws.on("error", () => {}); return (await once(ws, "unexpected-response"))[1].statusCode; };
+  assert.equal(await cheio(), 429, "conexões ao mesmo tempo");
+  dono.close(); b.close();
+  await espera(40);
+  await pede(s.base, "S egua/ABCDEF/t");
+  assert.equal(await cheio(), 429, "tentativas por minuto");
+  s.parar();
+});
