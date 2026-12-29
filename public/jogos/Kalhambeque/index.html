@@ -514,6 +514,36 @@ body:has(main .box) #pads.corrida .pad { visibility: hidden; }
 #pads .lado .setas::before { inset: -40px -8px -40px -20px; }
 #pads .lado .losango::after { inset: -14px -8px -40px -8px; }
 @media (max-width: 700px) { #pads .setas .seta { width: 58px; height: 58px; } }
+
+/* Versão 26: tela de resultado */
+.box:has(.res) { width: min(95vw, 1180px); max-height: 97vh; padding: 1.6vh 1.4vw; background: linear-gradient(135deg, #0a1826f5, #14102cf5); overflow: hidden auto; }
+.res { display: grid; grid-template-columns: 31% 1fr; gap: 1.2vh 1.4vw; text-align: left; }
+.res small { font-size: 0.72em; }
+.heroi { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; overflow: hidden; border-radius: 1em; padding: 1.2vh 0.6vw; text-align: center; background: radial-gradient(circle at 50% 62%, color-mix(in srgb, var(--cv) 62%, #0a1020), #0a1020 78%); border: 2px solid var(--cv); isolation: isolate; }
+.heroi::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(105deg, #fff0 42%, #ffffff4d 50%, #fff0 58%) 160% 0 / 300% 100% no-repeat; animation: varre 3.4s 0.5s ease-in-out infinite; }
+@keyframes varre { 0% { background-position: 160% 0; } 55%, 100% { background-position: -60% 0; } }
+.raios { position: absolute; left: 50%; top: 60%; width: 190%; aspect-ratio: 1; margin: -95% 0 0 -95%; z-index: -1; opacity: 0.32; background: repeating-conic-gradient(#fff3b8 0 7deg, #fff0 7deg 20deg); -webkit-mask: radial-gradient(#000, #0000 62%); mask: radial-gradient(#000, #0000 62%); animation: girar 40s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+.heroi h2 { font-size: 1.75em; line-height: 1; color: #ffd349; text-shadow: 0 3px 0 #0a1020, 0 0 22px var(--cv); } .heroi h2 em { display: block; font-size: 0.5em; color: #fff; letter-spacing: 0; margin-top: 0.3em; }
+.figura { position: relative; width: 100%; height: 40vh; max-height: 330px; }
+.figura .rosto { position: absolute; left: 50%; top: 0; height: 76%; transform: translateX(-50%); animation: pulo 0.9s ease-in-out infinite alternate; } @keyframes pulo { to { transform: translate(-50%, -4%); } }
+.figura .carro { position: absolute; left: 50%; bottom: 0; width: 92%; max-height: 62%; object-fit: contain; object-position: bottom; transform: translateX(-50%); filter: drop-shadow(0 6px 5px #000a); animation: chega 0.7s cubic-bezier(0.15, 0.9, 0.3, 1.1) both; } @keyframes chega { from { transform: translateX(-190%); } }
+.heroi > small { color: #fff; opacity: 0.92; font-size: 0.8em; }
+.placar { display: flex; flex-direction: column; gap: 0.8vh; min-width: 0; }
+.selos { display: flex; flex-wrap: wrap; gap: 0.4em; } .selos span { font-size: 0.72em; background: #ffffff14; border-radius: 2em; padding: 0.28em 0.8em; color: #e8f2ef; white-space: nowrap; } .selos i { font-style: normal; font-weight: 900; }
+.placar ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55vh; flex: 1; }
+.placar li { position: relative; display: grid; grid-template-columns: 1.9em 2em minmax(0, 1.5fr) minmax(0, 1.15fr) 3.3em 3.6em; align-items: center; gap: 0.5em; min-height: 6.6vh; padding: 0 0.7em 0 0.25em; border-radius: 0.6em; overflow: hidden; background: #ffffff0d; border-left: 5px solid var(--c); font-size: 0.86em; animation: entra 0.42s var(--d) cubic-bezier(0.2, 0.9, 0.3, 1.1) both; isolation: isolate; }
+@keyframes entra { from { opacity: 0; transform: translateX(60px); } }
+.placar li::before { content: ""; position: absolute; z-index: -1; inset: 0 auto 0 0; width: var(--p); background: linear-gradient(90deg, color-mix(in srgb, var(--c) 8%, #0000), color-mix(in srgb, var(--c) 46%, #0000)); animation: enche 0.9s calc(var(--d) + 0.25s) ease-out both; } @keyframes enche { from { width: 0; } }
+.placar li.eu { outline: 2px solid #ffcf46; outline-offset: -2px; background: #ffcf4626; }
+.placar .pos { display: grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%; background: #0a1826; color: #fff; font-style: italic; font-weight: 1000; } .m1 .pos { background: linear-gradient(#fff0a8, #f0a51c); color: #2a1a00; } .m2 .pos { background: linear-gradient(#fff, #a9b6c0); color: #17202a; } .m3 .pos { background: linear-gradient(#ffcf9a, #b56a30); color: #2a1200; }
+.placar .cara { margin: 0; height: 2.1em; width: 2.1em; } .placar .nome { font-weight: 900; color: var(--c); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.05; } .placar .nome small, .placar .info small { color: #c4d6d8; font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+.placar .info { color: #e6f0ee; font-variant-numeric: tabular-nums; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .placar .ganho { color: #7ff0a4; font-weight: 900; text-align: right; white-space: nowrap; } .placar .total { text-align: right; font-weight: 1000; font-style: italic; font-size: 1.16em; color: #fff; white-space: nowrap; } .placar .total small { display: inline; font-size: 0.55em; margin-left: 0.25em; font-style: normal; }
+.res footer { grid-column: 1 / -1; } .res footer button { min-height: 44px; padding-block: 0.45em; } .res footer .premio { margin: 0 0 1vh; } .res footer > small { text-align: center; margin-bottom: 0.6vh; }
+@media (orientation: portrait) { .res { grid-template-columns: 1fr; } .figura { height: 22vh; } }
+@media (prefers-reduced-motion: reduce) { .res *, .res *::before, .heroi::after { animation: none !important; } }
+.placar .menos { color: #ffb0a0; }
+.placar:has(li:nth-child(9)) li { min-height: 5.1vh; font-size: 0.78em; } .placar:has(li:nth-child(9)) ol { gap: 0.35vh; } .placar:has(li:nth-child(9)) .cara { height: 1.8em; } .res:has(li:nth-child(9)) .figura { height: 34vh; } .res:has(li:nth-child(9)) footer .premio { padding: 3px 12px; margin-bottom: 0.7vh; font-size: 0.78em; } .res:has(li:nth-child(9)) footer button { min-height: 40px; }
 .ousadia { color: #fff7d6; font-size: 0.85em; text-align: center; padding: 0.35em; min-height: 30px; text-shadow: 0 2px 3px #0a1e29, 0 0 6px #0a1e29; }
 </style></head><body>
 <canvas id="scene"></canvas><button id="som" onclick="mudarSom()">Som ligado</button><button id="cheia" onclick="alternarCheia()"></button><main></main><div id="pads"></div><div id="toast"></div><div id="turn"><div><strong>↻</strong><h2>Vire o celular</h2><br>O Kalhambeque se joga com o celular deitado. Desative o bloqueio de rotação.</div></div>
@@ -5978,8 +6008,8 @@ class Rele {
 // cada convidado dirige o próprio carro e manda a posição dele.
 const LONGE = 24000; // até aqui a diferença se corrige andando, sem pulo
 const SITE = "https://ousadiamarketing.com.br/jogos/Kalhambeque/",
-  VERSAO = 25,
-  PREFIXO = "ccm-ousadia-v25-",
+  VERSAO = 26,
+  PREFIXO = "ccm-ousadia-v26-",
   LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ",
   MAXSALA = 8;
 let timer, link, ultimoNet = 0, robos = true, placar = {}, meuPid = -1, prazo = 0, trava = null, corrida = 0, tempSala = true, emEspera = false, abrindo = null;
@@ -6983,19 +7013,20 @@ function resultadoTemporada() {
   let eu = net ? S.ps[me]?.id : who, ult = S.final, camp = classTemp();
   if (ult) {
     if (!S.contou) { S.contou = true; stats[camp[0].id] = (stats[camp[0].id] || 0) + 1; try { localStorage.ccm = JSON.stringify(stats); } catch {} if (!guest) { try { localStorage.removeItem(net ? "ccmTempSala" : "ccmTemporada"); } catch {} } }
-    page("result",
-      "<h2>" + cara(camp[0].id, "festa") + names[camp[0].id] + " venceu a temporada!</h2><small>" + (S.chefe ? fraseFrank() : "Frank Matador entrega a chave da garagem.") + "</small>" + premioTxt() +
-        '<div class="tabela">' + camp.map((q, i) => '<p class="lin' + (q.id == eu ? " eu" : "") + '"><b>' + (i + 1) + 'º</b><span style="color:' + colors[q.id] + '">' + cara(q.id) + names[q.id] + "</span><span>" + temp.pts[q.id] + " pts</span><span>" + (temp.mat?.[q.id] ? "💀 ×" + temp.mat[q.id] + " • " : "") + temp.ab[q.id] + " destruídos</span></p>").join("") + "</div>" +
-        (guest ? "<p>Esperando " + (dono || "o anfitrião") + "…</p>" : row(B(net ? "Voltar à sala" : "Sair", net ? "voltarSala()" : "home()") + B("Nova temporada", "novaTemporada()", "gold"))),
-      null);
+    telaResultado({
+      titulo: "🏆 " + names[camp[0].id] + "<em>venceu a temporada!</em>", sub: S.chefe ? fraseFrank() : "Frank Matador entrega a chave da garagem.", topo: camp[0],
+      linhas: camp.map((q, i) => ({ id: q.id, k: q.k, eu: q.id == eu, info: (temp.mat?.[q.id] ? "💀 ×" + temp.mat[q.id] + " " : "") + temp.ab[q.id] + " 💥", ganho: i ? "−" + (temp.pts[camp[0].id] - temp.pts[q.id]) : "👑", total: temp.pts[q.id] })),
+      rodape: premioTxt(), botoes: guest ? "<p>Esperando " + (dono || "o anfitrião") + "…</p>" : row(B(net ? "Voltar à sala" : "Sair", net ? "voltarSala()" : "home()") + B("Nova temporada", "novaTemporada()", "gold")),
+    });
     return;
   }
   let ordemP = S.order.map((id) => S.ps.find((a) => a.id == id));
-  page("result",
-    "<h2>" + cara(S.order[0], "festa") + names[S.order[0]] + " venceu!</h2><small>Corrida " + (temp.i + 1) + " de " + temp.lista.length + " • " + maps[S.map] + " • " + (S.recorde ? "<b>Novo recorde da pista: " + recTxt(S.map) + "</b>" : S.chefe ? "<b>" + fraseFrank() + "</b>" : "Quem vence larga em último na próxima") + "</small>" + premioTxt() + melhorTxt() +
-      '<div class="tabela">' + ordemP.map((a, i) => '<p class="lin' + (a.id == eu ? " eu" : "") + '"><b>' + (i + 1) + 'º</b><span style="color:' + colors[a.id] + '">' + cara(a.id) + names[a.id] + "</span><span>" + (a.tfim ? tempo(a.tfim) : "–") + "</span><span>" + (a.chefe ? "chefão, não pontua" : "<b>+" + a.pontos + " pts</b> • " + (a.matador ? "💀".repeat(a.matador) + " • " : "") + reais(a.premio + a.extra + (a.din || 0)) + " • " + (a.moe || 0) + " moedas" + (a.ab ? " • " + a.ab + " 💥" : "")) + "</span></p>").join("") + "</div>" +
-      B('Ir para a oficina <span id="tempo"></span>', "oficina()", "gold"),
-    null);
+  telaResultado({
+    titulo: names[S.order[0]] + "<em>venceu a corrida!</em>", sub: "Corrida " + (temp.i + 1) + " de " + temp.lista.length + " • " + maps[S.map], topo: ordemP[0],
+    selos: selosCorrida().concat([S.chefe ? ["💀", "Chefes", fraseFrank()] : ["↕", "Próxima", "quem vence larga em último"]]),
+    linhas: ordemP.map((a) => ({ id: a.id, k: a.k, eu: a.id == eu, info: (a.tfim ? tempo(a.tfim) : "não completou") + (a.chefe ? "" : "<small>" + reais(a.premio + a.extra + (a.din || 0)) + (a.ab ? " • " + a.ab + " 💥" : "") + "</small>"), ganho: a.chefe ? "chefe" : "+" + a.pontos + (a.matador ? " 💀" : ""), total: a.chefe ? null : temp.pts[a.id] })),
+    rodape: premioTxt(), botoes: row(B('Ir para a oficina <span id="tempo"></span>', "oficina()", "gold")),
+  });
   // O resultado também não espera para sempre.
   fimTela = performance.now() + 12000;
 }
@@ -7073,24 +7104,26 @@ function abrirPodio() {
   podioTitulo = fim ? "CAMPEÕES DA TEMPORADA" : "PÓDIO • " + maps[S.map].toUpperCase();
   let mv = !fim && melhorVolta(); podioVolta = mv ? { id: mv.id, t: mv.melhor } : null;
   podioSub = S.chefe ? "💀 " + fraseFrank() : "";
-  tocar("chegada");
+  festaSons = new Set(); if (!nivelFx()) tocar("chegada");
   page("podio", "", null);
   ui.innerHTML = '<div class="pular">' + B("Ver resultado", "fecharPodio()", "gold") + "</div>";
 }
 function fecharPodio() { if (screen == "podio") result(); }
-function piloto(x, y, z, p, taca, t) {
+function piloto(x, y, z, p, taca, t, o = {}) {
   c.save(); c.translate(x, y); c.scale(z, z);
-  let cor = colors[p], q = tons(cor), pula = Math.abs(sin(t * 5 + p)) * (taca ? 7 : 3), bra = sin(t * 5 + p) * 4;
+  let cor = colors[p], q = tons(cor), pula = Math.abs(sin(t * 5 + p)) * (o.alto ?? (taca ? 7 : 3)), bra = sin(t * 5 + p) * 4;
   dot(0, 0, 24, "#0a182455", null, 0, 5); c.translate(0, -pula);
   for (let l of [-1, 1]) { svg(`M${l * 8} -34 L${l * 11} -4`, null, ink, 16); svg(`M${l * 8} -34 L${l * 11} -6`, null, "#27364a", 10.5); svg(`M${l * 7} -2 L${l * 19} -2`, null, ink, 9); svg(`M${l * 8} -2 L${l * 18} -2`, null, "#eef2f4", 4); }
   svg("M-18 -72 Q0 -80 18 -72 L15 -32 Q0 -27 -15 -32Z", dg(-76, -30, q.luz, q.base, q.som), ink, 3.4); svg("M0 -76 L0 -31", null, "#fff8e2", 5); svg("M-15 -38 L15 -38", null, ink, 5);
   let mao = taca ? [[-33, -104 + bra], [41, -92]] : [[-33, -98 + bra], [33, -98 - bra]];
+  if (o.mao) mao = mao.map((v, i) => o.mao[i] || v);
   for (let [i, l] of [-1, 1].entries()) { let [mx, my] = mao[i]; svg(`M${l * 16} -68 Q${l * 34} -78 ${mx} ${my}`, null, ink, 13); svg(`M${l * 16} -68 Q${l * 34} -78 ${mx} ${my}`, null, q.base, 8); dot(mx, my, 5.5, "#eef2f4", ink, 2.4); }
-  cabeca(0, -92, 19, p, false, taca ? "festa" : "ok");
+  cabeca(0, -92, 19, p, false, o.humor || (taca ? "festa" : "ok"));
   if (taca) { c.translate(43, -100); c.rotate(0.12 + bra * 0.012); c.scale(0.78, 0.78); svg("M-20 -34 Q-36 -32 -28 -16 Q-22 -8 -14 -10 M20 -34 Q36 -32 28 -16 Q22 -8 14 -10", null, ink, 8); svg("M-20 -34 Q-36 -32 -28 -16 Q-22 -8 -14 -10 M20 -34 Q36 -32 28 -16 Q22 -8 14 -10", null, "#ffca32", 4); svg("M-22 -40 L22 -40 Q22 -8 4 -4 L4 4 L14 8 L14 14 L-14 14 L-14 8 L-4 4 L-4 -4 Q-22 -8 -22 -40Z", dg(-40, 14, "#fff6c0", "#ffca32", "#c47f08"), ink, 3.4); svg("M-13 -34 Q-13 -18 -7 -12", null, "#ffffff", 3); }
   c.restore();
 }
 function desenharPodio(agora) {
+  if (nivelFx() && podioLista.length) return podioEpico(agora);
   let t = (agora - podioT) / 1000, meio = W / 2, chao = H - 34, f = fundo(S.map);
   if (!podioLista.length) return;
   let fw = Math.max(W, (FW * (H - 90)) / FH); c.drawImage(f, meio - fw / 2, 0, fw, H - 90); rect(0, H - 92, W, 92, misturar(visual(S.map, S.clima ?? 1).chao[0], "#0a1624", 0.35));
@@ -7107,7 +7140,7 @@ function desenharPodio(agora) {
     path([x - w2, chao, x - w2, topo, x + w2, topo, x + w2, chao], dg(topo, chao, misturar(cor, "#ffffff", 0.35), cor, misturar(cor, "#0a1020", 0.45)), ink, 5); rect(x - w2 + 4, topo + 3, larg - 8, 7, "#ffffff77");
     semPiloto = true; car(q.k, x + larg * 0.2, topo, larg / 270, 0, 1, q.id, 0); semPiloto = false;
     piloto(x - larg * 0.24, topo + 2, (i ? 1.2 : 1.42) * (0.55 + 0.45 * sobe), q.id, i == 0 && t > 2.1, t);
-    if (e == 1) { if (!i) label("1º", x, chao - alt / 2 + 2, 44 * baixo, ink); label((i ? i + 1 + "º " : "") + names[q.id], x, chao - (i == 2 ? 17 : 34), 21, "#ffffff", 5); if (i < 2) label(q.txt, x, chao - 12, 15, ink); }
+    if (e == 1) { if (!i) label("1º", x, chao - alt / 2 + 2, 44 * baixo, ink); label((i ? i + 1 + "º " : "") + names[q.id], x, chao - (i == 2 ? 26 : 34), 21, "#ffffff", 5); label(q.txt, x, chao - 9, i < 2 ? 15 : 13, ink); }
   }
   if (podioVolta && t > 2.4) { // melhor volta da corrida, com o rosto e o nome
     let v = podioVolta, y = H * 0.17, e = clamp((t - 2.4) / 0.35, 0, 1), x = 16 - 260 * (1 - e) ** 3;
@@ -7118,6 +7151,108 @@ function desenharPodio(agora) {
   if (t > 1.9) for (let i = 0; i < 90; i++) { let v = 70 + 90 * sorte(i), y = ((t - 1.9) * v + sorte(i + 5) * H) % (H + 40) - 20, x = sorte(i * 3) * W + 18 * sin(t * 2 + i); if ((t - 1.9) * v < y - 10) continue; c.save(); c.translate(x, y); c.rotate(t * 3 + i); rect(-4, -2.5 * Math.abs(cos(t * 4 + i)), 8, 5 * Math.abs(cos(t * 4 + i)) + 1, colors[i % 8]); c.restore(); }
   if (t > 11) fecharPodio();
 }
+
+// ---- Versão 26: premiação épica e tela de resultado ----
+// Linha do tempo, em segundos: 3º sobe, 2º sobe, suspense, estouro do campeão, taça, banho de guaraná.
+const FESTA = { terceiro: 0.45, segundo: 1.25, suspense: 2.1, boom: 3, taca: 3.35, banho: 5.7, fimBanho: 8.7, sai: 13 };
+let festaSons = new Set();
+function sopro(dur, vol, de = 900, ate = 4200) {
+  if (!ativo || !contexto || contexto.state != "running") return;
+  let t = contexto.currentTime, s = contexto.createBufferSource(), q = contexto.createBiquadFilter(), g = contexto.createGain(); s.buffer = ruido(contexto); s.loop = true; q.type = "bandpass"; q.frequency.setValueAtTime(de, t); q.frequency.exponentialRampToValueAtTime(ate, t + dur); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur); s.connect(q); q.connect(g); g.connect(contexto.destination); s.start(t); s.stop(t + dur);
+}
+function sonsFesta(t, final) {
+  let faz = (em, id, f) => { if (t >= em && t < em + 0.3 && !festaSons.has(id)) { festaSons.add(id); f(); } };
+  for (let [i, em] of [FESTA.terceiro, FESTA.segundo].entries()) faz(em + 0.42, "q" + i, () => { bip(95, 48, 0.2, 0.8, "sine"); bip(330 + i * 110, 330 + i * 110, 0.16, 0.12, "triangle"); });
+  for (let i = 0; i < 11; i++) faz(FESTA.suspense + i * 0.075, "r" + i, () => bip(150, 95, 0.06, 0.25 + i * 0.05, "triangle"));
+  faz(FESTA.boom, "boom", () => { bip(70, 26, 1.1, 1.3, "sine"); sopro(0.8, 0.3, 3000, 300); vibrar(70); });
+  [523, 659, 784, 1047].forEach((n, i) => faz(FESTA.boom + 0.12 + i * 0.13, "f" + i, () => { bip(n, n, i == 3 ? 0.7 : 0.16, 0.2, "square"); bip(n / 2, n / 2, i == 3 ? 0.7 : 0.16, 0.16, "triangle"); }));
+  for (let i = 0; i < (final ? 14 : 8); i++) faz(4.4 + i * (final ? 0.62 : 1.05), "g" + i, () => { bip(130, 40, 0.28, 0.35, "sine"); sopro(0.3, 0.07, 2600, 700); });
+  faz(FESTA.banho - 0.05, "rolha", () => { bip(280, 1100, 0.07, 0.5, "sine"); sopro(1.4, 0.2); }); faz(FESTA.banho + 1.5, "jato2", () => sopro(1.4, 0.16));
+}
+// Plateia em silhueta, com celulares acesos. Duas fileiras prontas, que balançam.
+function plateia(l) { return cenario("plateia" + l, () => { let y = 60 + l * 16, r = 15 + l * 4; for (let i = -1; i < W / (r * 1.7) + 1; i++) { let x = i * r * 1.75 + 9 * sorte(i + l * 50), v = r * (0.85 + 0.3 * sorte(i + 7)), cor = l ? "#070c17" : "#111a2e"; dot(x, y + 7 * sorte(i + 3), v, cor, null); path([x - v * 1.25, y + 90, x - v * 0.95, y + v * 1.2, x + v * 0.95, y + v * 1.2, x + v * 1.25, y + 90], cor, null); if (sorte(i * 3 + l) > 0.5) { let e = sorte(i) > 0.5 ? 1 : -1; line([x + e * v, y + v * 1.6, x + e * v * 1.35, y - v * 1.3], cor, v * 0.42); } } }); }
+function fogosNoCeu(t, final, base) {
+  let n = (final ? 9 : 5) - (nivelFx() < 2 ? 2 : 0); for (let k = 0; k < n; k++) {
+    let ciclo = final ? 2.1 : 2.8, tt = t - FESTA.boom - 0.15 - k * (ciclo / n); if (tt < 0) continue; let v = Math.floor(tt / ciclo), u = (tt % ciclo) / ciclo, s = v * 17 + k * 31, x = W * (0.06 + 0.88 * sorte(s + 1)), y = 60 + 120 * sorte(s + 2), cor = [gold, "#ff5a86", "#5ee0ff", "#83ee74", "#c08bff", "#ff8a3c"][Math.floor(sorte(s + 3) * 6)];
+    if (u < 0.22) { let q = u / 0.22, Y = base + (y - base) * maciez(q); luzSolta(x, Y, 5, 16, "#ffe9b0", 0.9); continue; }
+    let q = (u - 0.22) / 0.78, r = 118 * maciez(q * 1.5) * (0.7 + 0.5 * sorte(s + 4)), a0 = 1 - q; if (q < 0.12) luzSolta(x, y, 170, 170, cor, 0.6 * (1 - q / 0.12)); c.save(); c.globalCompositeOperation = "lighter"; c.globalAlpha = a0 * a0;
+    for (let i = 0; i < 26; i++) { let a = (i / 26) * 6.283 + s, f = 0.72 + 0.32 * sorte(i + s), X = x + cos(a) * r * f, Y = y + sin(a) * r * f + 46 * q * q; line([X, Y, x + cos(a) * r * f * 0.8, y + sin(a) * r * f * 0.8 + 38 * q * q], cor, 2.6); if (i % 2) dot(X, Y, 2.1, "#ffffff", null); } c.restore(); luzSolta(x, base + 30, 110, 9, cor, 0.35 * a0);
+  }
+}
+function varal(t) { let as = [[-20, 10, W * 0.5, 96], [W * 0.5, 96, W + 20, 10]]; for (let [k, [x0, y0, x1, y1]] of as.entries()) { let p = []; for (let i = 0; i <= 14; i++) { let u = i / 14; p.push(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u + 34 * sin(u * 3.14)); } line(p, "#0a1020", 2.4); for (let i = 1; i < 14; i++) { let x = p[i * 2], y = p[i * 2 + 1] + 5, cor = ["#ffd36a", "#ff7a9a", "#7ae0ff", "#9aee84"][(i + k) % 4], on = 0.55 + 0.45 * sin(t * 3 + i * 1.3 + k); dot(x, y, 4, cor, null); luzSolta(x, y, 17, 17, cor, on); } } }
+function tacaCampeao(x, y, z, t) {
+  luzSolta(x, y - 14 * z, 90 * z, 90 * z, "#ffd34d", 0.55 + 0.15 * sin(t * 5)); c.save(); c.translate(x, y - 14 * z); c.rotate(t * 0.4); c.globalCompositeOperation = "lighter"; c.globalAlpha = 0.22; for (let i = 0; i < 10; i++) { let a = (i / 10) * 6.283; path([0, 0, cos(a - 0.09) * 120 * z, sin(a - 0.09) * 120 * z, cos(a + 0.09) * 120 * z, sin(a + 0.09) * 120 * z], "#ffd34d", null); } c.restore();
+  let v = palco("taca", 90 * z, 74 * z, () => { c.scale(z, z); c.translate(45, 50); let al = "M-20 -34 Q-36 -32 -28 -16 Q-22 -8 -14 -10 M20 -34 Q36 -32 28 -16 Q22 -8 14 -10"; svg(al, null, ink, 8); svg(al, null, "#ffca32", 4); svg("M-22 -40 L22 -40 Q22 -8 4 -4 L4 4 L14 8 L14 14 L-14 14 L-14 8 L-4 4 L-4 -4 Q-22 -8 -22 -40Z", dg(-40, 14, "#fff6c0", "#ffca32", "#c47f08"), ink, 3.4); svg("M-13 -34 Q-13 -18 -7 -12", null, "#ffffff", 3); c.globalCompositeOperation = "source-atop"; let q = mod(t * 70, 150) - 75, g = c.createLinearGradient(q, 0, q + 20, 8); g.addColorStop(0, "#fff0"); g.addColorStop(0.5, "#ffffff"); g.addColorStop(1, "#fff0"); rect(-45, -50, 90, 74, g); });
+  c.drawImage(v, x - 45 * z, y - 50 * z, 90 * z, 74 * z);
+}
+function garrafa(x, y, ang, z) { c.save(); c.translate(x, y); c.rotate(ang); c.scale(z, z); svg("M-7 14 L-7 -8 Q-7 -15 -3 -19 L-3 -29 L3 -29 L3 -19 Q7 -15 7 -8 L7 14Z", "#1f8a4a", ink, 2.6); rect(-6, -5, 12, 12, "#ffca32"); label("G", 0, 5, 10, "#b3261b", 0); c.restore(); }
+// Balão de fala curto, com a ponta para baixo.
+function balaoFesta(txt, x, y, e, cor = cream) { if (e <= 0) return; let k = maciez(e); c.save(); c.translate(x, y); c.scale(0.6 + 0.4 * k, 0.6 + 0.4 * k); c.globalAlpha = k; c.font = "italic 1000 18px Arial,sans-serif"; let l = c.measureText(txt).width + 28; path([-8, 12, 2, 32, 12, 12], cor, ink, 4); caixaPainel(-l / 2, -18, l, 34, cor); c.strokeStyle = ink; c.lineWidth = 3; c.stroke(); path([-6, 12, 2, 28, 10, 12], cor, null); label(txt, 0, 6, 18, ink, 0); c.restore(); }
+function podioEpico(agora) {
+  let t = (agora - podioT) / 1000, final = mode == 3 && S?.final, meio = W / 2, chao = H - 34, f = fundo(S.map), fw = Math.max(W, (FW * (H - 90)) / FH), F = FESTA, aceso = maciez((t - F.boom) / 0.35), susp = entre(t, F.suspense, F.suspense + 0.5) * (1 - aceso), campeao = podioLista[0];
+  if (!campeao) return; capaViva = true;
+  try {
+    c.drawImage(f, meio - fw / 2, 0, fw, H - 90); rect(0, 0, W, H - 90, "rgba(6,9,30," + (0.62 - 0.14 * aceso).toFixed(2) + ")");
+    luzSolta(meio, H - 100, W * 0.7, 210, final ? "#ffb52e" : colors[campeao.id].slice(0, 7), 0.42 * aceso); varal(t); fogosNoCeu(t, final, H - 100);
+    // plateia pulando, com flashes
+    let ani = 0.35 + 0.65 * aceso; for (let l of [0, 1]) { let dy = Math.abs(sin(t * (l ? 6.2 : 5.3) + l * 1.4)) * 8 * ani; c.drawImage(plateia(l), 0, 0, can.width, Math.min(can.height, 170 * scale), 0, H - 218 - dy + l * 12, W, Math.min(H, 170)); }
+    for (let i = 0; i < 26; i++) { let b = Math.floor(t * 3.1 + sorte(i) * 9), q = (t * 3.1 + sorte(i) * 9) % 1, x = W * sorte(i * 5 + b * 13), y = H - 158 + 46 * sorte(i + b * 7); if (sorte(i + b * 3) > 0.62 && q < 0.35) { luzSolta(x, y, 24, 24, "#ffffff", (1 - q / 0.35) * ani); luzSolta(x, y, 46, 2.4, "#cfe6ff", (1 - q / 0.35) * ani); } else if (i < 12) luzSolta(W * ((i + 0.5) / 12) + 6 * sin(t * 2 + i), H - 150 + 20 * sorte(i), 6, 6, "#e6f1ff", 0.6); }
+    // palco
+    rect(0, H - 92, W, 92, dg(H - 92, H, "#241a3c", "#090b16")); rect(0, H - 92, W, 3, gold + "cc"); luzSolta(meio, H - 91, W * 0.5, 7, gold, 0.8); for (let i = 0; i < 25; i++) { let on = (i + Math.floor(t * 8)) % 3 == 0, x = (W * (i + 0.5)) / 25; dot(x, H - 84, 2.8, on ? "#fff6cf" : "#8a6a2a", null); if (on) luzSolta(x, H - 84, 13, 13, "#ffd36a", 0.8); }
+    // canhões de luz: procuram o campeão e travam nele
+    for (let l of [-1, 1]) { let alvo = meio + (1 - maciez((t - F.suspense - 0.45) / 0.45)) * (W * 0.36 * sin(t * 2.3 + l * 1.6)), ox = meio + l * W * 0.4, ang = Math.atan2(chao - 40 + 20, alvo - ox); facho(ox, -14, ang, H * 1.18, 9, 78, "#fff2c0", 0.42 + 0.3 * susp); luzSolta(alvo, chao - 4, 120, 17, "#fff2c0", 0.5); }
+    if (aceso && nivelFx() > 1) for (let i = 0; i < 6; i++) facho(W * (i / 5), H - 90, -Math.PI / 2 + 0.36 * sin(t * 1.2 + i * 1.8), H * 0.95, 5, 50, [gold, "#ff5aa8", "#5ee0ff"][i % 3], 0.2 * aceso);
+    let larg = Math.min(236, W * 0.27), baixo = clamp(H / 560, 0.72, 1), postos = [[2, 1, 76 * baixo, F.terceiro], [1, -1, 104 * baixo, F.segundo], [0, 0, 150 * baixo, F.boom]], tremor = t > F.boom && t < F.boom + 0.4 ? (F.boom + 0.4 - t) * 14 : 0;
+    // labaredas dos dois lados
+    let jato = Math.max(entre(t, F.boom, F.boom + 0.12) * (1 - entre(t, F.boom + 0.9, F.boom + 1.4)), t > F.boom + 1.6 ? Math.max(0, sin((t - F.boom - 1.6) * 1.5)) ** 6 * 0.75 : 0); if (jato > 0.03) for (let l of [-1, 1]) for (let j of [0, 1]) { let x = meio + l * (larg * 1.5 + 34 + j * 52); if (x < 8 || x > W - 8) continue; chama(x, H - 82, 215 * jato * (j ? 0.72 : 1), 74, -Math.PI / 2 + l * 0.05, l * 3 + j * 5 + 9); luzSolta(x, H - 130, 120, 130, "#ff8a2a", 0.5 * jato); luzSolta(x, H - 78, 130, 15, "#ff8a2a", 0.6 * jato); }
+    c.save(); if (tremor) c.translate(sin(t * 91) * tremor, sin(t * 73) * tremor * 0.6); let maoGarrafa = null, topoDe = {};
+    for (let [i, l, alt, quando] of postos) {
+      let q = podioLista[i]; if (!q || t < quando) continue; let e = entre(t, quando, quando + 0.38), sobe = maciez(e), x = meio + l * (larg + 6), topo = chao - alt * sobe, w2 = larg / 2, cor = ["#ffca32", "#cfd8de", "#d08a4c"][i], cai = entre(t, quando + 0.18, quando + 0.52), z = i ? 1.2 : 1.42; topoDe[i] = [x, topo, z];
+      path([x - w2, chao, x - w2, topo, x + w2, topo, x + w2, chao], dg(topo, chao, misturar(cor, "#ffffff", 0.4), cor, misturar(cor, "#0a1020", 0.55)), ink, 5); c.save(); c.beginPath(); c.rect(x - w2 + 3, topo + 3, larg - 6, Math.max(0, chao - topo - 3)); c.clip(); let bx = x - w2 - 60 + mod(t * 150 + i * 120, larg + 420), g = c.createLinearGradient(bx, 0, bx + 60, 20); g.addColorStop(0, "#fff0"); g.addColorStop(0.5, "#ffffffb0"); g.addColorStop(1, "#fff0"); rect(x - w2, topo, larg, alt, g); c.restore(); rect(x - w2 + 4, topo + 3, larg - 8, 6, "#ffffff90"); luzSolta(x, topo + 2, w2 * 1.1, 10, "#ffffff", 0.35);
+      c.save(); c.globalAlpha = 0.16; c.translate(0, chao * 2); c.scale(1, -1); c.beginPath(); c.rect(x - w2, chao - 32, larg, 32); c.fillStyle = cor; c.fill(); c.restore();
+      // carro chega rodando
+      let ch = maciez((t - quando - 0.4) / 0.6), lado = l || 1; if (ch > 0) { c.save(); c.beginPath(); c.rect(x - w2 + (l > 0 || !l ? -30 : -400), 0, larg + 430, topo + 40); c.clip(); semPiloto = true; carroPalco(q.k, q.id, x + larg * 0.2 + (1 - ch) * lado * 260, topo + 1, larg / 270, { spin: ch * 9, t: t * 0.8 + i, espelho: 0, brilho: 0.55, cores: ["#ffffff", colors[q.id].slice(0, 7)] }); semPiloto = false; c.restore(); if (ch < 1) for (let j = 0; j < 5; j++) fumo(x + larg * 0.2 + (1 - ch) * lado * 260 - lado * -40 - j * 14, topo - 8, 16 + j * 4, 0.4 * (1 - ch), "#dfe6ee"); }
+      // piloto cai de cima e levanta poeira
+      let molha = t > F.banho + 0.3 && i, queda = (1 - cai) * (1 - cai) * 260, humor = i ? (molha ? (i == 1 ? "triste" : "festa") : "ok") : t > F.boom + 0.3 ? "festa" : "ok", px = x - larg * 0.24, gar = !i && t > F.banho - 0.9 && t < F.fimBanho + 0.4, dir = t < F.banho + 1.5 ? -1 : 1, sacode = gar && t < F.banho ? sin(t * 46) * 7 : 0;
+      if (cai > 0) piloto(px, topo + 2 - queda, z, q.id, false, t, { alto: i ? (molha ? 5 : 3) : 8, humor, mao: !i ? [gar ? dir > 0 && t > F.banho ? [-20, -124] : [-36, -98 + sacode] : null, t > F.taca + 0.8 ? [36, -112] : null] : molha ? [[-24, -104], [24, -104]] : null });
+      if (cai == 1 && t < quando + 1) { let u = entre(t, quando + 0.52, quando + 1); for (let s of [-1, 1]) for (let j = 0; j < 3; j++) fumo(px + s * (14 + 44 * u + j * 9), topo - 3, 13 + 10 * u, 0.5 * (1 - u), "#efe9dc"); }
+      if (!i && gar) maoGarrafa = [px + (dir > 0 && t > F.banho ? -20 : -36) * z, topo - (dir > 0 && t > F.banho ? 126 : 98 - sacode) * z - 6, t < F.banho ? -0.25 + sacode * 0.04 : dir * 0.95, dir];
+      if (e == 1) { if (!i) { luzSolta(x, chao - alt / 2 - 12, 60, 40, "#ffffff", 0.35); label("1º", x, chao - alt / 2 + 2, 46 * baixo, ink); } let duas = alt > 62 * 0.9; label((i ? i + 1 + "º " : "") + names[q.id], x, chao - (alt < 62 ? 30 : 32), 21, "#ffffff", 5); label(q.txt, x, chao - 11, i == 2 ? 14 : 15, i == 2 ? "#fff3df" : ink, i == 2 ? 3 : 0); }
+    }
+    // taça desce do céu até a mão do campeão
+    if (t > F.taca && topoDe[0]) { let [x, y, z] = topoDe[0], u = maciez((t - F.taca) / 0.85), alto = Math.abs(sin(t * 5 + campeao.id)) * 8 * z * entre(t, F.taca + 0.85, F.taca + 1), tx = x - larg * 0.24 + 37 * z, ty = y - 122 * z - alto; tacaCampeao(tx + (1 - u) * 20, -70 + (ty + 70) * u, (final ? 1.5 : 1.15) * (1.6 - 0.6 * u), t); }
+    // guaraná: jato em arco, um lado de cada vez
+    if (maoGarrafa) { let [gx, gy, ga, dir] = maoGarrafa; garrafa(gx, gy, ga, 1.5); if (t > F.banho && t < F.fimBanho) { let bx = gx + sin(ga) * 44, by = gy - cos(ga) * 44; for (let i = 0; i < 120; i++) { let id = i + Math.floor((t * 1.15 + sorte(i)) % 1e4) * 131, a = ((t * 1.15 + sorte(i)) % 1) * 1.05, nasc = t - a; if (nasc < F.banho || (nasc < F.banho + 1.5 ? -1 : 1) != dir) continue; let vx = dir * (170 + 190 * sorte(id) + (dir > 0 ? 130 : 0)), vy = -260 - 150 * sorte(id + 3), X = bx + vx * a, Y = by + vy * a + 880 * a * a; if (Y > chao) continue; let r = 2.4 + 4 * sorte(id + 5); c.globalAlpha = 0.9 * (1 - a * 0.7); dot(X, Y, r, i % 3 ? "#ffe9a8" : "#ffffff", null); c.globalAlpha = 1; } luzSolta(bx, by, 34, 34, "#fff3c0", 0.8); } }
+    c.restore();
+    if (t > F.boom && t < F.boom + 0.45) luzSolta(meio, H * 0.5, W * 0.8, H * 0.9, "#fff3c8", 0.95 * (1 - entre(t, F.boom, F.boom + 0.45)));
+    // quem ficou em último espia do canto
+    let ult = S.order?.filter((id) => id < 8).at(-1), ue = maciez((t - 6.4) / 0.4) * (1 - maciez((t - 10.6) / 0.4)); if (ue > 0 && ult != null && !podioLista.some((q) => q.id == ult) && S.order.length > 3) { let x = W - 84 - margem; figura(QUEM[ult], x, H + 150 * (1 - ue) + 16, 1.05, "triste", t, 0.9, colors[ult].slice(0, 7)); balaoFesta(TURMA.PESSOAS[QUEM[ult]].chora, x - 22, H - 172, (t - 6.9) / 0.25 * ue); }
+    if (topoDe[0] && t > 4.5 && t < F.banho + 0.35) balaoFesta(TURMA.PESSOAS[QUEM[campeao.id]].festa, topoDe[0][0] - larg * 0.24 - 118, topoDe[0][1] - 128, (t - 4.5) / 0.25);
+    if (topoDe[1] && t > F.banho + 0.5 && t < F.banho + 2.6) balaoFesta(TURMA.PESSOAS[QUEM[podioLista[1].id]].chora, topoDe[1][0] - larg * 0.24, topoDe[1][1] - 172, (t - F.banho - 0.5) / 0.25);
+    // confete e serpentina
+    if (t > F.boom) for (let i = 0; i < (nivelFx() < 2 ? 60 : final ? 170 : 110); i++) { let v = 70 + 95 * sorte(i), s = t - F.boom, y = (s * v + sorte(i + 5) * H) % (H + 40) - 20, x = sorte(i * 3) * W + 20 * sin(t * 2 + i); if (s * v < y - 10) continue; c.save(); c.translate(x, y); c.rotate(t * 3 + i); let k = Math.abs(cos(t * 4 + i)), cor = final && i % 2 ? gold : colors[i % 8]; if (i % 7) rect(-4, -2.5 * k, 8, 5 * k + 1, cor); else svg("M-9 0 Q-5 -7 0 0 T9 0", null, cor, 2.6); c.restore(); }
+    // respingos na lente durante o banho
+    if (t > F.banho + 0.4 && t < F.fimBanho + 1.6) for (let i = 0; i < 11; i++) { let ini = F.banho + 0.4 + 2.6 * sorte(i + 40), u = (t - ini) / 1.7; if (u < 0 || u > 1) continue; let x = W * (sorte(i + 50) < 0.5 ? 0.04 + 0.2 * sorte(i + 51) : 0.76 + 0.2 * sorte(i + 51)), y = H * (0.2 + 0.5 * sorte(i + 60)) + 70 * u * u, r = 9 + 12 * sorte(i + 70); c.save(); c.globalAlpha = Math.min(1, u * 12) * (1 - u); dot(x, y, r, "#ffe9a830", "#ffffff60", 1.4, r * 1.25); dot(x - r * 0.35, y - r * 0.5, r * 0.24, "#ffffffe0", null); c.restore(); }
+    cantos(0.45 + 0.35 * susp, "#03040c");
+    if (susp > 0) { c.save(); c.globalAlpha = susp; label("E O CAMPEÃO É…", meio, 168, 44, cream, 9); c.restore(); }
+    if (t < F.suspense || t > F.boom) label(podioTitulo, meio, 34, Math.min(aceso ? 20 : 30, 900 / podioTitulo.length), gold, 6);
+    if (aceso) letreiro(names[campeao.id].toUpperCase(), meio, 92, Math.min(66, 760 / names[campeao.id].length), colors[campeao.id].slice(0, 7), t - F.boom - 0.05, { borda: 12 });
+    if (podioSub && t > F.boom + 0.8) label(podioSub, meio, 124, Math.min(21, 860 / podioSub.length), "#ffb0a4", 5);
+    if (podioVolta && t > 4) { let v = podioVolta, y = H * 0.17, x = 16 + margem - 280 * (1 - maciez((t - 4) / 0.35)), robo = S.ps.find((a) => a.id == v.id)?.bot; caixaPainel(x, y, 224, 66, "#0b1a26f2"); c.strokeStyle = colors[v.id]; c.lineWidth = 3; c.stroke(); TURMA.cabeca(c, QUEM[v.id], x + 37, y + 34, 26, "festa"); label("★ MELHOR VOLTA", x + 74, y + 21, 15, gold, 0, "left"); label(names[v.id] + (robo ? " (robô)" : ""), x + 74, y + 41, robo ? 16 : 19, colors[v.id], 0, "left"); label(tempo(v.t), x + 74, y + 59, 17, cream, 0, "left"); }
+    if (t < 0.3) rect(0, 0, W, H, "rgba(4,6,14," + (1 - t / 0.3).toFixed(2) + ")");
+  } finally { capaViva = false; semPiloto = false; }
+  if (screen == "podio") { sonsFesta(t, final); if (t > F.sai) fecharPodio(); }
+}
+// ---- Tela de resultado: campeão de um lado, classificação do outro ----
+const carroImg = (k, id) => { let ch = "res" + k + "|" + id + "|" + pintura[id] + chaveSkin(id); return (guardados[ch] ||= (() => { let v = document.createElement("canvas"), o = c; v.width = 480; v.height = 250; c = v.getContext("2d"); c.translate(232, 226); semPiloto = false; semFogo = true; try { car(k, 0, 0, 2.75, 0, 1, id, 0); } finally { c = o; semFogo = false; } return { url: v.toDataURL() }; })()).url; };
+// linhas: { id, k, info, ganho, total, un, eu, chefe }
+function telaResultado({ titulo, sub, selos = [], linhas, topo, botoes, rodape = "", rotulo = ["Pontos"] }) {
+  let max = Math.max(1, ...linhas.map((l) => l.total || 0)), v = topo;
+  page("result", '<div class="res" style="--cv:' + colors[v.id] + '"><section class="heroi"><i class="raios"></i><h2>' + titulo + "</h2>" + '<div class="figura"><img class="rosto" src="' + TURMA.busto(QUEM[v.id], colors[v.id], "festa") + '" alt=""><img class="carro" src="' + carroImg(v.k, v.id) + '" alt=""></div><small>' + sub + "</small></section>" +
+    '<section class="placar">' + (selos.length ? '<div class="selos">' + selos.map(([i, t, x]) => "<span><b>" + i + " " + t + "</b> " + x + "</span>").join("") + "</div>" : "") + '<ol>' + linhas.map((l, i) => '<li class="' + (i < 3 ? "m" + (i + 1) : "") + (l.eu ? " eu" : "") + '" style="--c:' + colors[l.id] + ";--d:" + i * 70 + "ms;--p:" + Math.round((100 * (l.total || 0)) / max) + '%"><b class="pos">' + (i + 1) + "</b>" + cara(l.id, i ? "ok" : "festa") + '<span class="nome">' + names[l.id] + "<small>" + cars[l.k][0] + '</small></span><span class="info">' + (l.info || "") + '</span><span class="ganho' + (/^−/.test(l.ganho) ? " menos" : "") + '">' + (l.ganho || "") + '</span><span class="total">' + (l.total == null ? "–" : l.total) + "<small>" + (l.total == null ? "" : l.un || (l.total == 1 ? "pt" : "pts")) + "</small></span></li>").join("") + "</ol></section>" +
+    '<footer>' + rodape + botoes + "</footer></div>", null);
+}
+function selosCorrida() { let l = [], m = melhorVolta(); if (S.recorde && recordes[S.map]) l.push(["🏁", "Novo recorde da pista", recTxt(S.map)]); if (m) l.push(["⚡", "Melhor volta", '<i style="color:' + colors[m.id] + '">' + names[m.id] + "</i> " + tempo(m.melhor) + (m.bot ? " (robô)" : "")]); return l; }
 
 // Abertura da corrida: 10 segundos. Voo pela pista, cartões do grid e semáforo.
 const ABERTURA = 10, SEMAFORO = 3.2;
@@ -7245,7 +7380,7 @@ const LICOES = [
   ["Ninguém foge", "O <b>raio</b> parte o líder ao meio: <b>3 segundos</b> perdidos. Quem está em último ganha um raio de tempos em tempos.", "Disparou na frente? O <b>Frank Matador</b> manda o raio dele, e escudo não segura. Quem fica para trás ganha velocidade.",
     () => cena(9, 6, (a) => { por_(a, 150, 0); let b = S.ps[1]; b.d = a.d + 1500; b.x = 0.35; b.choque = 1.8; clarao = { t: S.time - 0.08, em: b.id }; }, () => { balao("Caiu no 1º lugar", W / 2 + 230, 225); })],
   ["Temporada", "Curta (4 corridas), média (8), longa (20) ou completa (40). Todos pontuam, do 1º ao último: <b>15, 12, 10, 8, 6, 4, 2 e 1</b>. Quem chega na frente leva mais pontos; quem chega atrás leva um pouco mais de dinheiro.", "Entre as corridas há <b>15 segundos de oficina</b> . <b>Motor</b> pede pneu e <b>turbo</b> pede blindagem: peça sozinha cobra preço na curva, na retomada e no dano.",
-    () => cena(4, 4, () => {}, () => { let g = [podioLista, podioT, podioTitulo]; podioLista = [0, 1, 2].map((i) => ({ id: i, k: garage[i], txt: ["1:12.4", "1:13.1", "1:13.9"][i] })); podioT = performance.now() - 3000; podioTitulo = "OS 3 PRIMEIROS SOBEM NO PÓDIO"; desenharPodio(performance.now()); [podioLista, podioT, podioTitulo] = g; })],
+    () => cena(4, 4, () => {}, () => { let g = [podioLista, podioT, podioTitulo]; podioLista = [0, 1, 2].map((i) => ({ id: i, k: garage[i], txt: ["1:12.4", "1:13.1", "1:13.9"][i] })); podioT = performance.now() - 5200; podioTitulo = "OS 3 PRIMEIROS SOBEM NO PÓDIO"; desenharPodio(performance.now()); [podioLista, podioT, podioTitulo] = g; })],
   ["Os chefes", "<b>Frank Matador</b> vem no Maverick preto e é o mais rápido. <b>Dona Lene</b> vem no Prisma prata e fecha quem tenta passar. Na <b>1ª corrida</b> dá para passar deles nas primeiras voltas, mas na última eles ficam blindados; depois aparecem a cada 4, e no meio e no fim vêm juntos.", "Eles <b>não tiram ponto</b> de ninguém. Cada chefe que ficar atrás de ti vale <b>+5 pontos</b> e R$&nbsp;1.000. Cada vitória sobre eles libera um <b>prêmio</b> para usar na Garagem, e quem passa os dois juntos vira o <b>Dono da Área</b>, de coroa e carro dourado.",
     () => cena(9, 4, () => {}, () => { rect(0, 0, W, H, "#120709"); let g = c.createRadialGradient(W / 2, H * 0.7, 20, W / 2, H * 0.7, W * 0.6); g.addColorStop(0, "#7d1410"); g.addColorStop(1, "#0a0608"); rect(0, 0, W, H, g); rect(0, H * 0.8, W, 4, "#ff3b30"); car(0, W * 0.4, H * 0.86, 3, 0, 1, FRANK, 0.4); TURMA.cabeca(c, 8, W * 0.72, H * 0.36, 66, "ok"); TURMA.cabeca(c, 9, W * 0.88, H * 0.5, 66, "ok"); })],
   ["Sala da família", "Cada um no próprio celular, até <b>8 pilotos</b>. Uma pessoa cria a sala e manda o código, o link ou o QR code.", "Quem criou a sala precisa ficar com o jogo aberto na tela.",
@@ -8100,36 +8235,7 @@ function result() {
       localStorage.ccm = JSON.stringify(stats);
     } catch {}
   }
-  page(
-    "result",
-    "<h2>" +
-      (S.final ? "🏆 " : "") +
-      names[win] +
-      " " +
-      (S.final ? "levou o troféu!" : "venceu a etapa!") +
-      "</h2><small>" +
-      (S.final
-        ? "Frank Matador já quer revanche."
-        : "Classificação geral • " + maps[S.map]) +
-      (S.recorde ? " <b>Novo recorde da pista: " + recTxt(S.map) + "!</b>" : "") + melhorTxt() +
-      "</small>" +
-      rank
-        .map(
-          (a, i) =>
-            '<p class="lin" style="color:' +
-            colors[a.id] +
-            '">' +
-            (i + 1) +
-            "º · " +
-            names[a.id] +
-            " · " +
-            cars[a.k][0] +
-            " · " +
-            (mode == 1 ? (a.tfim ? tempo(a.tfim) + " · melhor volta " + tempo(a.melhor) : "não completou") + " · <b>+" + (a.ganho || 0) + " pts</b> (total " + (placar[a.id] || 0) + ")" : a.score + (mode == 2 ? " pts" : " vit.")) +
-            "</p>",
-        )
-        .join("") +
-      (net
+  let botoes = (net
         ? guest
           ? row(B("Sair", "limparEndereco();home()") + "<p>Esperando " + (dono || "o anfitrião") + " chamar a próxima…</p>")
           : linhaSala() + row(B("Voltar à sala", "voltarSala()") + B("De novo", "largarSala()") + B("Próxima pista", "circuito=proximaPista(circuito);largarSala()", "gold"))
@@ -8145,9 +8251,13 @@ function result() {
                 S.final ? "begin()" : "next()",
                 "gold",
               )),
-      )),
-    null,
-  );
+      ));
+  telaResultado({
+    titulo: (S.final ? "🏆 " : "") + names[win] + "<em>" + (S.final ? "levou o troféu!" : "venceu a etapa!") + "</em>",
+    sub: (S.final ? (mode == 2 ? "Campeão da Copa" : maps[S.map]) : (mode == 2 ? "Etapa " + (S.round + 1) + " de 6 • " : "") + maps[S.map]),
+    selos: S.race ? selosCorrida() : [], topo: S.ps.find((a) => a.id == win), botoes,
+    linhas: (mode == 1 ? S.order.map((id) => S.ps.find((a) => a.id == id)) : rank).map((a) => ({ id: a.id, k: a.k, eu: !a.bot && (net ? a.id == S.ps[me]?.id : true), info: S.race ? (a.tfim ? tempo(a.tfim) : "não completou") : "", ganho: S.race ? "+" + (a.ganho || 0) : "", total: mode == 1 ? placar[a.id] || 0 : a.score, un: mode == 0 ? "vit." : "" })),
+  });
 }
 
 function scenery(w, h, scroll) {
