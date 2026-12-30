@@ -603,6 +603,22 @@ body:has(main .box) #pads.corrida .pad { visibility: hidden; }
 .carros button:disabled { opacity:.38; filter:grayscale(1); cursor:default; }
 .carros button small { display:block; font-size:10px; line-height:1.1; }
 .ousadia { color: #fff7d6; font-size: 0.85em; text-align: center; padding: 0.35em; min-height: 30px; text-shadow: 0 2px 3px #0a1e29, 0 0 6px #0a1e29; }
+
+/* Versão 35: boneco e oficina visual */
+.boneco { background: #7a4bd1; color: #fff; } .boneco .cara { margin: -0.7em 0.3em -0.5em 0; } .row .lapis { flex: none; min-width: 48px; } .boneco.sel { background: #ffca32; color: #142832; }
+.box:has(.monta) { width: min(96vw, 1100px); max-height: 97vh; padding: 1.6vh 1.4vw; overflow: hidden; }
+.monta { display: grid; grid-template-columns: minmax(170px, 31%) 1fr; gap: 1.6vw; height: calc(var(--vh, 100vh) * 0.9); } .espelho { display: flex; flex-direction: column; gap: 1.2vh; min-height: 0; align-items: center; justify-content: center; } .espelho canvas { position: static; inset: auto; width: min(100%, 54vh); height: auto; flex: none; aspect-ratio: 1; touch-action: manipulation; cursor: pointer; } .espelho .row { width: 100%; } .espelho .row button { padding-inline: 0.3em; }
+#bonecon { width: 100%; min-height: 44px; border: 0; border-radius: 12px; padding: 0 12px; margin: 0; font: 800 17px Arial, sans-serif; text-align: center; text-transform: none; letter-spacing: 0; background: #fff; color: #142832; }
+.tirar { min-height: 30px; padding: 2px 12px; font-size: 12px; background: none; box-shadow: none; border: 0; text-decoration: underline; opacity: 0.8; }
+.partes { display: flex; flex-direction: column; gap: 1vh; min-height: 0; } .abas { gap: 6px; } .abas button { min-height: 40px; padding: 0.3em 0.2em; font-size: 0.9em; }
+.partes .lista { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 0 4px 8px; } .partes h4 { margin: 8px 0 4px; font-size: 14px; text-align: left; color: #ffca32; }
+.ops { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; } .ops button { padding: 2px 2px 5px; min-height: 0; display: grid; justify-items: center; font-size: 11px; background: #14323f; min-width: 0; } .ops img { width: 100%; max-width: 66px; aspect-ratio: 1; border-radius: 10px; } .ops small { font-size: 11px; line-height: 1.05; }
+.ops .sel small, .opcoes .sel small { color: #fff; } .opcoes .sel small { color: #ffca32; } .ops .sel, .cores .sel { outline: 3px solid #ffca32; outline-offset: 1px; background: #1f4a5c; color: #fff; } .ops.cores { display: flex; flex-wrap: wrap; gap: 9px; padding: 3px; } .ops.cores button { width: 44px; height: 44px; padding: 0; border-radius: 50%; background: var(--t); }
+.loja { display: grid; gap: 1.2vh; } .vitrina { display: grid; grid-template-columns: 1.45fr 1fr; gap: 8px; background: radial-gradient(circle at 50% 75%, #24506a, #0a1a25 75%); border-radius: 14px; padding: 4px 8px; } .vitrina img { width: 100%; height: 28vh; object-fit: contain; }
+.itens { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; } .itens button { min-height: 44px; padding: 3px 0; font-size: 17px; line-height: 1; min-width: 0; position: relative; } .itens small { display: block; font-size: 9.5px; margin-top: 3px; white-space: nowrap; overflow: hidden; } .itens .tem::after { content: "✓"; position: absolute; right: 3px; top: 2px; font-size: 11px; color: #4ade80; }
+.opcoes { display: flex; gap: 5px; } .opcoes button { flex: 1; min-width: 0; min-height: 46px; padding: 3px 2px; font-size: 12px; line-height: 1.1; background: #14323f; color: #fff; } .opcoes small { display: block; font-size: 11px; margin-top: 2px; color: #ffca32; } .opcoes .sel { outline: 3px solid #ffca32; } .opcoes i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--t); margin-right: 4px; vertical-align: -1px; }
+.caixinha { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; } .caixinha b { color: #7ff0a0; } .caixinha button { min-height: 44px; padding: 0.3em 1.1em; flex: 0 1 62%; } .nota { margin: 0; font-size: 13px; opacity: 0.9; }
+.oficina.vis { grid-template-columns: 2.3fr 1fr; } .oficina.vis .vitrina img { height: 19vh; } .partes .abas { padding-right: 46px; } .oficina.vis .itens small { font-size: 8.6px; letter-spacing: -0.2px; } .oficina.vis .caixa { margin: -0.4vh 0; } .oficina.vis .col { gap: 1vh; }
 </style></head><body>
 <canvas id="scene"></canvas><button id="som" onclick="mudarSom()">Som ligado</button><button id="cheia" onclick="alternarCheia()"></button><main></main><div id="pads"></div><div id="toast"></div><div id="turn"><div><strong>↻</strong><h2>Vire o celular</h2><br>O Kalhambeque se joga com o celular deitado. Desative o bloqueio de rotação.</div></div>
 <script>/*Copyright (c) 2015 Michelle Bu and Eric Zhang, http://peerjs.com
@@ -3155,7 +3171,7 @@ try { JSON.parse(localStorage.getItem("ccmTintas") || "[]").forEach((v, i) => { 
 const CORES_CAPA = { 1: "#1f7fe0", 2: "#ffc21a", 3: "#262b33", 4: "#262b33", 6: "#262b33", 7: "#d3dae0" };
 let naCapa = false;
 function corDoCarro(k, p) { if (naCapa && CORES_CAPA[k]) return CORES_CAPA[k]; return p === FRANK ? "#1c2026" : p === LENE ? "#d3dae0" : (pintura[p] == 9 && !rei(p) ? null : TINTAS[pintura[p]]?.[1]) || cars[k][8]; }
-function pintar(p, t) { pintura[p] = t; try { localStorage.setItem("ccmTintas", JSON.stringify(pintura)); } catch {} }
+function pintar(p, t) { pintura[p] = t; try { localStorage.setItem("ccmTintas", JSON.stringify(semBoneco(pintura, "t"))); } catch {} if (p === vagaBoneco) guardarBoneco(); }
 // Recebe as cores da sala sem mexer nas que estão salvas neste aparelho.
 function receberTintas(l) { if (Array.isArray(l)) l.forEach((v, i) => { if (i < NP && Number.isInteger(v) && v >= -1 && v < TINTAS.length) pintura[i] = v; }); }
 const retratos = {};
@@ -3164,7 +3180,7 @@ function retrato(k, p) {
   if (retratos[id]) return retratos[id];
   let old = c, t = document.createElement("canvas");
   t.width = 560; t.height = 270; c = t.getContext("2d");
-  car(k, 280, 258, k == 5 ? 2.55 : 3.25, 0, 1, p); // a moto é alta: menor, para caber a cabeça
+  car(k, 280, 258, k == 5 ? 2.55 : visualDe(p, "teto") || visualDe(p, "band") ? 2.75 : 3.25, 0, 1, p); // a moto é alta: menor, para caber a cabeça
   c = old;
   return (retratos[id] = t.toDataURL());
 }
@@ -3272,6 +3288,7 @@ function membro(x0, y0, x1, y1, lw, cor) { linha([[x0, y0], [x1, y1]], TINTA, lw
 function curva(d, cor, lw = 3) { const p = new Path2D(d); if (cor) { c.fillStyle = cor; c.fill(p); } if (lw) { c.lineWidth = lw; c.strokeStyle = TINTA; c.lineJoin = c.lineCap = "round"; c.stroke(p); } }
 function tom(h, f) { const n = parseInt(h.slice(1), 16), g = (s) => { const v = (n >> s) & 255; return round(f < 0 ? v * (1 + f) : v + (255 - v) * f); }; return `rgb(${g(16)},${g(8)},${g(0)})`; }
 function pessoa(q, cor, h = "ok", t = 0, so = "") { // so: "tras" (cabelo de trás), "cabeca" ou tudo
+  if (PESSOAS[q].tipo == "meu") return meuTudo(q, h, t, so);
   const p = PESSOAS[q], T = p.tipo, s = p.pele, b = p.cab, pulo = h == "festa" ? -abs(sin(t * 9)) * 8 : 0, dy = h == "triste" ? 5 : sin(t * 2.4) * 0.8;
   c.save(); if (!so) c.translate(0, pulo);
   if (so != "cabeca") {
@@ -3437,6 +3454,7 @@ function pessoa(q, cor, h = "ok", t = 0, so = "") { // so: "tras" (cabelo de tr�
 const prontos = new Map();
 // Prêmios da Dona Lene no rosto de quem venceu: 2 = óculos, 8 = flor.
 const enfeite = (q) => { const p = QUEM.indexOf(q); return p >= 0 && p < NP ? skins[p] & 10 : 0; };
+function meuTudo(q, h, t, so) { meuPessoa(PESSOAS[q], 0, h, t, so); }
 function florzinha(x, y) { for (let i = 0; i < 5; i++) bola(x + cos(i * 1.257) * 6, y + sin(i * 1.257) * 6, 4.6, 4.6, "#ff5a86", 1.8); bola(x, y, 3.4, 3.4, "#ffd34d", 1.6); }
 function oculosPremio() { for (const l of [-1, 1]) { const d = new Path2D(l < 0 ? "M-3-1A14 14 0 1 1-31-1A14 14 0 1 1-3-1Z" : "M31-1A14 14 0 1 1 3-1A14 14 0 1 1 31-1Z"); c.fillStyle = "#3a2030"; c.fill(d); linha([[l * 20 - 4, -7], [l * 20 - 9, 3]], "rgba(255,255,255,.5)", 2.4); c.lineJoin = "round"; c.lineWidth = 5; c.strokeStyle = "#2a1a16"; c.stroke(d); c.lineWidth = 2; c.strokeStyle = "#c08a52"; c.stroke(d); } linha([[-4, -6], [4, -6]], "#2a1a16", 4.6); }
 function cabeca(ctx, q, x, y, r, h = "ok") { // só a cabeça, já guardada, no tamanho pedido
@@ -3454,7 +3472,8 @@ function costas(ctx, q, x, y, r) { // vista de trás, guardada
     const p = PESSOAS[q], T = p.tipo, s = p.pele, b = p.cab, cl = tom(b, 0.3);
     if (T == "rabo") { curva("M22-30C27-40 40-40 42-31C48-27 45-16 37-17C31-13 23-18 22-24Z", b); }
     bola(-32, 3, 6, 8, s); bola(32, 3, 6, 8, s); curva("M-32-2C-32-26-18-34 0-34S32-26 32-2C32 20 18 30 0 30S-32 20-32-2Z", s);
-    if (T == "aba") { curva("M-32 4C-30 16-22 20 0 20S30 16 32 4Z", b); curva("M-34 8C-37-36-18-49 0-49S37-36 34 8C20 14-20 14-34 8Z", "#cdb393"); curva("M-12 11C-10-1 10-1 12 11Z", b, 2.5); linha([[-13, 9], [13, 9]], "#a58c6e", 4); linha([[0, -48], [0, -2]], "#a58c6e", 2); bola(0, -49, 4, 2.6, "#cdb393", 2.5); }
+    if (T == "meu") { c.clearRect(-70, -70, 140, 140); meuCostas(p); }
+    else if (T == "aba") { curva("M-32 4C-30 16-22 20 0 20S30 16 32 4Z", b); curva("M-34 8C-37-36-18-49 0-49S37-36 34 8C20 14-20 14-34 8Z", "#cdb393"); curva("M-12 11C-10-1 10-1 12 11Z", b, 2.5); linha([[-13, 9], [13, 9]], "#a58c6e", 4); linha([[0, -48], [0, -2]], "#a58c6e", 2); bola(0, -49, 4, 2.6, "#cdb393", 2.5); }
     else if (T == "frank") { curva("M-32 8C-40-10-42-34-28-48C-12-60 20-62 32-48C42-34 40-10 32 8C24 14 10 13 0 20C-10 13-24 14-32 8Z", b); for (const d of ["M-26-36C-30-18-20 0-4 12", "M26-36C30-18 20 0 4 12", "M-12-50C-16-30-10-12-1 4", "M12-50C16-30 10-12 1 4"]) { c.lineWidth = 2.4; c.strokeStyle = "#5b6688"; c.stroke(new Path2D(d)); } linha([[-12, 25], [0, 28], [12, 25]], "#e9b42c", 3); }
     else if (T == "longo" || T == "diva") { curva("M-36-4C-40-30-20-44 0-44S40-30 36-4C42 14 42 32 34 42C20 48-20 48-34 42C-42 32-42 14-36-4Z", b); for (const l of [-22, -8, 8, 22]) linha([[l * 0.8, -26], [l, 8], [l * 1.1, 34]], T == "diva" ? "#b27a45" : "#4a3a44", 3); }
     else if (T == "lene") { curva("M-34 6C-38-30-18-43 0-43S38-30 34 6C26 20-26 20-34 6Z", b); for (const l of [-16, 0, 16]) linha([[l * 0.7, -34], [l * 0.4, -14], [0, 0]], "#4b3f52", 2.4); bola(0, 3, 8, 6, "#f4c95a", 2.5); curva("M-8 8C-22 16-26 32-20 44C-8 42-4 28 0 14C4 28 8 42 20 44C26 32 22 16 8 8Z", b); }
@@ -3468,8 +3487,161 @@ function costas(ctx, q, x, y, r) { // vista de trás, guardada
   const e = r / 64; ctx.drawImage(k, x - 130 * e, y - 130 * e, 260 * e, 260 * e);
 }
 function desenhar(ctx, q, cor, h, t, so = "", x = 0, y = 0, e = 1) { const v = c; c = ctx; c.save(); c.translate(x, y); c.scale(e, e); pessoa(q, cor, h, t, so); c.restore(); c = v; }
-return { PESSOAS, desenhar, cabeca, costas, busto };
+// ---- Boneco montado pela pessoa: tudo desenhado por partes, com os mesmos traços da turma ----
+const PELES = ["#fbe0cc", "#f3cbae", "#e6b68e", "#dca67c", "#c98a5c", "#b87246", "#8f5836", "#6b3f26", "#4a2b1b"];
+const CABELOS = ["#17110f", "#33211c", "#5a3220", "#8a5a34", "#ecc35c", "#b8431f", "#8d8a90", "#f0eee8", "#ff6fa5", "#2f9bf0", "#7a4bd1"];
+const PANOS = ["#e8391f", "#1f7fe0", "#1f9f57", "#ffc21a", "#6d3fc0", "#ff7d1f", "#ff6aae", "#23272e", "#f4f4f0", "#20b8ad"];
+const IRIS = ["#1b1730", "#6b3f1d", "#2f8f4e", "#2f86d8"];
+// Cada parte: [aba, título, opções]. A ordem é a mesma da lista de números do boneco.
+const PARTES = [
+  ["rosto", "Pele", PELES], ["rosto", "Rosto", ["Redondo", "Fino", "Quadrado"]], ["rosto", "Olhos", ["Redondos", "Amendoados", "Puxados", "Com cílios"]], ["rosto", "Cor dos olhos", IRIS],
+  ["rosto", "Sobrancelha", ["Fina", "Normal", "Grossa"]], ["rosto", "Detalhe", ["Nenhum", "Sardas", "Pinta", "Batom", "Aparelho"]],
+  ["cabelo", "Corte", ["Careca", "Máquina", "Curto", "Topete", "Repartido", "Entradas", "Cacheado", "Black power", "Tranças", "Liso longo", "Ondulado", "Cacheado longo", "Rabo de cavalo", "Coque", "Chanel", "Moicano"]], ["cabelo", "Cor", CABELOS], ["cabelo", "Barba", ["Sem barba", "Rala", "Bigode", "Cavanhaque", "Cheia", "Longa"]],
+  ["estilo", "Óculos", ["Sem", "Redondo", "Quadrado", "Escuro", "Aviador", "Coração"]], ["estilo", "Cabeça", ["Nada", "Boné", "Boné virado", "Chapéu de palha", "Touca", "Faixa", "Flor"]], ["estilo", "Joia", ["Nenhuma", "Brinco", "Cordão", "Os dois"]],
+  ["roupa", "Roupa", ["Lisa", "Listrada", "Regata", "Polo", "Florida", "Jaqueta"]], ["roupa", "Cor", PANOS],
+];
+const CORPO = "M-34 12C-36-14-20-24 0-24S36-14 34 12Z";
+const ROSTOS = ["M-32-2C-32-26-18-34 0-34S32-26 32-2C32 20 18 30 0 30S-32 20-32-2Z", "M-30-2C-30-26-17-34 0-34S30-26 30-2C30 14 15 33 0 33S-30 14-30-2Z", "M-32-4C-33-26-20-34 0-34S33-26 32-4C32 8 31 17 24 25C16 31-16 31-24 25C-31 17-32 8-32-4Z"];
+function fios(l, cor, lw = 2.4) { for (const d of l) { c.lineWidth = lw; c.lineCap = "round"; c.strokeStyle = cor; c.stroke(new Path2D(d)); } }
+function cachos(l, r, cor, claro) { for (const [x, y] of l) bola(x, y, r, r, cor, 2.8); for (const [x, y] of l) bola(x, y, r - 1.6, r - 1.6, cor, 0); for (const [x, y] of l) { c.beginPath(); c.arc(x, y, r * 0.5, PI * 1.05, PI * 1.9); c.lineWidth = 1.8; c.lineCap = "round"; c.strokeStyle = claro; c.stroke(); } }
+// Cabelo que passa por trás da cabeça.
+function meuFundo(corte, b, cl) {
+  if (corte == 7) { bola(0, -76, 49, 45, b, 3); for (const [x, y] of [[-34, -96], [-12, -110], [14, -110], [35, -95], [-42, -70], [42, -70]]) { c.beginPath(); c.arc(x, y, 6, PI, PI * 1.9); c.lineWidth = 2; c.strokeStyle = cl; c.stroke(); } }
+  if (corte == 8) for (const l of [-1, 1]) for (const [i, x] of [38, 30, 22].entries()) { const pe = 4 - i * 4; linha([[l * (x - 4), -66], [l * x, -30], [l * (x - 1), pe]], TINTA, 11); linha([[l * (x - 4), -66], [l * x, -30], [l * (x - 1), pe]], b, 6.5); for (let y = -56; y < pe - 4; y += 9) linha([[l * x - 3, y], [l * x + 3, y + 3]], cl, 1.6); bola(l * (x - 1), pe + 1, 3.4, 3.4, "#ffca32", 1.8); }
+  if (corte == 9) { curva("M-33-70C-48-46-46-14-42 8C-34 14-26 12-20 8H20C26 12 34 14 42 8C46-14 48-46 33-70Z", b); fios(["M-39-42L-38-18L-35 3", "M39-42L38-18L35 3"], cl); }
+  if (corte == 10) { curva("M-33-70C-50-52-40-38-48-24C-52-12-40-4-44 6C-34 12-24 6-20-6H20C24 6 34 12 44 6C40-4 52-12 48-24C40-38 50-52 33-70Z", b); fios(["M-40-44C-46-34-38-26-42-12", "M40-44C46-34 38-26 42-12"], cl); }
+  if (corte == 11) cachos([[-38, -72], [38, -72], [-43, -56], [43, -56], [-42, -40], [42, -40], [-40, -24], [40, -24], [-34, -10], [34, -10], [-26, -20], [26, -20]], 11, b, cl);
+  if (corte == 12) { curva("M20-84C40-96 58-78 50-58C46-46 56-36 46-22C34-26 32-42 36-54C36-64 28-68 20-68Z", b); fios(["M36-80C46-72 42-58 42-44"], cl); bola(27, -77, 5, 5, "#ff6fa5", 2.4); }
+  if (corte == 13) { bola(0, -98, 16, 14, b, 3); fios(["M-8-100C-4-108 6-108 9-101"], cl); }
+  if (corte == 14) curva("M-35-70C-43-48-42-26-36-14C-28-10-22-14-20-20H20C22-14 28-10 36-14C42-26 43-48 35-70Z", b);
+}
+// Cabelo da frente. Medidas a partir do centro da cabeça.
+function meuCabelo(corte, b, cl, chapeu) {
+  if (corte == 0) { fios(["M-14-29C-8-32-2-32 2-31"], "rgba(255,255,255,.7)", 3); return; }
+  if (corte == 1) { curva("M-33 1C-36-14-34-28-24-35C-14-41 14-41 24-35C34-28 36-14 33 1C31-5 30-12 27-18C16-23-16-23-27-18C-30-12-31-5-33 1Z", b); fios(["M-20-32L-6-36.5", "M8-36L21-31"], cl, 2); }
+  if (corte == 2) { curva("M-33 0C-37-20-32-42-4-43C24-46 38-24 33 0C31-7 30-13 27-19C18-22 6-20-6-25C-12-21-20-19-27-18C-30-13-31-7-33 0Z", b); fios(["M-20-29L-8-36L6-37", "M12-31L22-28"], cl); }
+  if (corte == 3) { curva("M-33 1C-36-16-34-28-28-34C-26-50 0-58 18-52C34-48 38-34 34-26C36-16 35-6 33 1C31-6 30-13 27-18C14-14-4-16-14-24C-18-18-24-16-27-16C-30-12-31-6-33 1Z", b); fios(["M-20-34C-14-46 4-50 18-44", "M-10-30C0-38 14-38 26-30"], cl); }
+  if (corte == 4) { curva("M-7-36C-13-45-28-42-34-28C-38-18-38-4-33 5C-29 3-28-5-27-10C-22-14-12-20-7-36Z", b); curva("M-9-35C-5-47 20-48 31-34C40-22 39-4 33 6C29 3 29-6 27-12C16-15-2-22-9-35Z", b); fios(["M10-40C20-38 28-30 31-20", "M-20-36C-27-30-30-22-31-14"], cl); }
+  if (corte == 5) { curva("M-33 0C-36-15-34-28-24-34.5C-14-40 14-40 24-34.5C34-28 36-15 33 0C31.5-7 31-12 29-17C25-19 22-24 19-28C12-26 6-24 0-23C-6-24-12-26-19-28C-22-24-25-19-29-17C-31-12-31.5-7-33 0Z", b); fios(["M-12-34L0-36.5L12-34"], cl, 2); }
+  if (corte == 6) cachos([[-31, -8], [31, -8], [-30, -21], [30, -21], [-22, -31], [22, -31], [-8, -37], [8, -37], [-12, -27], [3, -28], [15, -26]], 9, b, cl);
+  if (corte == 7) { curva("M-34-2C-40-34-18-46 0-46S40-34 34-2C31-14 24-22 12-24C4-27-4-27-12-24C-24-22-31-14-34-2Z", b, 0); fios(["M-34-4C-31-14-24-22-12-24C-4-27 4-27 12-24C24-22 31-14 34-4"], TINTA, 2.8); }
+  if (corte == 8) { curva("M-34-1C-38-30-18-43 0-43S38-30 34-1C31-13 24-24 0-27C-24-24-31-13-34-1Z", b); fios(["M-22-19C-22-30-18-37-14-40", "M-10-24C-9-32-7-38-5-42", "M4-25C4-33 4-38 5-42", "M16-22C18-30 15-37 13-41", "M27-14C28-24 25-32 21-36"], cl, 2); }
+  if (corte == 9 || corte == 10) { curva("M-36 12C-43-22-26-43 0-43S43-22 36 12C31 4 31-10 25-20C17-24 6-29 0-36C-6-29-17-24-25-20C-31-10-31 4-36 12Z", b); fios(["M-31-14L-25-27L-13-36", "M31-14L25-27L13-36"], cl); }
+  if (corte == 11) cachos([[-33, 4], [33, 4], [-34, -10], [34, -10], [-29, -24], [29, -24], [-18, -34], [18, -34], [0, -38], [-10, -27], [9, -27]], 9.5, b, cl);
+  if (corte == 12 || corte == 13) { curva("M-34-1C-38-30-18-42 1-42S38-30 34-1C32-14 24-27 3-30C-20-27-31-14-34-1Z", b); fios(["M-22-28L-8-36", "M10-36L24-27"], cl); }
+  if (corte == 14) { curva("M-37 14C-43-26-24-43 0-43S43-26 37 14C32 12 30 4 30-6L28-14H-28L-30-6C-30 4-32 12-37 14Z", b); fios(["M-16-38L-18-17", "M-2-40L-2-17", "M14-38L16-17"], cl, 2); }
+  if (corte == 15) { if (!chapeu) curva("M-9-28C-12-46-10-60-2-66C2-60 6-62 10-58C14-48 12-36 9-28C4-25-4-25-9-28Z", b); c.save(); c.globalAlpha = 0.35; curva("M-33-2C-35-18-28-30-12-34L-11-27C-22-24-28-14-30-4Z", b, 0); curva("M33-2C35-18 28-30 12-34L11-27C22-24 28-14 30-4Z", b, 0); c.restore(); if (!chapeu) fios(["M-3-32C-4-44-3-52 0-58", "M5-32C6-42 6-48 7-52"], cl, 2); }
+}
+function meuChapeu(ch, pano, pele, frente) {
+  const es = tom(pano, -0.25);
+  if (ch == 1) { curva("M-34-15C-37-40-18-49 0-49S37-40 34-15C24-25-24-25-34-15Z", pano); fios(["M0-48L0-29"], es, 2); bola(0, -49, 4, 2.6, pano, 2.4); curva("M-38-11C-32-32 32-32 38-11C26-20-26-20-38-11Z", es); }
+  if (ch == 2) { curva("M-35-10C-38-40-18-49 0-49S38-40 35-10C22-19-22-19-35-10Z", pano); curva("M-13-19C-11-30 11-30 13-19C5-21-5-21-13-19Z", frente ? pele : es, 2.4); fios(["M-13-18L13-18"], es, 3.4); bola(0, -49, 4, 2.6, pano, 2.4); }
+  if (ch == 3) { bola(0, -19, 52, 11, "#e6c077", 3); curva("M-28-22C-30-48-14-54 0-52S30-48 28-22C14-16-14-16-28-22Z", "#f0d190"); curva("M-28.5-28C-14-21 14-21 28.5-28L28-21C14-15-14-15-28-21Z", pano, 2.2); fios(["M-18-44C-6-48 6-48 18-44", "M-22-36C-8-40 8-40 22-36", "M-44-19C-36-15-30-14-24-13", "M44-19C36-15 30-14 24-13"], "#b98f45", 1.8); }
+  if (ch == 4) { curva("M-35-10C-39-44-16-52 0-52S39-44 35-10Z", pano); curva("M-37-20C-14-26 14-26 37-20L37-7C14-13-14-13-37-7Z", es, 2.8); fios(["M-18-23L-18-11", "M0-24L0-12", "M18-23L18-11"], pano, 2); bola(0, -54, 7, 7, "#fff6e4", 2.6); }
+  if (ch == 5) { curva("M-35-14C-20-27 20-27 35-14L34-5C20-18-20-18-34-5Z", pano, 2.8); for (const x of [-20, 0, 20]) bola(x, -18 + abs(x) * 0.18, 2, 2, "rgba(255,255,255,.85)", 0); }
+  if (ch == 6) florzinha(26, -29);
+}
+function meuOculos(o, tr) {
+  if (!o) return; const g = tr ? 6 : 0;
+  c.save(); c.translate(0, g);
+  if (o == 1) for (const l of [-1, 1]) { bola(l * 13, -1, 11.5, 11.5, "rgba(190,220,255,.18)", 3.4); fios([`M${l * 8}-5L${l * 12}-9`], "rgba(255,255,255,.9)", 2); }
+  if (o == 2) for (const l of [-1, 1]) { rr(l < 0 ? -26 : 3, -11, 23, 19, [4, 4, 8, 8], "rgba(160,190,255,.12)", 3.8); fios([`M${l * 13 - 6}-4L${l * 13 - 2}-8`], "rgba(255,255,255,.8)", 2); }
+  if (o == 3) for (const l of [-1, 1]) { rr(l < 0 ? -27 : 3, -12, 24, 18, [5, 5, 9, 9], "#23202c", 3.6); fios([`M${l * 15 - 7}-2L${l * 15 - 1}-8`], "rgba(255,255,255,.55)", 2.6); }
+  if (o == 4) for (const l of [-1, 1]) { curva(l < 0 ? "M-27-11C-18-13-8-12-3-9C-3 4-9 11-16 10C-25 9-29-2-27-11Z" : "M27-11C18-13 8-12 3-9C3 4 9 11 16 10C25 9 29-2 27-11Z", "#5d4a2a", 0); fios([l < 0 ? "M-27-11C-18-13-8-12-3-9C-3 4-9 11-16 10C-25 9-29-2-27-11Z" : "M27-11C18-13 8-12 3-9C3 4 9 11 16 10C25 9 29-2 27-11Z"], TINTA, 4.6); fios([l < 0 ? "M-27-11C-18-13-8-12-3-9C-3 4-9 11-16 10C-25 9-29-2-27-11Z" : "M27-11C18-13 8-12 3-9C3 4 9 11 16 10C25 9 29-2 27-11Z"], "#f4c95a", 2); fios([`M${l * 15 - 6}-3L${l * 15 - 1}-8`], "rgba(255,255,255,.6)", 2.4); }
+  if (o == 5) for (const l of [-1, 1]) { c.save(); c.translate(l * 14, -2); curva("M0 12C-14 2-13-11-5-11C-2-11 0-8 0-6C0-8 2-11 5-11C13-11 14 2 0 12Z", "#ff4f8a", 3); fios(["M-7-3L-4-7"], "#fff", 2.2); c.restore(); }
+  linha([[-4, -5], [4, -5]], TINTA, 3.6); for (const l of [-1, 1]) linha([[l * 26, -5], [l * 32, -3]], TINTA, 3.4);
+  c.restore();
+}
+function meuBarba(bb, b, boca) {
+  if (bb == 1) { c.save(); c.globalAlpha = 0.34; curva("M-31 3C-31 20-17 30 0 30S31 20 31 3C27 13 20 17 14 12C8 7-8 7-14 12C-20 17-27 13-31 3Z", b, 0); c.restore(); }
+  if (bb == 4 || bb == 5) { const f = bb == 5 ? 50 : 34; curva(`M-32-3C-33 14-28 27-16 ${f - 2}C-6 ${f + 3} 6 ${f + 3} 16 ${f - 2}C28 27 33 14 32-3C29 3 27 7 22 9C14 5 6 6 0 7C-6 6-14 5-22 9C-27 7-29 3-32-3Z`, b, 2.8); fios(["M-23 15L-18 25", "M23 15L18 25", bb == 5 ? "M-8 32L-6 45" : "M-10 27L-8 32", bb == 5 ? "M8 32L6 45" : "M10 27L8 32"], tom(b, 0.28), 1.9); }
+  boca();
+  if (bb == 2 || bb == 3) curva("M0 9C-5 5-13 6-17 13C-11 14-4 14 0 12C4 14 11 14 17 13C13 6 5 5 0 9Z", b, 2);
+  if (bb == 3) curva("M-8 24C-4 22 4 22 8 24C8 33 4 37 0 37S-8 33-8 24Z", b, 2.2);
+}
+function meuRoupa(m, pano, pele) {
+  const es = tom(pano, -0.25), recorta = (f) => { c.save(); c.clip(new Path2D(CORPO)); f(); c.restore(); curva(CORPO, 0); };
+  if (m == 2) { curva(CORPO, pele); recorta(() => { curva("M-22-28L-12-28C-11-10 11-10 12-28L22-28C22-12 26-4 27 14H-27C-26-4-22-12-22-28Z", pano, 2.8); }); return; }
+  curva(CORPO, pano);
+  if (m == 1) recorta(() => { for (const y of [-9, -1, 7]) linha([[-36, y + 1.5], [0, y], [36, y + 1.5]], "rgba(255,255,255,.8)", 2.8); });
+  if (m == 4) recorta(() => { for (const [x, y] of [[-24, -8], [-12, 3], [14, -4], [25, 5], [2, -10], [-26, 9]]) { for (let i = 0; i < 5; i++) bola(x + cos(i * 1.257) * 3, y + sin(i * 1.257) * 3, 2.3, 2.3, "#fff6e4", 0); bola(x, y, 1.6, 1.6, "#ffb52e", 0); } });
+  curva("M-11-25C-8-12 8-12 11-25Z", pele);
+  if (m == 3) { for (const l of [-1, 1]) curva(l < 0 ? "M-13-26C-8-22-3-16-1-11L-10-9C-14-14-16-21-13-26Z" : "M13-26C8-22 3-16 1-11L10-9C14-14 16-21 13-26Z", tom(pano, 0.25), 2.4); fios(["M0-10L0 4"], es, 2); bola(0, -5, 1.3, 1.3, "#fff", 0); }
+  if (m == 5) { recorta(() => curva("M-10-26C-9-8-8 2-8 14H8C8 2 9-8 10-26Z", "#f4f4f0", 2.4)); curva("M-11-25C-8-14 8-14 11-25Z", pele, 2); fios(["M-24-8L-24 10", "M24-8L24 10"], es, 2); for (const l of [-1, 1]) curva(l < 0 ? "M-13-27C-20-24-22-16-20-8L-10-4C-12-12-12-20-13-27Z" : "M13-27C20-24 22-16 20-8L10-4C12-12 12-20 13-27Z", es, 2.4); }
+}
+function meuPessoa(p, cor, h, t, so) {
+  const [ipele, irosto, iolho, iiris, isob, idet, icorte, icab, ibarba, iocu, icha, ijoia, iroupa, ipano] = p.v, s = PELES[ipele], b = CABELOS[icab], cl = tom(b, b == "#17110f" || b == "#33211c" ? 0.3 : 0.38), pano = PANOS[ipano], chapeu = icha > 0 && icha < 5;
+  const pulo = h == "festa" ? -abs(sin(t * 9)) * 8 : 0, tr = h == "triste", dy = tr ? 5 : sin(t * 2.4) * 0.8;
+  c.save(); if (!so) c.translate(0, pulo);
+  if (so != "cabeca") meuFundo(chapeu && icorte == 13 ? 2 : icorte, b, cl);
+  if (so == "tras") return c.restore();
+  if (!so) {
+    if (h == "festa") { membro(-26, -10, -44, -48, 10, s); membro(26, -10, 44, -50, 10, s); }
+    meuRoupa(iroupa, pano, s);
+    if (icorte == 9 || icorte == 10 || icorte == 11) for (const l of [-1, 1]) { c.save(); c.scale(l, 1); curva("M25-34C36-26 38-10 34 4C28 8 23 2 24-8C24-18 22-26 25-34Z", b, 2.4); c.restore(); }
+    if (ijoia > 1) { for (const [lw, k] of [[5, TINTA], [2.6, "#f4c95a"]]) { c.beginPath(); c.moveTo(-13, -23); c.quadraticCurveTo(0, -3, 13, -23); c.lineWidth = lw; c.strokeStyle = k; c.stroke(); } bola(0, -11, 3.6, 3.6, "#ffcf3f", 1.8); }
+  }
+  c.translate(0, -54 + dy); c.rotate(tr ? 0.1 : sin(t * 1.7) * 0.03);
+  bola(-32, 3, 6, 8, s); bola(32, 3, 6, 8, s); curva(ROSTOS[irosto], s);
+  const pisca = sin(t * 1.3 + 2) > 0.985;
+  if (pisca) { linha([[-17, -2], [-7, -2]], TINTA, 3); linha([[7, -2], [17, -2]], TINTA, 3); }
+  else for (const l of [-1, 1]) {
+    const y = tr ? 1 : -1, iris = IRIS[iiris];
+    if (iolho == 1 || iolho == 2) {
+      const d = new Path2D(iolho == 1 ? (l < 0 ? "M-22-2.5C-18-10-8-9.5-3.5 1C-7.5 6.5-17 6.5-22-2.5Z" : "M22-2.5C18-10 8-9.5 3.5 1C7.5 6.5 17 6.5 22-2.5Z") : l < 0 ? "M-22-4C-16-8-8-6-4 1C-9 4-17 4-22-4Z" : "M22-4C16-8 8-6 4 1C9 4 17 4 22-4Z");
+      c.fillStyle = "#fff"; c.fill(d); c.save(); c.clip(d); bola(l * 12 + 0.6, y, 4.8, 5.6, iris, 0); bola(l * 12 + 0.6, y, 2.3, 2.8, TINTA, 0); bola(l * 12 + 2.2, y - 2, 1.5, 1.5, "#fff", 0); c.restore(); c.lineWidth = 2.6; c.strokeStyle = TINTA; c.lineJoin = "round"; c.stroke(d);
+    } else {
+      bola(l * 12, -2, 7, 8, "#fff", 2.5); const x = l * 12 - (l > 0 ? 1.6 : -1.6); if (iiris) bola(x, y, 4.4, 5, iris, 0); bola(x, y, iiris ? 2.4 : 3.4, iiris ? 2.9 : 4.2, TINTA, 0); bola(x + 1.2, y - 1.8, 1.2, 1.2, "#fff", 0);
+      if (iolho == 3) fios([`M${l * 17}-8L${l * 22}-12`, `M${l * 19}-5L${l * 24.5}-7.5`, `M${l * 13}-10L${l * 15}-14`], TINTA, 2.2);
+    }
+  }
+  const cs = icab > 7 ? "#33211c" : icab == 7 ? "#b9b6b0" : b, gs = [2.6, 4.2, 6.4][isob], f = h == "festa" ? 3 : 0;
+  if (tr) { linha([[-20, -13], [-8, -17]], cs, gs); linha([[20, -13], [8, -17]], cs, gs); bola(-20, 10 + ((t * 14) % 12), 3.4, 5, "#6fdcff", 2); }
+  else { linha([[-19, -14.5], [-8, -15.5 - f]], cs, gs); linha([[19, -14.5], [8, -15.5 - f]], cs, gs); }
+  if (ibarba < 4) { bola(-21, 9, 5, 3, "rgba(255,90,90,.28)", 0); bola(21, 9, 5, 3, "rgba(255,90,90,.28)", 0); }
+  if (idet == 1) for (const [x, y] of [[-19, 7], [-14, 10], [-23, 11], [15, 8], [20, 11], [24, 7]]) bola(x, y, 1.2, 1.2, "#a8683f", 0);
+  if (idet == 2) bola(14, 19, 1.8, 1.8, "#3a211a", 0);
+  meuBarba(ibarba, b, () => {
+    const lab = idet == 3 ? "#d3203f" : 0, y0 = ibarba > 1 ? 4 : 0; c.save(); c.translate(0, y0 * 0.8); if (y0) c.scale(0.86, 0.86);
+    if (idet == 4 && !tr) { const d = new Path2D("M-12 10C-5 12.5 5 12.5 12 10C11 20 6 23 0 23S-11 20-12 10Z"); c.fillStyle = "#fff"; c.fill(d); c.save(); c.clip(d); linha([[-14, 15.5], [14, 15.5]], "#8d99ad", 1.6); for (const x of [-8, -3, 3, 8]) { c.fillStyle = "#6f7c92"; c.fillRect(x - 1.5, 13.8, 3, 3.4); } c.restore(); c.lineWidth = 3; c.strokeStyle = TINTA; c.stroke(d); }
+    else if (h == "festa") { c.beginPath(); c.arc(0, 11, 10, 0, PI); c.closePath(); forma("#8f1f33"); if (lab) { c.lineWidth = 3; c.strokeStyle = lab; c.stroke(); } }
+    else if (tr) { c.beginPath(); c.arc(0, 22, 8, PI * 1.12, PI * 1.88); c.lineWidth = 3.4; c.lineCap = "round"; c.strokeStyle = lab || TINTA; c.stroke(); }
+    else if (lab) { curva("M-12 13C-7 9-3 9.5 0 11.5C3 9.5 7 9 12 13C8 21-8 21-12 13Z", lab, 2.4); linha([[-8, 13.5], [0, 14.5], [8, 13.5]], "#7d1226", 1.6); }
+    else { c.beginPath(); c.arc(0, 8, 10, PI * 0.14, PI * 0.86); c.lineWidth = 3.4; c.lineCap = "round"; c.strokeStyle = TINTA; c.stroke(); }
+    c.restore();
+  });
+  // Com chapéu, o cabelo aparece só do meio da cabeça para baixo.
+  if (chapeu) { c.save(); c.beginPath(); c.rect(-70, -24, 140, 100); c.clip(); }
+  meuCabelo(icorte, b, cl, chapeu); if (chapeu) c.restore();
+  meuOculos(iocu, tr); meuChapeu(icha, pano == "#f4f4f0" && icha == 3 ? "#23272e" : pano, s, true);
+  if (ijoia % 2) for (const l of [-1, 1]) bola(l * 34, 13, 3, 3, "#ffcf3f", 1.8);
+  c.restore();
+}
+function meuCostas(p) { // cabeça vista de trás, no carro
+  const s = PELES[p.v[0]], corte = p.v[6], b = CABELOS[p.v[7]], cl = tom(b, 0.34), pano = PANOS[p.v[13]], ch = p.v[10];
+  if (corte == 7) bola(0, -20, 50, 46, b, 3);
+  bola(-32, 3, 6, 8, s); bola(32, 3, 6, 8, s); curva(ROSTOS[p.v[1]], s);
+  if (corte == 0) fios(["M-14-28C-8-32-2-32 2-31"], "rgba(255,255,255,.7)", 3);
+  else if (corte == 15) { c.save(); c.globalAlpha = 0.35; curva("M-31 4C-34-20-20-34 0-34S34-20 31 4C20 16-20 16-31 4Z", b, 0); c.restore(); curva("M-8 14C-12-20-12-50-4-62C2-56 8-58 11-50C14-30 12-4 8 14C4 18-4 18-8 14Z", b); }
+  else if (corte == 6 || corte == 11) { const g = corte == 11, l = []; if (g) curva("M-36-8C-46 8-46 30-34 42C-14 50 14 50 34 42C46 30 46 8 36-8Z", b); for (let i = 0; i < 13; i++) { const u = i * 0.4833; l.push([cos(u) * 31, -11 + sin(u) * 25]); } if (g) for (const [x, y] of [[-37, 16], [37, 16], [-36, 32], [36, 32], [-20, 42], [0, 44], [20, 42]]) l.push([x, y]); cachos(l, 10, b, cl); bola(0, g ? 6 : -11, g ? 31 : 28, g ? 34 : 22, b, 0); for (const [x, y] of [[-16, -18], [4, -26], [18, -10], [-6, -4], [12, 6], [-20, 2]].concat(g ? [[-12, 20], [8, 26], [22, 18]] : [])) { c.beginPath(); c.arc(x, y, 5, PI * 1.05, PI * 1.9); c.lineWidth = 2; c.lineCap = "round"; c.strokeStyle = cl; c.stroke(); } }
+  else if (corte == 7) { bola(0, -20, 48.5, 44.5, b, 0); cachos([[-24, -44], [0, -50], [24, -44], [-34, -18], [34, -18], [-12, -26], [12, -26]], 7, b, cl); }
+  else if (corte == 8) { curva("M-34 4C-38-30-18-43 0-43S38-30 34 4Z", b); for (const x of [-29, -17, -6, 6, 17, 29]) { linha([[x * 0.6, -34], [x, 0], [x, 44]], TINTA, 11); linha([[x * 0.6, -34], [x, 0], [x, 44]], b, 7); for (let y = 0; y < 42; y += 9) linha([[x - 3, y], [x + 3, y + 3]], cl, 1.6); } }
+  else if (corte == 9 || corte == 10 || corte == 14) { const f = corte == 14 ? 24 : 44; curva(`M-36-4C-40-30-20-44 0-44S40-30 36-4C42 10 42 ${f - 12} 34 ${f}C20 ${f + 5}-20 ${f + 5}-34 ${f}C-42 ${f - 12}-42 10-36-4Z`, b); fios([-22, -8, 8, 22].map((l) => `M${l * 0.8}-26L${l} 6L${l * 1.1} ${f - 6}`), cl, 2.8); }
+  else if (corte == 5) { curva("M-33 6C-36-20-24-30-20-32C-12-20 12-20 20-32C24-30 36-20 33 6C24 18-24 18-33 6Z", b); }
+  else { curva("M-34 6C-38-30-18-43 0-43S38-30 34 6C27 18-27 18-34 6Z", b); fios([-16, 0, 16].map((l) => `M${l * 0.6}-32L${l}-8L${l} 6`), cl, 2.4); if (corte == 12) { bola(0, -8, 7, 6, "#ff6fa5", 2.5); curva("M-8-4C-16 10-14 30-3 44C6 46 14 34 12 18C12 8 10 0 8-4Z", b); } if (corte == 13 && !(ch > 0 && ch < 5)) { bola(0, -30, 16, 14, b, 3); } }
+  if (ch == 1) { curva("M-34 6C-37-36-18-49 0-49S37-36 34 6C20 12-20 12-34 6Z", pano); curva("M-12 9C-10-3 10-3 12 9Z", b, 2.5); fios(["M0-48L0-4", "M-13 8L13 8"], tom(pano, -0.25), 2.6); bola(0, -49, 4, 2.6, pano, 2.4); }
+  if (ch == 2) { curva("M-34 0C-37-38-18-49 0-49S37-38 34 0Z", pano); curva("M-37-2C-28-10 28-10 37-2C32 14-32 14-37-2Z", tom(pano, -0.25)); bola(0, -49, 4, 2.6, pano, 2.4); }
+  if (ch == 3) meuChapeu(3, pano, s, false);
+  if (ch == 4) { curva("M-35 2C-39-44-16-52 0-52S39-44 35 2Z", pano); curva("M-37-6C-14-12 14-12 37-6L37 7C14 1-14 1-37 7Z", tom(pano, -0.25), 2.8); bola(0, -54, 7, 7, "#fff6e4", 2.6); }
+  if (ch == 5) { curva("M-35-16C-20-22 20-22 35-16L34-6C20-12-20-12-34-6Z", pano, 2.8); bola(0, -14, 4, 4, tom(pano, -0.25), 2.2); }
+  if (ch == 6) florzinha(27, -26);
+}
+// Cada visual vira uma figura da turma, uma vez só. A de número PREVIA é a que está sendo montada.
+const PREVIA = PESSOAS.push({ n: "Boneco", tipo: "meu", pele: "#fff", cab: "#000", v: PARTES.map(() => 0), festa: "Égua, ganhei!", chora: "Na próxima é minha!" }) - 1, conhecidos = new Map();
+function quem(v) { const k = v.join("."); let q = conhecidos.get(k); if (q == null) { q = PESSOAS.push({ ...PESSOAS[PREVIA], pele: PELES[v[0]], cab: CABELOS[v[7]], v: v.slice() }) - 1; conhecidos.set(k, q); } return q; }
+return { PESSOAS, desenhar, cabeca, costas, busto, PARTES, PREVIA, quem };
 })();
+const SKMAX = 16777215; // bits das peças visuais
 // Ordem dos pilotos daqui para a ordem da turma.
 const QUEM = [0, 2, 3, 4, 1, 5, 6, 7, 10, 11, 8, 9], cara = (p, h) => '<img alt="" class="cara" src="' + TURMA.busto(QUEM[p], colors[p], h) + '">';
 let semPiloto = false; // no pódio o carro fica vazio: a pessoa está em pé ao lado
@@ -3625,10 +3797,14 @@ function luzTras(x, y, w, h, tipo) {
   svg(`M${x - w / 2 + 3} ${y - h / 2} L${x + w / 2 - 3} ${y - h / 2} Q${x + w / 2} ${y} ${x + w / 2 - 3} ${y + h / 2} L${x - w / 2 + 3} ${y + h / 2} Q${x - w / 2} ${y} ${x - w / 2 + 3} ${y - h / 2}Z`, dg(y - h / 2, y + h / 2, "#ff9a86", "#ff2f22", "#a30f0f"), ink, 3);
   svg(`M${x - w * 0.28} ${y - h * 0.2} L${x + w * 0.2} ${y - h * 0.2}`, null, "#ffe3da", Math.min(4, h * 0.2));
 }
-function placaTras(y, nome = "XINGU") { svg(`M-23 ${y - 10} L23 ${y - 10} L23 ${y + 9} L-23 ${y + 9}Z`, "#fbfbf6", ink, 2.4); rect(-22, y - 9, 44, 5, "#2a56a8"); label(nome, 0, y + 7, 11.5, ink); }
+let placaDe = -1; // de quem é o carro que está sendo desenhado
+function placaTras(y, nome = "XINGU") {
+  let v = visualDe(placaDe, "placa"), [fundo, faixa, tinta] = [["#fbfbf6", "#2a56a8", ink], ["#fbfbf6", "#2a56a8", ink], ["#1b1f27", "#ff4a3d", "#ffffff"], ["#ffd23a", "#b9790c", "#2a1a00"]][v];
+  svg(`M-23 ${y - 10} L23 ${y - 10} L23 ${y + 9} L-23 ${y + 9}Z`, fundo, ink, 2.4); rect(-22, y - 9, 44, 5, faixa); if (v) nome = names[placaDe].toUpperCase().slice(0, 9); label(nome, 0, y + 7, Math.min(11.5, 60 / Math.max(5, nome.length)), tinta, v ? 0 : undefined);
+}
 function ponteira(x, y, r = 7) { dot(x, y, r, cromo(y - r, y + r), ink, 2.2); dot(x, y, r * 0.55, "#0b0f15", null); }
 // Traseira. g: -1 virando à esquerda, 0 reto, 1 à direita. A cabine anda e o lado aparece.
-function desenharTraseira(k, p, g = 0) {
+function desenharTraseira(k, p, g = 0) { placaDe = medindo ? -1 : p;
   let f = corDoCarro(k, p), clara = pintura[p] == 3 || pintura[p] == 5, t = tons(f), s = g * 9, lateral = (d, cor = t.som) => { if (g) { c.save(); c.scale(-g, 1); svg(d, dg(-110, -10, cor, t.fundo), ink, 4); c.restore(); } };
   if (k == 5) {
     pneuTras(0, 30, 70, 1); svg("M-22 -46 Q0 -64 22 -46 L18 -34 L-18 -34Z", t.fundo, ink, 3);
@@ -3725,7 +3901,7 @@ function desenharTraseira(k, p, g = 0) {
     lateral("M88 -86 L108 -79 L108 -28 L90 -24Z");
     svg("M-95 -22 Q-102 -58 -92 -86 Q0 -95 92 -86 Q102 -58 95 -22Z", lata(f, -95, -16), ink, 5); svg("M-84 -83 Q0 -91 84 -83", null, "#ffffff", 3);
     for (let l of [-1, 1]) { svg(`M${l * 97} -84 L${l * 48} -80 L${l * 52} -65 L${l * 98} -63Z`, dg(-84, -62, "#ff8a76", "#ff2f22", "#8f0d0d"), ink, 3.6); svg(`M${l * 90} -73 L${l * 58} -72`, null, "#ffe3da", 3); }
-    label("POLO", 0, -52, 14, "#eef3f6", 0); placaTras(-40);
+    label("POLO", 0, -62, 14, "#eef3f6", 0); placaTras(-48);
     svg("M-97 -34 L97 -34 L92 -12 Q0 -6 -92 -12Z", dg(-34, -8, "#4a5663", "#1c222c"), ink, 4); svg("M-80 -24 L-62 -24 M62 -24 L80 -24", null, "#ff6a4a", 5); ponteira(54, -14, 6.5);
   } else if (k == 9) {
     c.save(); c.translate(s, 0);
@@ -5218,13 +5394,16 @@ function fogos() {
   }));
 }
 function chama(x, y, tam, larg, ang, sem = 0) {
-  if (tam < 3) return; let F = fogos(), t = capaViva || !S?.race ? performance.now() / 1000 : S.time, im = F[Math.floor(mod(t * 26 + sem * 4.7, F.length))], l = tam * (0.9 + 0.2 * sin(t * 23 + sem * 5)), a0 = c.globalAlpha;
+  if (tam < 3) return; let F = fogos(), t = capaViva || !S?.race ? performance.now() / 1000 : S.time, im = (corChama ? fogosDe(corChama) : F)[Math.floor(mod(t * 26 + sem * 4.7, F.length))], l = tam * (0.9 + 0.2 * sin(t * 23 + sem * 5)), a0 = c.globalAlpha;
   c.save(); c.translate(x, y); c.rotate(ang + Math.PI / 2 + 0.07 * sin(t * 15 + sem)); if (Math.floor(sem) % 2) c.scale(-1, 1);
   c.drawImage(im, -larg / 2, -l, larg, l * 1.04); c.globalCompositeOperation = "lighter"; c.globalAlpha = a0 * 0.45; c.drawImage(im, -larg / 2, -l, larg, l * 1.04); c.restore();
 }
 const fogoVivo = () => nivelFx() > 0 && (capaViva || (screen == "play" && !!S?.race));
 // Nitro: base azul e chama comprida em cada escapamento.
 function fogoNitro(a, larg) {
+  corChama = CORES_RASTRO[visualDe(a.id, "rastro")] || null; try { fogoNitro_(a, larg); } finally { corChama = null; }
+}
+function fogoNitro_(a, larg) {
   let f = clamp(a.boost * 3, 0.55, 1); for (let i of a.k == 5 ? [0] : [-1, 1]) { let x = i * larg * 0.15, y = -larg * 0.075; chama(x, y, larg * 0.36 * f, larg * 0.17, Math.PI / 2 + i * -0.12, a.id * 3 + i + 1); c.save(); c.globalCompositeOperation = "lighter"; c.globalAlpha *= 0.85; let r = larg * 0.045; c.drawImage(mancha("#4aa8ff"), x - r, y - r, r * 2, r * 2); c.restore(); }
 }
 function explosao(a, larg, alt) { for (let i = 0; i < 6; i++) { let v = 0.7 + 0.5 * sorte(i + a.id * 9); chama((i - 2.5) * larg * 0.15, -alt * 0.08 * (i % 3), larg * 0.72 * v, larg * 0.46, -Math.PI / 2 + (i - 2.5) * 0.13, i * 2 + 1); } brilhar(0, -alt * 0.5, larg * 1.5, "#ff7a2a", 0.7); }
@@ -5241,7 +5420,7 @@ function prepararLuz(o, sol) {
   let { a, C, w, fw, T } = o; emissores = []; solQ = null;
   if (sol) { let ang = ((o.sx - w / 2) / fw) * 6.283, frente = Math.max(0, cos(ang)); solQ = { sx: o.sx, dir: sin(ang) >= 0 ? 1 : -1, frente, cor: C.lua ? "#a9c4ff" : C.sol, f: (C.lua ? 0.5 : C.y > 260 ? 1 : 0.62) * (0.3 + 0.7 * frente) }; }
   let perto = (d) => { let g = mod(d - a.d + T.L / 2, T.L) - T.L / 2; return g > -900 && g < 12000; }, por = (d, x, cor, f, id = -1) => { if (emissores.length < 14 && perto(d)) emissores.push({ d, x, cor, f, id }); };
-  for (let b of S.ps) { if (b.out || (b.z || 0) > 400) continue; if (b.giro > 0.86) por(b.d, b.x, "#ff6a1e", 1, b.id); else if (b.boost > 0 || b.quei) por(b.d - 120, b.x, "#ff8a2a", 0.85, b.id); else if (b.id === FRANK || tem(b.id, FOGO)) por(b.d - 60, b.x, "#ff7a22", 0.5, b.id); if (b.shield) por(b.d, b.x, "#5fe8ff", 0.45, b.id); if (b.choque || S.raio?.em == b.id) por(b.d, b.x, "#7fd8ff", 0.8, b.id); }
+  for (let b of S.ps) { if (b.out || (b.z || 0) > 400) continue; if (b.giro > 0.86) por(b.d, b.x, "#ff6a1e", 1, b.id); else if (b.boost > 0 || b.quei) por(b.d - 120, b.x, CORES_RASTRO[visualDe(b.id, "rastro")] || "#ff8a2a", 0.85, b.id); else if (b.id === FRANK || tem(b.id, FOGO)) por(b.d - 60, b.x, "#ff7a22", 0.5, b.id); if (b.shield) por(b.d, b.x, "#5fe8ff", 0.45, b.id); if (b.choque || S.raio?.em == b.id) por(b.d, b.x, "#7fd8ff", 0.8, b.id); }
   if (luzesAcesas()) por(a.d + 500, 0, "#ff3424", 0.3 + 0.23 * luzesAcesas(), -2); else if (S.time >= 0 && S.time < 0.6) por(a.d + 500, 0, "#4dff8a", 1 - S.time / 0.6, -2);
   for (let q of S.shots) por(q.d, q.x, q.k == MISSIL ? "#ff4a2a" : "#ffca32", 0.8, q.from);
   for (let q of S.oleo) por(q.d, q.x, "#ff4fb0", 0.4);
@@ -5359,14 +5538,14 @@ const CHAVE_REC = "ccmRecordes14", recOk = (q) => q && q.id < NP && Number.isFin
 // Junta os recordes de outro aparelho: em cada pista fica o menor tempo.
 function juntarRecordes(o) {
   let mudou = false;
-  if (o && typeof o == "object") for (let m = 0; m < maps.length; m++) { let q = o[m]; if (recOk(q) && (!recordes[m] || q.t < recordes[m].t)) { recordes[m] = { t: q.t, id: q.id, k: q.k }; mudou = true; } }
+  if (o && typeof o == "object") for (let m = 0; m < maps.length; m++) { let q = o[m]; if (recOk(q) && (!recordes[m] || q.t < recordes[m].t)) { recordes[m] = { t: q.t, id: q.id, k: q.k, ...(lerBoneco(q.b) ? { b: lerBoneco(q.b) } : {}) }; mudou = true; } }
   if (mudou) try { localStorage[CHAVE_REC] = JSON.stringify(recordes); } catch {}
   return mudou;
 }
 // Melhor volta desta corrida e de quem é.
 function melhorVolta() { let m = null; if (S?.race) for (let a of S.ps) if (a.melhor > 0 && (!m || a.melhor < m.melhor)) m = a; return m; }
 const melhorTxt = () => { let m = melhorVolta(); return m ? '<p class="melhor">Melhor volta: ' + cara(m.id, "festa") + '<b style="color:' + colors[m.id] + '">' + names[m.id] + "</b> " + tempo(m.melhor) + "</p>" : ""; };
-const recTxt = (m) => (recordes[m] ? tempo(recordes[m].t) + " • " + names[recordes[m].id] : "");
+const recTxt = (m) => (recordes[m] ? tempo(recordes[m].t) + " • " + recNome(recordes[m]) : "");
 const mod = (a, n) => ((a % n) + n) % n;
 function rel(a, b) { let L = pista(S.map).L; return mod(b - a + L / 2, L) - L / 2; }
 function tempo(t) { if (!t) return "–"; let m = Math.floor(t / 60), s = (t % 60).toFixed(1); return m + ":" + (s < 10 ? "0" : "") + s; }
@@ -5591,7 +5770,7 @@ function eventos(a, antes, T, fim) {
         let t = S.time - a.ini;
         a.ini = S.time; a.volta++;
         if (!a.melhor || t < a.melhor) a.melhor = t;
-        if (!a.bot && !a.aus && juntarRecordes({ [S.map]: { t: +t.toFixed(2), id: a.id, k: a.k } })) {
+        if (!a.bot && !a.aus && juntarRecordes({ [S.map]: { t: +t.toFixed(2), id: a.id, k: a.k, b: DO_BONECO[a.id] || undefined } })) {
           S.recorde = true; festaRec = S.time; bip(660, 1320, 0.35, 0.22);
           if (net) cast({ rc: recordes });
         }
@@ -5981,10 +6160,10 @@ function carroTras(a, p, eu) {
     c.drawImage(im, -larg / 2, -alt, larg, alt); c.restore();
   } else {
     let tomba = a.st * (a.k == 5 ? 0.24 : 0.05) + (a.drift ? a.st * 0.1 : 0);
-    if (a.boost > 0) brilhar(0, -larg * 0.05, larg * 0.5, "#ff8a2a", 0.62);
+    if (a.boost > 0) brilhar(0, -larg * 0.05, larg * 0.5, CORES_RASTRO[visualDe(a.id, "rastro")] || "#ff8a2a", 0.62);
     if (C_FAROL() && larg > 10) for (let l of [-1, 1]) brilhar(l * larg * 0.33, -alt * 0.36, larg * 0.15, "#ff3524", 0.55);
     if (naTensao() && fogoVivo() && larg > 12) fogoDeEspera(a, larg);
-    if (a.boost > 0 && !a.z && nivelFx()) fogoNitro(a, larg); else if (a.boost > 0 && !a.z) for (let i of a.k == 5 ? [0] : [-1, 1]) { let g = larg * (0.2 + 0.09 * sorte(Math.floor(S.time * 40) + i)); path([i * larg * 0.15 - larg * 0.05, -larg * 0.07, i * larg * 0.15, g * 0.9, i * larg * 0.15 + larg * 0.05, -larg * 0.07], "#ff7a1a", null); path([i * larg * 0.15 - larg * 0.026, -larg * 0.07, i * larg * 0.15, g * 0.45, i * larg * 0.15 + larg * 0.026, -larg * 0.07], "#fff3a0", null); }
+    if (a.boost > 0 && !a.z && nivelFx()) fogoNitro(a, larg); else if (a.boost > 0 && !a.z) for (let i of a.k == 5 ? [0] : [-1, 1]) { let g = larg * (0.2 + 0.09 * sorte(Math.floor(S.time * 40) + i)); path([i * larg * 0.15 - larg * 0.05, -larg * 0.07, i * larg * 0.15, g * 0.9, i * larg * 0.15 + larg * 0.05, -larg * 0.07], CORES_RASTRO[visualDe(a.id, "rastro")] || "#ff7a1a", null); path([i * larg * 0.15 - larg * 0.026, -larg * 0.07, i * larg * 0.15, g * 0.45, i * larg * 0.15 + larg * 0.026, -larg * 0.07], "#fff3a0", null); }
     c.save(); c.transform(1, tomba * 0.35, -a.st * 0.1 - (a.drift ? a.st * 0.26 : 0), 1, 0, anda); c.rotate(tomba);
     // Na água e no atoleiro o carro afunda um pouco.
     let fundo_ = a.solo == LAGO ? 0.17 : a.solo == 8 ? 0.08 : a.solo == LAMA_FUNDA ? 0.1 : 0;
@@ -6242,8 +6421,8 @@ class Casa {
 // cada convidado dirige o próprio carro e manda a posição dele.
 const LONGE = 24000; // até aqui a diferença se corrige andando, sem pulo
 const SITE = "https://ousadiamarketing.com.br/jogos/Kalhambeque/",
-  VERSAO = 34,
-  PREFIXO = "ccm-ousadia-v34-",
+  VERSAO = 35,
+  PREFIXO = "ccm-ousadia-v35-",
   LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ",
   MAXSALA = 10;
 let timer, link, ultimoNet = 0, robos = true, placar = {}, meuPid = -1, prazo = 0, trava = null, corrida = 0, tempSala = true, emEspera = false, abrindo = null;
@@ -6285,16 +6464,17 @@ function online() {
     "online",
     "<h2>Jogar com os amigos</h2><p>Cada um joga no próprio celular, até 10 pilotos. Uma pessoa cria a sala e as outras entram com o código.</p>" +
       row(B("Criar sala", "criarSala()", "gold")) +
-      row('<input id="code" placeholder="Código" maxlength="6" autocomplete="off" autocapitalize="characters" aria-label="Código da sala">' + B("Entrar", "entrarSala($('#code').value)", "aqua")) +
+      row('<input id="code" placeholder="Código" maxlength="6" autocomplete="off" autocapitalize="characters" aria-label="Código da sala">' + B("Entrar", "entrarSalaNova($('#code').value)", "aqua")) +
       "<small>Funciona no Wi-Fi ou no 4G. Se quem criou sair, outra pessoa assume o comando e a sala continua.</small>",
   );
 }
 // ---- Quem cria a sala ----
 function criarSala(codigo, e) {
   stopNet();
+  if (vagaBoneco >= 0 && who !== vagaBoneco) levantarBoneco();
   guest = false; kind = 2; mode = 1; me = 0; placar = {}; S = null; roster = []; epoca = (e || 0) + 1;
   segredo = (codigo && segredoSalvo()) || novoSegredo();
-  room = codigo || sorteia(6, LETRAS);
+  room = codigo || sorteia(6, LETRAS); marcarVaga(vagaBoneco >= 0);
   try { history.replaceState(null, "", "#sala-" + room); } catch {}
   conectando("Abrindo a sala…");
   // Basta um caminho responder para a sala abrir. Os outros continuam tentando.
@@ -6368,7 +6548,7 @@ function difundir(m, todos) {
   for (let q of usados) q.publicar(RAIZ + room + "/t", m);
 }
 function correndoAgora() { return !!S && (screen == "play" || screen == "podio" || screen == "result" || screen == "oficina"); }
-function dadosSala() { return { rc: recordes, pt: pintura, sk: skins, cr: coroa, l: roster.filter((v) => !v.caiu).map(({ id, k, ap }) => ({ id, k, ap })), dp: who, lv: level, ce: climaEsc, pd: poderes ? 1 : 0, m: circuito, vt: voltas, c: correndoAgora() ? 1 : 0, tp: tempSala ? nTemp : 0, rt: nRota, aj: ajudaOn ? 1 : 0, rb: robos ? 1 : 0, ew: escrita ? 1 : 0, vz: voz ? 1 : 0, d: names[who], ...(correndoAgora() ? { bz: robosLivres() } : {}) }; }
+function dadosSala() { return { rc: recordes, bn: DO_BONECO, pt: pintura, sk: skins, cr: coroa, l: roster.filter((v) => !v.caiu).map(({ id, k, ap }) => ({ id, k, ap })), dp: who, lv: level, ce: climaEsc, pd: poderes ? 1 : 0, m: circuito, vt: voltas, c: correndoAgora() ? 1 : 0, tp: tempSala ? nTemp : 0, rt: nRota, aj: ajudaOn ? 1 : 0, rb: robos ? 1 : 0, ew: escrita ? 1 : 0, vz: voz ? 1 : 0, d: names[who], ...(correndoAgora() ? { bz: robosLivres() } : {}) }; }
 // ---- Entrar com a corrida andando: quem chega escolhe um robô e assume o carro dele ----
 const VOLTANDO = 25000; // quem caiu tem este tempo para voltar antes de o carro ficar livre
 const guardaVaga = (id, ap) => roster.some((v) => v.id == id && !(ap && v.ap === ap) && v.caiu && performance.now() - (v.caiuEm || 0) < VOLTANDO);
@@ -6419,14 +6599,15 @@ function ouvirConvidado(l, d) {
   }
   if (!peers.includes(l)) return mandar(l, { novo: 1 });
   if (d.rc) { if (juntarRecordes(d.rc)) cast({ rc: recordes }); return; }
-  if ("tn" in d) { if (l.pid >= 0) { receberTintas(pintura.map((v, i) => (i == l.pid ? d.tn : v))); if (Number.isInteger(d.sk)) skins[l.pid] = d.sk & 4095; cast({ pt: pintura, sk: skins, cr: coroa }); } return; }
+  if ("tn" in d) { if (l.pid >= 0) { receberTintas(pintura.map((v, i) => (i == l.pid ? d.tn : v))); if (Number.isInteger(d.sk)) skins[l.pid] = d.sk & SKMAX; cast({ pt: pintura, sk: skins, cr: coroa }); } return; }
   if (d.re != null) return repassaReacao(l, d.re);
   if (d.fala) return repassaFala(l.pid, d.fala);
   if (d.au) return repassaVoz(l.pid, d.au);
   if (d.b) return efetivar(l.pid, d.b);
+  if (d.bv) return venderVisual(l, d.bv);
   if (d.pr) { prontos.add(l.pid); cast({ te: temp, pr: [...prontos] }); if (screen == "oficina") oficina(); conferirProntos(); return; }
   if (d.q) {
-    let { id, k, t, sk, cr } = d.q;
+    let { id, k, t, sk, cr, bn } = d.q;
     if (!Number.isInteger(id) || id < 0 || id >= NP || !Number.isInteger(k) || !cars[k]) return;
     if (l.pid != id && guardaVaga(id, l.ap)) return mandar(l, { t: names[id] + " caiu e pode voltar. Escolha outro", nao: 1, eu: l.pid, ...dadosSala() });
     // Já corre nesta corrida e tocou em outro nome: fica onde está.
@@ -6437,8 +6618,11 @@ function ouvirConvidado(l, d) {
     if (roster.some((v) => v.id == id && !v.caiu && l.pid != id)) return mandar(l, { t: names[id] + " já foi escolhido", nao: 1, eu: l.pid, ...dadosSala() });
     if (roster.filter((v) => !v.caiu).length >= MAXSALA && l.pid < 0) return mandar(l, { t: "A sala está cheia", nao: 1, eu: l.pid, ...dadosSala() });
     roster = roster.filter((v) => v.id != l.pid && v.id != id);
+    if (l.pid >= 0 && l.pid != id && DO_BONECO[l.pid]) porBoneco(l.pid, null);
+    if (id === vagaBoneco && id !== who) levantarBoneco();
+    porBoneco(id, lerBoneco(bn));
     l.pid = id; if (Number.isInteger(t) && t >= -1 && t < TINTAS.length) pintura[id] = t;
-    if (Number.isInteger(sk)) skins[id] = sk & 4095; receberCoroa(cr);
+    if (Number.isInteger(sk)) skins[id] = sk & SKMAX; receberCoroa(cr);
     roster.push({ id, k, rem: true, ap: l.ap });
     mandar(l, { sg: segredo }); // quem está na lista pode assumir o comando
     if (correndoAgora()) { cast(dadosSala()); if (robo) assumirRobo(l, robo); } else lobby();
@@ -6475,7 +6659,7 @@ function convidadoSaiu(l) {
     r.caiu = true; r.caiuEm = performance.now();
     let a = S.ps.find((v) => v.id == l.pid);
     if (a && !a.out) { a.bot = true; msg("Robô assumiu o carro de " + names[l.pid]); }
-  } else { roster = roster.filter((v) => v != r); lobby(); }
+  } else { roster = roster.filter((v) => v != r); if (l.pid !== vagaBoneco) porBoneco(l.pid, null); lobby(); }
 }
 function largarSala() {
   mode = tempSala ? 3 : 1; kind = 2; temp = null; ultimaOrdem = tempSala ? null : ultimaOrdem;
@@ -6632,11 +6816,12 @@ function ouvirAnfitriao(d) {
     let dentro = meuPid >= 0 && d.i.includes(meuPid);
     let falta = screen == "conectando" || (dentro && ((d.e && (!S || corrida != d.n) && !(emEspera && link.esperaN == d.n)) || (d.e == 2 && S && !S.done) || (!d.e && S)));
     if (falta) { link.esperaN = d.n; mandar(link, { falta: 1 }); }
-    else if (meuPid >= 0 && !dentro && screen == "lobby") mandar(link, { q: { id: meuPid, k: garage[meuPid], t: pintura[meuPid], sk: skins[meuPid], cr: coroa } });
+    else if (meuPid >= 0 && !dentro && screen == "lobby") mandar(link, { q: { id: meuPid, k: garage[meuPid], t: pintura[meuPid], sk: skins[meuPid], cr: coroa, bn: DO_BONECO[meuPid] } });
     return;
   }
   if (d.err) return fail(d.err);
-  if (d.nao) { meuPid = d.eu; guardarPid(d.eu); }
+  if (d.nao) { meuPid = d.eu; guardarPid(d.eu); if (vagaBoneco >= 0 && vagaBoneco !== meuPid) { levantarBoneco(); marcarVaga(false); } }
+  if (d.cv) { if (meuPid >= 0) ficarComVisual(meuPid, d.cv[0], d.cv[1]); return; }
   if (d.tu != null) { meuPid = d.tu; guardarPid(d.tu); }
   if (typeof d.t == "string") say(d.t);
   if (d.rc) {
@@ -6658,28 +6843,29 @@ function ouvirAnfitriao(d) {
   if (d.v) { if (S) aviso(S.ps[me], d.v); return; }
   if (d.pt && !d.l && !d.s) { let eu = pintura[meuPid], sk = skins[meuPid]; receberTintas(d.pt); receberSkins(d.sk); receberCoroa(d.cr); if (meuPid >= 0) { pintura[meuPid] = eu; skins[meuPid] = sk; } return; }
   if (d.l) {
-    listaSala = d.l.map((v) => v.id); estSala = { lv: d.lv, ce: d.ce, pd: d.pd };
+    receberBonecos(d.bn); listaSala = d.l.map((v) => v.id); estSala = { lv: d.lv, ce: d.ce, pd: d.pd };
     { let eu = pintura[meuPid], sk = skins[meuPid]; receberTintas(d.pt); receberSkins(d.sk); receberCoroa(d.cr); if (meuPid >= 0 && screen == "lobby") { pintura[meuPid] = eu; skins[meuPid] = sk; } }
     roster = d.l.filter((v) => Number.isInteger(v?.id) && names[v.id] && v.id < NP).map((v) => ({ id: v.id, k: cars[v.k] ? +v.k : 0, ap: String(v.ap || "") })); circuito = maps[d.m] ? +d.m : 0; voltas = +d.vt || 0; dono = d.d; tempSala = !!d.tp; if (d.tp) nTemp = +d.tp || 4; nRota = ROTAS[d.rt] ? d.rt : 0; ajudaOn = d.aj !== 0; robos = d.rb !== 0; escrita = d.ew === 1; voz = d.vz === 1; emEspera = !!d.c; robosSala = (Array.isArray(d.bz) ? d.bz : []).map((q) => [+q[0], cars[q[1]] ? +q[1] : 0, +q[2]]);
     if (d.fim) S = null;
     if (!roster.some((v) => v.id === meuPid)) meuPid = -1;
     { let q = meuPid < 0 && roster.find((v) => v.ap === aparelho); if (q) { meuPid = q.id; guardarPid(q.id); } }
-    if (S && screen == "play") return;
+    casarBoneco();
+    if (S && screen == "play") return; if (screen == "boneco") return;
     // Recarregou a página ou voltou pelo mesmo link: pega de volta o próprio piloto, se estiver livre.
     let meu_ = guardado();
-    if (meuPid < 0 && !d.c && d.nao == null && link && !link.auto && names[meu_] && meu_ < NP && !roster.some((v) => v.id == meu_)) { link.auto = 1; S = null; return escolher(meu_, garage[meu_]); }
+    if (meuPid < 0 && !d.c && d.nao == null && link && !link.auto && names[meu_] && meu_ < NP && !roster.some((v) => v.id == meu_)) { link.auto = 1; S = null; if (bonecoNaSala()) { sentarBoneco(meu_); lobby(); } return escolher(meu_, garage[meu_]); }
     if (!d.c || !S) { S = d.c ? S : null; lobby(); }
     return;
   }
   if (d.s) {
-    if (!d.s.done || !S) { receberTintas(d.s.pt); receberSkins(d.s.sk); } receberCoroa(d.s.cr);
+    if (!d.s.done || !S) { receberTintas(d.s.pt); receberSkins(d.s.sk); } receberBonecos(d.s.bn); receberCoroa(d.s.cr);
     let i = d.s.ps.findIndex((a) => a.id === (meuPid >= 0 ? meuPid : guardado()));
     if (i < 0) return;
     // Mesma corrida: o carro deste aparelho continua onde está, sem pulo.
     let meuCarro = S && screen == "play" && corrida == d.n && !d.s.done && S.ps[me];
     if (meuCarro && Math.abs(meuCarro.d - d.s.ps[i].d) < LONGE) for (let k of ["d", "x", "v", "st", "z", "vz", "boost", "drift", "pego", "moe", "nt", "nf", "nr", "nh", "giro", "nitro", "tv", "saida", "largada", "np", "pt", "portao", "quei", "vacuo", "raspou"]) d.s.ps[i][k] = meuCarro[k];
     let seguia = !!meuCarro, mesmoFim = S?.done && d.s.done && corrida == d.n && screen != "conectando", tinha = prontos;
-    S = d.s; me = i; relogio = null; meuPid = S.ps[i].id; corrida = d.n; placar = d.pl || {}; mode = S.mode; circuito = S.map; temp = S.temp || null; prontos = new Set(); if (S.done) ultimaOrdem = S.order;
+    S = d.s; me = i; relogio = null; meuPid = S.ps[i].id; casarBoneco(); corrida = d.n; placar = d.pl || {}; mode = S.mode; circuito = S.map; temp = S.temp || null; prontos = new Set(); if (S.done) ultimaOrdem = S.order;
     for (let a of S.ps) { a.ad = a.d; a.ax = a.x; }
     if (!S.done) S.time += lat / 1000;
     if (mesmoFim) { podioDe = S; S.contou = true; prontos = tinha; if (screen == "oficina") oficina(); else if (screen == "result") result(); return; }
@@ -6723,12 +6909,13 @@ function qr(texto) {
 // Carros que as outras pessoas da sala já pegaram.
 const carrosDaGente = (...fora) => new Set(roster.filter((v) => !v.caiu && !fora.includes(v.id)).map((v) => v.k));
 function escolher(id, k) {
+  if (vagaBoneco >= 0 && id !== vagaBoneco && !roster.some((v) => v.id == id && !v.caiu)) { levantarBoneco(); marcarVaga(false); k = garage[id]; }
   if (guest) {
     if (id !== meuPid && roster.some((v) => v.id == id)) return say(names[id] + " já foi escolhido");
     k = carroLivre(carrosDaGente(id, meuPid), k, CARRO_ROBO[id]);
     garage[id] = k; meuPid = id;
     guardarPid(id);
-    mandar(link, { q: { id, k, t: pintura[id], sk: skins[id], cr: coroa } });
+    mandar(link, { q: { id, k, t: pintura[id], sk: skins[id], cr: coroa, bn: DO_BONECO[id] } });
     roster = roster.filter((v) => v.id != id);
   } else {
     if (id !== who && roster.some((v) => v.id == id)) return say(names[id] + " já foi escolhido");
@@ -6742,6 +6929,7 @@ function escolher(id, k) {
 function convite() { let url = SITE + "#sala-" + room; return '<div class="convite"><small>Código da sala</small><div class="codigo">' + room + "</div>" + qr(url) + '<a class="zap" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent("A corrida do Kalhambeque já começou! Entra na sala " + room + " e assume um robô: " + url) + '">Chamar no WhatsApp</a></div>'; }
 const linhaSala = () => (net ? "<small>Sala <b>" + room + "</b> • quem chegar agora assume um robô</small>" : "");
 function lobby() {
+  if (screen == "boneco" && net) { if (!guest) cast({ ...dadosSala(), c: 0, fim: 1 }); return; }
   if (screen == "pistas" && net && !guest) return cast({ ...dadosSala(), c: 0, fim: 1 }); // o anfitrião está escolhendo a pista: não fecha a tela dele
   let url = SITE + "#sala-" + room, gente = roster.filter((v) => !v.caiu), eu = meuPid,
     meuK = gente.find((v) => v.id == eu)?.k ?? garage[eu],
@@ -6759,7 +6947,7 @@ function lobby() {
       (guest ? "" : '<b id="estado"></b>' + qr(url)) +
       '<a class="zap" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent("Bora correr no Clube Kalhambeque Maluco! Entra na sala " + room + ": " + url) + '">Chamar no WhatsApp</a>' +
       (guest ? "<p>" + pistaTxt + "</p>" + botaoAjuda("lobby()") : B("Largar!", "largarSala()", "red", !robos && gente.length < 2)) + "</div><div class=\"col\">" +
-      "<h3>" + (eu < 0 ? (emEspera && robosSala.some((q) => !q[2]) ? "Corrida em andamento: assuma um robô" : "Quem é você?") : gente.length + " na sala") + "</h3>" + linhaGente() + pilotos + (guest ? carros : "") +
+      "<h3>" + (eu < 0 ? (emEspera && robosSala.some((q) => !q[2]) ? "Corrida em andamento: assuma um robô" : "Quem é você?") : gente.length + " na sala") + "</h3>" + linhaGente() + pilotos + '<div class="row">' + (vagaBoneco >= 0 && meuPid === vagaBoneco ? B("✎ Mudar o " + rostoDe(meuBoneco) + meuBoneco.n, "editarBoneco('sala')", "boneco sel") : B((meuBoneco ? "Entrar com " : "") + textoBoneco(), "entrarComBoneco()", "boneco")) + (meuBoneco && !(vagaBoneco >= 0 && meuPid === vagaBoneco) ? B("✎", "editarBoneco('sala')", "lapis") : "") + "</div>" + (guest ? carros : "") +
       (guest
         ? "<p>" + (eu < 0 ? (emEspera && robosSala.some((q) => !q[2]) ? "Toque num robô <b>em verde</b> e o carro dele passa a ser teu na hora, com a posição, as peças e os pontos." : "Toque no seu nome para entrar.") : emEspera ? "Corrida em andamento. Você entra na próxima." : "Tudo pronto. Esperando " + (dono || "o anfitrião") + " largar…") + "</p>"
         : row(B("Temporada", "tempSala=true;lobby()", tempSala ? "sel" : "") + B("Corrida avulsa", "tempSala=false;lobby()", tempSala ? "" : "sel")) +
@@ -6777,7 +6965,7 @@ function lobby() {
 }
 function abrirPeloEndereco() {
   let m = /^#sala-([a-z]{6})$/i.exec(location.hash || "");
-  if (m && !(net && room == m[1].toUpperCase())) entrarSala(m[1]);
+  if (m && !(net && room == m[1].toUpperCase())) entrarSalaNova(m[1]);
 }
 addEventListener("hashchange", abrirPeloEndereco);
 
@@ -7183,18 +7371,18 @@ let vitorias = {}, coroa = [-1, 0], ultPremio = ""; // vitórias por piloto: [Fr
 const skins = Array(NP).fill(0), venceu = (p, chefe) => vitorias[p]?.[chefe == LENE ? 1 : 0] || 0, tem = (p, m) => p >= 0 && p < NP && (skins[p] & m) > 0, rei = (p) => p >= 0 && p < NP && coroa[0] === p;
 try {
   let g = JSON.parse(localStorage.getItem("ccmPremios") || "null");
-  if (g) { for (let p = 0; p < NP; p++) { let v = g.v?.[p]; if (Array.isArray(v)) vitorias[p] = [v[0] | 0, v[1] | 0]; skins[p] = (g.sk?.[p] | 0) & 4095; } if (coroaOk(g.cr)) coroa = g.cr; ultPremio = g.ult || ""; }
+  if (g) { for (let p = 0; p < NP; p++) { let v = g.v?.[p]; if (Array.isArray(v)) vitorias[p] = [v[0] | 0, v[1] | 0]; skins[p] = (g.sk?.[p] | 0) & SKMAX; } if (coroaOk(g.cr)) coroa = g.cr; ultPremio = g.ult || ""; }
   if (!g) for (let p of matadores) if (p >= 0 && p < NP) { vitorias[p] = [2, 0]; skins[p] |= CAVEIRA; } // quem já tinha o Preto Matador não perde
   if (!g && matadores.length) setTimeout(guardarPremios, 0);
 } catch {}
 function coroaOk(q) { return Array.isArray(q) && Number.isInteger(q[0]) && q[0] >= 0 && q[0] < NP && Number.isFinite(q[1]); }
 // Na sala, guardar só o que é deste aparelho: as marcas dos outros chegam pela rede.
 let minhasSkins = skins.slice();
-function guardarPremios() { try { localStorage.setItem("ccmPremios", JSON.stringify({ v: vitorias, sk: minhasSkins, cr: coroa, ult: ultPremio })); } catch {} }
-function receberSkins(l) { if (Array.isArray(l)) l.forEach((v, i) => { if (i < NP && Number.isInteger(v)) skins[i] = v & 4095; }); }
+function guardarPremios() { try { localStorage.setItem("ccmPremios", JSON.stringify({ v: semBoneco(vitorias, "vt"), sk: semBoneco(minhasSkins, "ms"), cr: coroa, ult: ultPremio })); } catch {} if (vagaBoneco >= 0) guardarBoneco(); }
+function receberSkins(l) { if (Array.isArray(l)) l.forEach((v, i) => { if (i < NP && Number.isInteger(v)) skins[i] = v & SKMAX; }); }
 function receberCoroa(q) { if (coroaOk(q) && q[1] > coroa[1] && q[1] < Date.now() + 864e5) { coroa = [q[0], q[1]]; guardarPremios(); } }
 function usarSkin(p, m) { skins[p] ^= m; minhasSkins[p] = skins[p]; guardarPremios(); }
-const chaveSkin = (p) => (p < NP ? skins[p] + (rei(p) ? "r" : "") : "");
+const chaveSkin = (p) => (p < NP ? skins[p] + (rei(p) ? "r" : "") + chaveBoneco(p) : "");
 const tintaLivre = (p, i) => (i == TINTA_FRANK ? venceu(p, FRANK) > 1 : i == TINTA_LENE ? venceu(p, LENE) > 1 : i == TINTA_REI ? rei(p) : true);
 // Só quem manda na corrida decide a coroa: a pessoa mais bem colocada que passou os dois.
 function decidirCoroa() {
@@ -7456,14 +7644,15 @@ function resultadoTemporada() {
   temp = S.temp;
   let eu = net ? S.ps[me]?.id : who, ult = S.final, camp = classTemp();
   if (ult) {
-    if (!S.contou) { S.contou = true; stats[camp[0].id] = (stats[camp[0].id] || 0) + 1; try { localStorage.ccm = JSON.stringify(stats); } catch {} if (!guest) { try { localStorage.removeItem(net ? "ccmTempSala" : "ccmTemporada"); } catch {} } }
+    if (!S.contou) { S.contou = true; stats[camp[0].id] = (stats[camp[0].id] || 0) + 1; try { localStorage.ccm = JSON.stringify(semBoneco(stats, "st")); } catch {} if (!guest) { try { localStorage.removeItem(net ? "ccmTempSala" : "ccmTemporada"); } catch {} } }
+    if (!S.guardouCofre) { S.guardouCofre = true; encherCofre(!net && kind == 1 ? [who, other] : [eu]); }
     let campeao = camp[0].id;
-    if (CLIPES[campeao] && !S.viuClipe) { S.viuClipe = true; return telaClipe(campeao); }
-    let verClipe = CLIPES[campeao] ? B("Ver o clipe 🎬", "telaClipe(" + campeao + ")") : "", story = prepararStory(camp, !net && kind == 1 ? [who, other] : [eu]);
+    if (CLIPES[campeao] && !DO_BONECO[campeao] && !S.viuClipe) { S.viuClipe = true; return telaClipe(campeao); }
+    let verClipe = CLIPES[campeao] && !DO_BONECO[campeao] ? B("Ver o clipe 🎬", "telaClipe(" + campeao + ")") : "", story = prepararStory(camp, !net && kind == 1 ? [who, other] : [eu]);
     telaResultado({
       titulo: "🏆 " + names[camp[0].id] + "<em>venceu a temporada!</em>", sub: S.chefe ? fraseFrank() : "Frank Matador entrega a chave da garagem.", topo: camp[0],
       linhas: camp.map((q, i) => ({ id: q.id, k: q.k, eu: q.id == eu, info: (temp.mat?.[q.id] ? "💀 ×" + temp.mat[q.id] + " " : "") + temp.ab[q.id] + " 💥", ganho: i ? "−" + (temp.pts[camp[0].id] - temp.pts[q.id]) : "👑", total: temp.pts[q.id] })),
-      rodape: premioTxt(), botoes: guest ? row(verClipe + story) + "<p>Esperando " + (dono || "o anfitrião") + "…</p>" : row(B(net ? "Voltar à sala" : "Sair", net ? "voltarSala()" : "home()") + verClipe + story + B("Nova temporada", "novaTemporada()", "gold")),
+      rodape: premioTxt() + cofreTxt(), botoes: guest ? row(verClipe + story) + "<p>Esperando " + (dono || "o anfitrião") + "…</p>" : row(B(net ? "Voltar à sala" : "Sair", net ? "voltarSala()" : "home()") + verClipe + story + B("Nova temporada", "novaTemporada()", "gold")),
     });
     return;
   }
@@ -7484,7 +7673,7 @@ function abrirRelogio(seg) { fimTela = performance.now() + seg * 1000; }
 setInterval(() => {
   let agora = performance.now(), dt = agora - ultimoRelogio; ultimoRelogio = agora;
   if ((screen != "oficina" && !(screen == "result" && mode == 3 && S && !S.final)) || !fimTela) return;
-  if (document.hidden && !net) { fimTela += dt; return; }
+  if ((document.hidden || (screen == "oficina" && abaOficina == "visual")) && !net) { fimTela += dt; if (document.hidden || $("#tempo")?.textContent == "pausa") return; if ($("#tempo")) { $("#tempo").textContent = "pausa"; $("#tempo").classList.remove("urgente"); } return; }
   let falta = Math.max(0, Math.ceil((fimTela - agora) / 1000)), e = $("#tempo");
   if (e && e.textContent != falta + " s") { e.textContent = falta + " s"; if (screen == "oficina") { e.classList.toggle("urgente", falta <= 5); if (falta <= 5 && falta > 0) bip(700, 700, 0.07, 0.12); } }
   if (falta > 0) return;
@@ -7500,9 +7689,9 @@ function oficina() {
   }
   let humanos = temp.p.filter((q) => !q.bot), topo = $(".box")?.scrollTop || 0, T = pista(prox[0]), larg = ultimaOrdem ? ultimaOrdem.length - ultimaOrdem.indexOf(id) : 0;
   page("oficina",
-    '<div class="oficina"><div class="col"><h3>Oficina do Frank Matador</h3><div class="caixa"><div class="grana">' + reais(din) + "<small>" + cara(id) + names[id] + '</small></div><div class="relogio" id="tempo"></div></div>' +
-      '<div class="pecas">' + Object.entries(PECAS).map(([t, [n, d]]) => { let v = u[t], cheio = v >= 5, da = !cheio && din >= PRECOS[v]; return '<button class="' + (da ? "aqua" : "") + '" onclick="comprar(\'' + t + "')\"" + (da ? "" : " disabled") + "><b>" + n + '</b><i class="nv">' + [0, 1, 2, 3, 4].map((x) => "<u" + (x < v ? ' class="on"' : "") + "></u>").join("") + "</i><small>" + d + "</small><em>" + (cheio ? "No máximo" : reais(PRECOS[v])) + "</em></button>"; }).join("") + "</div>" +
-      (() => { let l = []; if (u.m > u.p) l.push("<b>Motor " + (u.m - u.p) + " acima do pneu:</b> perde curva e retomada."); if (u.t > u.a) l.push("<b>Turbo " + (u.t - u.a) + " acima da blindagem:</b> sofre mais dano e roda mais."); return '<p class="aviso' + (l.length ? " ruim" : "") + '">' + (l.join("<br>") || "Carro equilibrado: nenhuma peça cobrando preço.") + "</p>"; })() +
+    '<div class="oficina' + (abaOficina == "visual" ? " vis" : "") + '"><div class="col"><div class="row abas">' + B("🔧 Peças", "abaOficina='pecas';provaVisual=null;oficina()", abaOficina == "pecas" ? "sel" : "") + B("🎨 Visual", "abaOficina='visual';oficina()", abaOficina == "visual" ? "sel" : "") + '</div><div class="caixa"><div class="grana">' + reais(din) + "<small>" + cara(id) + names[id] + '</small></div><div class="relogio" id="tempo"></div></div>' +
+      (abaOficina == "visual" ? lojaVisual(id, temp.p.find((q) => q.id == id).k, din) : '<div class="pecas">' + Object.entries(PECAS).map(([t, [n, d]]) => { let v = u[t], cheio = v >= 5, da = !cheio && din >= PRECOS[v]; return '<button class="' + (da ? "aqua" : "") + '" onclick="comprar(\'' + t + "')\"" + (da ? "" : " disabled") + "><b>" + n + '</b><i class="nv">' + [0, 1, 2, 3, 4].map((x) => "<u" + (x < v ? ' class="on"' : "") + "></u>").join("") + "</i><small>" + d + "</small><em>" + (cheio ? "No máximo" : reais(PRECOS[v])) + "</em></button>"; }).join("") + "</div>" +
+      (() => { let l = []; if (u.m > u.p) l.push("<b>Motor " + (u.m - u.p) + " acima do pneu:</b> perde curva e retomada."); if (u.t > u.a) l.push("<b>Turbo " + (u.t - u.a) + " acima da blindagem:</b> sofre mais dano e roda mais."); return '<p class="aviso' + (l.length ? " ruim" : "") + '">' + (l.join("<br>") || "Carro equilibrado: nenhuma peça cobrando preço.") + "</p>"; })()) +
       (!net && kind == 1 ? B("Oficina de " + names[lojaDe == who ? other : who] + " ›", "lojaDe=" + (lojaDe == who ? other : who) + ";oficina()") : "") + "</div>" +
       '<div class="col"><h3>Corrida ' + (temp.i + 2) + " de " + temp.lista.length + (etapasDe(temp.lista) > 1 ? " • etapa " + etapaAtual(temp.i + 1, temp.lista) : "") + "</h3><p><b>" + maps[prox[0]] + "</b> • " + CLIMAS[climaDe(prox[0])].nome + "<br>" + prox[1] + (prox[1] == 1 ? " volta • " : " voltas • ") + seloPista(prox[0]) + barraChao(T) + "<small>" + avisoCarro(temp.p.find((q) => q.id == id).k, prox[0]) + "</small>" + (larg ? "<br>Você larga em " + larg + "º" : "") + "</p>" + (noBraco(temp.i + 1, temp.lista) ? '<p class="braco"><b>Corrida no braço</b> Sem poderes, sem tiro e sem raio.</p>' : "") + (etapaFrank(temp.i + 1, temp.lista) ? ((l) => '<p class="chefe">' + l.map((id) => cara(id)).join("") + "<span><b>" + nomesChefes(l) + "</b><br>“" + avisoChefes(l) + "”</span></p>")(chefesDe(temp.i + 1, temp.lista)) : "") +
       '<div class="tabela">' + classTemp().map((q, i) => '<p class="lin' + (q.id == id ? " eu" : "") + '"><b>' + (i + 1) + 'º</b><span style="color:' + colors[q.id] + '">' + names[q.id] + (net && prontos.has(q.id) ? " ✓" : "") + "</span><span>" + temp.pts[q.id] + " pts</span></p>").join("") + "</div>" +
@@ -7529,7 +7718,7 @@ let voltaPistas = "home()";
 function telaPistas(volta) {
   voltaPistas = volta;
   page("pistas", "<h2>Escolha a pista</h2>" + LEGENDA_CHAO + GRUPOS.map(([nome, lista]) => { let l = lista(); return "<h3>" + nome + " <small>" + l.length + "</small></h3><div class=\"pistas\">" + l.map((m) =>
-    '<button class="' + (m == circuito ? "sel" : "") + '" data-m="' + m + '" onclick="escolherPista(' + m + ')"><i></i><b>' + maps[m].replace(" • anti-horário", "") + "</b>" + seloPista(m) + "<small>" + (recordes[m] ? tempo(recordes[m].t) + " • " + names[recordes[m].id] : "sem recorde") + "</small><em></em></button>").join("") + "</div>"; }).join(""), "fecharPistas()");
+    '<button class="' + (m == circuito ? "sel" : "") + '" data-m="' + m + '" onclick="escolherPista(' + m + ')"><i></i><b>' + maps[m].replace(" • anti-horário", "") + "</b>" + seloPista(m) + "<small>" + (recordes[m] ? tempo(recordes[m].t) + " • " + recNome(recordes[m]) : "sem recorde") + "</small><em></em></button>").join("") + "</div>"; }).join(""), "fecharPistas()");
   ui.querySelector(".pistas .sel")?.scrollIntoView({ block: "center" });
   // Os desenhos entram aos poucos, para a tela abrir na hora.
   let fila = [...ui.querySelectorAll(".pistas button")], ordemDes = () => { if (screen != "pistas") return; let ini = performance.now(); while (fila.length && performance.now() - ini < 10) { let b = fila.shift(); if (b.isConnected) { b.firstChild.innerHTML = tracado(+b.dataset.m); b.lastChild.innerHTML = barraChao(pista(+b.dataset.m)); } } if (fila.length) setTimeout(ordemDes, 16); };
@@ -7688,7 +7877,7 @@ function podioEpico(agora) {
   if (screen == "podio") { sonsFesta(t, final); if (t > F.sai) fecharPodio(); }
 }
 // ---- Tela de resultado: campeão de um lado, classificação do outro ----
-const carroImg = (k, id) => { let ch = "res" + k + "|" + id + "|" + pintura[id] + chaveSkin(id); return (guardados[ch] ||= (() => { let v = document.createElement("canvas"), o = c; v.width = 480; v.height = 250; c = v.getContext("2d"); c.translate(232, 226); semPiloto = false; semFogo = true; try { car(k, 0, 0, 2.75, 0, 1, id, 0); } finally { c = o; semFogo = false; } return { url: v.toDataURL() }; })()).url; };
+const carroImg = (k, id) => { let ch = "res" + k + "|" + id + "|" + pintura[id] + chaveSkin(id); return (guardados[ch] ||= (() => { let v = document.createElement("canvas"), o = c; v.width = 480; v.height = 250; c = v.getContext("2d"); c.translate(232, 226); semPiloto = false; semFogo = true; try { car(k, 0, 0, visualDe(id, "teto") ? 2.35 : 2.75, 0, 1, id, 0); } finally { c = o; semFogo = false; } return { url: v.toDataURL() }; })()).url; };
 // linhas: { id, k, info, ganho, total, un, eu, chefe }
 // Os chefes não ocupam lugar na tabela: aparecem numa faixa só deles.
 function chefesNoFim() {
@@ -7717,7 +7906,7 @@ function faixaRecorde(x, y, w, h, e = 1, novo = false) {
   let m = y + h / 2, z = h / 46;
   luzSolta(x + w / 2, m, w * 0.55, h * 0.95, gold, 0.16 + 0.12 * sin(performance.now() / 250));
   label(novo ? "★ NOVO RECORDE!" : "★ RECORDE DA PISTA", x + 14 * z, m + 6 * z, 17 * z, gold, 0, "left");
-  if (q) { label(tempo(q.t), x + 214 * z, m + 10 * z, 29 * z, cream, 0, "left"); TURMA.cabeca(c, QUEM[q.id], x + 326 * z, m, 15 * z, "festa"); label(names[q.id], x + 346 * z, m + 7 * z, 20 * z, colors[q.id], 0, "left"); label(cars[q.k][0], x + 442 * z, m + 6 * z, 15 * z, "#a9c4c9", 0, "left"); let im = perfil(q.k, q.id), l = 74 * z; c.drawImage(im, x + w - l - 8 * z, m - (l * 210) / 520 - 1 * z, l, (l * 420) / 520); }
+  if (q) { label(tempo(q.t), x + 214 * z, m + 10 * z, 29 * z, cream, 0, "left"); TURMA.cabeca(c, recQuem(q), x + 326 * z, m, 15 * z, "festa"); label(recNome(q), x + 346 * z, m + 7 * z, 20 * z, colors[q.id], 0, "left"); label(cars[q.k][0], x + 442 * z, m + 6 * z, 15 * z, "#a9c4c9", 0, "left"); let im = perfil(q.k, q.id), l = 74 * z; c.drawImage(im, x + w - l - 8 * z, m - (l * 210) / 520 - 1 * z, l, (l * 420) / 520); }
   else label("Ninguém marcou ainda. Seja o primeiro!", x + 214 * z, m + 6 * z, 17 * z, cream, 0, "left");
   c.restore();
 }
@@ -7727,12 +7916,12 @@ function seloRecorde(x, y, w, e = 1) {
   luzSolta(x + w / 2, y + 22, w * 0.62, 34, gold, 0.18 + 0.14 * p);
   caixaPainel(x, y, w, 46, "#0b1a26f2"); c.strokeStyle = gold; c.lineWidth = 3; c.stroke();
   path([x + 6, y + 4, x + w - 6, y + 4, x + w - 6, y + 17, x + 6, y + 17], gold, null); label("★ RECORDE DE VOLTA", x + w / 2, y + 15, 11.5, ink, 0);
-  let tx = q ? tempo(q.t) + " • " + names[q.id] : "Seja o primeiro!"; label(tx, x + w / 2, y + 38, Math.min(19, (w - 14) / (tx.length * 0.56)), q ? cream : "#cfe3e2", 0);
+  let tx = q ? tempo(q.t) + " • " + recNome(q) : "Seja o primeiro!"; label(tx, x + w / 2, y + 38, Math.min(19, (w - 14) / (tx.length * 0.56)), q ? cream : "#cfe3e2", 0);
   c.restore();
 }
 // Durante a corrida: uma linha só, no alto da tela.
 function faixaTopo(cx, y) {
-  let q = recordes[S.map], tx = q ? tempo(q.t) + " • " + names[q.id] : "seja o primeiro!";
+  let q = recordes[S.map], tx = q ? tempo(q.t) + " • " + recNome(q) : "seja o primeiro!";
   c.save(); c.font = "italic 1000 18px Arial,sans-serif"; let w = c.measureText(tx).width + 124, x = cx - w / 2;
   luzSolta(cx, y + 15, w * 0.6, 26, gold, 0.2);
   caixaPainel(x, y, w, 30, "#0b1a26e6"); c.strokeStyle = gold; c.lineWidth = 2.5; c.stroke();
@@ -7917,17 +8106,20 @@ function boasVindas(depois) {
   page("ajuda", "<h2>Primeira vez aqui? Bora em 20 segundos</h2>" + '<div class="tres"><p><b>◀ ▶ Só faz a curva</b>O carro acelera sozinho. Na curva fechada, segura o DRIFT.</p><p><b>● Escolhe o poder</b>Passa por cima da bola que quiser e aperta FOGO para usar.</p><p><b>⚡ Guarda o nitro</b>Drift, moeda e faixa azul enchem. A faixa verde conserta o carro.</p></div>' + TXT_AJUDA + row(B("Começar com Ajuda", "ajudaOn=false;trocarAjuda();" + depois, "gold") + B("Na raça, sem Ajuda", "ajudaOn=true;trocarAjuda();" + depois)) + "<small>Dá para mudar antes de cada corrida, no botão Ajuda.</small>", depois);
 }
 // ---- 5. Garagem visual: neon, rodas, aerofólio, faixa e buzina ----
-// Ficam nos bits 4 a 11 da marca de cada piloto: neon (3), rodas (2), aerofólio, buzina, faixa.
+// Ficam nos bits 4 a 23 da marca de cada piloto.
 const VISUAIS = {
-  neon: { nome: "Neon", bit: 4, max: 7, op: ["Sem neon", "Azul", "Rosa", "Verde", "Arco-íris", "Roxo"], cor: [null, "#2fd3ff", "#ff4fc0", "#58ff7a", "#ffffff", "#a45cff"] },
-  roda: { nome: "Rodas", bit: 7, max: 3, op: ["Normais", "Douradas", "Acesas", "Vermelhas"] }, aero: { nome: "Aerofólio", bit: 9, max: 1, op: ["Sem", "Corrida"] }, buz: { nome: "Buzina", bit: 10, max: 1, op: ["Normal", "Matador"] }, faixa: { nome: "Pintura", bit: 11, max: 1, op: ["Lisa", "Faixa dupla"] },
+  neon: { nome: "Neon", ic: "💡", bit: 4, max: 7, op: ["Sem neon", "Azul", "Rosa", "Verde", "Arco-íris", "Roxo"], cor: [null, "#2fd3ff", "#ff4fc0", "#58ff7a", "#ffffff", "#a45cff"] },
+  roda: { nome: "Rodas", ic: "🛞", bit: 7, max: 3, op: ["Normais", "Douradas", "Acesas", "Vermelhas"], cor: [null, "#ffc83a", "#39f0ff", "#ff3b30"] }, aero: { nome: "Aerofólio", ic: "🏁", bit: 9, max: 1, op: ["Sem", "Corrida"] }, buz: { nome: "Buzina", ic: "📯", bit: 10, max: 1, op: ["Normal", "Matador"] }, faixa: { nome: "Pintura", ic: "🎨", bit: 11, max: 1, op: ["Lisa", "Faixa dupla"] },
+  ades: { nome: "Adesivo", ic: "⭐", bit: 12, max: 7, op: ["Sem", "Raio", "Chamas", "Estrelas", "Onça", "Coração"] }, placa: { nome: "Placa", ic: "🔖", bit: 15, max: 3, op: ["Normal", "Teu nome", "Preta", "Dourada"] },
+  band: { nome: "Bandeira", ic: "🚩", bit: 17, max: 3, op: ["Sem", "Pará", "Brasil", "Xadrez"] }, rastro: { nome: "Nitro", ic: "🔥", bit: 19, max: 7, op: ["Fogo normal", "Azul", "Rosa", "Verde", "Roxo", "Dourado"], cor: [null, "#2f9bff", "#ff4fc0", "#3dff7a", "#a45cff", "#ffd23a"] },
+  teto: { nome: "Teto", ic: "🐬", bit: 22, max: 3, op: ["Sem", "Prancha", "Bagagem", "Boto rosa"] },
 };
-const visualDe = (p, k) => (p >= 0 && p < NP ? (skins[p] >> VISUAIS[k].bit) & VISUAIS[k].max : 0);
+const visualDe = (p, k) => (!medindo && p >= 0 && p < NP ? (skins[p] >> VISUAIS[k].bit) & VISUAIS[k].max : 0);
 function vestir(p, k, v) { let q = VISUAIS[k]; skins[p] = (skins[p] & ~(q.max << q.bit)) | (v << q.bit); minhasSkins[p] = skins[p]; guardarPremios(); }
 // ---- 2. Lista do Matador: onze rivais, um por vez ----
 const TROFEUS = [["neon", 1], ["buz", 1], ["roda", 1], ["neon", 5], ["neon", 2], ["aero", 1], ["roda", 3], ["neon", 3], ["roda", 2], ["faixa", 1], ["neon", 4]], PISTAS_LISTA = [0, 3, 8, 30, 10, 5, 33, 11, 4, 1, 9], ULT = 11;
 let listaMat = {}, nivelAntes = null; try { let g = JSON.parse(localStorage.getItem("ccmLista") || "{}"); for (let p = 0; p < NP; p++) if (Number.isInteger(g[p])) listaMat[p] = clamp(g[p], 0, 11); } catch {}
-const feitos = (p) => listaMat[p] || 0, rivais = (p) => [3, 6, 9, 2, 7, 4, 1, 8, 5, 0].filter((i) => i != p).concat([LENE, FRANK]), nomeTrofeu = ([k, v]) => VISUAIS[k].nome + " " + VISUAIS[k].op[v].toLowerCase(), liberado = (p, k, v) => !v || TROFEUS.findIndex((q) => q[0] == k && q[1] == v) < feitos(p);
+const feitos = (p) => listaMat[p] || 0, rivais = (p) => [3, 6, 9, 2, 7, 4, 1, 8, 5, 0].filter((i) => i != p).concat([LENE, FRANK]), nomeTrofeu = ([k, v]) => VISUAIS[k].nome + " " + VISUAIS[k].op[v].toLowerCase(), liberado = (p, k, v) => !v || temVisual(p, k, v) || ganhouVisual(p, k, v), ganhouVisual = (p, k, v) => TROFEUS.some((q) => q[0] == k && q[1] == v) && TROFEUS.findIndex((q) => q[0] == k && q[1] == v) < feitos(p);
 function telaLista() {
   if (novato()) return boasVindas("telaLista()");
   let r = rivais(who), n = feitos(who), fim = n >= ULT;
@@ -7948,26 +8140,223 @@ function largarLista() {
 function devolverNivel() { if (nivelAntes != null) { level = nivelAntes; nivelAntes = null; } }
 function resultadoLista() {
   let { n, rival } = S.lista, passou = S.order.indexOf(who) < S.order.indexOf(rival), novo = passou && feitos(who) == n && !S.lista.ok; S.lista.ok = true; devolverNivel();
-  if (novo) { listaMat[who] = n + 1; let [k, v] = TROFEUS[n]; vestir(who, k, v); try { localStorage.setItem("ccmLista", JSON.stringify(listaMat)); } catch {} S.lista.ganhou = nomeTrofeu(TROFEUS[n]); }
+  if (novo) { listaMat[who] = n + 1; let [k, v] = TROFEUS[n]; vestir(who, k, v); try { localStorage.setItem("ccmLista", JSON.stringify(semBoneco(listaMat, "l"))); } catch {} guardarBoneco(); S.lista.ganhou = nomeTrofeu(TROFEUS[n]); }
   let eu = S.ps.find((a) => a.id == who), dif = (a) => (a.tfim ? tempo(a.tfim) : "não completou");
   telaResultado({ titulo: passou ? names[who] + "<em>passou " + names[rival] + "!</em>" : names[rival] + "<em>ainda manda aqui</em>", sub: passou ? (n == ULT - 1 ? "Nº 1 da Lista do Matador!" : "Agora és o nº " + (ULT - n) + " da lista") : "Falta chegar na frente. Tenta de novo!", topo: passou ? eu : S.ps.find((a) => a.id == rival), selos: selosCorrida(),
     chefes: chefesNoFim(), linhas: semFrank(S.order).map((id) => S.ps.find((a) => a.id == id)).filter(Boolean).map((a) => ({ id: a.id, k: a.k, eu: a.id == who, info: dif(a), ganho: a.id == rival ? "rival" : "", total: a.lugarPts ?? a.ganho ?? 0 })),
     rodape: S.lista.ganhou ? '<p class="premio">🎁 <b>Peça nova!</b> ' + S.lista.ganhou + ", já no teu carro.</p>" : "", botoes: row(B("Lista", "telaLista()") + (passou && feitos(who) < ULT ? B("Próximo: " + names[rivais(who)[feitos(who)]], "largarLista()", "gold") : B("De novo", "largarLista()", "gold"))) });
 }
-function vitrineVisual(p, volta) {
-  return '<div class="visuais"><small>Peças da <b>Lista do Matador</b> • ' + feitos(p) + "/" + ULT + " rivais vencidos</small>" + Object.entries(VISUAIS).map(([k, q]) => '<div><b>' + q.nome + "</b>" + q.op.map((nm, v) => { let ok = liberado(p, k, v), i = TROFEUS.findIndex((x) => x[0] == k && x[1] == v); return '<button class="' + (visualDe(p, k) == v ? "sel" : "") + '"' + (ok ? "" : " disabled") + " onclick=\"vestir(" + p + ",'" + k + "'," + v + ");" + (k == "buz" ? "buzinar(" + v + ");" : "") + volta + '">' + (ok ? nm : "🔒 nº " + (ULT - i)) + "</button>"; }).join("") + "</div>").join("") + "</div>";
-}
 function buzinar(v = 1) { if (!v) { bip(392, 392, 0.12, 0.2, "square"); return; } [[392, 0], [392, 0.13], [523, 0.26], [494, 0.42], [659, 0.55]].forEach(([f, t], i) => setTimeout(() => bip(f, f, i == 4 ? 0.3 : 0.1, 0.24, "square"), t * 1000)); }
 // Desenho das peças, de lado e de trás.
 function neonNoChao(p, larg, alt) { let n = visualDe(p, "neon"); if (!n) return; let q = VISUAIS.neon.cor[n], t = S?.time || 0, a0 = c.globalAlpha; c.save(); c.globalCompositeOperation = "lighter"; for (let l of n == 4 ? [-1, 0, 1] : [0]) { let cor = n == 4 ? ["#ff4f7a", "#ffe14a", "#4fc3ff"][mod(l + 1 + Math.floor(t * 3), 3)] : q, r = larg * (n == 4 ? 0.36 : 0.66); c.globalAlpha = a0 * (0.8 + 0.2 * sin(t * 6)); c.drawImage(mancha(cor), l * larg * 0.3 - r, -larg * 0.02 - r * 0.24, r * 2, r * 0.48); } c.restore(); }
 function pecasLado(k, p) {
+  itensLado(k, p);
   let n = visualDe(p, "neon"); if (visualDe(p, "faixa") && k != 5) { c.save(); c.globalAlpha = 0.92; for (let y of [-31, -27]) line([-66, y, 66, y + 3], "#ffffff", 2); c.restore(); }
   if (visualDe(p, "aero") && k != 5) { let x = k == 1 || k == 2 ? -56 : k == 3 ? -58 : -66, y = k == 0 ? -64 : k == 1 || k == 2 ? -52 : -47; line([x, y + 14, x - 3, y], ink, 6); line([x + 12, y + 13, x + 10, y], ink, 6); path([x - 16, y - 8, x + 18, y - 4, x + 18, y + 2, x - 16, y - 1], "#ff3b30", ink, 2.4); path([x - 18, y - 12, x - 13, y - 12, x - 13, y + 4, x - 18, y + 4], "#20262f", ink, 2); }
   if (n) { let g = c.createLinearGradient(-60, 0, 60, 0), l = n == 4 ? ["#ff4f7a", "#ffe14a", "#58ff7a", "#4fc3ff", "#c08bff"] : [VISUAIS.neon.cor[n], VISUAIS.neon.cor[n]]; l.forEach((v, i) => g.addColorStop(i / (l.length - 1), v)); line([-44, -4, 44, -4], g, 4); c.save(); c.globalAlpha = 0.5; dot(0, 1, 66, g, null, 0, 6); c.restore(); }
 }
 function pecasCostas(k, p) {
   if (visualDe(p, "faixa") && k != 5) for (let x of [-13, 13]) rect(x - 6, -84, 12, 36, "#ffffffe0");
+  itensCostas(k, p);
   if (visualDe(p, "aero") && k != 5) { let y = [-126, -112, -108, -98, -104, 0, -102, -102, -100, -118, -102][k], l = [104, 78, 82, 70, 92, 0, 90, 94, 92, 82, 92][k]; for (let s of [-1, 1]) line([s * l * 0.5, y + 24, s * l * 0.5, y + 4], ink, 8); path([-l, y - 7, l, y - 7, l - 4, y + 6, -l + 4, y + 6], "#ff3b30", ink, 4); rect(-l + 8, y - 4, l * 2 - 16, 3, "#ffffff88"); for (let s of [-1, 1]) path([s * l - 5, y - 16, s * l + 5, y - 16, s * l + 5, y + 14, s * l - 5, y + 14], "#20262f", ink, 3); }
+}
+// ---- Versão 35: boneco da pessoa e oficina visual ----
+// O jogo tem 10 vagas. O boneco senta numa delas: fora da sala, na do Barba; na sala, numa livre.
+// A vaga guarda o que era do dono (carro, cor, peças, vitórias) e devolve quando o boneco sai.
+const NOMES = names.slice(0, NP), VAGAS = [9, 8, 7, 5, 6, 4, 3, 2, 1, 0], DO_BONECO = Array(NP).fill(null);
+const QUEM_BASE = QUEM.slice();
+const PALAVROES = /(caralh|porra|merd|bost|put[ao]|puta|fod[aei]|foder|fud[ei]|buceta|bucet|xoxot|xota|piroc|pirok|penis|vagin|cuz[aã]o|^cu$|arromb|viad|bich[ai]nh|corno|vagabund|otari|babac|desgra|macac|nazi|hitler|estupr|sexo|porn|boquet|punhet|rola$|^pinto|cacete|fdp|vsf|vtnc|pqp|racist|retard|fuck|shit|bitch|nigg|cock$|dick$)/;
+function nomeFeio(n) { const s = n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/0/g, "o").replace(/1|!/g, "i").replace(/3/g, "e").replace(/4|@/g, "a").replace(/5|\$/g, "s").replace(/7/g, "t"); return PALAVROES.test(s.replace(/[^a-z]/g, "")) || PALAVROES.test(s.replace(/[^a-z]/g, "").replace(/(.)\1+/g, "$1")); }
+const limpaNome = (n) => Array.from(String(n ?? "").replace(/[^\p{L}\p{N} .'-]/gu, "").replace(/['`]/g, "’").replace(/\s+/g, " ").trim()).slice(0, 12).join("").trim();
+function lerBoneco(o) { // confere tudo que vem do aparelho ou da rede
+  if (!o || typeof o != "object" || !Array.isArray(o.v)) return null;
+  let v = TURMA.PARTES.map((q, i) => (Number.isInteger(o.v[i]) && o.v[i] >= 0 && o.v[i] < q[2].length ? o.v[i] : 0)), n = limpaNome(o.n);
+  return { n: !n || nomeFeio(n) ? "Convidado" : n, v };
+}
+const chaveBoneco = (p) => (DO_BONECO[p] ? "b" + QUEM[p] : "");
+function porBoneco(p, b) { DO_BONECO[p] = b; names[p] = b ? b.n : NOMES[p]; QUEM[p] = b ? TURMA.quem(b.v) : QUEM_BASE[p]; }
+let meuBoneco = null, vagaBoneco = -1, donoVaga = null;
+const PERFIL = { k: 6, t: -1, sk: 0, v: null, l: 0, st: 0, cf: 0, cp: [] };
+try { let g = JSON.parse(localStorage.getItem("ccmBoneco") || "null"), b = lerBoneco(g); if (b) meuBoneco = { ...PERFIL, ...b, k: cars[g.k] ? g.k : 6, t: Number.isInteger(g.t) && g.t >= -1 && g.t < TINTAS.length ? g.t : -1, sk: (g.sk | 0) & SKMAX, v2: null, l: clamp(g.l | 0, 0, 11), st: Math.max(0, g.st | 0), cf: Math.max(0, g.cf | 0), cp: Array.isArray(g.cp) ? g.cp.filter((x) => typeof x == "string").slice(0, 80) : [], vt: Array.isArray(g.vt) ? [g.vt[0] | 0, g.vt[1] | 0] : null }; } catch {}
+// Cofre (dinheiro que fica) e peças compradas, por piloto.
+let cofre = {}, comprados = {}, ultCofre = "";
+try { let g = JSON.parse(localStorage.getItem("ccmVisual") || "{}"); for (let p = 0; p < NP; p++) { cofre[p] = Math.max(0, g.c?.[p] | 0); comprados[p] = Array.isArray(g.p?.[p]) ? g.p[p].filter((x) => typeof x == "string") : []; } ultCofre = String(g.u || ""); } catch { for (let p = 0; p < NP; p++) { cofre[p] = 0; comprados[p] = []; } }
+function lerVaga(p) { return { k: garage[p], t: pintura[p], sk: skins[p], ms: minhasSkins[p], vt: vitorias[p], l: listaMat[p], st: stats[p], cf: cofre[p], cp: comprados[p] }; }
+function encherVaga(p, q) { garage[p] = q.k; pintura[p] = q.t; skins[p] = q.sk; minhasSkins[p] = q.ms ?? q.sk; q.vt ? (vitorias[p] = q.vt) : delete vitorias[p]; q.l ? (listaMat[p] = q.l) : delete listaMat[p]; q.st ? (stats[p] = q.st) : delete stats[p]; cofre[p] = q.cf || 0; comprados[p] = q.cp || []; }
+// O que vai para o aparelho leva sempre o que é do dono da vaga, nunca o do boneco.
+function semBoneco(o, campo) { if (vagaBoneco < 0 || !donoVaga) return o; let l = Array.isArray(o) ? o.slice() : { ...o }; donoVaga[campo] == null ? delete l[vagaBoneco] : (l[vagaBoneco] = donoVaga[campo]); return l; }
+function guardarBoneco() {
+  if (!meuBoneco) { try { localStorage.removeItem("ccmBoneco"); } catch {} return; }
+  if (vagaBoneco >= 0) { let q = lerVaga(vagaBoneco); Object.assign(meuBoneco, { k: q.k, t: q.t, sk: q.ms, vt: q.vt || null, l: q.l || 0, st: q.st || 0, cf: q.cf, cp: q.cp }); }
+  try { localStorage.setItem("ccmBoneco", JSON.stringify(meuBoneco)); } catch {}
+}
+function guardarVisual() { try { localStorage.setItem("ccmVisual", JSON.stringify({ c: semBoneco(cofre, "cf"), p: semBoneco(comprados, "cp"), u: ultCofre })); } catch {} guardarBoneco(); }
+function sentarBoneco(p) { if (!meuBoneco || vagaBoneco === p) return; levantarBoneco(); donoVaga = lerVaga(p); vagaBoneco = p; encherVaga(p, meuBoneco); porBoneco(p, { n: meuBoneco.n, v: meuBoneco.v }); }
+function levantarBoneco() { if (vagaBoneco < 0) return; guardarBoneco(); let p = vagaBoneco; encherVaga(p, donoVaga); vagaBoneco = -1; donoVaga = null; porBoneco(p, null); }
+// Fora da sala: só o meu boneco, sempre na mesma vaga.
+function arrumarBonecos() { let eu = vagaBoneco >= 0 && who === vagaBoneco; levantarBoneco(); for (let p = 0; p < NP; p++) if (DO_BONECO[p]) porBoneco(p, null); if (meuBoneco) { sentarBoneco(VAGAS[0]); if (eu) who = VAGAS[0]; } marcarVaga(false); }
+function receberBonecos(l) { if (!Array.isArray(l)) return; for (let p = 0; p < NP; p++) if (p !== vagaBoneco) { let b = lerBoneco(l[p]), a = DO_BONECO[p]; if (b ? !a || a.n !== b.n || a.v.join() !== b.v.join() : a) porBoneco(p, b); } }
+// Recarregou a página: o boneco que está na minha vaga é o meu.
+function casarBoneco() { let b = meuPid >= 0 && DO_BONECO[meuPid]; if (meuBoneco && b && vagaBoneco !== meuPid && b.n === meuBoneco.n && b.v.join() === meuBoneco.v.join()) { let k = garage[meuPid]; levantarBoneco(); porBoneco(meuPid, null); sentarBoneco(meuPid); garage[meuPid] = k; } else if (vagaBoneco >= 0 && net && meuPid >= 0 && meuPid !== vagaBoneco) levantarBoneco(); }
+function marcarVaga(v) { try { v ? sessionStorage.setItem("ccmBonecoNaSala", room) : sessionStorage.removeItem("ccmBonecoNaSala"); } catch {} }
+const bonecoNaSala = () => { try { return !!meuBoneco && sessionStorage.getItem("ccmBonecoNaSala") === room; } catch { return false; } };
+function entrarSalaNova(codigo) { let q = bonecoDaSala(codigo); if (!q) { arrumarBonecos(); levantarBoneco(); } entrarSala(codigo); }
+function bonecoDaSala(codigo) { try { return vagaBoneco >= 0 && net && sessionStorage.getItem("ccmBonecoNaSala") === String(codigo || "").trim().toUpperCase(); } catch { return false; } }
+// Na sala: procura uma vaga e senta. Com a corrida andando, só vale vaga de robô.
+function entrarComBoneco() {
+  if (!meuBoneco) return editarBoneco("sala");
+  let livre = VAGAS.filter((p) => p === vagaBoneco || !roster.some((v) => v.id == p && (!v.caiu || v.ap === aparelho)));
+  if (guest && emEspera) livre = livre.filter((p) => robosSala.some((q) => q[0] == p && !q[2]));
+  if (guest && meuPid >= 0 && meuPid !== vagaBoneco && !livre.includes(meuPid)) livre.push(meuPid);
+  if (!livre.length) return say("Não tem vaga livre agora");
+  let p = livre.includes(vagaBoneco) ? vagaBoneco : livre[0]; sentarBoneco(p); marcarVaga(true); escolher(p, garage[p]);
+}
+const recNome = (q) => (q.b ? lerBoneco(q.b).n : NOMES[q.id]), recQuem = (q) => (q.b ? TURMA.quem(lerBoneco(q.b).v) : QUEM_BASE[q.id]);
+const rostoDe = (b, h = "ok") => '<img alt="" class="cara" src="' + TURMA.busto(TURMA.quem(b.v), "#fff", h) + '">';
+const textoBoneco = () => (meuBoneco ? rostoDe(meuBoneco) + meuBoneco.n : "+ Criar meu boneco");
+// ---- Montar o boneco ----
+const ABAS_BONECO = [["rosto", "Rosto"], ["cabelo", "Cabelo"], ["estilo", "Acessórios"], ["roupa", "Roupa"]];
+let rasc = null, abaBoneco = "rosto", voltaBoneco = "home()", poseBoneco = "ok", miniaturas = {};
+function sortearBoneco() { let n = (i) => Math.floor(Math.random() * i), v = TURMA.PARTES.map((q) => n(q[2].length)); v[7] = n(10) < 8 ? n(7) : v[7]; v[8] = n(3) ? 0 : v[8]; v[9] = n(2) ? 0 : v[9]; v[10] = n(2) ? 0 : v[10]; v[5] = n(2) ? 0 : v[5]; return v; }
+function editarBoneco(volta = "home()") {
+  voltaBoneco = volta; abaBoneco = "rosto"; poseBoneco = "ok"; rasc = meuBoneco ? { n: meuBoneco.n, v: meuBoneco.v.slice() } : { n: "", v: [3, 0, 0, 1, 1, 0, 2, 1, 0, 0, 0, 0, 0, 1] };
+  telaBoneco();
+}
+function telaBoneco() {
+  let volta = voltaBoneco == "sala" ? "voltarDoBoneco()" : voltaBoneco;
+  page("boneco", '<div class="monta"><div class="espelho"><canvas id="bonecoc" width="440" height="440" onclick="posarBoneco()" aria-label="Teu boneco"></canvas><input id="bonecon" maxlength="12" autocomplete="off" placeholder="Nome do boneco" aria-label="Nome do boneco" oninput="rasc.n=this.value">' + row(B("🎲 Sortear", "rasc.v=sortearBoneco();telaBoneco()") + B("Pronto!", "salvarBoneco()", "gold")) + (meuBoneco && voltaBoneco != "sala" ? '<button class="tirar" onclick="apagarBoneco()">Apagar boneco</button>' : "") + "</div>" +
+    '<div class="partes"><div class="row abas">' + ABAS_BONECO.map(([a, n]) => B(n, "abaBoneco='" + a + "';telaBoneco()", a == abaBoneco ? "sel" : "")).join("") + "</div>" + '<div class="lista">' +
+      TURMA.PARTES.map(([a, nome, ops], i) => (a != abaBoneco ? "" : "<h4>" + nome + "</h4><div class=\"ops" + (ops[0][0] == "#" ? " cores" : "") + '">' + ops.map((o, j) => '<button class="' + (rasc.v[i] == j ? "sel" : "") + '" onclick="trocarParte(' + i + "," + j + ')"' + (o[0] == "#" ? ' style="--t:' + o + '" aria-label="' + nome + " " + (j + 1) + '">' : '><img alt="" src="' + miniatura(i, j) + '"><small>' + o + "</small>") + "</button>").join("") + "</div>")).join("") + "</div></div></div>", volta);
+  $("#bonecon").value = rasc.n;
+}
+function miniatura(i, j) {
+  let v = rasc.v.slice(); v[i] = j; let ch = v.join("."); if (miniaturas[ch]) return miniaturas[ch]; if (Object.keys(miniaturas).length > 260) miniaturas = {};
+  let k = document.createElement("canvas"), perto = i > 0 && i < 6; k.width = k.height = 112; TURMA.PESSOAS[TURMA.PREVIA].v = v;
+  perto ? TURMA.desenhar(k.getContext("2d"), TURMA.PREVIA, "#fff", "ok", 0.35, "", 56, 138, 1.5) : TURMA.desenhar(k.getContext("2d"), TURMA.PREVIA, "#fff", "ok", 0.35, "", 56, i > 11 ? 92 : 104, i > 11 ? 0.94 : 0.86);
+  return (miniaturas[ch] = k.toDataURL());
+}
+function trocarParte(i, j) { rasc.v[i] = j; let l = $(".lista").scrollTop; telaBoneco(); $(".lista").scrollTop = l; }
+function posarBoneco() { poseBoneco = poseBoneco == "ok" ? "festa" : poseBoneco == "festa" ? "triste" : "ok"; }
+setInterval(() => { // o boneco pisca e respira no espelho
+  let k = screen == "boneco" && $("#bonecoc"); if (!k) return; let g = k.getContext("2d"), t = performance.now() / 1000; g.clearRect(0, 0, 440, 440);
+  let r = g.createRadialGradient(220, 200, 20, 220, 220, 220); r.addColorStop(0, "#2f7f9a"); r.addColorStop(1, "#0b212b"); g.fillStyle = r; g.beginPath(); g.roundRect(0, 0, 440, 440, 34); g.fill();
+  TURMA.PESSOAS[TURMA.PREVIA].v = rasc.v; TURMA.desenhar(g, TURMA.PREVIA, "#fff", poseBoneco, t, "", 220, 398, 3.35);
+}, 50);
+function salvarBoneco() {
+  let n = limpaNome(rasc.n); if (!n) return say("Escreve o nome do boneco");
+  if (nomeFeio(n)) return say("Esse nome não pode. Escolhe outro");
+  if (names.some((x, i) => i !== vagaBoneco && !DO_BONECO[i] && x.toLowerCase() == n.toLowerCase())) return say("Já tem " + n + " no jogo. Põe um apelido");
+  let novo = { n, v: rasc.v.slice() }; if (meuBoneco) Object.assign(meuBoneco, novo); else meuBoneco = { ...PERFIL, cp: [], ...novo };
+  miniaturas = {};
+  if (vagaBoneco >= 0) porBoneco(vagaBoneco, { n: meuBoneco.n, v: meuBoneco.v });
+  guardarBoneco();
+  if (voltaBoneco == "sala") return voltarDoBoneco(true);
+  sentarBoneco(VAGAS[0]); who = VAGAS[0]; if (other == who) other = 0; guardarBoneco(); irPara(voltaBoneco);
+}
+function irPara(s) { let b = document.createElement("button"); b.setAttribute("onclick", s); b.click(); }
+function apagarBoneco() { page("ajuda", "<h2>Apagar " + meuBoneco.n + "?</h2><p>O boneco some deste aparelho, com o carro, as peças e o cofre dele. O Barba volta para a vaga.</p>" + row(B("Voltar", "telaBoneco()", "gold") + B("Apagar", "sumirBoneco()", "red")), "telaBoneco()"); }
+function sumirBoneco() { levantarBoneco(); meuBoneco = null; guardarBoneco(); if (who === VAGAS[0]) who = 0; home(); }
+function voltarDoBoneco(entra) { if (!net) return home(); screen = "lobby"; if (S && S.race && !S.done && meuPid >= 0) return; entra ? entrarComBoneco() : lobby(); }
+// ---- Oficina visual: 10 itens. Só aparência, não mexe na velocidade ----
+const PRECO_VISUAL = {
+  neon: [0, 4000, 4000, 4000, -1, 6000], roda: [0, 8000, -1, 7000], aero: [0, 10000], buz: [0, 1500], faixa: [0, 5000],
+  ades: [0, 2500, 3500, 2500, 6000, 3000], placa: [0, 2000, 3500, 7000], band: [0, 3000, 3000, 4500], rastro: [0, 6000, 6000, 6000, 6000, 12000], teto: [0, 7000, 9000, 15000],
+};
+const SO_FORA_DA_MOTO = ["aero", "faixa", "teto"];
+const precoDe = (k, v) => PRECO_VISUAL[k]?.[v] ?? -1, temVisual = (p, k, v) => !!comprados[p]?.includes(k + v);
+let itemVisual = "neon", provaVisual = null, abaOficina = "pecas";
+const saldoTemp = (p) => (screen == "oficina" && temp ? temp.din[p] || 0 : 0);
+function fotoVisual(p, k, lado) { // o carro com a peça em prova
+  let real = skins[p]; if (provaVisual) skins[p] = comVisual(real, ...provaVisual);
+  let o = c, sp = semPiloto, sf = semFogo, v = document.createElement("canvas"); let alto = visualDe(p, "teto") || visualDe(p, "band") ? 0 : 62; v.width = lado ? 560 : 400; v.height = 300 - alto; c = v.getContext("2d"); semPiloto = false; semFogo = true;
+  try { c.translate(0, -alto); if (lado) { c.translate(280, 284); neonNoChao(p, 420, 200); c.scale(1, 1); car(k, 0, 0, k == 5 ? 2.5 : 2.85, 0, 1, p, 0); } else { c.translate(200, 286); neonNoChao(p, 300, 200); c.scale(1.36, 1.36); desenharTraseira(k, p, 0); if (visualDe(p, "rastro")) { let cor = CORES_RASTRO[visualDe(p, "rastro")]; for (let x of k == 5 ? [0] : [-38, 38]) { let g = c.createRadialGradient(x, -12, 2, x, -4, 34); g.addColorStop(0, "#ffffff"); g.addColorStop(0.3, cor); g.addColorStop(1, cor + "00"); c.fillStyle = g; c.fillRect(x - 36, -46, 72, 60); } } } }
+  finally { c = o; semPiloto = sp; semFogo = sf; skins[p] = real; }
+  return v.toDataURL();
+}
+function comVisual(sk, k, v) { let q = VISUAIS[k]; return (sk & ~(q.max << q.bit)) | (v << q.bit); }
+function lojaVisual(p, k, din) {
+  let q = VISUAIS[itemVisual], usa = visualDe(p, itemVisual), pr = provaVisual?.[0] == itemVisual ? provaVisual[1] : usa, meu = liberado(p, itemVisual, pr), preco = precoDe(itemVisual, pr), saldo = din != null && din >= preco ? din : cofre[p] || 0, i = TROFEUS.findIndex((x) => x[0] == itemVisual && x[1] == pr), pode = !meu && preco > 0 && saldo >= preco;
+  let acao = pr === usa ? '<p class="nota">' + (pr ? "Está no carro" : "Toca numa opção para provar") + "</p>" : meu ? B("Usar", "usarVisual(" + p + ")", "gold") : preco < 0 ? '<p class="nota">🔒 Só para quem vence o nº ' + (ULT - i) + " da Lista do Matador</p>" : B(pode ? "Comprar por " + reais(preco) + (din != null && din < preco ? " do cofre" : "") : "Faltam " + reais(preco - Math.max(din || 0, cofre[p] || 0)), "comprarVisual(" + p + ")", pode ? "gold" : "", !pode);
+  return '<div class="loja"><div class="vitrina"><img alt="" src="' + fotoVisual(p, k, true) + '"><img alt="" src="' + fotoVisual(p, k, false) + '"></div><div class="itens">' + Object.entries(VISUAIS).map(([n, x]) => B(x.ic + "<small>" + x.nome + "</small>", "itemVisual='" + n + "';provaVisual=null;refazerLoja()", (n == itemVisual ? "sel" : "") + (visualDe(p, n) ? " tem" : ""))).join("") + "</div>" +
+    '<div class="opcoes">' + q.op.map((nm, v) => { let ok = liberado(p, itemVisual, v), pc = precoDe(itemVisual, v); return '<button class="' + (v == pr ? "sel" : "") + '" onclick="provarVisual(' + p + "," + v + ')">' + (q.cor?.[v] && v ? '<i style="--t:' + (itemVisual == "neon" && v == 4 ? "linear-gradient(90deg,#ff4f7a,#ffe14a,#58ff7a,#4fc3ff)" : q.cor[v]) + '"></i>' : "") + nm + "<small>" + (!v ? "de fábrica" : v == usa ? "no carro" : ok ? "teu ✓" : pc < 0 ? "🔒 desafio" : reais(pc)) + "</small></button>"; }).join("") + "</div>" +
+    (k == 5 && SO_FORA_DA_MOTO.includes(itemVisual) ? '<p class="nota">Este item não aparece na moto, só nos carros.</p>' : "") + '<div class="caixinha"><span>🔐 Cofre: <b>' + reais(cofre[p] || 0) + "</b></span>" + acao + "</div></div>";
+}
+function provarVisual(p, v) { provaVisual = v == visualDe(p, itemVisual) ? null : [itemVisual, v]; if (itemVisual == "buz") buzinar(v); refazerLoja(); }
+function usarVisual(p) { if (!provaVisual || !liberado(p, ...provaVisual)) return; vestir(p, ...provaVisual); provaVisual = null; avisarVisual(p); refazerLoja(); }
+function avisarVisual(p) { if (!net) return; if (guest) mandar(link, { sk: skins[p], tn: pintura[p] }); else cast({ pt: pintura, sk: skins, cr: coroa }); }
+// Na sala, o dinheiro da temporada mora com quem comanda: o convidado pede e espera o sim.
+let comprando = 0;
+function comprarVisual(p) {
+  if (!provaVisual) return; let [k, v] = provaVisual, pc = precoDe(k, v); if (pc <= 0 || liberado(p, k, v)) return;
+  if (saldoTemp(p) >= pc) { if (guest) { if (performance.now() - comprando < 1500) return; comprando = performance.now(); return mandar(link, { bv: [k, v] }); } temp.din[p] -= pc; guardarTemp(); if (net) cast({ te: temp, pr: [...prontos] }); return ficarComVisual(p, k, v); }
+  if ((cofre[p] || 0) < pc) return say("Ainda falta dinheiro"); cofre[p] -= pc; ficarComVisual(p, k, v);
+}
+function venderVisual(l, q) { // convidado comprando com o dinheiro da temporada
+  let id = l.pid, k = Array.isArray(q) ? q[0] : "", v = Array.isArray(q) ? q[1] : 0, pc = Object.hasOwn(PRECO_VISUAL, k) && Number.isInteger(v) ? precoDe(k, v) : -1;
+  if (!temp?.feita || pc <= 0 || !(temp.din[id] >= pc)) return; temp.din[id] -= pc; guardarTemp(); mandar(l, { cv: [k, v] }); cast({ te: temp, pr: [...prontos] }); if (screen == "oficina") oficina();
+}
+function ficarComVisual(p, k, v) { if (!VISUAIS[k]?.op[v]) return; (comprados[p] ||= []).includes(k + v) || comprados[p].push(k + v); guardarVisual(); vestir(p, k, v); provaVisual = null; avisarVisual(p); tocar("salto", 0.4); say(VISUAIS[k].nome + " " + VISUAIS[k].op[v].toLowerCase() + ": é teu para sempre!"); refazerLoja(); }
+function refazerLoja() { if (screen == "oficina") oficina(); else if (screen == "personalizar") telaVisual(...voltaVisual); }
+let voltaVisual = [0, 0];
+function telaVisual(p, from = 0) {
+  voltaVisual = [p, from]; let t = $(".box")?.scrollTop || 0, volta = "provaVisual=null;gar(" + p + "," + from + ")";
+  page("personalizar", "<h3>Oficina visual • " + names[p] + "</h3>" + lojaVisual(p, garage[p], null) + "<small>A grana que sobra no fim de cada Temporada vai para o cofre. Personalizar não deixa o carro mais rápido.</small>", volta); $(".box").scrollTop = t;
+}
+// Fim da temporada: o que sobrou vai para o cofre, uma vez só.
+function encherCofre(ids) {
+  let sel = [net ? room : "solo", temp.nasceu].join("|"); if (ultCofre === sel) return; ultCofre = sel; S.cofrinho = [];
+  for (let id of ids) { let d = Math.max(0, Math.round(temp.din[id] || 0)); if (!d) continue; cofre[id] = (cofre[id] || 0) + d; S.cofrinho.push([id, d]); } guardarVisual();
+}
+const cofreTxt = () => (S?.cofrinho?.length ? '<p class="premio">🔐 <b>' + S.cofrinho.map(([id, d]) => (S.cofrinho.length > 1 ? names[id] + ": " : "") + reais(d)).join(" • ") + "</b> para o cofre. Gasta em personalização na Garagem!</p>" : "");
+// ---- Desenho dos itens novos ----
+const CORES_RASTRO = [null, "#2f9bff", "#ff4fc0", "#3dff7a", "#a45cff", "#ffd23a"];
+let corChama = null; const fogosCor = {};
+function fogosDe(cor) { return (fogosCor[cor] ||= fogos().map((im) => { let v = document.createElement("canvas"); v.width = im.width; v.height = im.height; let g = v.getContext("2d"); g.drawImage(im, 0, 0); g.globalCompositeOperation = "color"; g.fillStyle = cor; g.fillRect(0, 0, v.width, v.height); g.globalCompositeOperation = "destination-in"; g.drawImage(im, 0, 0); return v; })); }
+function adesivo(n, x, y, z) {
+  c.save(); c.translate(x, y); c.scale(z, z);
+  if (n == 1) svg("M4 -13 L-9 2 L-1 2 L-5 13 L9 -3 L1 -3Z", "#ffe14a", ink, 2.4);
+  if (n == 2) for (let [k, cor] of [[1, "#ff3d12"], [0.68, "#ff9a1f"], [0.36, "#fff0a0"]]) { c.save(); c.scale(k, k); svg("M18 9 C6 12 -6 11 -22 4 C-14 4 -12 2 -16 -4 C-9 0 -6 -2 -9 -9 C-2 -4 2 -5 0 -13 C8 -8 17 -4 18 9Z", cor, k == 1 ? ink : null, 2.2); c.restore(); }
+  if (n == 3) for (let [q, w, e] of [[0, -1, 1], [-15, 5, 0.6], [15, 5, 0.6]]) { let d = ""; for (let i = 0; i < 10; i++) { let r = (i % 2 ? 4.6 : 11) * e, g = -Math.PI / 2 + (i * Math.PI) / 5; d += (i ? "L" : "M") + (q + cos(g) * r).toFixed(1) + " " + (w + sin(g) * r).toFixed(1); } svg(d + "Z", "#ffd23a", ink, 2); }
+  if (n == 4) for (let [q, w, e] of [[-16, -4, 1], [-3, 5, 1.1], [11, -5, 1.05], [21, 6, 0.8], [-24, 7, 0.75], [0, -9, 0.7]]) { dot(q, w, 6.4 * e, "#1b1208", null, 0, 5 * e); dot(q, w, 3.4 * e, "#e8a33a", null, 0, 2.5 * e); }
+  if (n == 5) svg("M0 11 C-14 1 -13 -11 -5 -11 C-2 -11 0 -8 0 -6 C0 -8 2 -11 5 -11 C13 -11 14 1 0 11Z", "#ff3f6e", ink, 2.4);
+  c.restore();
+}
+function bandeirinha(n, x, y, alt, z, ld = 1) {
+  line([x, y, x, y - alt], ink, 3.4 * z); line([x, y, x, y - alt], "#dfe7ec", 1.6 * z); c.save(); c.translate(x, y - alt); c.scale(z * ld, z);
+  const pano = (cor) => svg("M0 0 Q9 -4 18 0 Q23 2 28 -1 L28 16 Q23 19 18 17 Q9 13 0 17Z", cor, ink, 2.2);
+  if (n == 1) { pano("#d6202a"); c.save(); c.clip(new Path2D("M0 0 Q9 -4 18 0 Q23 2 28 -1 L28 16 Q23 19 18 17 Q9 13 0 17Z")); line([-2, 1, 30, 15], "#ffffff", 5.5); dot(14, 8, 2, "#1f5fd0", null); c.restore(); }
+  if (n == 2) { pano("#1f9f57"); svg("M14 1 L25 8 L14 15 L3 8Z", "#ffd23a", null); dot(14, 8, 4, "#1f4fb0", null); }
+  if (n == 3) { pano("#ffffff"); c.save(); c.clip(new Path2D("M0 0 Q9 -4 18 0 Q23 2 28 -1 L28 16 Q23 19 18 17 Q9 13 0 17Z")); for (let i = 0; i < 7; i++) for (let j = 0; j < 6; j++) if ((i + j) % 2) rect(i * 4, -3 + j * 4, 4, 4, "#15181d"); c.restore(); }
+  c.restore();
+}
+function noTeto(n, z, lado) { // 0,0 é o alto do teto. De costas, vai atravessado: dá para reconhecer de longe
+  if (n != 2) lado = true;
+  c.save(); c.scale(z, z);
+  if (n == 1) { if (lado) { svg("M-46 -7 Q-20 -13 30 -10 Q46 -9 52 -15 Q50 -3 30 -3 Q-20 -2 -46 -7Z", "#ffd23a", ink, 2.6); svg("M-40 -7.4 Q0 -9.5 44 -9", null, "#ff4f7a", 2.4); svg("M-38 -4 L-44 3 L-32 -3", "#ff4f7a", ink, 1.8); } else { svg("M-22 -5 Q0 -15 22 -5 Q0 1 -22 -5Z", "#ffd23a", ink, 2.8); svg("M-15 -6 Q0 -11 15 -6", null, "#ff4f7a", 2.4); svg("M-3 -2 L0 8 L4 -2", "#ff4f7a", ink, 1.8); } }
+  if (n == 2) { let l = lado ? 30 : 24; line([-l - 4, -2, l + 4, -2], ink, 4.5); line([-l - 4, -2, l + 4, -2], "#c4d0d8", 2); svg(`M${-l} -4 L${-l} -18 L-3 -18 L-3 -4Z`, "#a5602a", ink, 2.4); svg(`M0 -4 L0 -23 L${l} -23 L${l} -4Z`, "#1f7fe0", ink, 2.4); svg(`M${-l + 6} -18 L${-l + 6} -4 M${-l + 17} -18 L${-l + 17} -4`, null, "#6d3a14", 2.2); svg(`M${l / 2 - 5} -23 L${l / 2 - 5} -27 L${l / 2 + 5} -27 L${l / 2 + 5} -23`, null, ink, 2.6); dot(l / 2, -13, 4, "#ffd23a", ink, 1.4); }
+  if (n == 3) { if (lado) { svg("M-44 -10 L-54 -20 L-47 -8 L-53 0 L-40 -4 Q-20 4 14 2 Q34 1 40 -7 L54 -9 L53 -13 L40 -15 Q32 -26 14 -25 Q8 -34 0 -34 Q4 -28 0 -23 Q-24 -20 -44 -10Z", "#ff8fb8", ink, 2.6); svg("M-34 -6 Q-6 1 34 -5", null, "#ffd3e2", 4); dot(31, -14, 2.4, "#1b1730", null); svg("M42 -11 L53 -11", null, ink, 1.6); } else { svg("M-24 -6 Q-24 -28 0 -28 Q24 -28 24 -6 Q14 3 0 3 Q-14 3 -24 -6Z", "#ff8fb8", ink, 2.8); svg("M-4 -28 L0 -40 L5 -28", "#ff8fb8", ink, 2.4); svg("M-26 4 Q-12 -6 0 2 Q12 -6 26 4 Q12 8 0 5 Q-12 8 -26 4Z", "#f26a9b", ink, 2.4); } }
+  c.restore();
+}
+// Altura do teto de cada carro, medida uma vez no próprio desenho.
+const tetos = {}; let medindo = false;
+function altoDoTeto(k, lado) {
+  let ch = k + (lado ? "l" : "c"); if (tetos[ch] != null) return tetos[ch];
+  let o = c, sp = semPiloto, sf = semFogo, v = document.createElement("canvas"), y = 0; v.width = 40; v.height = 200; c = v.getContext("2d", { willReadFrequently: true }); medindo = semPiloto = semFogo = true;
+  try { c.translate(20 + (lado ? 8 : 0), 196); lado ? car(k, 0, 0, 1, 0, 1, 0, 0) : desenharTraseira(k, 0, 0); let d = c.getImageData(0, 0, 40, 200).data, linhaCheia = (j) => { let n = 0; for (let i = 0; i < 40; i++) if (d[(j * 40 + i) * 4 + 3] > 200) n++; return n > 24; }; while (y < 190 && !linhaCheia(y)) y++; } catch (e) { console.warn('teto', e); }
+  finally { c = o; medindo = false; semPiloto = sp; semFogo = sf; }
+  return (tetos[ch] = -(196 - y));
+}
+function itensLado(k, p) {
+  if (medindo) return;
+  let n; if ((n = visualDe(p, "ades"))) k == 5 ? adesivo(n, 4, -30, 0.5) : k < 4 && k ? adesivo(n, k == 3 ? 4 : -4, -19, 0.42) : adesivo(n, -3, -24, 0.68);
+  if ((n = visualDe(p, "teto")) && k != 5) { c.save(); c.translate(-8, altoDoTeto(k, true) + 1); noTeto(n, 0.52, true); c.restore(); }
+  if ((n = visualDe(p, "band"))) bandeirinha(n, k == 5 ? -46 : -62, k == 5 ? -34 : -36, k == 5 ? 30 : 38, 0.62, 1);
+}
+function itensCostas(k, p) {
+  if (medindo) return;
+  let n, a = k == 5 ? -110 : altoDoTeto(k, false); if ((n = visualDe(p, "ades"))) k == 5 ? adesivo(n, 0, -58, 0.7) : adesivo(n, k == 1 || k == 2 || k == 3 ? 0 : [52, 0, 0, 0, 50, 0, 52, 46, 50, 52, 52][k], k == 1 || k == 2 ? -92 : k == 3 ? -84 : -88, 0.95);
+  if ((n = visualDe(p, "teto")) && k != 5) { c.save(); c.translate(0, a + 3); noTeto(n, n == 2 ? 1.05 : 0.86, false); c.restore(); }
+  if ((n = visualDe(p, "band"))) bandeirinha(n, k == 5 ? -26 : -82, k == 5 ? -70 : -78, k == 5 ? 70 : 82, 1.15, 1);
 }
 const corDaRoda = (p, cor) => { let v = visualDe(p, "roda"); return v == 1 ? "#ffc83a" : v == 2 ? "#39f0ff" : v == 3 ? "#ff3b30" : cor; };
 
@@ -8312,7 +8701,7 @@ function escolherComando() {
 }
 function darComando(id) { fecharSaida(); if (!passarComando(peers.find((l) => l.pid == id), true)) say(names[id] + " não está mais na sala"); }
 // Sozinho e a página recarregou: abre a mesma sala, com o mesmo código.
-function reabrirSala() { let id = guardado(), sala = room, e = Math.max(epoca, eraDono()); if (names[id] && id < NP) who = id; criarSala(sala, e); }
+function reabrirSala() { let id = guardado(), sala = room, e = Math.max(epoca, eraDono()); if (names[id] && id < NP) { who = id; if (bonecoNaSala()) sentarBoneco(id); } criarSala(sala, e); }
 // Fechou a aba de vez: entrega o comando antes de sumir.
 addEventListener("pagehide", () => { let l = sucessor(); if (l) { passarComando(l, false, true); home(); } });
 
@@ -8331,7 +8720,7 @@ const LICOES = [
     () => tres([() => cena(5, 1, (a, T) => { por_(a, T.ramos[0].i0 - 3, 0.1); }), () => cena(5, 1, (a, T) => { let f = T.faixas.find((q) => q.tipo == "vida"); a.d = f.d0 - 1500; a.x = f.x * 0.5; a.hp = 40; })], ["Escolha o lado", "Conserta"])],
   ["Ajuda: ligada ou desligada", "<b>Ligada</b>, o pelotão corre junto: quem fica para trás ganha velocidade e raio, e quem dispara é segurado. Boa para começar e para jogar com criança.", "<b>Desligada</b>, é na raça: ninguém ganha empurrão nem é segurado. Troque no botão <b>Ajuda</b>, antes de cada corrida. Na sala, quem criou decide.",
     () => cena(0, 0, (a, T) => { por_(a, 150, 0); fila(a, [[900, -0.5], [1500, 0.45], [2300, -0.1], [3000, 0.6]]); }, () => { balao("Ajuda ligada: todo mundo junto", W / 2, 215); })],
-  ["Lista do Matador", "São <b>11 rivais</b>, um por vez, até Dona Lene e Frank Matador. Chegue na frente do rival da vez para subir na lista.", "Cada vitória libera uma peça para o teu carro: <b>neon</b>, <b>rodas</b>, <b>aerofólio</b>, <b>pintura</b> e <b>buzina</b>. Troque na Garagem.",
+  ["Lista do Matador", "São <b>11 rivais</b>, um por vez, até Dona Lene e Frank Matador. Chegue na frente do rival da vez para subir na lista.", "Cada vitória libera uma peça para o teu carro: <b>neon</b>, <b>rodas</b>, <b>aerofólio</b>, <b>pintura</b> e <b>buzina</b>. Troque na Garagem, em <b>Personalizar</b>. Lá e na aba <b>Visual</b> da oficina também dá para comprar com o dinheiro do jogo.",
     () => cena(4, 4, (a) => { por_(a, 150, 0); let g = skins[0]; skins[0] = (g & 15) | (4 << 4) | (2 << 7) | (1 << 9) | (1 << 11); cena.volta = g; fila(a, [[1500, 0.5]]); }, () => { skins[0] = cena.volta; })],
   ["Cada carro no seu chão", "Tem pista <b>só de asfalto</b>, <b>só de terra e lama</b> e <b>só de areia</b>. Nelas, cada carro tem o seu dia: o Maverick manda no asfalto, a gaiola na lama, o buggy na areia.", "A maioria é <b>mista</b>, com um pouco de tudo e água no meio: ali <b>ninguém leva vantagem</b>. O chão de cada pista aparece na escolha e na oficina.",
     () => cena(3, 3, (a) => { por_(a, 60, 0); fila(a, [[1300, -0.5], [2100, 0.5]]); }, () => { let l = [["ASFALTO", 0, 0], ["LAMA", 3, 1], ["AREIA", 2, 2]]; l.forEach(([n, g, k], i) => { let x = W / 2 + (i - 1) * 250; path([x - 112, 70, x + 112, 70, x + 112, 250, x - 112, 250], "#0b1a26e6", CORES_CHAO[g], 5); c.drawImage(traseira(k, i), x - 66, 88, 132, 106); label(n, x, 234, 26, "#fff4d6", 4); }); })],
@@ -8471,7 +8860,7 @@ function home() {
   if (!net) placar = {};
   temp = null;
   ultimaOrdem = null;
-  guest = false;
+  guest = false; arrumarBonecos(); provaVisual = null;
   me = cam = 0;
   screen = "home";
   pads.innerHTML = "";
@@ -8510,9 +8899,10 @@ function gar(p, from = 0) {
           ),
         )
         .join("") +
-      "</div>" + ficha(k, p) + paleta(p, (t) => "pintar(" + p + "," + t + ");gar(" + p + "," + from + ")") + vitrineVisual(p, "gar(" + p + "," + from + ")") + vitrine(p, (m) => "usarSkin(" + p + "," + m + ");gar(" + p + "," + from + ")") +
+      "</div>" + ficha(k, p) + paleta(p, (t) => "pintar(" + p + "," + t + ");gar(" + p + "," + from + ")") + vitrine(p, (m) => "usarSkin(" + p + "," + m + ");gar(" + p + "," + from + ")") +
       '<div class="fixo">' + row(
         B("Trocar piloto", "gar(" + ((p + 1) % NP) + ")", "", !!from) +
+          B("🎨 Personalizar", "telaVisual(" + p + "," + from + ")", "aqua") +
           B("Confirmar", from ? "setup(" + kind + ")" : "home()", "gold"),
       ) + "</div>",
     from ? "setup(" + kind + ")" : "home()",
@@ -8544,7 +8934,7 @@ function setup(k) {
           .join("")
       ) + "</div>" +
       row(
-        pick(who) +
+        pick(who) + (k < 2 ? B(meuBoneco ? "✎ " + textoBoneco() : textoBoneco(), "editarBoneco('setup(" + k + ")')", "boneco") : "") +
           (k == 1
             ? pick(other) + B("Trocar P2", "other=(other+1)%NP;setup(1)")
             : ""),
@@ -8645,7 +9035,7 @@ function next() {
       tilt: 0,
     }),
   );
-  S.pt = pintura.slice(); S.sk = skins.slice(); S.cr = coroa;
+  S.pt = pintura.slice(); S.sk = skins.slice(); S.cr = coroa; S.bn = DO_BONECO;
   S.clima = race ? (mode == 1 && climaEsc >= 0 ? climaEsc : climaDe(S.map)) : 1;
   if (race) prepararCorrida();
   play();
@@ -9207,7 +9597,7 @@ function result() {
   if (S.final) {
     stats[win] = (stats[win] || 0) + 1;
     try {
-      localStorage.ccm = JSON.stringify(stats);
+      localStorage.ccm = JSON.stringify(semBoneco(stats, "st"));
     } catch {}
   }
   let botoes = (net
