@@ -26,7 +26,7 @@ export const JOGOS: Jogo[] = [
   {
     nome: "Clube Kalhambeque Maluco",
     pasta: "Kalhambeque",
-    capa: "capa-21.jpg",
+    capa: "capa-34.jpg",
     descricao:
       "Corrida em pistas da Amazônia, com nitro, armas e oficina. Dispute uma temporada inteira contra os robôs ou chame até 10 pessoas.",
     etiquetas: ["Corrida", "1 a 10 pessoas", "Celular e computador"],
