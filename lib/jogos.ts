@@ -32,7 +32,7 @@ export const JOGOS: Jogo[] = [
     etiquetas: ["Corrida", "1 a 10 pessoas", "Celular e computador"],
     trailer: "MRMUnK_ebY8",
     trailerVertical: true,
-    tutorial: "bgRRA7Mf_64",
+    tutorial: "KKQrrBJrlog",
   },
   {
     nome: "Égua da Tacada!",
