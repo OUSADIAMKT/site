@@ -545,6 +545,11 @@ body:has(main .box) #pads.corrida .pad { visibility: hidden; }
 .placar .menos { color: #ffb0a0; }
 .placar:has(li:nth-child(9)) li { min-height: 5.1vh; font-size: 0.78em; } .placar:has(li:nth-child(9)) ol { gap: 0.35vh; } .placar:has(li:nth-child(9)) .cara { height: 1.8em; } .res:has(li:nth-child(9)) .figura { height: 34vh; } .res:has(li:nth-child(9)) footer .premio { padding: 3px 12px; margin-bottom: 0.7vh; font-size: 0.78em; } .res:has(li:nth-child(9)) footer button { min-height: 40px; }
 
+/* Clipe do campeão */
+.box:has(.clipe) { width: min(95vw, 900px); max-height: 98vh; padding: 1.4vh 1.4vw; background: linear-gradient(135deg, #0a1826f5, #14102cf5); }
+.clipe { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.6vw; } .clipe iframe { height: 92vh; aspect-ratio: 9 / 16; border: 0; border-radius: 14px; background: #000; box-shadow: 0 0 30px var(--cv); }
+.clipe .cara { width: 24vh; height: 24vh; margin: 0; } .clipe h2 { font-size: 1.7em; line-height: 1; color: #ffd349; } .clipe h2 em { display: block; font-size: 0.55em; color: #fff; margin-top: 0.4em; } .lado1, .lado2 { text-align: center; }
+
 /* Versão 28 */
 .home .listam { --n: #ff4f7aaa; background: #5a1030e6; color: #fff; font-size: 0.86em; }
 .ajuda { display: flex; gap: 8px; justify-content: center; } .ajuda button { padding: 0.5em 1em; } .ajuda .duvida { min-width: 2.6em; border-radius: 99px; padding: 0.5em 0; }
@@ -7245,16 +7250,34 @@ async function compartilharStory() {
   // Sem o menu do celular: baixa a imagem.
   s.url ||= URL.createObjectURL(s.arq); let a = document.createElement("a"); a.href = s.url; a.download = s.arq.name; document.body.append(a); a.click(); a.remove(); say("Imagem salva! Agora é só postar no story.");
 }
+// ---- Clipe do campeão: cada piloto tem o seu vídeo no YouTube (em pé, 30 s) ----
+// Piloto novo: só acrescentar "número do piloto: id do vídeo". Quem não tem clipe vai direto para o resultado.
+// 0 Jackson, 1 Heitor, 2 Beatriz, 3 Daniel, 4 Juliana, 5 Diego, 6 Thayane, 7 Jakellyne, 8 Barata, 9 Barba
+const CLIPES = { 0: "kMNu-FUzD7c", 1: "5QUuMvaJo4k", 2: "grLPGbjFI0c", 3: "5mvU3UxqGf8", 5: "pM0zon7dD9Q", 6: "IwxyEMLfEMA" };
+function telaClipe(id) {
+  page("clipe", '<div class="clipe" style="--cv:' + colors[id] + '"><div class="lado1">' + cara(id, "festa") + "<h2>" + names[id] + "<em>levou a temporada!</em></h2></div>" +
+    '<iframe title="Clipe de ' + names[id] + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen src="https://www.youtube-nocookie.com/embed/' + CLIPES[id] + '?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1"></iframe>' +
+    '<div class="lado2">' + B("Ver resultado ›", "fecharClipe()", "gold") + "</div></div>", null);
+  // Pede ao player para avisar quando o vídeo acabar.
+  let q = $(".clipe iframe"); q.onload = () => { for (let i = 1; i < 5; i++) setTimeout(() => { try { q.contentWindow?.postMessage('{"event":"listening"}', "https://www.youtube-nocookie.com"); } catch {} }, i * 500); };
+}
+function fecharClipe() { if (screen == "clipe") resultadoTemporada(); }
+addEventListener("message", (e) => {
+  if (screen != "clipe" || e.origin != "https://www.youtube-nocookie.com") return;
+  try { let d = JSON.parse(e.data), n = d.event == "onStateChange" ? d.info : d.info?.playerState; if (n === 0) fecharClipe(); } catch {}
+});
 function resultadoTemporada() {
   temp = S.temp;
   let eu = net ? S.ps[me]?.id : who, ult = S.final, camp = classTemp();
   if (ult) {
     if (!S.contou) { S.contou = true; stats[camp[0].id] = (stats[camp[0].id] || 0) + 1; try { localStorage.ccm = JSON.stringify(stats); } catch {} if (!guest) { try { localStorage.removeItem(net ? "ccmTempSala" : "ccmTemporada"); } catch {} } }
-    let story = prepararStory(camp, !net && kind == 1 ? [who, other] : [eu]);
+    let campeao = camp[0].id;
+    if (CLIPES[campeao] && !S.viuClipe) { S.viuClipe = true; return telaClipe(campeao); }
+    let verClipe = CLIPES[campeao] ? B("Ver o clipe 🎬", "telaClipe(" + campeao + ")") : "", story = prepararStory(camp, !net && kind == 1 ? [who, other] : [eu]);
     telaResultado({
       titulo: "🏆 " + names[camp[0].id] + "<em>venceu a temporada!</em>", sub: S.chefe ? fraseFrank() : "Frank Matador entrega a chave da garagem.", topo: camp[0],
       linhas: camp.map((q, i) => ({ id: q.id, k: q.k, eu: q.id == eu, info: (temp.mat?.[q.id] ? "💀 ×" + temp.mat[q.id] + " " : "") + temp.ab[q.id] + " 💥", ganho: i ? "−" + (temp.pts[camp[0].id] - temp.pts[q.id]) : "👑", total: temp.pts[q.id] })),
-      rodape: premioTxt(), botoes: guest ? row(story) + "<p>Esperando " + (dono || "o anfitrião") + "…</p>" : row(B(net ? "Voltar à sala" : "Sair", net ? "voltarSala()" : "home()") + story + B("Nova temporada", "novaTemporada()", "gold")),
+      rodape: premioTxt(), botoes: guest ? row(verClipe + story) + "<p>Esperando " + (dono || "o anfitrião") + "…</p>" : row(B(net ? "Voltar à sala" : "Sair", net ? "voltarSala()" : "home()") + verClipe + story + B("Nova temporada", "novaTemporada()", "gold")),
     });
     return;
   }
