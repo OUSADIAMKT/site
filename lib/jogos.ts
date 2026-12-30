@@ -55,6 +55,13 @@ export const JOGOS: Jogo[] = [
       "Aventura em mundo aberto no Xingu. Pilote o barco com a Jaci ou pedale por Altamira com o Cauã, faça escolhas e enfrente a seca e a fumaça. A gente só colhe o que planta. Versão de teste.",
     etiquetas: ["Aventura", "1 pessoa", "Celular e computador"],
   },
+  {
+    nome: "Pixel Fighter: Transamazônica",
+    pasta: "Pixel-Fighter",
+    descricao:
+      "Luta em pixel art na poeira, na chuva e na beira do Xingu. São 6 lutadores, com pororoca, chuva de açaí e estouro da boiada. Encare o torneio ou, no computador, desafie alguém no mesmo teclado. Versão de teste.",
+    etiquetas: ["Luta", "1 ou 2 pessoas", "Celular e computador"],
+  },
 ];
 
 export const urlDoJogo = (j: Jogo) => `/jogos/${j.pasta}/`;
