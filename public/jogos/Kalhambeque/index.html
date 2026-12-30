@@ -7198,15 +7198,63 @@ function efetivar(id, t) {
   if (id == (net ? meuPid : lojaDe)) tocar("salto", 0.4);
 }
 function classTemp() { return temp.p.slice().sort((a, b) => temp.pts[b.id] - temp.pts[a.id] || temp.ab[b.id] - temp.ab[a.id]); }
+// ---- Story do fim da temporada: imagem em pé (1080 x 1920), pronta para o Instagram ----
+// O miolo fica entre 250 e 1670: fora disso o Instagram cobre com os botões dele.
+let storyPronto = null;
+function desenharStory(q, lugar, corridas, pts) {
+  let v = document.createElement("canvas"), o = c, sp = semPiloto; v.width = 1080; v.height = 1920; c = v.getContext("2d");
+  try {
+    let venceu = lugar == 1, cor = colors[q.id], g = c.createLinearGradient(0, 0, 0, 1920);
+    g.addColorStop(0, "#0c0a2c"); g.addColorStop(0.34, "#33126b"); g.addColorStop(0.6, "#86208a"); g.addColorStop(0.68, "#ff5f6b"); g.addColorStop(0.681, "#2a1152"); g.addColorStop(1, "#0a0824"); rect(0, 0, 1080, 1920, g);
+    for (let i = 0; i < 130; i++) { c.globalAlpha = 0.3 + 0.6 * sorte(i + 400); let r = 2 + 3 * sorte(i + 300); rect(1080 * sorte(i + 100), 900 * sorte(i + 200), r, r, "#ffffff"); } c.globalAlpha = 1;
+    // sol com raios, atrás de quem comemora
+    for (let i = 0; i < 24; i++) { let a = (i / 24) * 6.283; path([540, 940, 540 + cos(a - 0.06) * 1200, 940 + sin(a - 0.06) * 1200, 540 + cos(a + 0.06) * 1200, 940 + sin(a + 0.06) * 1200], "#ffd98a1c", null); }
+    g = c.createRadialGradient(540, 940, 40, 540, 940, 560); g.addColorStop(0, "#ffb45ad0"); g.addColorStop(1, "#ff5f6b00"); rect(0, 380, 1080, 1120, g);
+    dot(540, 940, 345, dg(595, 1285, "#ffe27a", "#ff9a4a", "#ff3f8e"));
+    for (let i = 0; i < 19; i++) { let lw = 44 + 46 * sorte(i * 5 + 7), a = 70 + 190 * sorte(i * 7 + 3) * clamp(Math.abs(i * 60 - 540) / 380, 0.25, 1); rect(i * 60 - 10, 1306 - a, lw + 16, a, "#1b0d40"); for (let y = 1318 - a; y < 1290; y += 24) for (let x = i * 60; x < i * 60 + lw - 10; x += 20) if (sorte(x * 3 + y * 7) > 0.62) rect(x, y, 9, 11, LUZES[Math.floor(sorte(x + y) * 4)]); }
+    rect(0, 1306, 1080, 614, dg(1306, 1920, "#4b1478", "#25104f", "#0a0824")); c.save(); c.shadowColor = "#ff4fb4"; c.shadowBlur = 40; rect(0, 1302, 1080, 9, "#ff8fd0"); c.restore();
+    // logo do jogo
+    c.save(); c.translate(540, 150); c.scale(2.05, 2.05); c.rotate(-0.03);
+    label("Clube", -148, 52, 40, cream, 13); c.save(); c.shadowColor = "#ff7a2ecc"; c.shadowBlur = 40; label("KALHAMBEQUE", 0, 115, 62, ink, 15); c.restore(); label("KALHAMBEQUE", 0, 108, 62, gold, 11);
+    c.translate(150, 140); c.rotate(-0.05); path([-88, -23, 92, -23, 82, 21, -98, 21], "#d93d28", ink, 5); label("Maluco", -2, 12, 36, "#ffffff", 0); c.restore();
+    label(venceu ? "VENCI A TEMPORADA!" : "TERMINEI EM " + lugar + "º LUGAR", 540, 590, venceu ? 88 : 80, "#ffffff", 22);
+    // carro ao fundo, vazio, e a pessoa em pé na frente
+    semPiloto = true; dot(655, 1300, 330, "#05081466", null, 0, 34); car(q.k, 655, 1292, 3.35, 0, 1, q.id, 0); semPiloto = false;
+    piloto(285, 1330, 5.1, q.id, venceu || lugar <= 3, 0.3, { alto: 0, humor: "festa" });
+    if (venceu) for (let i = 0; i < 90; i++) { c.save(); c.translate(1080 * sorte(i + 11), 620 + 660 * sorte(i + 71)); c.rotate(6 * sorte(i + 31)); rect(-9, -5, 18, 10, ["#ffca32", "#ff4fb4", "#28d7ff", "#58ff7a", "#ffffff"][i % 5]); c.restore(); }
+    // placar
+    [[pts, "pontos"], [lugar + "º", "lugar"], [corridas, "corridas"]].forEach(([n, t], i) => { let x = 200 + i * 340; caixaPainel(x - 155, 1375, 310, 142, "#0b1a26f0"); rect(x - 135, 1375, 270, 6, i == 1 ? gold : cor); label(String(n), x, 1452, 74, i == 1 ? gold : "#ffffff", 0); label(t, x, 1496, 32, cream, 0); });
+    label("E AÍ, VAI ENCARAR?", 540, 1604, 80, gold, 20);
+    label("ousadiamarketing.com.br/jogos", 540, 1662, 41, "#ffffff", 10);
+    oferecimento(540, 1712, 300);
+  } finally { c = o; semPiloto = sp; }
+  return v;
+}
+// Fica pronto assim que a tela abre: o celular só deixa compartilhar logo depois do toque.
+function prepararStory(camp, ids) {
+  storyPronto = null;
+  let i = camp.findIndex((q) => ids.includes(q.id)); if (i < 0) return "";
+  let q = camp[i], pts = temp.pts[q.id], n = temp.lista.length, meu = (storyPronto = { arq: null, url: "", txt: (i ? "Terminei em " + (i + 1) + "º" : "Venci") + " a temporada do Clube Kalhambeque Maluco com " + pts + " pontos! E aí, vai encarar? https://ousadiamarketing.com.br/jogos/" });
+  if (i) meu.txt = meu.txt.replace("º a temporada", "º na temporada");
+  setTimeout(() => { try { desenharStory(q, i + 1, n, pts).toBlob((b) => { if (b) meu.arq = new File([b], "kalhambeque-temporada.jpg", { type: "image/jpeg" }); }, "image/jpeg", 0.92); } catch (e) { console.warn(e); } }, 60);
+  return B("Compartilhar 📲", "compartilharStory()", "aqua");
+}
+async function compartilharStory() {
+  let s = storyPronto; if (!s?.arq) return say("Preparando a imagem…");
+  if (navigator.canShare?.({ files: [s.arq] })) { try { await navigator.share({ files: [s.arq], text: s.txt }); return; } catch (e) { if (e.name == "AbortError") return; } }
+  // Sem o menu do celular: baixa a imagem.
+  s.url ||= URL.createObjectURL(s.arq); let a = document.createElement("a"); a.href = s.url; a.download = s.arq.name; document.body.append(a); a.click(); a.remove(); say("Imagem salva! Agora é só postar no story.");
+}
 function resultadoTemporada() {
   temp = S.temp;
   let eu = net ? S.ps[me]?.id : who, ult = S.final, camp = classTemp();
   if (ult) {
     if (!S.contou) { S.contou = true; stats[camp[0].id] = (stats[camp[0].id] || 0) + 1; try { localStorage.ccm = JSON.stringify(stats); } catch {} if (!guest) { try { localStorage.removeItem(net ? "ccmTempSala" : "ccmTemporada"); } catch {} } }
+    let story = prepararStory(camp, !net && kind == 1 ? [who, other] : [eu]);
     telaResultado({
       titulo: "🏆 " + names[camp[0].id] + "<em>venceu a temporada!</em>", sub: S.chefe ? fraseFrank() : "Frank Matador entrega a chave da garagem.", topo: camp[0],
       linhas: camp.map((q, i) => ({ id: q.id, k: q.k, eu: q.id == eu, info: (temp.mat?.[q.id] ? "💀 ×" + temp.mat[q.id] + " " : "") + temp.ab[q.id] + " 💥", ganho: i ? "−" + (temp.pts[camp[0].id] - temp.pts[q.id]) : "👑", total: temp.pts[q.id] })),
-      rodape: premioTxt(), botoes: guest ? "<p>Esperando " + (dono || "o anfitrião") + "…</p>" : row(B(net ? "Voltar à sala" : "Sair", net ? "voltarSala()" : "home()") + B("Nova temporada", "novaTemporada()", "gold")),
+      rodape: premioTxt(), botoes: guest ? row(story) + "<p>Esperando " + (dono || "o anfitrião") + "…</p>" : row(B(net ? "Voltar à sala" : "Sair", net ? "voltarSala()" : "home()") + story + B("Nova temporada", "novaTemporada()", "gold")),
     });
     return;
   }
