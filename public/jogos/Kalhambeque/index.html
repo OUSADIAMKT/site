@@ -2999,7 +2999,7 @@ try {
   new ResizeObserver(resize).observe(can);
 } catch {}
 const NP = 10; // pilotos que se escolhe; os chefes vêm depois
-const names = ["Jackson", "Heitor", "Beatriz", "Daniel", "Juliana", "Diego", "Thayane", "Jakellyne", "Barata", "Barba", "Frank Matador", "Dona Lene"], // os dois últimos são chefes
+const names = ["Jackson", "Heitor", "Beatriz", "Daniel", "Juliana", "Diego", "Thayane", "Jakellyne", "Barata", "Convidado", "Frank Matador", "Dona Lene"], // os dois últimos são chefes
   siglas = ["Ja", "He", "Be", "Da", "Ju", "Di", "Th", "Jk"],
   colors = ["#ff6043", "#49cbff", "#fa8cff", "#83ee74", "#ffe14a", "#a58bff", "#f4f6f8", "#e0954a", "#2fe0c0", "#ead0a2", "#ff4a3d", "#ffb3c9"],
   cars = [
@@ -3277,7 +3277,7 @@ const PESSOAS = [
   { n: "Frank", pele: "#dfa67c", cab: "#15110f", tipo: "frank", festa: "Mais um!", chora: "Revanche!" },
   { n: "Lene", pele: "#f6d3bd", cab: "#17121a", tipo: "lene", festa: "Beijo, meu amor!", chora: "Borrou o batom!" },
   { n: "Barata", pele: "#7a4a2e", cab: "#120d0c", tipo: "entradas", festa: "Segura o Golf!", chora: "Me aguarda!" },
-  { n: "Barba", pele: "#cf9670", cab: "#241812", tipo: "barbudo", festa: "Cabe eu aí!", chora: "Faltou motor!" },
+  { n: "Convidado", pele: "#c98a5c", cab: "#33211c", tipo: "meu", v: [], festa: "Cheguei agora!", chora: "Na próxima eu levo!" },
 ];
 function forma(cor, lw = 3) { if (cor) { c.fillStyle = cor; c.fill(); } if (lw) { c.lineWidth = lw; c.strokeStyle = TINTA; c.lineJoin = c.lineCap = "round"; c.stroke(); } }
 function bola(x, y, rx, ry, cor, lw = 3, g = 0) { c.beginPath(); c.ellipse(x, y, rx, ry ?? rx, g, 0, 7); forma(cor, lw); }
@@ -3638,6 +3638,7 @@ function meuCostas(p) { // cabeça vista de trás, no carro
 }
 // Cada visual vira uma figura da turma, uma vez só. A de número PREVIA é a que está sendo montada.
 const PREVIA = PESSOAS.push({ n: "Boneco", tipo: "meu", pele: "#fff", cab: "#000", v: PARTES.map(() => 0), festa: "Égua, ganhei!", chora: "Na próxima é minha!" }) - 1, conhecidos = new Map();
+{ const conv = PESSOAS.find((p) => p.n == "Convidado"); conv.v = PARTES.map(() => 0); conv.v[0] = 4; conv.v[6] = 3; conv.v[7] = 1; conv.v[10] = 1; }
 function quem(v) { const k = v.join("."); let q = conhecidos.get(k); if (q == null) { q = PESSOAS.push({ ...PESSOAS[PREVIA], pele: PELES[v[0]], cab: CABELOS[v[7]], v: v.slice() }) - 1; conhecidos.set(k, q); } return q; }
 return { PESSOAS, desenhar, cabeca, costas, busto, PARTES, PREVIA, quem };
 })();
@@ -4043,6 +4044,7 @@ const RITMOS = {
   tecno: ["x...x...x...x...", "...x..x...x..x..", "..x...x...x...x.", "x..x..x.x..x..x."],
   melody: ["x...x...x...x...", "....x..x....x...", "..x...x...x...x.", "x.....x...x....."],
   pesado: ["x..x......x.....", "........x.......", "x...x...x...x...", ""],
+  curimbo: ["x.......x.......", "", "x.xxX.xxx.xxX.xx", "x..xx.x.x..xx.xx"],
   carimbo: ["x.....x...x.....", "............x...", "x.xxx.xxx.xxx.xx", "x..xx.x.x..xx.x."],
   surf: ["x...x...x...x...", "..x..xx...x..x..", "x.x.x.x.x.x.x.x.", ""],
   piseiro: ["x...x..xx...x..x", "...x..x....x..x.", "x.x.x.x.x.x.x.x.", "x..x..x...x.x..."],
@@ -4089,12 +4091,23 @@ const TRILHAS = [
   // Entrada do chefe: riff de guitarra no estilo do rock dos anos 70, composto para o jogo.
   { nome: "A Área é Minha", estilo: "Rock clássico", bpm: 126, raiz: 28, esc: MENOR, prog: [0, 0, 6, 0], baixo: "r.r.r.r.r.r.f.o.", bat: "rock", base: "riff", solo: "guitarra", riff: "0..0..2.3.0...6.",
     A: ["7.....9.a.9.7...", "4..6.7......4.2.", "6...8...a...8.6.", "7..9..b.a.9.7..."], B: ["e.....b.e.b.9...", "b..9.7......9.b.", "d...a...d...a.8.", "e..b..9.7......."] },
+  // ---- Versão 36: da terra. Composições próprias para o jogo. ----
+  { nome: "Curimbó no Terreiro", estilo: "Carimbó de raiz", bpm: 132, raiz: 33, esc: [0, 2, 4, 5, 7, 9, 10], prog: [0, 3, 4, 0], baixo: "r..r..f.r..r..f.", bat: "curimbo", base: "banjo", solo: "clarinete",
+    A: ["7.74.79.7.4..2..", "a.a8.ac.a.8..6..", "b.b9.bd.b.9..8..", "9.74.2.4.7......"], B: ["b..bc.b9..79.b..", "a..ab.a8..68.a..", "b..bd.b9..8b.d..", "c.b9.7.9.7......"] },
+  { nome: "Banzeiro no Xingu", estilo: "Guitarrada de beiradão", bpm: 146, raiz: 40, esc: MAIOR, prog: [0, 3, 4, 3], baixo: "r..f..o.r..f..o.", bat: "lambada", base: "corte", solo: "limpa", mata: true,
+    A: ["4.24.7.64.2.4...", "5.35.8.75.3.5...", "6.46.9.86.4.6.8.", "5.34.5.31.3.0..."], B: ["779.77b.9.7.9...", "88a.88c.a.8.a...", "99b.99d.b.9.b.d.", "a8.6.53.5.3....."] },
+  { nome: "Lambada da Balsa", estilo: "Guitarrada quente", bpm: 154, raiz: 33, esc: HARM, prog: [0, 3, 4, 0], baixo: "r..r..o.f..f..o.", bat: "lambada", base: "corte", solo: "limpa",
+    A: ["7.6.7.9.7.4..24.", "a.9.a.c.a.7..57.", "b.a.b.d.b.8..68.", "9.7.6.4.2.1.0..."], B: ["eee.c.b.9...bc..", "ccc.a.8.a...7a..", "ddd.b.a.8...68..", "b.9.7.6.7......."] },
+  { nome: "Mata Acordada", estilo: "Carimbó chamegado", bpm: 120, raiz: 31, esc: MENOR, prog: [0, 6, 5, 6], baixo: "r.....r.f.....o.", bat: "curimbo", base: "banjo", solo: "flauta", mata: true,
+    A: ["4...7.9.7...4...", "6...8.a.8...6...", "7...9.b.9.7.5...", "8.6.3.1.3......."], B: ["b.9b..c.b.9.7...", "a.8a..b.a.8.6...", "9.79..a.9.7.5...", "8.a.8.6.4......."] },
 ];
 const TEMA = 17, ROCK_CHEFE = 18, MENUS = ["home", "setup", "lista", "gar", "ajuda", "help", "pistas", "online"];
-const musicaDe = (m) => { let b = baseDe(m); return b >= EXTRA ? [2, 0, 7, 10, 2][b - EXTRA] : b >= 30 ? b - 18 : b; };
+// Pistas que tocam as músicas da terra (número da pista: número da trilha).
+const DA_TERRA = { 0: 20, 3: 21, 10: 19, 11: 22, 30: 19, 33: 20, 41: 21 };
+const musicaDe = (m) => { let b = baseDe(m); return b in DA_TERRA ? DA_TERRA[b] : b >= EXTRA ? [2, 0, 7, 10, 2][b - EXTRA] : b >= 30 ? b - 18 : b; };
 // Forma de 32 compassos: entrada, A A, B B, respiro, A em terças, B em terças.
 const FORMA = ["", "A", "A", "B", "B", "-", "A2", "B2"];
-const VOLUME = [1.1, 1.02, 0.98, 1.11, 0.94, 0.99, 1.08, 0.92, 1.04, 0.86, 1.15, 0.84, 1, 1, 1, 1, 1, 0.62, 1.12]; // nivela as músicas entre si
+const VOLUME = [1.1, 1.02, 0.98, 1.11, 0.94, 0.99, 1.08, 0.92, 1.04, 0.86, 1.15, 0.84, 1, 1, 1, 1, 1, 0.62, 1.12, 1.05, 1.05, 1, 1.12]; // nivela as músicas entre si
 function distorcer(q) { let a = new Float32Array(513); for (let i = 0; i < 513; i++) { let x = i / 256 - 1; a[i] = Math.tanh(x * q); } return a; }
 function ruido(ctx) { let b = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; }
 function montarMusica(ctx, saida, qual) {
@@ -4137,8 +4150,16 @@ const SOLOS_ = {
   guitarra: (m, t, f, d, v) => { toque(m, t, f, d, 0.42 * v, "sawtooth", m.dist, { vib: 0.006, de: 0.96 }); toque(m, t, f * 1.004, d, 0.09 * v, "square", m.solo, { vib: 0.006 }); },
   chip: (m, t, f, d, v) => { toque(m, t, f, d, 0.15 * v, "square", m.solo, { vib: 0.005 }); toque(m, t, f * 1.006, d, 0.08 * v, "sawtooth", m.solo); },
   synth: (m, t, f, d, v) => { toque(m, t, f, d, 0.11 * v, "sawtooth", m.solo, { de: 0.94 }); toque(m, t, f * 1.008, d, 0.11 * v, "sawtooth", m.solo, { de: 0.94 }); toque(m, t, f / 2, d, 0.06 * v, "square", m.solo); },
+  limpa: (m, t, f, d, v) => { toque(m, t, f, Math.min(d, 0.45), 0.34 * v, "triangle", m.solo, { corda: 0.16, de: 0.98, vib: 0.004 }); toque(m, t, f * 2, 0.12, 0.09 * v, "sine", m.solo, { corda: 0.05 }); toque(m, t, f * 3, 0.05, 0.035 * v, "square", m.solo, { corda: 0.015 }); if (d > 0.2) toque(m, t + d * 0.5, f, d * 0.4, 0.16 * v, "triangle", m.solo, { corda: 0.08 }); },
+  clarinete: (m, t, f, d, v) => { toque(m, t, f, d, 0.12 * v, "square", m.macio, { ataque: 0.02, vib: 0.006, de: 0.97 }); toque(m, t, f, d, 0.17 * v, "triangle", m.solo, { ataque: 0.02, vib: 0.006 }); },
   flauta: (m, t, f, d, v) => { toque(m, t, f, d, 0.27 * v, "sine", m.solo, { vib: 0.007, ataque: 0.025 }); toque(m, t, f * 2, d, 0.05 * v, "triangle", m.solo, { ataque: 0.03 }); chiado(m, t, 0.05, 0.035 * v, 3500); },
 };
+// Passarinhos e sapo por baixo da música.
+function fauna(m, t, comp, i) {
+  if (comp % 4 == 1 && i == 2) [0, 0.11, 0.22, 0.42].forEach((x, k) => toque(m, t + x, [2349, 2637, 2093, 3136][k], 0.09, 0.055, "sine", m.solo, { de: k == 3 ? 0.7 : 1.35 }));
+  if (comp % 8 == 6 && (i == 0 || i == 5)) toque(m, t, 1568, 0.3, 0.05, "sine", m.solo, { de: 0.8, vib: 0.03 });
+  if (comp % 2 == 0 && (i == 12 || i == 14)) toque(m, t, 310, 0.07, 0.07, "square", m.macio, { de: 0.55 });
+}
 function passoMusica(m, t, n) {
   let q = m.t, L = m.L, comp = Math.floor(n / 16) % 32, i = n % 16, parte = FORMA[comp >> 2], c4 = comp % 4, ac = q.prog[c4], R = RITMOS[q.bat], respiro = parte == "-", entrada = !parte, vira = c4 == 3 && i >= 12;
   // baixo
@@ -4150,6 +4171,7 @@ function passoMusica(m, t, n) {
   if (q.base == "riff") { let ch = q.riff[i]; if (ch != ".") { let d = 1; while (i + d < 16 && q.riff[i + d] == "." && d < 4) d++; for (let g of [12, 19, 24]) toque(m, t, nota(q.raiz + grau(q, ac + parseInt(ch, 16)) + g), L * d * 0.9, 0.3, "sawtooth", m.dist, { de: 0.98 }); } }
   else if (q.base == "guitarra") { if ("x..x..x.x.x..x..".charAt(i) == "x") for (let g of [12, 19, 24]) toque(m, t, nota(q.raiz + grau(q, ac) + g), L * (i % 8 == 6 ? 1.9 : 1.2), 0.26, "sawtooth", m.dist); }
   else if (q.base == "corte") { if (i % 4 == 2 || i == 7 || i == 15) for (let g of triade) toque(m, t, nota(g + 12), 0.09, 0.075, "sawtooth", null, { corda: 0.03 }); }
+  else if (q.base == "banjo") { if (i % 4 == 2 || i % 8 == 7) triade.forEach((g, k) => { toque(m, t + k * 0.011, nota(g + 12), 0.12, 0.085, "sawtooth", null, { corda: 0.028 }); toque(m, t + k * 0.011, nota(g + 24), 0.06, 0.022, "square", null, { corda: 0.015 }); }); }
   else if (q.base == "arpejo") toque(m, t, nota(triade[[0, 1, 2, 1][i % 4]] + (i % 8 > 3 ? 24 : 12)), L * 0.8, i % 4 ? 0.06 : 0.085, "square", m.solo);
   if ((q.base == "pad" || q.base == "arpejo") && i == 0) for (let g of triade) toque(m, t, nota(g + 12), L * 15.5, 0.075, "sawtooth", m.macio, { ataque: 0.05 });
   // bateria, com virada no fim de cada parte
@@ -4158,8 +4180,10 @@ function passoMusica(m, t, n) {
     if (R[1][i] == "x" || (vira && (i % 2 == 0 || comp % 8 == 7))) { chiado(m, t, 0.16, 0.42, 1400); toque(m, t, 195, 0.07, 0.28, "triangle"); }
   } else if (i % 4 == 0) chiado(m, t, 0.05, 0.14, 6000);
   if (R[2][i] == "x" && !entrada) chiado(m, t, i % 4 == 2 ? 0.09 : 0.045, i % 4 ? 0.2 : 0.28, 7000);
-  if (R[3][i] == "x") tambor(m, t, i % 8 < 4 ? 260 : 340, i % 8 < 4 ? 150 : 210, 0.13, 0.4);
+  if (R[3][i] == "x") { if (q.bat == "curimbo") { tambor(m, t, i % 8 < 4 ? 150 : 225, i % 8 < 4 ? 72 : 120, 0.24, i % 4 ? 0.46 : 0.66); chiado(m, t, 0.03, 0.1, 1800, "bandpass"); } else tambor(m, t, i % 8 < 4 ? 260 : 340, i % 8 < 4 ? 150 : 210, 0.13, 0.4); }
+  if (R[2][i] == "X" && !entrada) chiado(m, t, 0.08, 0.34, 6200);
   if (i == 0 && c4 == 0 && comp % 8 == 4) chiado(m, t, 0.9, 0.3, 4500);
+  if (q.mata) fauna(m, t, comp, i);
   // solo
   if (parte && !respiro) {
     let linha = q[parte[0]][c4], ch = linha[i];
@@ -4230,7 +4254,7 @@ function radio() {
       minhas.map((f, i) => '<div class="row minhas">' + B((previa == 99 && vezMinha == i ? "■ " : "▶ ") + f.nome.replace(/[<>&"]/g, ""), "ouvirMinha(" + i + ")", previa == 99 && vezMinha == i ? "aqua larga" : "larga") + B("Tirar", "tirarMinha(" + i + ")") + "</div>").join("") +
       B("+ Adicionar músicas do aparelho", "$('#arq').click()", "gold", minhas.length >= 15) +
       "<small>Até 15 arquivos de áudio. Eles ficam só neste aparelho e não são enviados para ninguém.</small>" +
-      '<div class="faixas">' + TRILHAS.map((t, i) => '<button class="' + (previa == i ? "aqua" : "") + '" onclick="ouvir(' + i + ')"><b>' + (previa == i ? "■ " : "▶ ") + t.nome + "</b><small>" + t.estilo + " • " + (i == TEMA ? "Capa e menus" : i == ROCK_CHEFE ? "Entrada do Frank Matador" : maps[i > 11 ? i + 18 : i]) + "</small></button>").join("") + "</div>",
+      '<div class="faixas">' + TRILHAS.map((t, i) => '<button class="' + (previa == i ? "aqua" : "") + '" onclick="ouvir(' + i + ')"><b>' + (previa == i ? "■ " : "▶ ") + t.nome + "</b><small>" + t.estilo + " • " + (i == TEMA ? "Capa e menus" : i == ROCK_CHEFE ? "Entrada do Frank Matador" : i > ROCK_CHEFE ? maps[+Object.keys(DA_TERRA).find((m) => DA_TERRA[m] == i)] : maps[i > 11 ? i + 18 : i]) + "</small></button>").join("") + "</div>",
     "previa=-1;home()");
   $(".box").scrollTop = topo;
 }
@@ -5594,7 +5618,7 @@ function aviso(a, t) {
 // ---- Poderes ----
 // Cada orbe da pista mostra o que entrega. Cabem 3 no carro e o FOGO lança o primeiro.
 const CARRO = 430; // comprimento do carro na pista
-const PODERES = [null, { nome: "MÍSSIL", cor: "#ff4040", diz: "Persegue o carro da frente" }, { nome: "ONDA", cor: "#9a6bff", diz: "Derruba quem está em volta" }, { nome: "MINA", cor: "#ff5fb8", diz: "Fica na pista atrás de você" }, { nome: "ESCUDO", cor: "#3bdc80", diz: "Segura uma pancada" }, { nome: "RAIO", cor: "#ffe14a", diz: "Parte o líder ao meio: 3 segundos" }, { nome: "NITRO", cor: "#46c0ff", diz: "Meia barra na hora" }, { nome: "ESPELHO", cor: "#ff9f2e", diz: "Devolve o tiro para quem mandou" }, { nome: "FUMAÇA", cor: "#b8c0cc", diz: "Cega quem vem atrás" }],
+const PODERES = [null, { nome: "MÍSSIL", cor: "#ff4040", diz: "Persegue o carro da frente" }, { nome: "ONDA", cor: "#9a6bff", diz: "Derruba quem está em volta" }, { nome: "MINA", cor: "#ff5fb8", diz: "Fica na pista atrás de você" }, { nome: "ESCUDO", cor: "#3bdc80", diz: "Segura uma pancada" }, { nome: "RAIO", cor: "#ffe14a", diz: "Parte o líder ao meio: 2,5 segundos" }, { nome: "NITRO", cor: "#46c0ff", diz: "Meia barra na hora" }, { nome: "ESPELHO", cor: "#ff9f2e", diz: "Devolve o tiro para quem mandou" }, { nome: "FUMAÇA", cor: "#b8c0cc", diz: "Cega quem vem atrás" }],
   FILEIRAS = [[6, 1, 4, 3], [1, 8, 6, 4], [7, 3, 2, 1], [6, 5, 1, 4], [2, 6, 7, 8]], ALCANCE = 2700;
 // Cada ponto oferece 4 poderes lado a lado, em ordem embaralhada por pista.
 function tipoOrbe(j, n) { return FILEIRAS[(j + S.map * 2) % FILEIRAS.length][(n + Math.floor(sorte(j * 7 + S.map) * 4)) % 4]; }
@@ -6421,8 +6445,8 @@ class Casa {
 // cada convidado dirige o próprio carro e manda a posição dele.
 const LONGE = 24000; // até aqui a diferença se corrige andando, sem pulo
 const SITE = "https://ousadiamarketing.com.br/jogos/Kalhambeque/",
-  VERSAO = 35,
-  PREFIXO = "ccm-ousadia-v35-",
+  VERSAO = 36,
+  PREFIXO = "ccm-ousadia-v36-",
   LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ",
   MAXSALA = 10;
 let timer, link, ultimoNet = 0, robos = true, placar = {}, meuPid = -1, prazo = 0, trava = null, corrida = 0, tempSala = true, emEspera = false, abrindo = null;
@@ -7626,7 +7650,7 @@ async function compartilharStory() {
 }
 // ---- Clipe do campeão: cada piloto tem o seu vídeo no YouTube (em pé, 30 s) ----
 // Piloto novo: só acrescentar "número do piloto: id do vídeo". Quem não tem clipe vai direto para o resultado.
-// 0 Jackson, 1 Heitor, 2 Beatriz, 3 Daniel, 4 Juliana, 5 Diego, 6 Thayane, 7 Jakellyne, 8 Barata, 9 Barba
+// 0 Jackson, 1 Heitor, 2 Beatriz, 3 Daniel, 4 Juliana, 5 Diego, 6 Thayane, 7 Jakellyne, 8 Barata, 9 Convidado
 const CLIPES = { 0: "-lo55F3s99Y", 1: "ikda2MUlGBw", 2: "r2AaId0wEFY", 3: "ro__FyBvYQQ", 5: "RA1_z4KlaR0", 6: "qOCq8hnwet4" };
 function telaClipe(id) {
   page("clipe", '<div class="clipe" style="--cv:' + colors[id] + '"><div class="lado1">' + cara(id, "festa") + "<h2>" + names[id] + "<em>levou a temporada!</em></h2></div>" +
@@ -8161,7 +8185,7 @@ function pecasCostas(k, p) {
   if (visualDe(p, "aero") && k != 5) { let y = [-126, -112, -108, -98, -104, 0, -102, -102, -100, -118, -102][k], l = [104, 78, 82, 70, 92, 0, 90, 94, 92, 82, 92][k]; for (let s of [-1, 1]) line([s * l * 0.5, y + 24, s * l * 0.5, y + 4], ink, 8); path([-l, y - 7, l, y - 7, l - 4, y + 6, -l + 4, y + 6], "#ff3b30", ink, 4); rect(-l + 8, y - 4, l * 2 - 16, 3, "#ffffff88"); for (let s of [-1, 1]) path([s * l - 5, y - 16, s * l + 5, y - 16, s * l + 5, y + 14, s * l - 5, y + 14], "#20262f", ink, 3); }
 }
 // ---- Versão 35: boneco da pessoa e oficina visual ----
-// O jogo tem 10 vagas. O boneco senta numa delas: fora da sala, na do Barba; na sala, numa livre.
+// O jogo tem 10 vagas. O boneco senta numa delas: fora da sala, na do Convidado; na sala, numa livre.
 // A vaga guarda o que era do dono (carro, cor, peças, vitórias) e devolve quando o boneco sai.
 const NOMES = names.slice(0, NP), VAGAS = [9, 8, 7, 5, 6, 4, 3, 2, 1, 0], DO_BONECO = Array(NP).fill(null);
 const QUEM_BASE = QUEM.slice();
@@ -8254,7 +8278,7 @@ function salvarBoneco() {
   sentarBoneco(VAGAS[0]); who = VAGAS[0]; if (other == who) other = 0; guardarBoneco(); irPara(voltaBoneco);
 }
 function irPara(s) { let b = document.createElement("button"); b.setAttribute("onclick", s); b.click(); }
-function apagarBoneco() { page("ajuda", "<h2>Apagar " + meuBoneco.n + "?</h2><p>O boneco some deste aparelho, com o carro, as peças e o cofre dele. O Barba volta para a vaga.</p>" + row(B("Voltar", "telaBoneco()", "gold") + B("Apagar", "sumirBoneco()", "red")), "telaBoneco()"); }
+function apagarBoneco() { page("ajuda", "<h2>Apagar " + meuBoneco.n + "?</h2><p>O boneco some deste aparelho, com o carro, as peças e o cofre dele. O Convidado volta para a vaga.</p>" + row(B("Voltar", "telaBoneco()", "gold") + B("Apagar", "sumirBoneco()", "red")), "telaBoneco()"); }
 function sumirBoneco() { levantarBoneco(); meuBoneco = null; guardarBoneco(); if (who === VAGAS[0]) who = 0; home(); }
 function voltarDoBoneco(entra) { if (!net) return home(); screen = "lobby"; if (S && S.race && !S.done && meuPid >= 0) return; entra ? entrarComBoneco() : lobby(); }
 // ---- Oficina visual: 10 itens. Só aparência, não mexe na velocidade ----
