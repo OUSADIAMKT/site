@@ -619,6 +619,27 @@ body:has(main .box) #pads.corrida .pad { visibility: hidden; }
 .opcoes { display: flex; gap: 5px; } .opcoes button { flex: 1; min-width: 0; min-height: 46px; padding: 3px 2px; font-size: 12px; line-height: 1.1; background: #14323f; color: #fff; } .opcoes small { display: block; font-size: 11px; margin-top: 2px; color: #ffca32; } .opcoes .sel { outline: 3px solid #ffca32; } .opcoes i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--t); margin-right: 4px; vertical-align: -1px; }
 .caixinha { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; } .caixinha b { color: #7ff0a0; } .caixinha button { min-height: 44px; padding: 0.3em 1.1em; flex: 0 1 62%; } .nota { margin: 0; font-size: 13px; opacity: 0.9; }
 .oficina.vis { grid-template-columns: 2.3fr 1fr; } .oficina.vis .vitrina img { height: 19vh; } .partes .abas { padding-right: 46px; } .oficina.vis .itens small { font-size: 8.6px; letter-spacing: -0.2px; } .oficina.vis .caixa { margin: -0.4vh 0; } .oficina.vis .col { gap: 1vh; }
+/* Versão 37: tutorial das armas na primeira corrida */
+#tutorial{position:fixed;inset:0;z-index:40;pointer-events:none;font-family:inherit;color:#fff}
+#tutorial .cartao{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(94vw,860px);box-sizing:border-box;padding:2.6vh 2vw 3vh;border-radius:18px;background:linear-gradient(#163a4cf5,#0b1f2cf5);border:3px solid #0b1a26;box-shadow:0 0 0 2px #ffca32,0 12px 40px #0009;animation:tutEntra .35s ease-out}
+#tutorial h3{margin:0 0 2vh;text-align:center;font:italic 900 clamp(16px,6.4vh,32px)/1 sans-serif;color:#ffd34d}
+#tutorial .armas{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vh 1vw}
+#tutorial .arma{display:flex;align-items:center;gap:.7vw;padding:1.2vh .7vw;border-radius:12px;background:#ffffff14;border-bottom:4px solid var(--cor);opacity:0;animation:tutEntra .3s ease-out forwards;animation-delay:var(--vez)}
+#tutorial .arma svg{flex:none;width:clamp(30px,12vh,58px);height:clamp(30px,12vh,58px);overflow:visible;fill:none;stroke:var(--cor);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+#tutorial .arma svg .mexe{transform-box:fill-box;transform-origin:center;animation:var(--anda) .8s ease-in-out infinite alternate}
+#tutorial .arma b{display:block;font:italic 900 clamp(11px,3.9vh,19px)/1.1 sans-serif;color:var(--cor)}
+#tutorial .arma span{display:block;font:600 clamp(10px,3.4vh,15px)/1.2 sans-serif}
+#tutorial .tempo{position:absolute;left:12px;right:12px;bottom:1vh;height:4px;border-radius:2px;background:#ffffff22}
+#tutorial .tempo i{display:block;height:100%;background:#ffca32;border-radius:2px}
+#tutorial .balao{position:absolute;box-sizing:border-box;padding:8px 12px;border-radius:12px;background:#ffd34d;color:#0b1a26;border:3px solid #0b1a26;font:900 clamp(11px,3.9vh,18px)/1.25 sans-serif;text-align:center;white-space:nowrap;animation:tutPula .5s ease-in-out infinite alternate}
+#tutorial .aro{position:absolute;border-radius:50%;border:5px solid #ffd34d;box-shadow:0 0 18px 6px #ffd34daa;animation:tutAro .6s ease-in-out infinite alternate}
+@keyframes tutEntra{from{opacity:0;scale:.7}to{opacity:1;scale:1}}
+@keyframes tutPula{to{translate:0 -6px}}
+@keyframes tutAro{to{scale:1.18;opacity:.6}}
+@keyframes tutVoa{from{transform:translate(-4px,4px)}to{transform:translate(5px,-5px)}}
+@keyframes tutCresce{from{transform:scale(.72);opacity:.6}to{transform:scale(1.14)}}
+@keyframes tutTreme{from{transform:rotate(-11deg)}to{transform:rotate(11deg)}}
+@media (prefers-reduced-motion:reduce){#tutorial *{animation-duration:.01s!important;animation-iteration-count:1!important}}
 </style></head><body>
 <canvas id="scene"></canvas><button id="som" onclick="mudarSom()">Som ligado</button><button id="cheia" onclick="alternarCheia()"></button><main></main><div id="pads"></div><div id="toast"></div><div id="turn"><div><strong>↻</strong><h2>Vire o celular</h2><br>O Kalhambeque se joga com o celular deitado. Desative o bloqueio de rotação.</div></div>
 <script>/*Copyright (c) 2015 Michelle Bu and Eric Zhang, http://peerjs.com
@@ -6445,8 +6466,8 @@ class Casa {
 // cada convidado dirige o próprio carro e manda a posição dele.
 const LONGE = 24000; // até aqui a diferença se corrige andando, sem pulo
 const SITE = "https://ousadiamarketing.com.br/jogos/Kalhambeque/",
-  VERSAO = 36,
-  PREFIXO = "ccm-ousadia-v36-",
+  VERSAO = 37,
+  PREFIXO = "ccm-ousadia-v37-",
   LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ",
   MAXSALA = 10;
 let timer, link, ultimoNet = 0, robos = true, placar = {}, meuPid = -1, prazo = 0, trava = null, corrida = 0, tempSala = true, emEspera = false, abrindo = null;
@@ -7922,6 +7943,50 @@ let sonsFeitos = new Set(), introDe = null;
 const naIntro = () => S && S.race && S.time < -SEMAFORO, naTensao = () => S && S.race && S.time >= -SEMAFORO && S.time < 0;
 function pularIntro() { if (!net && naIntro()) S.time = -SEMAFORO; botaoPular(); }
 function botaoPular() { let tem = ui.querySelector(".pular"); if (naIntro() && !net && screen == "play") { if (!tem) ui.innerHTML = '<div class="pular">' + B("Pular ›", "pularIntro()") + "</div>"; } else if (tem && screen == "play") ui.innerHTML = ""; }
+// ---- Versão 37: na primeira corrida, um cartão explica as armas e depois mostra onde tocar ----
+let tutorial = null;
+const ARMAS_TUTORIAL = [
+  ["MÍSSIL", "Acerta o carro da frente", "#ff5a4d", "tutVoa", '<path d="M12 36l4-12 18-18c6-2 10 2 8 8L24 32l-12 4zM16 24l-8 2 6-8h8M24 32l-2 8 8-6v-8"/>'],
+  ["ONDA", "Derruba quem está perto", "#b18bff", "tutCresce", '<circle cx="24" cy="24" r="4"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="21"/>'],
+  ["MINA", "Fica na pista, atrás de ti", "#ff6fc0", "tutTreme", '<circle cx="24" cy="26" r="11"/><path d="M24 15V6M24 37v7M13 26H5M35 26h8M16 18l-6-6M32 18l6-6M16 34l-5 6M32 34l5 6"/>'],
+  ["ESCUDO", "Segura uma pancada", "#3bdc80", "tutCresce", '<path d="M24 5l16 6v11c0 11-7 18-16 21C15 40 8 33 8 22V11zM16 24l6 6 11-12"/>'],
+  ["ESPELHO", "Devolve o tiro", "#ff9f2e", "tutTreme", '<path d="M32 6v36M8 14l18 10-18 10M8 34v-9M8 34h9"/>'],
+  ["FUMAÇA", "Cega quem vem atrás", "#c8d0dc", "tutCresce", '<path d="M14 36c-10 0-10-15 0-14 0-12 17-13 19-2 11-3 13 16 2 16z"/>'],
+  ["NITRO", "Dá um gás na hora", "#46c0ff", "tutVoa", '<path d="M10 40l16-16-16-16M26 40l16-16L26 8"/>'],
+  ["RAIO", "Só o último: trava o líder", "#ffe14a", "tutTreme", '<path d="M28 4L10 27h12l-3 17 19-25H26z"/>'],
+];
+function cartaoArmas() {
+  return '<div class="cartao"><h3>Pegou a bola? Toca <span style="color:#ff7a62">FOGO</span></h3><div class="armas">' +
+    ARMAS_TUTORIAL.map(([n, d, cor, anda, svg], i) => '<div class="arma" style="--cor:' + cor + ";--anda:" + anda + ";--vez:" + (0.15 + i * 0.16) + 's"><svg viewBox="0 0 48 48"><g class="mexe">' + svg + "</g></svg><div><b>" + n + "</b><span>" + d + "</span></div></div>").join("") +
+    '</div><div class="tempo"><i></i></div></div>';
+}
+function dicasToque() {
+  let html = "", canto = (e) => e.getBoundingClientRect(), fogo = [...pads.querySelectorAll(".losango .dir")];
+  for (let e of fogo) { let r = canto(e); html += '<div class="aro" style="left:' + (r.left - 7) + "px;top:" + (r.top - 7) + "px;width:" + (r.width + 4) + "px;height:" + (r.height + 4) + 'px"></div>'; }
+  let bloco = pads.querySelector(".losango"), seta = pads.querySelector(".seta");
+  if (bloco) { let r = canto(bloco); html += '<div class="balao" style="right:' + Math.max(6, innerWidth - r.right) + "px;bottom:" + (innerHeight - r.top + 12) + 'px">FOGO: usa a arma<br>TROCA: muda de arma</div>'; }
+  if (seta && kind != 1) { let r = canto(seta); html += '<div class="balao" style="left:' + Math.max(6, r.left) + "px;bottom:" + (innerHeight - r.top + 12) + 'px">Vira aqui</div>'; }
+  return html;
+}
+function tutorialArmas() {
+  if (!tutorial) {
+    if (screen != "play" || !S || !S.race || S.time < -ABERTURA || S.time >= -SEMAFORO) return;
+    try { if (localStorage.getItem("ccmTutorial")) return; localStorage.setItem("ccmTutorial", "1"); } catch { return; }
+    tutorial = { caixa: document.body.appendChild(Object.assign(document.createElement("div"), { id: "tutorial" })), fase: 0, corrida: S.round };
+  }
+  let t = S ? S.time : 9;
+  if (!["play", "pause"].includes(screen) || !S.race || S.round != tutorial.corrida || t >= 2.5 || t < -ABERTURA) { tutorial.caixa.remove(); tutorial = null; return; }
+  tutorial.caixa.style.display = screen == "play" ? "" : "none";
+  if (screen != "play") return;
+  let fase = t < -4.4 ? 1 : 2;
+  if (fase == 1) {
+    if (tutorial.fase != 1) tutorial.caixa.innerHTML = cartaoArmas();
+    tutorial.caixa.querySelector(".tempo i").style.width = clamp((t + ABERTURA) / (ABERTURA - 4.4), 0, 1) * 100 + "%";
+  } else if (tutorial.fase != 2) tutorial.caixa.innerHTML = "";
+  // Os botões só aparecem depois da abertura: desenha as dicas assim que estiverem na tela.
+  if (fase == 2 && !tutorial.caixa.firstChild && !naIntro() && !pads.classList.contains("intro")) tutorial.caixa.innerHTML = dicasToque();
+  tutorial.fase = fase;
+}
 // Recorde da pista: tempo, dono e veículo, com o carro desenhado ao lado.
 let festaRec = -99; // hora do último recorde batido nesta corrida
 function faixaRecorde(x, y, w, h, e = 1, novo = false) {
@@ -9889,6 +9954,7 @@ function frame(t) {
     if (screen != "home") rect(0, 0, W, H, "#10233499");
   }
   if (screen == "play") { pads.classList.toggle("intro", naIntro()); if (S.race && !naIntro() && ui.querySelector(".pular")) botaoPular(); }
+  tutorialArmas();
   sonsIntro();
   atualizarSom();
   atualizarTrilha();
