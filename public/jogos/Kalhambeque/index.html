@@ -7253,7 +7253,7 @@ async function compartilharStory() {
 // ---- Clipe do campeão: cada piloto tem o seu vídeo no YouTube (em pé, 30 s) ----
 // Piloto novo: só acrescentar "número do piloto: id do vídeo". Quem não tem clipe vai direto para o resultado.
 // 0 Jackson, 1 Heitor, 2 Beatriz, 3 Daniel, 4 Juliana, 5 Diego, 6 Thayane, 7 Jakellyne, 8 Barata, 9 Barba
-const CLIPES = { 0: "YT_JACKSON", 1: "YT_HEITOR", 2: "YT_BEATRIZ", 3: "YT_DANIEL", 5: "YT_DIEGO", 6: "YT_THAYANE" };
+const CLIPES = { 0: "kMNu-FUzD7c", 1: "5QUuMvaJo4k", 2: "grLPGbjFI0c", 3: "5mvU3UxqGf8", 5: "pM0zon7dD9Q", 6: "IwxyEMLfEMA" };
 function telaClipe(id) {
   page("clipe", '<div class="clipe" style="--cv:' + colors[id] + '"><div class="lado1">' + cara(id, "festa") + "<h2>" + names[id] + "<em>levou a temporada!</em></h2></div>" +
     '<iframe title="Clipe de ' + names[id] + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen src="https://www.youtube-nocookie.com/embed/' + CLIPES[id] + '?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1"></iframe>' +
