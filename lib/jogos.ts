@@ -58,8 +58,9 @@ export const JOGOS: Jogo[] = [
   {
     nome: "Pixel Fighter: Transamazônica",
     pasta: "Pixel-Fighter",
+    capa: "capa-3.jpg",
     descricao:
-      "Luta em pixel art na poeira, na chuva e na beira do Xingu. São 6 lutadores, com pororoca, chuva de açaí e estouro da boiada. Encare o torneio ou, no computador, desafie alguém no mesmo teclado. Versão de teste.",
+      "Luta em pixel art na poeira, na chuva e na beira do Xingu. São 6 lutadores, com pororoca, chuva de açaí e estouro da boiada. Faça os golpes com quatro botões, aprenda no Treino e encare o torneio. No computador, desafie alguém no mesmo teclado. Versão de teste.",
     etiquetas: ["Luta", "1 ou 2 pessoas", "Celular e computador"],
   },
 ];

@@ -7,7 +7,7 @@
 <meta name="description" content="Jogo de luta na Transamazônica, com pororoca, chuva de açaí e estouro da boiada. Encara?">
 <meta name="robots" content="noindex"><link rel="canonical" href="https://ousadiamarketing.com.br/jogos/Pixel-Fighter/">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Ousadia Marketing"><meta property="og:url" content="https://ousadiamarketing.com.br/jogos/Pixel-Fighter/">
-<meta property="og:title" content="Pixel Fighter: Transamazônica"><meta property="og:description" content="Jogo de luta na Transamazônica, com pororoca, chuva de açaí e estouro da boiada. Encara?"><meta property="og:image" content="https://ousadiamarketing.com.br/jogos/Pixel-Fighter/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Pixel Fighter: Transamazônica"><meta property="og:description" content="Jogo de luta na Transamazônica, com pororoca, chuva de açaí e estouro da boiada. Encara?"><meta property="og:image" content="https://ousadiamarketing.com.br/jogos/Pixel-Fighter/capa-3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Pixel Fighter"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#160a22">
 <style>
@@ -18,7 +18,7 @@
 html, body { height: 100%; overflow: hidden; overscroll-behavior: none; touch-action: none; }
 body { background: var(--noite); color: var(--creme); color-scheme: dark; font: 22px/1.2 "VT323", system-ui, sans-serif; user-select: none; -webkit-user-select: none; -webkit-text-size-adjust: 100%; }
 [hidden] { display: none !important; }
-#cena { position: fixed; image-rendering: pixelated; }
+#cena, #gl { position: fixed; image-rendering: pixelated; }
 h1, h2, .vs { font-family: "Press Start 2P", monospace; font-weight: 400; line-height: 1.25; text-wrap: balance; }
 button { font: inherit; color: var(--creme); background: rgba(44, 21, 72, .92); border: 3px solid #6b4396; border-radius: 4px; min-height: 46px; padding: 6px 16px; cursor: pointer; touch-action: manipulation; }
 button:hover { background: #45216e; } button:active { transform: translateY(2px); }
@@ -59,18 +59,24 @@ dl { display: grid; grid-template-columns: auto 1fr; gap: 0 10px; font-size: 19p
 table { width: 100%; border-collapse: collapse; } td, th { text-align: left; padding: 5px; border-bottom: 2px solid #4b2b70; font-weight: 400; } .ajustes section { display: grid; gap: 9px; max-width: 460px; } .ajustes section button { display: flex; justify-content: space-between; align-items: center; } .ajustes b { font-weight: 400; color: var(--sol); }
 
 #toque { position: fixed; inset: 0; z-index: 3; touch-action: none; --u: inherit; }
-#dir, #acoes { position: absolute; bottom: max(12px, env(safe-area-inset-bottom)); } #dir { left: max(12px, env(safe-area-inset-left)); width: calc(var(--u) * 158); height: calc(var(--u) * 158); margin-bottom: calc(var(--u) * 26); border-radius: 50%; background: rgba(44, 21, 72, .55); border: 3px solid rgba(255, 255, 255, .34); }
+#dir, #acoes { position: absolute; bottom: max(12px, env(safe-area-inset-bottom)); } #dir { left: max(12px, env(safe-area-inset-left)); width: calc(var(--u) * 158); height: calc(var(--u) * 158); margin-bottom: calc(var(--u) * 14); border-radius: 50%; background: rgba(44, 21, 72, .55); border: 3px solid rgba(255, 255, 255, .34); }
 #bola { position: absolute; inset: 26%; border-radius: 50%; background: var(--sol); border: 4px solid #fff3c0; } .cruz #bola, body:not(.cruz) #dir i { display: none; }
 #dir i { position: absolute; width: 34%; height: 34%; display: grid; place-items: center; color: rgba(255, 255, 255, .85); } #dir i::before { content: ""; border: 11px solid transparent; border-bottom: 17px solid currentColor; margin-top: -11px; } #dir i.on { color: var(--sol); } #dir [data-d="4"] { left: 33%; top: 1%; } #dir [data-d="8"] { left: 33%; bottom: 1%; transform: rotate(180deg); } #dir [data-d="1"] { left: 1%; top: 33%; transform: rotate(-90deg); } #dir [data-d="2"] { right: 1%; top: 33%; transform: rotate(90deg); }
-#acoes { right: max(10px, env(safe-area-inset-right)); width: calc(var(--u) * 178); height: calc(var(--u) * 250); }
-#acoes div { --d: 84; position: absolute; left: calc(var(--u) * var(--x)); bottom: calc(var(--u) * var(--y)); width: calc(var(--u) * var(--d)); height: calc(var(--u) * var(--d)); border-radius: 50%; display: grid; place-items: center; font-size: calc(var(--u) * 24); background: color-mix(in srgb, var(--k) 72%, transparent); border: 3px solid rgba(255, 255, 255, .7); color: #fff; text-shadow: 0 1px 3px #000; } #acoes div.on { background: var(--k); border-color: #fff; transform: scale(.93); }
-#acoes [data-b="16"] { --x: 0; --y: 44; --k: #2f86d0; } #acoes [data-b="32"] { --x: 92; --y: 90; --k: #e0452f; } #acoes [data-b="256"] { --x: 92; --y: 0; --k: #8a4fd0; } #acoes [data-b="64"] { --x: 6; --y: 134; --d: 72; --k: #2f9a55; } #acoes [data-b="128"] { --x: 98; --y: 180; --d: 70; --k: #d8921a; }
+#dir, #acoes { opacity: var(--op, .8); } #dir { translate: var(--dirx, 0) var(--diry, 0); } #acoes { translate: var(--acx, 0) var(--acy, 0); right: max(8px, env(safe-area-inset-right)); width: calc(var(--u) * 196); height: calc(var(--u) * 196); }
+#acoes div { position: absolute; width: calc(var(--u) * 82); height: calc(var(--u) * 82); border-radius: 50%; display: grid; place-items: center; font: calc(var(--u) * 26)/1 "Press Start 2P", monospace; padding-left: calc(var(--u) * 3); color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, .45); background: radial-gradient(circle at 36% 28%, color-mix(in srgb, var(--k) 55%, #fff), var(--k) 46%, color-mix(in srgb, var(--k) 62%, #000)); border: 3px solid #160a22; box-shadow: 0 calc(var(--u) * 5) 0 #0c0516, inset 0 0 0 2px rgba(255, 255, 255, .28); }
+#acoes div.on { transform: translateY(calc(var(--u) * 4)); box-shadow: 0 1px 0 #0c0516, 0 0 0 5px color-mix(in srgb, var(--k) 45%, transparent), inset 0 0 14px #fff; }
+.x { --k: #2b7fe0; } .y { --k: #28a052; } .a { --k: #e03b34; } .b { --k: #eeb416; } #acoes .x { left: calc(var(--u) * 57); top: 0; } #acoes .y { left: 0; top: calc(var(--u) * 57); } #acoes .a { right: 0; top: calc(var(--u) * 57); } #acoes .b { left: calc(var(--u) * 57); bottom: 0; }
+.bt { display: inline-grid; place-items: center; min-width: 1.35em; height: 1.35em; border-radius: 50%; background: var(--k); color: #fff; font-style: normal; margin: 0 1px; line-height: 1; text-shadow: 0 1px 0 rgba(0, 0, 0, .5); }
 #pausa { display: none; position: fixed; left: 50%; top: 13.5vh; margin-left: -23px; width: 46px; min-height: 40px; padding: 0; opacity: .75; z-index: 4; font: 12px "Press Start 2P"; } .jogando #pausa { display: block; }
-#treino { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 2; background: rgba(22, 10, 34, .84); border-left: 5px solid var(--sol); padding: 6px 14px; display: grid; line-height: 1.15; pointer-events: none; width: max-content; max-width: 42vw; } #treino b { font-weight: 400; color: var(--sol); }
+#treino { position: fixed; left: 50%; bottom: 8px; transform: translateX(-50%); z-index: 4; background: rgba(22, 10, 34, .88); border: 3px solid #6b4396; padding: 4px; display: flex; align-items: center; gap: 5px; max-width: 96vw; } #treino.certo { border-color: #35c46a; } #treino.errado { border-color: #ff6a50; } #treino div { display: grid; min-width: 150px; text-align: center; line-height: 1.12; } #treino b { font-weight: 400; color: var(--sol); font-size: 20px; } #treino small { font-size: 17px; color: #d9bdf5; } #treino.certo small { color: #7dff9a; } #treino.errado small { color: #ffb199; } #treino button { min-height: 44px; padding: 0 11px; } .cmd { font-size: 23px; white-space: nowrap; }
+body:not(.pe) #treino { bottom: 3px; padding: 1px 4px; } body:not(.pe) #treino div { grid-template-columns: auto auto; column-gap: 12px; align-items: baseline; } body:not(.pe) #treino .cmd { grid-column: 1 / -1; order: 3; font-size: 20px; } body:not(.pe) #treino button { min-height: 40px; padding: 0 8px; }
+#hist { position: fixed; left: max(8px, env(safe-area-inset-left)); top: 26vh; z-index: 2; display: grid; gap: 1px; font-size: 20px; line-height: 1.15; pointer-events: none; text-shadow: 0 1px 3px #000; } #hist span:nth-child(n+7) { opacity: .5; }
+.quem { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0; } .quem button { min-height: 40px; padding: 2px 11px; flex: 1 1 auto; justify-content: center !important; } .golpes em { font-style: normal; color: #ffb020; } .golpes li button { width: 100%; text-align: left; display: flex; flex-direction: column; }
+.arrumar { inset: 0 0 auto 0 !important; background: rgba(22, 10, 34, .92); display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; align-items: center; max-width: 520px; margin: 0 auto; } .arrumar h1, .arrumar .par { grid-column: 1 / -1; font-size: 16px; } input[type=range] { width: 100%; height: 34px; accent-color: var(--brasa); touch-action: pan-x; }
 #recado { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 9; background: var(--creme); color: var(--noite); padding: 9px 16px; max-width: 88vw; width: max-content; }
 
 /* Celular em pé: a luta em cima e os controles embaixo. */
-.pe #pausa { top: calc(env(safe-area-inset-top) + 48px); } .pe #treino { bottom: auto; top: calc(env(safe-area-inset-top) + 98px); max-width: 94vw; }
+.pe #pausa { top: calc(env(safe-area-inset-top) + 48px); } .pe #treino { bottom: auto; top: calc(var(--ch) + env(safe-area-inset-top) + 6px); width: max-content; } .pe #hist { top: calc(env(safe-area-inset-top) + 130px); }
 .pe .abertura { flex-direction: column; justify-content: flex-end; gap: 3vh; background: linear-gradient(transparent, rgba(22, 10, 34, .9) 45%); } .pe .abertura nav { width: 100%; max-width: 380px; } .pe .logo { flex: none; } .pe .logo h1 { font-size: 13vw; } .pe .logo p { font-size: 4vw; } .pe .titulos { position: static; }
 .pe .escolha .corpo { display: flex; flex-direction: column; } .pe .escolha .corpo > * { flex: none; } .pe .escolha footer button { width: 100%; } .pe .grade4 { grid-template-columns: 1fr 1fr; } .pe .versus { grid-template-columns: 1fr; align-content: center; } .pe .versus .fig canvas { height: 21vh; } .pe .fim { flex-direction: column; gap: 10px; text-align: center; } .pe .fim .fig canvas { height: 34vh; } .pe .fim nav { grid-auto-flow: row; justify-content: stretch; } .pe .placar { justify-content: center; }
 @media (max-height: 430px) and (orientation: landscape) { body { font-size: 20px; } button { min-height: 40px; padding: 3px 13px; } header { margin-bottom: 4px; } .dados p { font-size: 18px; line-height: 1; } dl, .barras li { font-size: 17px; } .carta b { font-size: 17px; } .abertura nav { gap: 6px; } .abertura nav button { min-height: 44px; font-size: 23px; } .escolha footer { position: absolute; right: 18px; top: 12px; padding: 0; } .fim blockquote { font-size: 20px; } .versus .fig canvas { height: 40vh; } .versus p { font-size: 20px; margin: 2px auto; } .versus { gap: 2px; align-content: center; } }
@@ -79,13 +85,15 @@ table { width: 100%; border-collapse: collapse; } td, th { text-align: left; pad
 </style>
 </head>
 <body>
+<canvas id="gl" aria-hidden="true"></canvas>
 <canvas id="cena" aria-label="Arena da luta"></canvas>
 <div id="toque" hidden>
   <div id="dir"><span id="bola"></span><i data-d="4"></i><i data-d="8"></i><i data-d="1"></i><i data-d="2"></i></div>
-  <div id="acoes"><div data-b="128">Poder</div><div data-b="16">Soco</div><div data-b="64">Defesa</div><div data-b="32">Chute</div><div data-b="256">Pulo</div></div>
+  <div id="acoes"><div data-b="64" class="x">X</div><div data-b="16" class="y">Y</div><div data-b="128" class="a">A</div><div data-b="32" class="b">B</div></div>
 </div>
 <button id="pausa" type="button" aria-label="Pausar">II</button>
 <div id="treino" hidden></div>
+<div id="hist" hidden></div>
 <main id="menu" hidden></main>
 <div id="recado" role="status" hidden></div>
 <script>
@@ -94,112 +102,312 @@ globalThis.SITE = 1;
 // PIXEL FIGHTER: Transamazônica
 // 0. AJUSTES: o que o jogo guarda neste aparelho.
 // =====================================================================
-const CFG = { som: 1, musica: 1, vibra: 1, vis: matchMedia("(pointer: coarse)").matches ? 1 : 2, visFixo: 0, nivel: 1, controle: "direcional", tam: 1, abertos: [], titulos: 0 };
+// Teclado. Os números são os botões do 2a-comandos.js: 1 esquerda, 2 direita, 4 cima, 8 baixo, 16 Y, 32 B, 64 X, 128 A.
+const TECLAS_PADRAO = [
+  { KeyA: 1, KeyD: 2, KeyW: 4, KeyS: 8, KeyJ: 16, KeyK: 32, KeyI: 64, KeyL: 128 },
+  { ArrowLeft: 1, ArrowRight: 2, ArrowUp: 4, ArrowDown: 8, Numpad4: 16, Numpad5: 32, Numpad8: 64, Numpad6: 128 },
+];
+const GP_PADRAO = { 16: 2, 32: 0, 64: 3, 128: 1 }; // controle de videogame: posição dos quatro botões
+const CFG = { som: 1, musica: 1, vibra: 1, vis: matchMedia("(pointer: coarse)").matches ? 1 : 2, visFixo: 0, nivel: 1, controle: "direcional", escala: 1, opaco: 0.8, folga: 1, abertos: [], titulos: 0,
+  pos: { pe: { dir: [0, 0], ac: [0, 0] }, de: { dir: [0, 0], ac: [0, 0] } }, teclas: JSON.parse(JSON.stringify(TECLAS_PADRAO)), gp: { ...GP_PADRAO } };
 try { Object.assign(CFG, JSON.parse(localStorage.getItem("pixelfighter") || "{}")); } catch {}
 let VIS = CFG.vis; // 0 Leve, 1 Bonito, 2 Cinema
 let ARENA = null;
-const JOGO = { modo: "", lutando: false, pausado: false, p1: "tiao", p2: "ze", arena: 0, quem: 1, escada: [], degrau: 0 };
+const JOGO = { modo: "", lutando: false, pausado: false, p1: "tiao", p2: "ze", arena: 0, quem: 1, escada: [], degrau: 0, editando: false, demo: null };
 
 // =====================================================================
 // 1. LUTADORES: quem são, como se vestem e que golpes têm.
 // É o melhor lugar para começar a mexer: troque números e veja o que muda.
+//
+// Para criar um lutador novo: copie um bloco inteiro de LUTADORES, mude o
+// nome da chave e os dados, e ponha a chave em HEROIS. O resto do jogo
+// (comandos, treino, seleção, computador) se ajusta sozinho.
 // =====================================================================
 
 // Medidas em pixels do jogo. Tempo em quadros: 60 quadros = 1 segundo.
-const MUNDO = 720;          // largura do cenário
+const MUNDO = 720;                    // largura do cenário
 const PAREDE_E = 165, PAREDE_D = 555; // até onde dá para andar: palco estreito
 const INICIO = 94, DIST_MAX = 178;    // distância no começo e a maior possível
 const VIDA = 100;
-const PODER_MAX = 100;
-const CUSTO_ESPECIAL = 20;
-const TEMPO_ROUND = 60;     // segundos
+const NIVEL = 100, PODER_MAX = 300;   // a barra de energia tem três níveis de 100
+const TEMPO_ROUND = 60;               // segundos
 
 // ini: quadros até o golpe acertar | at: quadros em que ele acerta | fim: quadros até poder agir
 // cx: alcance para a frente [de, até] | cy: altura [de, até] | trava: tempo que o outro fica sem reagir
-const GOLPES = {
-  soco:     { passo: 1, nome: "Soco", ini: 4, at: 3, fim: 8, dano: 4, cx: [0, 48], cy: [48, 74], trava: 15, emp: 1.5, prep: "socoP", pose: "soco", prox: "soco2", cancela: 1 },
-  soco2:    { passo: 1, nome: "Direto", ini: 5, at: 3, fim: 11, dano: 5, cx: [0, 53], cy: [46, 74], trava: 17, emp: 1.6, prep: "soco2P", pose: "soco2", prox: "final", cancela: 1, anda: 1.6 },
-  final:    { passo: 1, nome: "Combo", ini: 7, at: 4, fim: 19, dano: 7, cx: [0, 61], cy: [44, 84], trava: 20, emp: 5, derruba: 1, forte: 1, prep: "chuteP", pose: "chuteAlto", cancela: 1, anda: 1.8 },
-  chute:    { passo: 1, nome: "Chute", ini: 7, at: 4, fim: 14, dano: 7, cx: [0, 60], cy: [34, 68], trava: 18, emp: 2.6, forte: 1, prep: "chuteP", pose: "chute", cancela: 1 },
-  gancho:   { nome: "Gancho", ini: 6, at: 6, fim: 21, dano: 8, cx: [-4, 45], cy: [40, 112], trava: 20, emp: 1.6, lanca: 7.2, forte: 1, prep: "ganchoP", pose: "gancho", cancela: 1, anda: 0.8 },
-  rasteira: { passo: 1, nome: "Rasteira", ini: 7, at: 4, fim: 18, dano: 6, cx: [0, 61], cy: [0, 22], trava: 16, emp: 1.6, lanca: 3.2, derruba: 1, prep: "rasteiraP", pose: "rasteira" },
-  arSoco:   { nome: "Soco no ar", ini: 4, at: 18, fim: 30, dano: 6, cx: [-8, 44], cy: [6, 50], trava: 17, emp: 2.4, ar: 1, prep: "arSocoP", pose: "arSoco" },
-  arChute:  { nome: "Voadora", ini: 6, at: 22, fim: 30, dano: 8, cx: [-10, 52], cy: [0, 44], trava: 19, emp: 3.4, ar: 1, forte: 1, prep: "arChuteP", pose: "arChute" },
-  agarrao:  { passo: 1, nome: "Agarrão", ini: 5, at: 3, fim: 20, dano: 0, cx: [0, 38], cy: [20, 70], trava: 0, emp: 0, agarra: 1, prep: "socoP", pose: "agarra" },
-  joga:     { nome: "Agarrão", ini: 16, at: 1, fim: 14, dano: 11, cx: [0, 0], cy: [0, 0], trava: 0, emp: 0, prep: "agarra", pose: "joga", solta: "joga" },
+// passo: avança sozinho quando o outro está quase no alcance
+// baixo: só se defende agachado | alto: só se defende em pé
+const BASICOS = {
+  // Em pé
+  peY: { nome: "Soco fraco", ini: 4, at: 3, fim: 7, dano: 3.4, cx: [0, 48], cy: [48, 74], trava: 15, emp: 1.4, passo: 1, prep: "socoP", pose: "soco" },
+  peX: { nome: "Soco forte", ini: 8, at: 4, fim: 17, dano: 7.6, cx: [0, 55], cy: [44, 76], trava: 23, emp: 3, passo: 1, forte: 1, prep: "soco2P", pose: "soco2", anda: 1.6 },
+  peB: { nome: "Chute fraco", ini: 5, at: 3, fim: 9, dano: 4, cx: [0, 54], cy: [14, 48], trava: 16, emp: 1.6, passo: 1, prep: "chuteP", pose: "chuteB" },
+  peA: { nome: "Chute forte", ini: 10, at: 4, fim: 19, dano: 8.4, cx: [0, 64], cy: [40, 84], trava: 24, emp: 3.6, passo: 1, forte: 1, prep: "chuteP", pose: "chuteAlto", anda: 1.2 },
+  // Agachado
+  agY: { nome: "Soco baixo", ini: 4, at: 3, fim: 8, dano: 3.2, cx: [0, 45], cy: [24, 48], trava: 14, emp: 1.4, passo: 1, prep: "agSocoP", pose: "agSoco" },
+  agX: { nome: "Gancho", ini: 6, at: 6, fim: 21, dano: 7.4, cx: [-4, 45], cy: [40, 112], trava: 20, emp: 1.1, lanca: 7.6, forte: 1, prep: "ganchoP", pose: "gancho", anda: 0.8 },
+  agB: { nome: "Chute baixo", ini: 5, at: 3, fim: 9, dano: 3.6, cx: [0, 52], cy: [0, 20], trava: 15, emp: 1.4, passo: 1, baixo: 1, prep: "rasteiraP", pose: "agChute" },
+  agA: { nome: "Rasteira", ini: 9, at: 4, fim: 20, dano: 6.8, cx: [0, 62], cy: [0, 22], trava: 16, emp: 1.6, passo: 1, lanca: 3.2, derruba: 1, baixo: 1, forte: 1, prep: "rasteiraP", pose: "rasteira" },
+  // No ar
+  arY: { nome: "Soco no ar", ini: 4, at: 14, fim: 30, dano: 3.8, cx: [-6, 42], cy: [10, 56], trava: 16, emp: 1.4, ar: 1, alto: 1, prep: "arSocoP", pose: "arSocoY" },
+  arX: { nome: "Martelo no ar", ini: 6, at: 16, fim: 30, dano: 6.8, cx: [-8, 45], cy: [0, 52], trava: 20, emp: 2.4, ar: 1, alto: 1, forte: 1, prep: "arSocoP", pose: "arSoco" },
+  arB: { nome: "Joelhada no ar", ini: 4, at: 18, fim: 30, dano: 4.4, cx: [-10, 44], cy: [-2, 44], trava: 16, emp: 1.5, ar: 1, alto: 1, prep: "arChuteP", pose: "arJoelho" },
+  arA: { nome: "Voadora", ini: 6, at: 20, fim: 30, dano: 7.4, cx: [-10, 54], cy: [0, 46], trava: 21, emp: 3.2, ar: 1, alto: 1, forte: 1, prep: "arChuteP", pose: "arChute" },
 };
 
-// Cada lutador: esp1 (PODER), esp2 (FRENTE + PODER) e sup (PODER com a barra cheia).
-// passo: 1 faz o lutador avançar sozinho quando o outro está quase no alcance.
-// "solta" diz o que nasce do golpe. As formas estão em 2-motor.js, na função soltar().
+// ---- Combinações de dois botões. "marca" escolhe o som e o efeito ----
+const DUPLAS = {
+  agarrao:  { nome: "Agarrão", ini: 5, at: 3, fim: 20, dano: 0, cx: [0, 38], cy: [20, 70], agarra: 1, passo: 1, marca: "agarrao", prep: "socoP", pose: "agarra" },
+  quebra:   { nome: "Quebra-defesa", ini: 19, at: 4, fim: 22, dano: 10, cx: [0, 58], cy: [24, 82], trava: 26, emp: 4.6, derruba: 1, forte: 1, quebra: 1, passo: 1, anda: 2.2, marca: "quebra", prep: "quebraP", pose: "soco2" },
+  bracos:   { nome: "Ataque de braços", ini: 7, at: 20, fim: 16, dano: 3.1, cx: [0, 50], cy: [40, 78], trava: 17, emp: 1, vezes: 3, inter: 6, derrubaFim: 1, passo: 1, anda: 1.7, marca: "bracos", troca: ["soco", "soco2"], prep: "socoP", pose: "soco" },
+  pernas:   { nome: "Ataque de pernas", ini: 8, at: 20, fim: 17, dano: 3.3, cx: [0, 58], cy: [18, 80], trava: 17, emp: 1.1, vezes: 3, inter: 6, derrubaFim: 1, passo: 1, anda: 1.5, marca: "pernas", troca: ["chuteB", "chuteAlto"], prep: "chuteP", pose: "chuteAlto" },
+  esquiva:  { nome: "Esquiva", ini: 2, at: 19, fim: 8, inv: 22, fantasma: 1, marca: "esquiva", prep: "dash", pose: "dash" },
+  contra:   { nome: "Contra-ataque", ini: 3, at: 20, fim: 18, contra: 1, marca: "contra", prep: "contra", pose: "contra" },
+  revide:   { nome: "Revide", ini: 5, at: 5, fim: 14, dano: 11, cx: [-10, 70], cy: [10, 100], trava: 22, emp: 4.4, lanca: 5.6, forte: 1, inv: 16, anda: 3, marca: "revide", prep: "soco2P", pose: "gancho" },
+};
+
+// ---- Moldes de golpes especiais: cada lutador usa com nome e números próprios ----
+// PROJ e LACO devolvem três versões: fraca (Y), forte (X) e aprimorada (Y+X).
+const PROJ = (nome, solta, o = {}) => [1, 2, 3].map((n) => ({ nome, solta, forca: n, ini: [0, 12, 15, 10][n], at: 2, fim: [0, 19, 23, 17][n], prep: "magiaP", pose: "magia", ...o }));
+const LACO = (nome) => [1, 2, 3].map((n) => ({ nome, forca: n, laco: 1, puxa: 1, ini: [0, 12, 16, 10][n], at: 5, fim: [0, 20, 24, 18][n], dano: [0, 5, 7, 10][n], cx: [14, [0, 112, 146, 160][n]], cy: [34, 74], trava: [0, 28, 34, 40][n], emp: 0, prep: "lacoP", pose: "magia" }));
+const GIRO = (nome, o = {}) => [1, 2].map((n) => ({ nome, forca: n, giro: 1, ini: [0, 7, 9][n], at: [0, 16, 26][n], fim: [0, 14, 17][n], dano: 4.1, vezes: n + 1, inter: 8, cx: [-30, 50], cy: [28, 88], trava: 16, emp: 2.2, derrubaFim: 1, forte: 1, anda: [0, 2.2, 3.1][n], prep: "chuteP", pose: "chuteAlto", ...o }));
+const SOBE = (nome, o = {}) => ({ nome, ini: 5, at: 12, fim: 26, dano: 10.5, cx: [-6, 44], cy: [30, 128], trava: 20, emp: 2.4, lanca: 7.5, forte: 1, sobe: 6.6, anda: 1.6, inv: 9, prep: "ganchoP", pose: "sobe", ...o });
+const VOA = (nome, o = {}) => ({ nome, ini: 8, at: 20, fim: 13, dano: 9.4, cx: [-6, 52], cy: [0, 60], trava: 20, emp: 4, derruba: 1, forte: 1, sobe: 4, anda: 4.6, prep: "chuteP", pose: "arChute", ...o });
+const INVESTE = (nome, o = {}) => ({ nome, ini: 9, at: 14, fim: 18, dano: 10, cx: [0, 36], cy: [14, 76], trava: 20, emp: 5, derruba: 1, forte: 1, anda: 5, prep: "ombroP", pose: "ombro", ...o });
+const AEREO = (nome, o = {}) => ({ nome, ini: 5, at: 26, fim: 10, dano: 9.6, cx: [-4, 42], cy: [-4, 48], trava: 20, emp: 3, derruba: 1, forte: 1, alto: 1, sobe: 7.2, anda: 3, prep: "arChuteP", pose: "mergulho", ...o });
+
+// Combos: letras dos botões. O último golpe da sequência sai mais forte.
+// Todos têm estas sequências e mais as próprias.
+const COMBOS = ["YYX", "BBA", "YBXA", "YYBA", "BYXA", "YX"]; // YX não derruba: serve para emendar um especial
+
 const LUTADORES = {
   tiao: {
-    nome: "TIÃO", titulo: "O Ribeirinho", vel: 2.81, forca: 1, esc: 1.12,
+    nome: "TIÃO", titulo: "O Ribeirinho", vel: 2.81, forca: 1.02, esc: 1.12,
     fala: "O rio ensina: quem tem pressa, vira a canoa.", ganhou: "Banzeiro passou. Bora tomar um café?",
     sobre: "Equilibrado. A onda controla a distância e o remo derruba quem pula.",
     corpo: { pele: "#9a5c38", camisa: "#2f86d0", calca: "#d9c48c", sapato: 0, cabelo: "#1d1512", detalhe: "#e6bf62", manga: 0, curta: 1, chapeu: "palha", remo: 1 },
     energia: "#5fe0ff",
-    esp1: { nome: "Banzeiro", ini: 13, at: 2, fim: 20, solta: "onda", prep: "magiaP", pose: "magiaBaixa" },
-    esp2: { nome: "Remada", ini: 5, at: 12, fim: 26, dano: 11, cx: [-6, 44], cy: [30, 128], trava: 20, emp: 2.4, lanca: 7.5, forte: 1, sobe: 6.6, anda: 1.6, inv: 9, prep: "ganchoP", pose: "sobe", arma: 1 },
-    sup:  { nome: "POROROCA", ini: 8, at: 2, fim: 56, solta: "pororoca", prep: "magiaP", pose: "magia" },
+    basicos: { peX: { nome: "Soco de puxar rede", emp: 2.4 }, peA: { nome: "Chute de barranco" } },
+    combos: ["YXYA"],
+    proj: PROJ("Banzeiro", "onda", { pose: "magiaBaixa" }),
+    giro: GIRO("Redemoinho", { emp: 1.8 }),
+    sobe: SOBE("Remada", { arma: 1 }), voa: VOA("Salto da Canoa"), investe: INVESTE("Proa"), aereo: AEREO("Mergulho do Boto", { pose: "sobe", dano: 9 }),
+    defende: "Casco de Tracajá", carrega: "Fôlego do Rio",
+    agarra: { nome: "Vira-canoa", dano: 11, vx: 4.6, vy: 4.4 }, contra: "Contracorrente",
+    superesp: { nome: "TRÊS BANZEIROS", solta: "trio", tipoTrio: "onda", pose: "magiaBaixa" },
+    supremo: { nome: "POROROCA", solta: "pororoca" },
+    poses: { defesa: [-3, 27, 2, 10, 16, 14, 18, 2, -17, 0, 13, 0, 0], vence: [0, 34, -5, -12, 12, 27, -8, 25, -8, 0, 9, 0, 0], perde: [-2, 17, 34, 26, 9, -16, 13, -15, -14, 0, 9, 0, 0] },
   },
   jussara: {
-    nome: "JUSSARA", titulo: "A Rainha do Açaí", vel: 3.31, forca: 1.13, esc: 1.06,
+    nome: "JUSSARA", titulo: "A Rainha do Açaí", vel: 3.31, forca: 1.1, esc: 1.06,
     fala: "Subo em açaizeiro antes do sol. Tu acha que me cansa?", ganhou: "Açaí de verdade é sem pressa e com farinha!",
     sobre: "Rápida. Atira caroços e mergulha do alto como quem desce do açaizeiro.",
     corpo: { pele: "#a96a42", camisa: "#f1ead9", calca: "#74309a", sapato: 0, cabelo: "#17101a", detalhe: "#a545d6", manga: 0, saia: 0.55, chapeu: "lenco", mulher: 1, tranca: 1 },
     energia: "#c76bff",
-    esp1: { nome: "Caroço", ini: 9, at: 2, fim: 17, solta: "caroco", prep: "magiaP", pose: "magia" },
-    esp2: { nome: "Peconha", ini: 7, at: 24, fim: 9, dano: 10, cx: [0, 40], cy: [-4, 46], trava: 20, emp: 3, derruba: 1, forte: 1, sobe: 7.4, anda: 3.6, inv: 6, prep: "ganchoP", pose: "mergulho" },
-    sup:  { nome: "CHUVA DE AÇAÍ", ini: 8, at: 2, fim: 62, solta: "chuva", prep: "ganchoP", pose: "gritou" },
+    basicos: { peY: { nome: "Tapa ligeiro", fim: 6 }, arA: { nome: "Voadora do açaizal", cx: [-10, 57] }, peB: { fim: 8 } },
+    combos: ["YBYX"],
+    proj: PROJ("Caroço", "caroco"),
+    giro: GIRO("Paneiro", { cy: [20, 84] }),
+    sobe: SOBE("Subida da Peconha", { ini: 4, dano: 9.4, sobe: 7.4 }), voa: VOA("Voo do Açaizeiro", { sobe: 4.8 }), investe: INVESTE("Paneirada", { ini: 7, dano: 9 }), aereo: AEREO("Peconha", { anda: 3.8 }),
+    defende: "Palha Trançada", carrega: "Tigela Cheia",
+    agarra: { nome: "Debulha", dano: 10.5, vx: 3.4, vy: 6 }, contra: "Espinho de Tucumã",
+    superesp: { nome: "CACHO INTEIRO", solta: "trio", tipoTrio: "caroco" },
+    supremo: { nome: "CHUVA DE AÇAÍ", solta: "chuva", pose: "gritou" },
+    poses: { defesa: [-4, 28, -8, 12, 14, 10, 12, 14, -16, 0, 11, 0, 0], vence: [0, 33, 4, -6, 4, 4, 5, 2, -7, 0, 10, 0, 0], perde: [0, 14, 20, 30, 10, -4, 13, -5, -12, 0, 12, 0, 0] },
   },
   ze: {
-    nome: "ZÉ BOIADA", titulo: "O Vaqueiro", vel: 2.44, forca: 1.06, esc: 1.18,
+    nome: "ZÉ BOIADA", titulo: "O Vaqueiro", vel: 2.44, forca: 1.02, esc: 1.18,
     fala: "Já segurei boi brabo na chuva. Tu é bezerro.", ganhou: "Êêê boi! Foi só laçar.",
     sobre: "Pesado e forte. Puxa de longe com o laço e atropela com o ombro.",
     corpo: { pele: "#c98a5e", camisa: "#ece0c4", calca: "#3f5a8c", sapato: "#4a2b18", cabelo: "#2b1a10", detalhe: "#8a4f26", manga: 2, chapeu: "couro", colete: "#7a4522", bigode: 1 },
     energia: "#ffb347",
-    esp1: { nome: "Laço", ini: 13, at: 5, fim: 22, dano: 6, cx: [18, 146], cy: [34, 74], trava: 32, emp: 0, puxa: 1, prep: "lacoP", pose: "magia", laco: 1 },
-    esp2: { nome: "Chifrada", ini: 9, at: 16, fim: 18, dano: 11, cx: [0, 34], cy: [16, 74], trava: 20, emp: 5.4, derruba: 1, forte: 1, anda: 5.4, prep: "ombroP", pose: "ombro" },
-    sup:  { nome: "ESTOURO DA BOIADA", ini: 8, at: 2, fim: 66, solta: "boiada", prep: "ganchoP", pose: "gritou" },
+    basicos: { peX: { nome: "Soco de curral", dano: 8.6, ini: 9 }, peA: { nome: "Coice", cy: [24, 66], pose: "chute", emp: 4.4 }, agX: { nome: "Gancho de peão" } },
+    combos: ["YXX"],
+    proj: LACO("Laço"),
+    giro: GIRO("Rodeio", { pose: "abre", prep: "socoP", dano: 4.5, anda: 2 }),
+    sobe: SOBE("Berrante", { ini: 6, dano: 11.4, sobe: 5.6 }), voa: VOA("Espora", { sobe: 3.4 }), investe: INVESTE("Chifrada", { dano: 11 }), aereo: AEREO("Queda do Boi", { dano: 10.6, anda: 2.4, pose: "arSoco" }),
+    defende: "Gibão de Couro", carrega: "Aboio",
+    agarra: { nome: "Derruba-boi", dano: 13, vx: 3, vy: 3.4 }, contra: "Pega na Unha",
+    superesp: { nome: "COMITIVA", solta: "bois", pose: "gritou" },
+    supremo: { nome: "ESTOURO DA BOIADA", solta: "boiada", pose: "gritou" },
+    poses: { defesa: [-2, 28, 10, 14, 15, 5, 18, 8, -17, 0, 13, 0, 0], vence: [0, 33, -8, -10, 16, 24, -12, -14, -12, 0, 13, 0, 0], perde: [-3, 16, 40, 20, 14, -14, 5, -18, -15, 0, 8, 0, 0] },
   },
   dandara: {
-    nome: "DANDARA", titulo: "A Capoeirista", vel: 3.12, forca: 0.98, esc: 1.1,
+    nome: "DANDARA", titulo: "A Capoeirista", vel: 3.12, forca: 1.05, esc: 1.1,
     fala: "Entra na roda. O berimbau já chamou.", ganhou: "Capoeira é conversa. Hoje eu falei mais alto.",
     sobre: "Alcance longo nos pés. Gira sem parar e pressiona de perto.",
     corpo: { pele: "#6b3d25", camisa: "#f4f4f0", calca: "#f4f4f0", sapato: 0, cabelo: "#14100f", detalhe: "#f5c518", manga: 0, chapeu: "black", mulher: 1, corda: 1 },
     energia: "#ffe14d",
-    esp1: { nome: "Axé", ini: 11, at: 2, fim: 18, solta: "axe", prep: "chuteP", pose: "chute" },
-    esp2: { nome: "Armada", ini: 7, at: 24, fim: 15, dano: 4.4, cx: [-30, 52], cy: [28, 88], trava: 16, emp: 2.2, vezes: 3, inter: 8, forte: 1, anda: 2.9, giro: 1, prep: "chuteP", pose: "chuteAlto" },
-    sup:  { nome: "RODA DE AXÉ", ini: 6, at: 48, fim: 20, dano: 5.4, cx: [-46, 58], cy: [0, 96], trava: 20, emp: 1.4, vezes: 7, inter: 7, forte: 1, anda: 3.5, giro: 1, derrubaFim: 1, inv: 20, prep: "chuteP", pose: "chuteAlto", roda: 1 },
+    basicos: { peB: { nome: "Ponteira", cx: [0, 58] }, peA: { nome: "Meia-lua", cx: [0, 69] }, agA: { nome: "Rasteira de roda", cx: [0, 66] } },
+    combos: ["BBYA"],
+    proj: PROJ("Axé", "axe", { prep: "chuteP", pose: "chute" }),
+    giro: GIRO("Armada", { cx: [-30, 54] }),
+    sobe: SOBE("Martelo Rodado", { pose: "chuteAlto", cx: [-4, 50] }), voa: VOA("Voo do Morcego", { anda: 5 }), investe: INVESTE("Cabeçada", { ini: 8, dano: 9.2 }), aereo: AEREO("Folha Seca", { pose: "arChute", anda: 3.4 }),
+    defende: "Corpo Fechado", carrega: "Toque de Angola",
+    agarra: { nome: "Tesoura", dano: 10.5, vx: 4, vy: 5 }, contra: "Negativa",
+    superesp: { nome: "AXÉ TRIPLO", solta: "trio", tipoTrio: "axe", prep: "chuteP", pose: "chute" },
+    supremo: { nome: "RODA DE AXÉ", ini: 8, at: 60, fim: 20, dano: 5.6, cx: [-46, 60], cy: [0, 96], trava: 20, emp: 1.2, vezes: 9, inter: 7, forte: 1, anda: 3.5, giro: 1, derrubaFim: 1, inv: 24, prep: "chuteP", pose: "chuteAlto", roda: 1 },
+    poses: { defesa: [-5, 21, -10, 12, 13, 14, 8, -2, -20, 0, 10, 0, 0], vence: [0, 32, -14, -10, -10, 18, 18, 14, -12, 0, 12, 12, 0], perde: [0, 15, 14, 32, 6, -16, 12, -13, -14, 0, 14, 0, 0] },
   },
   lene: {
-    nome: "DONA LENE", titulo: "Ninguém passa", vel: 2.50, forca: 1.04, esc: 1.08, chefe: 1,
+    nome: "DONA LENE", titulo: "Ninguém passa", vel: 2.5, forca: 0.99, esc: 1.08, chefe: 1,
     fala: "Ô meu filho, que gracinha. Mas por aqui tu não passa.", ganhou: "Vai com calma, meu amor. E leva o casaco!",
     sobre: "Fecha todas as passagens. O perfume segura e o encontrão empurra.",
     corpo: { pele: "#e2ab86", camisa: "#f7f3ee", calca: "#2b3560", sapato: "#3a2430", cabelo: "#1c1620", detalhe: "#d3232f", manga: 1, saia: 0.85, chapeu: "solto", mulher: 1, bolinha: 1 },
     energia: "#ff8fd0",
-    esp1: { nome: "Perfume", ini: 12, at: 2, fim: 20, solta: "perfume", prep: "magiaP", pose: "magia" },
-    esp2: { nome: "Passa Não!", ini: 7, at: 13, fim: 19, dano: 11, cx: [0, 38], cy: [10, 78], trava: 20, emp: 6.4, derruba: 1, forte: 1, anda: 4.4, inv: 6, prep: "ombroP", pose: "agarra" },
-    sup:  { nome: "PRISMA PRATEADO", ini: 8, at: 2, fim: 60, solta: "prisma", prep: "magiaP", pose: "gritou" },
+    basicos: { peY: { nome: "Psiu!" }, peX: { nome: "Chega pra lá", emp: 4.4 }, agA: { nome: "Varrida" } },
+    combos: ["YYB"],
+    proj: PROJ("Perfume", "perfume"),
+    giro: GIRO("Roda da Saia", { cy: [6, 78], pose: "abre", prep: "socoP" }),
+    sobe: SOBE("Dedo na Cara", { sobe: 4.6, dano: 10 }), voa: VOA("Salto Alto", { sobe: 3.6 }), investe: INVESTE("Passa Não!", { ini: 7, inv: 6, pose: "agarra", emp: 6 }), aereo: AEREO("Ventania", { pose: "abre", anda: 2.4 }),
+    defende: "Paciência", carrega: "Cafezinho",
+    agarra: { nome: "Puxão de orelha", dano: 11, vx: 5.6, vy: 3 }, contra: "Eu Avisei",
+    superesp: { nome: "NUVEM DE CHEIRO", solta: "trio", tipoTrio: "perfume" },
+    supremo: { nome: "PRISMA PRATEADO", solta: "prisma", pose: "gritou" },
+    poses: { defesa: [-3, 29, -4, 6, 20, 9, 22, 4, -14, 0, 11, 0, 0], vence: [0, 33, -2, -4, 5, -12, 8, 14, -7, 0, 8, 0, 0], perde: [-2, 20, 20, 24, 6, 9, 12, -14, -10, 0, 9, 0, 0] },
   },
   frank: {
-    nome: "FRANK MATADOR", titulo: "O Dono da Estrada", vel: 2.75, forca: 1.02, esc: 1.2, chefe: 1,
+    nome: "FRANK MATADOR", titulo: "O Dono da Estrada", vel: 2.75, forca: 0.99, esc: 1.2, chefe: 1,
     fala: "Essa estrada tem dono, garoto. E ele tá na tua frente.", ganhou: "Come poeira e volta quando crescer.",
     sobre: "O chefão. Ofusca com o farol e gira feito cavalo de pau.",
     corpo: { pele: "#d49c72", camisa: "#7d4a2b", calca: "#23232b", sapato: "#2a1a14", cabelo: "#15131a", detalhe: "#ffd23f", manga: 2, chapeu: "topete", oculos: 1, corrente: 1 },
     energia: "#fff1a8",
-    esp1: { nome: "Farol Alto", ini: 12, at: 2, fim: 19, solta: "farol", prep: "magiaP", pose: "soco2" },
-    esp2: { nome: "Cavalo de Pau", ini: 8, at: 20, fim: 18, dano: 4.6, cx: [-32, 44], cy: [6, 84], trava: 16, emp: 2.6, vezes: 3, inter: 7, forte: 1, anda: 3.6, giro: 1, fumaca: 1, prep: "socoP", pose: "abre" },
-    sup:  { nome: "MAVERICK PRETO", ini: 8, at: 2, fim: 60, solta: "maverick", prep: "magiaP", pose: "gritou" },
+    basicos: { peX: { nome: "Direto de estrada" }, peA: { nome: "Bota preta" }, arX: { nome: "Martelo de asfalto", dano: 7.4 } },
+    combos: ["XYA"],
+    proj: PROJ("Farol Alto", "farol", { pose: "soco2" }),
+    giro: GIRO("Cavalo de Pau", { cx: [-32, 46], cy: [6, 84], prep: "socoP", pose: "abre", fumaca: 1 }),
+    sobe: SOBE("Topete", { ini: 6 }), voa: VOA("Acelerada", { anda: 5 }), investe: INVESTE("Arrancada", { anda: 5.6 }), aereo: AEREO("Pneu Queimado", { fumaca: 1 }),
+    defende: "Blindado", carrega: "Ronco do Motor",
+    agarra: { nome: "Capotamento", dano: 12, vx: 4.2, vy: 5 }, contra: "Retrovisor",
+    superesp: { nome: "FAROL TRIPLO", solta: "trio", tipoTrio: "farol", pose: "soco2" },
+    supremo: { nome: "MAVERICK PRETO", solta: "maverick", pose: "gritou" },
+    poses: { defesa: [-2, 30, -6, 8, 14, 15, 17, 11, -15, 0, 12, 0, 0], vence: [0, 34, -6, -12, 6, 14, -13, -12, -13, 0, 13, 0, 0], perde: [-4, 18, 28, 30, 12, -16, 4, -17, -16, 0, 10, 0, 0] },
   },
 };
 const HEROIS = ["tiao", "jussara", "ze", "dandara"], CHEFES = ["lene", "frank"], TODOS = [...HEROIS, ...CHEFES];
-for (const k in GOLPES) GOLPES[k].id = k;
-for (const k of TODOS) {
-  const l = LUTADORES[k]; l.id = k;
-  for (const e of ["esp1", "esp2", "sup"]) Object.assign(l[e], { id: e, especial: 1, custo: e == "sup" ? PODER_MAX : CUSTO_ESPECIAL });
-  l.sup.super = 1;
+
+// ---- Montagem: junta básicos, duplas e especiais na ficha de cada um ----
+// prio é a ordem de prioridade: 6 supremo, 5 superespecial, 4 aprimorado, 3 especial, 2 dupla, 1 básico.
+for (const id of TODOS) {
+  const l = LUTADORES[id], g = l.g = {}; l.id = id; l.sequencias = [...COMBOS, ...l.combos];
+  const poe = (k, o, prio, x = {}) => { g[k] = { ...o, ...x, id: k, prio, especial: prio > 2 ? 1 : 0 }; };
+  for (const k in BASICOS) poe(k, { ...BASICOS[k], ...(l.basicos[k] || {}) }, 1);
+  for (const k in DUPLAS) poe(k, DUPLAS[k], 2);
+  g.agarrao.nome = l.agarra.nome; g.contra.nome = g.revide.nome = l.contra;
+  poe("joga", { nome: l.agarra.nome, ini: 16, at: 1, fim: 14, solta: "joga", prep: "agarra", pose: "joga" }, 2);
+  poe("projY", l.proj[0], 3); poe("projX", l.proj[1], 3); poe("proj2", l.proj[2], 4, { custo: NIVEL });
+  poe("giroB", l.giro[0], 3); poe("giroA", l.giro[1], 3);
+  for (const k of ["sobe", "voa", "investe", "aereo"]) poe(k, l[k], 3);
+  poe("defende", { nome: l.defende, ini: 6, at: 4, fim: 14, solta: "escudo", prep: "contra", pose: "gritou" }, 3);
+  poe("carrega", { nome: l.carrega, ini: 10, at: 44, fim: 10, carrega: 1, prep: "agacha", pose: "carrega" }, 3);
+  poe("superesp", { ini: 8, at: 2, fim: 40, prep: "magiaP", pose: "magia", ...l.superesp }, 5, { custo: NIVEL * 2, super: 1 });
+  poe("supremo", { ini: 8, at: 2, fim: 58, prep: "magiaP", pose: "magia", ...l.supremo }, 6, { custo: NIVEL * 3, super: 2 });
+}
+
+// =====================================================================
+// 2a. COMANDOS: transforma direções e botões em golpes.
+// Tudo é contado em quadros da luta (60 por segundo), e não da tela:
+// o comando sai igual num celular de 60 ou de 120 Hz.
+// =====================================================================
+
+// Cada botão é um número; somados, dizem tudo que está apertado.
+const ESQ = 1, DIR = 2, CIMA = 4, BAIXO = 8, BY = 16, BB = 32, BX = 64, BA = 128, ACOES4 = BY | BB | BX | BA;
+const LETRA = { [BY]: "Y", [BB]: "B", [BX]: "X", [BA]: "A" };
+
+// Tempos ajustáveis, em milissegundos.
+const JANELA = { simples: 300, complexo: 600, juntos: 60, antecipa: 100, folga: 1 };
+const quadros = (ms) => Math.round(ms * 60 / 1000);
+
+// As direções seguem o teclado numérico, sempre como se o lutador olhasse para a direita:
+//   7 8 9     para trás e cima | cima | para a frente e cima
+//   4 5 6     para trás        | solto | para a frente
+//   1 2 3     defesa agachada  | baixo | agachado para a frente
+// Um "?" marca a direção que pode faltar: no toque, o dedo às vezes pula a diagonal.
+const PASSOS = {
+  "236": ["21", "3?", "6"], "214": ["23", "1?", "4"], "623": ["6", "2", "3"], "66": ["6", "5", "6"], "22": ["213", "5", "213"], "46": ["41", "5?", "6"], "28": ["213", "5?", "879"],
+  "236236": ["21", "3?", "6", "21", "3?", "6"],
+};
+// Em ordem de prioridade. Quem vem primeiro ganha quando dois comandos valem ao mesmo tempo.
+const COMANDOS = [
+  { golpe: "supremo", seq: "236236", bot: BX | BA, tempo: "complexo" },
+  { golpe: "superesp", seq: "236236", bot: BX, tempo: "complexo" },
+  { golpe: "proj2", seq: "236", bot: BY | BX, tempo: "simples" },
+  { golpe: "sobe", seq: "623", bot: BX, tempo: "simples" },
+  { golpe: "projX", seq: "236", bot: BX, tempo: "simples" },
+  { golpe: "projY", seq: "236", bot: BY, tempo: "simples" },
+  { golpe: "giroA", seq: "214", bot: BA, tempo: "simples" },
+  { golpe: "giroB", seq: "214", bot: BB, tempo: "simples" },
+  { golpe: "aereo", seq: "28", bot: BA, tempo: "simples" },
+  { golpe: "voa", seq: "66", bot: BA, tempo: "simples" },
+  { golpe: "investe", seq: "46", bot: BX, tempo: "simples" },
+  { golpe: "defende", seq: "22", bot: BY, tempo: "simples" },
+  { golpe: "carrega", seq: "22", bot: BX, tempo: "simples" },
+];
+const JUNTOS = [[BY | BB, "agarrao"], [BX | BA, "quebra"], [BY | BX, "bracos"], [BB | BA, "pernas"], [BY | BA, "esquiva"], [BX | BB, "contra"]];
+
+function numero(x, y, lado) { return 5 + x * lado + y * 3; }
+
+// Guarda as direções recentes e os botões apertados.
+function ler(L, f, b) {
+  const novo = b & ~f.ant; f.ant = b; f.b = b; f.novo = novo;
+  const x = (b & DIR ? 1 : 0) - (b & ESQ ? 1 : 0), y = (b & CIMA ? 1 : 0) - (b & BAIXO ? 1 : 0), u = f.hist[f.hist.length - 1];
+  if (!u || u.x != x || u.y != y) { f.hist.push({ x, y, q: L.q }); if (f.hist.length > 24) f.hist.shift(); }
+  f.trasT = x * f.lado < 0 ? f.trasT + 1 : 0;
+  for (const k of [BY, BB, BX, BA]) if (novo & k) f.ultB[k] = L.q;
+  if (novo & ACOES4) { f.fila = recentes(L, f); f.filaQ = L.q; f.filaT = quadros(JANELA.antecipa) + 1; }
+  else if (f.filaT > 0 && !L.parada && --f.filaT == 0) f.fila = 0;
+  if (novo & CIMA) f.puloT = 6; else if (f.puloT > 0 && !L.parada) f.puloT--;
+}
+// Botões apertados quase ao mesmo tempo contam como um só aperto.
+function recentes(L, f) { let r = 0; for (const k of [BY, BB, BX, BA]) if (L.q - f.ultB[k] <= quadros(JANELA.juntos)) r |= k; return r; }
+
+// O histórico de direções contém este movimento, terminando agora?
+function movimento(L, f, seq, tempo) {
+  const h = f.hist, ref = f.filaQ, P = PASSOS[seq]; let i = h.length - 1;
+  const num = (e) => String(numero(e.x, e.y, f.lado)), bate = (p, e) => p.includes(num(e));
+  while (i > 0 && h[i].q > ref + 4) i--;
+  if (!bate(P[P.length - 1], h[i])) { if (num(h[i]) == "5" && ref - h[i].q <= 6 && i > 0 && bate(P[P.length - 1], h[i - 1])) i--; else return false; }
+  let primeiro = i;
+  for (let k = P.length - 2; k >= 0; k--) {
+    if (P[k].includes("?")) continue; // opcional: tanto faz se passou por ela
+    let achou = -1; for (let j = i - 1; j >= 0 && j >= i - 3; j--) if (bate(P[k], h[j])) { achou = j; break; }
+    if (achou < 0) return false;
+    i = primeiro = achou;
+  }
+  const saiu = primeiro + 1 < h.length ? h[primeiro + 1].q : ref;
+  return ref - saiu <= quadros(JANELA[tempo] * JANELA.folga);
+}
+
+// Qual golpe os botões da fila pedem agora? Devolve a ficha do golpe ou nada.
+function reconhecer(L, f) {
+  const b = f.fila; if (!b) return null; const G = f.d.g, tem = (x) => (b & x) == x;
+  const noAr = f.y > 0 || f.est == "pulo";
+  for (const c of COMANDOS) {
+    if (!tem(c.bot)) continue; const g = G[c.golpe];
+    if (noAr && !(c.golpe == "aereo" && f.est == "pulo" && f.t <= 12)) continue;
+    if (g.custo && f.poder < g.custo) continue;
+    if (g.solta && g.prio < 5 && L.proj.some((q) => q.n == f.n && !q.super)) continue; // um projétil por vez
+    if (movimento(L, f, c.seq, c.tempo) || (c.golpe == "voa" && f.est == "corre")) return g;
+  }
+  if (noAr) return G["ar" + LETRA[maior(b)]];
+  for (const [x, k] of JUNTOS) if (tem(x)) return G[k];
+  return G[(f.b & BAIXO ? "ag" : "pe") + LETRA[maior(b)]];
+}
+const maior = (b) => b & BA ? BA : b & BX ? BX : b & BB ? BB : BY;
+
+// Setas e letras para mostrar o comando na tela.
+const SETA = { 1: "↙", 2: "↓", 3: "↘", 4: "←", 5: "", 6: "→", 7: "↖", 8: "↑", 9: "↗" };
+const setas = (seq) => [...seq].map((c) => SETA[c]).join("");
+const letras = (b) => [BY, BX, BB, BA].filter((k) => b & k).map((k) => LETRA[k]).join("+");
+// Lista completa de golpes de um lutador, usada no treino e na tela de golpes.
+function listaDeGolpes(d) {
+  const G = d.g, r = [];
+  for (const c of COMANDOS) r.push({ id: c.golpe, nome: G[c.golpe].nome, cmd: setas(c.seq) + " + " + letras(c.bot), grupo: G[c.golpe].prio > 3 ? "Energia" : "Especiais", custo: (G[c.golpe].custo || 0) / NIVEL, forca: G[c.golpe].forca });
+  for (const [b, k] of JUNTOS) r.push({ id: k, nome: G[k].nome, cmd: letras(b), grupo: "Dois botões" });
+  for (const s of d.sequencias) if (s.length > 2) r.push({ id: "combo:" + s, nome: "Combo " + s.length + " golpes", cmd: [...s].join(", "), grupo: "Combos" });
+  r.push({ id: "combo:poder", nome: "Combo com especial", cmd: "Y, X, ↓↘→ + X", grupo: "Combos" });
+  r.push({ id: "combo:aereo", nome: "Combo aéreo", cmd: "↓X, ↑, Y, B, A", grupo: "Combos" });
+  for (const [p, t] of [["pe", ""], ["ag", "↓ + "], ["ar", "↑ "]]) for (const k of "YXBA") r.push({ id: p + k, nome: G[p + k].nome, cmd: t + k, grupo: "Básicos" });
+  return r;
 }
 
 // =====================================================================
@@ -207,9 +415,6 @@ for (const k of TODOS) {
 // passo(L, a, b) avança 1 quadro com os botões do jogador 1 (a) e 2 (b).
 // O que acontece vira aviso em L.ev, e o desenho e o som leem esses avisos.
 // =====================================================================
-
-// Cada botão é um número; somados, dizem tudo que está apertado.
-const ESQ = 1, DIR = 2, CIMA = 4, BAIXO = 8, SOCO = 16, CHUTE = 32, DEF = 64, PODER = 128, PULO = 256;
 const GRAVIDADE = 0.42;
 const lim = (v, a, b) => v < a ? a : v > b ? b : v;
 
@@ -217,7 +422,7 @@ const lim = (v, a, b) => v < a ? a : v > b ? b : v;
 function sorteio(s) { return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
 function novoLutador(id, n) {
-  return { d: LUTADORES[id], n, poder: 30, vitorias: 0, stat: { golpes: 0, combo: 0, perfeitas: 0, dano: 0 } };
+  return { d: LUTADORES[id], n, poder: 0, vitorias: 0, stat: { golpes: 0, combo: 0, perfeitas: 0, dano: 0 } };
 }
 function novaLuta(o) {
   const L = { l: [novoLutador(o.a, 0), novoLutador(o.b, 1)], rnd: sorteio(o.semente || 1), ev: [], q: 0, round: 0,
@@ -225,173 +430,208 @@ function novaLuta(o) {
   novoRound(L); return L;
 }
 function novoRound(L) {
-  L.round++; L.fase = "intro"; L.t = 0; L.tempo = TEMPO_ROUND * 60; L.parada = 0; L.proj = []; L.escuro = 0;
-  L.l.forEach((f, i) => Object.assign(f, { x: MUNDO / 2 + (i ? INICIO : -INICIO) / 2, y: 0, vx: 0, vy: 0, lado: i ? -1 : 1, vida: VIDA, est: "parado", t: 0, g: null,
-    ant: 0, fila: 0, filaT: 0, filaDir: 0, inv: 0, sofre: 0, trava: 0, serie: f.serie || 0, acertos: 0, ultD: 0, ultQ: -99, agachado: 0, usouAr: 0, flash: 0, puloT: 0, passo: 0 }));
+  L.round++; L.fase = "intro"; L.t = 0; L.tempo = TEMPO_ROUND * 60; posicionar(L);
   aviso(L, "round", { n: L.round });
+}
+function posicionar(L) {
+  L.parada = 0; L.proj = []; L.escuro = 0;
+  L.l.forEach((f, i) => Object.assign(f, { x: MUNDO / 2 + (i ? INICIO : -INICIO) / 2, y: 0, vx: 0, vy: 0, lado: i ? -1 : 1, vida: VIDA, est: "parado", t: 0, g: null,
+    ant: f.ant || 0, b: 0, novo: 0, hist: [{ x: 0, y: 0, q: 0 }], ultB: { [BY]: -99, [BB]: -99, [BX]: -99, [BA]: -99 }, fila: 0, filaT: 0, filaQ: 0, puloT: 0, trasT: 0,
+    inv: 0, sofre: 0, noAr: 0, danoCombo: 0, trava: 0, serie: f.serie || 0, acertos: 0, cadeia: "", agachado: 0, flash: 0, passo: 0, escudo: 0, confirmado: 1 }));
 }
 function aviso(L, tipo, o) { L.ev.push({ tipo, ...o }); }
 function muda(f, est) { f.est = est; f.t = 0; if (est != "golpe") f.g = null; }
+const tras = (f) => (f.b & DIR ? 1 : 0) - (f.b & ESQ ? 1 : 0) == -f.lado;
 
-// Guarda o aperto por alguns quadros: quem aperta um tiquinho cedo não perde o golpe.
-function ler(L, f, b) {
-  const novo = b & ~f.ant; f.ant = b; f.b = b; f.novo = novo;
-  if (novo & (SOCO | CHUTE | PODER)) { f.fila = novo & (SOCO | CHUTE | PODER); f.filaT = 8; f.filaDir = b; }
-  else if (f.filaT > 0 && --f.filaT == 0) f.fila = 0;
-  if (novo & (CIMA | PULO)) f.puloT = 7; else if (f.puloT > 0) f.puloT--;
-}
-
-function golpear(L, f, g) {
-  if (g.custo && !L.treino) {
-    if (f.poder < g.custo) { f.fila = 0; aviso(L, "semPoder", { n: f.n, x: f.x, y: f.y + 50 }); return false; }
-    f.poder -= g.custo;
-  }
-  muda(f, "golpe"); f.g = g; f.fila = 0; f.acertos = 0; f.ultAc = -99; f.serie++; f.projs = 0;
-  // Passo de ataque: fecha sozinho a distância que falta, para o golpe não bater no vento.
-  f.passo = 0; const o = L.l[1 - f.n];
+// ---- Começar um golpe ----
+// Nos primeiros quadros ele ainda pode virar outro de prioridade maior (Y virando Y+B).
+// Assim o botão responde na hora e a combinação não solta um soco sem querer.
+function golpear(L, f, g, cadeia = "") {
+  muda(f, "golpe"); f.g = g; f.fila = 0; f.acertos = 0; f.ultAc = -99; f.serie++; f.confirmado = 0; f.cadeia = cadeia; f.fecha = 0; f.passo = 0;
+  const o = L.l[1 - f.n];
   if (g.passo && o.est != "caido" && o.est != "levanta") { const falta = Math.abs(o.x - f.x) - (g.cx[1] * f.d.esc / 1.1 + 13 - 7); if (falta > 0 && falta < 40) f.passo = Math.min(5.5, falta / (g.ini - 1)); }
-  if (g.inv) f.inv = Math.max(f.inv, g.inv);
-  if (g.super) { L.parada = 42; L.escuro = 100; f.inv = Math.max(f.inv, 12); aviso(L, "super", { n: f.n, nome: g.nome, x: f.x, y: f.y + 50 }); }
-  else if (g.especial) aviso(L, "especial", { n: f.n, nome: g.nome, x: f.x, y: f.y + 45 });
-  else aviso(L, "vento", { n: f.n, forte: g.forte });
-  return true;
+  if (g.fantasma) f.foge = tras(f) ? -1 : 1;
 }
-// Traduz o botão apertado no golpe certo.
-function escolher(L, f) {
-  if (!f.fila) return null;
-  const d = f.filaDir | f.b, frente = f.lado > 0 ? DIR : ESQ;
-  if (f.fila & PODER) return d & frente ? f.d.esp2 : f.poder >= PODER_MAX ? f.d.sup : f.d.esp1;
-  if ((f.fila & SOCO && d & DEF) || (f.fila & SOCO && f.fila & CHUTE)) return GOLPES.agarrao;
-  if (d & BAIXO) return f.fila & SOCO ? GOLPES.gancho : GOLPES.rasteira;
-  return f.fila & SOCO ? GOLPES.soco : GOLPES.chute;
+function confirmar(L, f) {
+  const g = f.g; f.confirmado = 1; if (g.inv) f.inv = Math.max(f.inv, g.inv);
+  if (g.custo && !L.energiaInfinita) f.poder = Math.max(0, f.poder - g.custo);
+  if (g.super) { L.parada = g.super > 1 ? 74 : 40; L.escuro = g.super > 1 ? 130 : 90; f.inv = Math.max(f.inv, 14); aviso(L, "super", { n: f.n, nome: g.nome, supremo: g.super > 1, x: f.x, y: f.y + 50 }); }
+  else if (g.especial) aviso(L, "especial", { n: f.n, nome: g.nome, golpe: g.id, custo: g.custo, x: f.x, y: f.y + 45 });
+  else if (g.marca && g.marca != "revide") aviso(L, "dupla", { n: f.n, marca: g.marca, golpe: g.id, nome: g.nome, x: f.x, y: f.y + 45 });
+  else aviso(L, "vento", { n: f.n, forte: g.forte, golpe: g.id });
+}
+function pular(L, f) { muda(f, "pulo"); f.puloT = 0; f.vy = 8.3; f.vx = f.b & DIR ? 2.35 : f.b & ESQ ? -2.35 : 0; aviso(L, "pulo", { x: f.x }); }
+
+// O outro está atacando perto? Então segurar para trás é defender, e não andar.
+function perigo(L, f, o) {
+  if (o.est == "golpe" && o.g.dano !== undefined && !o.g.agarra && o.t < o.g.ini + o.g.at && Math.abs(o.x - f.x) < (o.g.cx ? o.g.cx[1] : 60) + 46) return true;
+  return L.proj.some((q) => q.n != f.n && Math.abs(q.x - f.x) < 75 && (q.vx ? (f.x - q.x) * q.vx > 0 : true));
 }
 
+const LIVRE = { parado: 1, anda: 1, agacha: 1, defesa: 1 };
 function atualizar(L, f, o) {
-  f.t++; if (f.inv > 0) f.inv--; if (f.flash > 0) f.flash--;
-  const b = f.b, frente = f.lado > 0 ? DIR : ESQ, tras = f.lado > 0 ? ESQ : DIR;
-  const livre = f.est == "parado" || f.est == "anda" || f.est == "agacha" || f.est == "defesa";
-  if (livre) {
-    f.sofre = 0; f.lado = o.x >= f.x ? 1 : -1; f.vx *= 0.6;
-    // O pulo vem antes do golpe: apertar Pulo e Chute juntos vira voadora.
-    if (f.puloT > 0 && !(b & DEF && !(f.novo & PULO))) { muda(f, "pulo"); f.puloT = 0; f.vy = 8.3; f.vx = b & DIR ? 2.35 : b & ESQ ? -2.35 : 0; f.usouAr = 0; aviso(L, "pulo", { x: f.x }); return; }
-    const g = escolher(L, f);
-    if (g && golpear(L, f, g)) return;
-    // Dois toques rápidos para o lado: arrancada.
-    const lado = f.novo & (ESQ | DIR);
-    if (lado) { if (f.ultD == lado && L.q - f.ultQ < 18) { muda(f, "dash"); f.dir = lado == DIR ? 1 : -1; f.ultQ = -99; aviso(L, "dash", { x: f.x, dir: f.dir }); return; } f.ultD = lado; f.ultQ = L.q; }
-    if (b & DEF) { if (f.est != "defesa") muda(f, "defesa"); f.agachado = b & BAIXO ? 1 : 0; return; }
+  f.t++; if (f.inv > 0) f.inv--; if (f.flash > 0) f.flash--; if (f.escudo > 0) f.escudo--;
+  const b = f.b, x = (b & DIR ? 1 : 0) - (b & ESQ ? 1 : 0);
+  if (LIVRE[f.est]) {
+    f.sofre = f.noAr = f.danoCombo = 0; f.lado = o.x >= f.x ? 1 : -1; f.vx *= 0.6; f.agachado = b & BAIXO ? 1 : 0;
+    if (f.fila) { const g = reconhecer(L, f); if (g) return golpear(L, f, g, g.prio == 1 ? g.id[2] : ""); }
+    if (b & CIMA && f.puloT > 0) return pular(L, f);
+    if (f.novo & (ESQ | DIR) && !(b & BAIXO)) { // dois toques: corre ou se esquiva
+      const h = f.hist, n = h.length;
+      if (n > 2 && h[n - 2].x == 0 && h[n - 2].y == 0 && h[n - 3].x == x && h[n - 3].y == 0 && L.q - h[n - 2].q < 14 && h[n - 2].q - h[n - 3].q < 14) {
+        if (x == f.lado) muda(f, "corre"); else { muda(f, "recua"); f.inv = Math.max(f.inv, 9); }
+        f.dir = x; aviso(L, "dash", { x: f.x, dir: x }); return;
+      }
+    }
+    if (tras(f) && perigo(L, f, o)) { if (f.est != "defesa") muda(f, "defesa"); return; }
     if (b & BAIXO) { if (f.est != "agacha") muda(f, "agacha"); return; }
-    const m = (b & DIR ? 1 : 0) - (b & ESQ ? 1 : 0);
-    if (m) { if (f.est != "anda") muda(f, "anda"); f.dir = m; f.vx = m * f.d.vel * (m == f.lado ? 1 : 0.82); }
+    if (x) { if (f.est != "anda") muda(f, "anda"); f.dir = x; f.vx = x * f.d.vel * (x == f.lado ? 1 : 0.82); }
     else if (f.est != "parado") muda(f, "parado");
     return;
   }
   switch (f.est) {
-    case "dash":
-      f.vx = f.dir * (f.t < 10 ? 5.2 : 2.4);
-      if (f.t > 4) { const g = escolher(L, f); if (g && golpear(L, f, g)) return; }
-      if (f.t > 14) muda(f, "parado");
+    case "corre":
+      f.vx = f.lado * f.d.vel * 1.75;
+      if (f.fila) { const g = reconhecer(L, f); if (g) return golpear(L, f, g, g.prio == 1 ? g.id[2] : ""); }
+      if (f.novo & CIMA) { pular(L, f); f.vx *= 1.25; return; }
+      if (f.t > 9 && x != f.lado || Math.abs(o.x - f.x) < 40) muda(f, "parado");
       break;
+    case "recua": f.vx = f.dir * (f.t < 10 ? 5 : 2); if (f.t > 15) muda(f, "parado"); break;
     case "pulo":
       f.vy -= GRAVIDADE; f.y += f.vy;
       // A direção vale até um pouquinho depois do pulo, e o golpe apertado cedo espera a altura certa.
-      if (f.t < 6 && !f.vx) f.vx = b & DIR ? 2.35 : b & ESQ ? -2.35 : 0;
-      if (f.t < 9 && f.fila & (SOCO | CHUTE)) f.filaT = 8;
-      if (f.fila & (SOCO | CHUTE) && !f.usouAr && f.t >= 9 && f.y > 6) { f.usouAr = 1; const v = f.vy; golpear(L, f, f.fila & SOCO ? GOLPES.arSoco : GOLPES.arChute); f.vy = v; return; }
+      if (f.t < 6 && !f.vx) f.vx = x * 2.35;
+      if (f.fila) { if (f.t < 9) f.filaT = 7; const g = reconhecer(L, f); if (g && f.y > 6 && (f.t >= 8 || g.id == "aereo")) { const v = f.vy; golpear(L, f, g, g.prio == 1 ? g.id[2] : ""); f.vy = v; return; } }
       if (f.y <= 0) pousar(L, f);
       break;
     case "pousa": f.vx *= 0.5; if (f.t > 3) muda(f, "parado"); break;
     case "golpe": andarGolpe(L, f, o); break;
     case "dor": case "bloq":
-      f.vx *= 0.86;
-      if (f.t >= f.trava) { const bl = f.est == "bloq"; muda(f, bl && b & DEF ? "defesa" : "parado"); if (bl) f.t = 9; else f.sofre = 0; }
+      f.vx *= 0.86; if (f.est == "bloq") f.agachado = b & BAIXO ? 1 : 0;
+      if (f.t >= f.trava) { muda(f, "parado"); f.tonto = 0; }
       break;
     case "voa":
       f.vy -= GRAVIDADE; f.y += f.vy; f.vx *= 0.99;
       if (f.y <= 0) { f.y = 0; if (f.vy < -5 && !f.quicou) { f.quicou = 1; f.vy = 2.6; f.vx *= 0.6; aviso(L, "queda", { x: f.x, forte: 1 }); } else { f.vy = 0; muda(f, "caido"); aviso(L, "queda", { x: f.x }); } }
       break;
-    case "caido": f.vx *= 0.8; f.sofre = 0; if (f.t > 24 && f.vida > 0) muda(f, "levanta"); break;
+    case "caido": f.vx *= 0.8; f.sofre = f.noAr = f.danoCombo = 0; if (f.t > 24 && f.vida > 0) muda(f, "levanta"); break;
     case "levanta": f.vx = 0; if (f.t > 14) { muda(f, "parado"); f.inv = 14; } break;
-    case "preso": break;
   }
 }
 function pousar(L, f) { f.y = 0; f.vy = 0; muda(f, "pousa"); aviso(L, "pousa", { x: f.x }); }
 
 function andarGolpe(L, f, o) {
-  const g = f.g, fimAt = g.ini + g.at;
+  let g = f.g;
+  // Janela de botões juntos: o golpe recém-começado ainda pode virar um melhor.
+  if (!f.confirmado) {
+    const guarda = f.fila, gq = f.filaQ; f.fila = recentes(L, f) | (f.novo & ACOES4); f.filaQ = Math.max(...Object.values(f.ultB));
+    const m = f.fila ? reconhecer(L, f) : null; f.fila = guarda; f.filaQ = gq;
+    if (m && m.prio > g.prio) { const v = f.vy, t = f.t; golpear(L, f, m); f.vy = v; g = m; if (m.prio > 3) f.t = Math.min(t, 2); }
+    if (f.t >= quadros(JANELA.juntos)) { confirmar(L, f); if (L.parada) return; }
+  }
+  const fimAt = g.ini + g.at;
   if (g.sobe && f.t == g.ini) f.vy = g.sobe;
   if (g.ar || f.y > 0 || (g.sobe && f.t >= g.ini)) {
     f.vy -= GRAVIDADE; f.y += f.vy;
     if (f.y <= 0) { f.y = 0; f.vy = 0; if (g.ar) return pousar(L, f); if (g.sobe && f.t > g.ini + 4 && f.t < fimAt) f.t = fimAt; }
   }
   if (f.passo && f.t < g.ini) f.vx = f.lado * f.passo;
+  else if (g.fantasma && f.t >= g.ini && f.t < fimAt) f.vx = f.lado * f.foge * 5.2;
   else if (g.anda && f.t >= g.ini - 2 && f.t < fimAt) f.vx = f.lado * g.anda; else if (!g.ar) f.vx *= 0.75;
-  if (g.solta && f.t == g.ini) soltar(L, f, o, g.solta);
-  // Emenda: só depois de acertar (ou de bater na defesa).
-  if (f.acertos && f.fila && !L.parada) {
-    if (g.cancela && f.fila & PODER) { const e = escolher(L, f); if (e && golpear(L, f, e)) return; }
-    else if (g.prox && f.fila & (SOCO | CHUTE)) { const p = f.fila & CHUTE && g.id == "soco2" ? "final" : f.fila & CHUTE ? "chute" : g.prox; golpear(L, f, GOLPES[p]); return; }
+  if (g.carrega && f.t >= g.ini && f.t < fimAt) f.poder = Math.min(PODER_MAX, f.poder + 1.1);
+  if (g.solta && f.t == g.ini) soltar(L, f, o, g);
+  // Emendas: só depois de acertar ou de bater na defesa.
+  if (f.acertos) {
+    if (g.id == "agX" && f.b & CIMA && f.t < fimAt + 14 && o.est == "voa") { pular(L, f); f.vx = f.lado * 1.9; f.vy = 8.6; return; }
+    if (f.fila) {
+      const m = reconhecer(L, f);
+      if (m && m.prio > 2 && m.prio > g.prio && f.y <= 0) return golpear(L, f, m);
+      if (g.prio == 1) {
+        const l = LETRA[maior(f.fila)], c = f.cadeia + l;
+        if (g.ar) { if ("YBXA".indexOf(l) > "YBXA".indexOf(g.id[2])) { const v = Math.max(f.vy, 1.6); golpear(L, f, f.d.g["ar" + l], c); f.vy = v; return; } }
+        else if (f.d.sequencias.some((s) => s.startsWith(c))) { golpear(L, f, f.d.g[(f.b & BAIXO ? "ag" : "pe") + l], c); f.fecha = c.length > 2 && f.d.sequencias.includes(c) ? 1 : 0; return; }
+      }
+    }
   }
-  if (f.t >= fimAt + g.fim && f.y <= 0) muda(f, "parado");
+  if (f.t >= fimAt + (g.fim || 0) && f.y <= 0) muda(f, "parado");
 }
 
-// O que nasce de cada golpe de poder: ondas, caroços, bois, carros...
-function soltar(L, f, o, tipo) {
-  const s = f.lado, P = (p) => L.proj.push({ n: f.n, tipo, lado: s, t: 0, ult: -99, vezes: 1, inter: 7, vy: 0, vida: 130, trava: 18, emp: 3, especial: 1, x: f.x + s * 34, y: 40, w: 22, h: 22, cor: f.d.energia, ...p });
-  if (tipo == "joga") {
-    if (o.est == "preso") { muda(o, "voa"); o.quicou = 0; o.y = 26; o.vx = s * 4.6; o.vy = 4.4; ferir(L, f, o, 11, o.x, 44, { forte: 1, nome: "Agarrão", id: "agarrao" }); }
-    return;
-  }
-  if (tipo == "onda") P({ y: 0, w: 30, h: 38, vx: s * 3, dano: 8 });
-  if (tipo == "caroco") P({ y: 50, w: 14, h: 14, vx: s * 4.4, dano: 6.5, emp: 2.2 });
-  if (tipo == "axe") P({ y: 40, w: 26, h: 26, vx: s * 3.6, dano: 7.5 });
-  if (tipo == "perfume") P({ y: 24, w: 40, h: 50, vx: s * 1.9, dano: 3, vezes: 3, inter: 12, vida: 105, emp: 1.4 });
-  if (tipo == "farol") P({ y: 48, w: 44, h: 16, vx: s * 4.9, dano: 8 });
+// O que nasce de cada golpe: ondas, caroços, bois, carros...
+function soltar(L, f, o, g) {
+  const s = f.lado, n = g.forca || 2, tipo = g.solta;
+  const P = (p) => L.proj.push({ n: f.n, tipo, lado: s, t: 0, ult: -99, vezes: 1, inter: 7, vy: 0, vida: 130, trava: 18, emp: 3, especial: 1, x: f.x + s * 34, y: 40, w: 22, h: 22, cor: f.d.energia, golpe: g.id, ...p });
+  const k = [0, 0.82, 1.12, 1.2][n], d = [0, 0.78, 1, 0.52][n], ex = n == 3 ? { vezes: 3, inter: 6, ex: 1, derruba: 1 } : {}; // velocidade e dano por versão
+  const TIRO = {
+    onda: (p) => P({ y: 0, w: 30, h: 38, vx: s * 3 * k, dano: 8 * d, ...ex, tipo: "onda", ...p }),
+    caroco: (p) => P({ y: 50, w: 14, h: 14, vx: s * 4.4 * k, dano: 6.8 * d, emp: 2.2, ...ex, tipo: "caroco", ...p }),
+    axe: (p) => P({ y: 40, w: 26, h: 26, vx: s * 3.6 * k, dano: 7.6 * d, ...ex, tipo: "axe", ...p }),
+    perfume: (p) => P({ y: 24, w: 40, h: 50, vx: s * 1.9 * k, dano: 3 * (n == 3 ? 1.3 : d), vezes: 3, inter: 12, vida: 105, emp: 1.4, ...(n == 3 ? { ex: 1, vezes: 4 } : {}), tipo: "perfume", ...p }),
+    farol: (p) => P({ y: 48, w: 44, h: 16, vx: s * 4.9 * k, dano: 8 * d, ...ex, tipo: "farol", ...p }),
+  };
   const S = { super: 1, vida: 240 };
-  if (tipo == "pororoca") P({ ...S, x: s > 0 ? f.x - 60 : f.x + 60, y: 0, w: 70, h: 100, vx: s * 5.6, dano: 5.6, vezes: 6, inter: 6, emp: 5.4 });
-  if (tipo == "chuva") for (let i = 0; i < 13; i++) P({ ...S, x: lim(o.x + (L.rnd() - 0.5) * 150 * (i % 3 ? 1 : 0.15), PAREDE_E, PAREDE_D), y: 210 + i * 27, w: 24, h: 24, vx: 0, vy: -5.4, dano: 6.4, emp: 1.2 });
-  if (tipo == "boiada") for (let i = 0; i < 4; i++) P({ ...S, x: f.x - s * (90 + i * 116), y: 0, w: 60, h: 44, vx: s * 7.6, dano: 8.6, emp: 3.4, i });
-  if (tipo == "prisma" || tipo == "maverick") P({ ...S, x: f.x - s * 210, y: 0, w: 112, h: 42, vx: s * 8.2, dano: 10.5, vezes: 3, inter: 6, emp: 7 });
-  aviso(L, "solta", { tipo2: tipo, x: f.x + s * 30, y: 40, lado: s, sup: f.g && f.g.super });
+  if (tipo == "joga") { const a = f.d.agarra; if (o.est == "preso") { muda(o, "voa"); o.quicou = 0; o.y = 26; o.vx = s * a.vx; o.vy = a.vy; ferir(L, f, o, a.dano, o.x, 44, { forte: 1, id: "agarrao" }); } return; }
+  if (tipo == "escudo") { f.escudo = 150; aviso(L, "escudo", { n: f.n, x: f.x, y: 45, cor: f.d.energia }); return; }
+  if (TIRO[tipo]) TIRO[tipo]({});
+  if (tipo == "trio") for (let i = 0; i < 3; i++) TIRO[g.tipoTrio]({ ...S, x: f.x + s * (34 - i * 42), dano: g.tipoTrio == "perfume" ? 2.7 : 7.2, emp: 1.8 });
+  if (tipo == "bois") for (let i = 0; i < 2; i++) P({ ...S, tipo: "boiada", x: f.x - s * (90 + i * 110), y: 0, w: 60, h: 44, vx: s * 7, dano: 10.5, emp: 3.4, i });
+  if (tipo == "pororoca") P({ ...S, x: f.x - s * 60, y: 0, w: 70, h: 100, vx: s * 5.6, dano: 7.2, vezes: 7, inter: 6, emp: 5.4 });
+  if (tipo == "chuva") for (let i = 0; i < 15; i++) P({ ...S, x: lim(o.x + (L.rnd() - 0.5) * 150 * (i % 3 ? 1 : 0.15), PAREDE_E, PAREDE_D), y: 210 + i * 27, w: 24, h: 24, vx: 0, vy: -5.4, dano: 7.6, emp: 1.2 });
+  if (tipo == "boiada") for (let i = 0; i < 5; i++) P({ ...S, x: f.x - s * (90 + i * 116), y: 0, w: 60, h: 44, vx: s * 7.6, dano: 9.4, emp: 3.4, i });
+  if (tipo == "prisma" || tipo == "maverick") P({ ...S, x: f.x - s * 210, y: 0, w: 112, h: 42, vx: s * 8.2, dano: 12.5, vezes: 4, inter: 5, emp: 7 });
+  aviso(L, "solta", { tipo2: tipo == "trio" ? g.tipoTrio : tipo == "bois" ? "boiada" : tipo, x: f.x + s * 30, y: 40, lado: s, sup: g.super });
 }
 
 // Caixa do corpo de quem apanha.
-function corpo(f) { const h = f.est == "agacha" || (f.est == "defesa" && f.agachado) || (f.g && (f.g.id == "rasteira" || (f.g.id == "gancho" && f.t < 6))) ? 54 : 82; return [f.x - 13, f.x + 13, f.y, f.y + h * (f.d.esc / 1.1)]; }
+const baixou = (f) => f.est == "agacha" || ((f.est == "defesa" || f.est == "bloq") && f.agachado) || (f.g && /^ag[YXBA]$/.test(f.g.id) && !(f.g.id == "agX" && f.t > 6));
+function corpo(f) { return [f.x - 13, f.x + 13, f.y, f.y + (baixou(f) ? 54 : 82) * (f.d.esc / 1.1)]; }
 const encosta = (a, b) => a[0] < b[1] && a[1] > b[0] && a[2] < b[3] && a[3] > b[2];
 const intocavel = (f) => f.inv > 0 || f.est == "caido" || f.est == "levanta" || f.est == "preso" || f.vida <= 0;
+const ganha = (L, f, v) => { f.poder = Math.min(PODER_MAX, f.poder + v); };
 
 // Tira vida. O dano cai a cada golpe do mesmo combo, para ninguém vencer num combo só.
 function ferir(L, a, d, dano, x, y, g) {
-  d.sofre++; const v = dano * a.d.forca * L.dano[a.n] * Math.max(0.35, 1.08 - 0.08 * d.sofre);
-  d.vida = Math.max(0, d.vida - v); d.flash = 5;
-  a.poder = Math.min(PODER_MAX, a.poder + (g.especial ? 2 : 2.5 + v * 0.8)); d.poder = Math.min(PODER_MAX, d.poder + v * 0.7);
+  d.sofre++; const v = dano * a.d.forca * L.dano[a.n] * Math.max(0.3, 1.1 - 0.1 * d.sofre);
+  d.vida = Math.max(0, d.vida - v); d.danoCombo += v; d.flash = 5;
+  if (!g.super) ganha(L, a, g.especial ? 6 : 5 + v * 1.1); ganha(L, d, v * 1.2);
   a.stat.golpes++; a.stat.dano += v; a.stat.combo = Math.max(a.stat.combo, d.sofre);
-  aviso(L, "acerto", { n: a.n, x, y, forte: g.forte || g.especial, sup: g.super, combo: d.sofre, golpe: g.id, cor: a.d.energia, dano: v, lado: a.lado });
-  if (L.treino && d.vida < 12) d.vida = VIDA;
-  if (d.vida <= 0) { muda(d, "voa"); d.quicou = 0; d.vx = a.lado * 3.6; d.vy = 6.4; d.y = Math.max(d.y, 1); L.parada = 16; L.fase = "ko"; L.t = 0; aviso(L, "ko", { x: d.x, y: d.y + 45, n: d.n }); }
+  aviso(L, "acerto", { n: a.n, x, y, forte: g.forte || g.especial, sup: g.super, combo: d.sofre, total: d.danoCombo, golpe: g.golpe || g.id, cadeia: a.est == "golpe" ? a.cadeia : "", cor: a.d.energia, dano: v, lado: a.lado });
+  if (L.treino && d.vida < 12) d.vida = 12;
+  if (d.vida <= 0) { muda(d, "voa"); d.quicou = 0; d.vx = a.lado * 3.6; d.vy = 6.4; d.y = Math.max(d.y, 1); L.parada = 16; L.fase = "ko"; L.t = 0; aviso(L, "ko", { x: d.x, y: d.y + 45, n: d.n, sup: g.super }); }
 }
-function acertar(L, a, d, g, x, y, sentido) {
+function defende(d, g) {
+  if (d.y > 0 || !tras(d) || !(LIVRE[d.est] || d.est == "bloq")) return false;
+  const baixo = d.b & BAIXO; return g.baixo ? !!baixo : g.alto ? !baixo : true;
+}
+function acertar(L, a, d, g, x, y, sentido, longe) {
   if (intocavel(d) || L.fase != "luta") return false;
   if (g.agarra) {
     if (d.y > 0 || d.est == "dor" || d.est == "bloq" || d.est == "voa") return false;
-    muda(d, "preso"); d.vx = 0; d.lado = -a.lado; muda(a, "golpe"); a.g = GOLPES.joga; a.vx = 0; aviso(L, "agarrou", { x, y }); return true;
+    muda(d, "preso"); d.vx = 0; d.lado = -a.lado; muda(a, "golpe"); a.g = a.d.g.joga; a.confirmado = 1; a.serie++; a.acertos = 0; a.vx = 0; aviso(L, "agarrou", { x, y }); return true;
   }
-  const defende = (d.est == "defesa" || d.est == "bloq") && (d.lado == -sentido);
-  if (defende) {
-    const perfeita = d.est == "defesa" && d.t <= 7;
-    if (perfeita) { d.poder = Math.min(PODER_MAX, d.poder + 12); d.stat.perfeitas++; L.parada = 9; a.vx = -a.lado * 3; }
-    else { d.poder = Math.min(PODER_MAX, d.poder + 2); if (g.especial) d.vida = Math.max(1, d.vida - g.dano * 0.14 * L.dano[a.n]); d.vx = sentido * (g.emp * 0.9 + 0.6); L.parada = g.forte ? 6 : 4; }
-    muda(d, "bloq"); d.trava = perfeita ? 3 : Math.max(8, g.trava - 5);
+  // Contra-ataque: pega o golpe no ar e devolve.
+  if (d.est == "golpe" && d.g.contra && d.t >= d.g.ini && d.t < d.g.ini + d.g.at && !g.super) {
+    d.lado = a.x >= d.x ? 1 : -1; d.inv = 24; ganha(L, d, 15); L.parada = 14; aviso(L, "contra", { n: d.n, x, y, cor: d.d.energia });
+    if (!longe) { muda(a, "dor"); a.trava = 30; a.vx = 0; a.y = 0; golpear(L, d, d.d.g.revide); d.confirmado = 1; }
+    return true;
+  }
+  if (defende(d, g)) {
+    if (g.quebra) { muda(d, "dor"); d.trava = 50; d.tonto = 1; d.vx = sentido * 1.2; L.parada = 12; aviso(L, "quebrou", { n: d.n, x, y }); return true; }
+    const perfeita = d.est != "bloq" && d.trasT <= 7;
+    if (perfeita) { ganha(L, d, 30); d.stat.perfeitas++; L.parada = 9; if (!longe) a.vx = -a.lado * 3; }
+    else { ganha(L, d, 5); if (g.especial) d.vida = Math.max(1, d.vida - g.dano * 0.14 * L.dano[a.n]); d.vx = sentido * (g.emp * 0.9 + 0.6); L.parada = g.forte ? 6 : 4; }
+    ganha(L, a, 2); muda(d, "bloq"); d.trava = perfeita ? 3 : Math.max(8, g.trava - 5); d.agachado = d.b & BAIXO ? 1 : 0;
     aviso(L, "defendeu", { n: d.n, x, y, perfeita }); return true;
   }
-  const ultimo = g.derrubaFim && a.acertos >= g.vezes - 1;
-  L.parada = g.super ? 5 : g.forte || g.especial ? 8 : 5;
-  if (g.lanca || g.derruba || ultimo || d.y > 0 || d.sofre >= 7 || (g.super && !g.derrubaFim)) {
-    const jaVoava = d.est == "voa"; muda(d, "voa"); d.quicou = 0; d.vy = jaVoava ? 3.6 : g.lanca || (g.super ? 5 : 4.2); d.y = Math.max(d.y, 1); d.vx = sentido * g.emp * 0.8;
-    if (d.sofre >= 5 && !g.super) d.inv = 30; // chega de apanhar no ar
-  } else { muda(d, "dor"); d.trava = g.trava; d.baixa = y < 40 ? 1 : 0; d.vx = g.puxa ? 0 : sentido * g.emp; }
+  if (d.escudo > 0 && !g.super && !g.quebra) { d.escudo = 0; d.vida = Math.max(1, d.vida - g.dano * 0.3); L.parada = 7; aviso(L, "defendeu", { n: d.n, x, y, escudo: 1 }); return true; }
+  const fecha = a.est == "golpe" && a.fecha && !longe, ultimo = g.derrubaFim && a.acertos >= g.vezes - 1, noAr = d.y > 0;
+  L.parada = g.super ? 5 : g.forte || g.especial || fecha ? 8 : 5;
+  if (g.lanca || g.derruba || ultimo || fecha || noAr || d.sofre >= 9 || (g.super && !g.derrubaFim)) {
+    const jaVoava = d.est == "voa"; muda(d, "voa"); d.quicou = 0; if (noAr) d.noAr++; d.vy = jaVoava ? 4.2 - d.noAr * 0.35 : g.lanca || (g.super ? 5 : 4.2); d.y = Math.max(d.y, 1); d.vx = sentido * g.emp * (jaVoava ? 0.55 : 0.8);
+    if ((d.noAr >= 5 || d.sofre >= 9) && !g.super) d.inv = 40; // chega de apanhar: nenhum combo é infinito
+  } else { muda(d, "dor"); d.tonto = 0; d.trava = g.trava; d.baixa = y < 40 ? 1 : 0; d.vx = g.puxa ? 0 : sentido * g.emp; }
   if (g.puxa) { const ate = a.x + a.lado * 40; d.vx = (ate - d.x) * 0.142; d.lado = -a.lado; }
-  ferir(L, a, d, g.dano, x, y, g);
+  if (fecha) aviso(L, "combo", { n: a.n, seq: a.cadeia });
+  ferir(L, a, d, g.dano * (fecha ? 1.3 : 1), x, y, g);
   return true;
 }
 
@@ -401,11 +641,11 @@ function passo(L, a, b) {
   if (L.fase != "luta" && L.fase != "intro") a = b = 0;
   ler(L, p, a); ler(L, s, b);
   if (L.parada > 0) { L.parada--; return; }
-  if (L.escuro > 0) L.escuro--;
+  if (L.escuro > 0) L.escuro--; if (L.energiaInfinita) p.poder = PODER_MAX;
   atualizar(L, p, s); atualizar(L, s, p);
   // Andar, não atravessar o outro e não sair da arena.
   for (const f of L.l) f.x += f.vx;
-  if (Math.abs(p.y - s.y) < 60 && ![p, s].some((f) => f.est == "preso" || f.est == "caido" || f.est == "voa" || (f.g && f.g.roda))) {
+  if (Math.abs(p.y - s.y) < 60 && ![p, s].some((f) => f.est == "preso" || f.est == "caido" || f.est == "voa" || (f.g && (f.g.roda || (f.g.fantasma && f.t < 22))))) {
     const dx = s.x - p.x, falta = 38 - Math.abs(dx);
     if (falta > 0) { const k = (dx || (p.lado)) > 0 ? 1 : -1; p.x -= k * falta / 2; s.x += k * falta / 2; }
   }
@@ -414,14 +654,14 @@ function passo(L, a, b) {
   for (const f of L.l) if (f.est == "golpe" && f.g.id == "joga" && f.t < 16) { const o = L.l[1 - f.n]; if (o.est == "preso") { o.x = lim(f.x + f.lado * 32, PAREDE_E, PAREDE_D); o.y = f.t > 9 ? (f.t - 9) * 4 : 0; } }
   for (const f of L.l) if (f.est == "preso" && L.l[1 - f.n].est != "golpe") muda(f, "parado"), f.y = 0;
   // Golpes que encostam.
-  for (const f of L.ordem = L.q % 2 ? [p, s] : [s, p]) {
+  for (const f of L.q % 2 ? [p, s] : [s, p]) {
     const g = f.g, o = L.l[1 - f.n]; if (f.est != "golpe" || !g.cx || g.solta || f.t < g.ini || f.t >= g.ini + g.at) continue;
     if (f.acertos >= (g.vezes || 1) || f.t - f.ultAc < (g.inter || 99)) continue;
     const e = f.d.esc / 1.1, c = f.lado > 0 ? [f.x + g.cx[0] * e, f.x + g.cx[1] * e] : [f.x - g.cx[1] * e, f.x - g.cx[0] * e];
     const caixa = [c[0], c[1], f.y + g.cy[0] * e, f.y + g.cy[1] * e], k = corpo(o);
     if (encosta(caixa, k)) {
-      const x = lim(f.x + f.lado * g.cx[1] * 0.8, k[0], k[1]), y = lim((caixa[2] + caixa[3]) / 2, k[2] + 6, k[3] - 4);
-      if (acertar(L, f, o, g, x, y, g.giro ? (o.x >= f.x ? 1 : -1) : f.lado)) { f.acertos++; f.ultAc = f.t; }
+      const x = lim(f.x + f.lado * g.cx[1] * 0.8, k[0], k[1]), y = lim((caixa[2] + caixa[3]) / 2, k[2] + 6, k[3] - 4), serie = f.serie;
+      if (acertar(L, f, o, g, x, y, g.giro ? (o.x >= f.x ? 1 : -1) : f.lado) && f.serie == serie) { f.acertos++; f.ultAc = f.t; }
     }
   }
   // Coisas voando.
@@ -429,95 +669,123 @@ function passo(L, a, b) {
     q.t++; q.x += q.vx; q.y += q.vy; q.vida--;
     if (q.y < -10 || q.x < -160 && q.vx < 0 || q.x > MUNDO + 160 && q.vx > 0) q.vida = 0;
     if (q.tipo == "chuva" && q.y <= 2 && q.vida > 0) { q.vida = 0; aviso(L, "estoura", { x: q.x, y: 4, cor: q.cor }); }
+    if (!q.super && (q.x < PAREDE_E - 60 || q.x > PAREDE_D + 60)) q.vida = 0;
     if (q.vida <= 0) continue;
     const c = [q.x - q.w / 2, q.x + q.w / 2, q.y, q.y + q.h], o = L.l[1 - q.n];
-    for (const r of L.proj) if (r.n != q.n && r.vida > 0 && !q.super && !r.super && encosta(c, [r.x - r.w / 2, r.x + r.w / 2, r.y, r.y + r.h])) { q.vida = r.vida = 0; aviso(L, "estoura", { x: (q.x + r.x) / 2, y: q.y + 14, cor: q.cor }); }
+    for (const r of L.proj) if (r.n != q.n && r.vida > 0 && !q.super && !r.super && encosta(c, [r.x - r.w / 2, r.x + r.w / 2, r.y, r.y + r.h])) { const qe = q.ex, re = r.ex; if (!qe || re) q.vida = 0; if (!re || qe) r.vida = 0; aviso(L, "estoura", { x: (q.x + r.x) / 2, y: q.y + 14, cor: q.cor }); }
     if (q.vida > 0 && q.vezes > 0 && q.t - q.ult >= q.inter && encosta(c, corpo(o))) {
-      const a = L.l[q.n], g = { ...q, id: q.super ? "sup" : "esp1", cx: 0 };
-      if (acertar(L, a, o, g, o.x - q.lado * 8, lim(q.y + q.h / 2, 12, 70) + o.y * 0.6, q.vx ? q.lado : -o.lado)) { q.vezes--; q.ult = q.t; if (!q.vezes && !["boiada", "pororoca", "prisma", "maverick"].includes(q.tipo)) { q.vida = 0; aviso(L, "estoura", { x: q.x, y: q.y + q.h / 2, cor: q.cor }); } }
+      const a = L.l[q.n], g = { ...q, id: q.golpe, cx: 0 };
+      if (acertar(L, a, o, g, o.x - q.lado * 8, lim(q.y + q.h / 2, 12, 70) + o.y * 0.6, q.vx ? q.lado : -o.lado, 1)) { q.vezes--; q.ult = q.t; if (!q.vezes && !["boiada", "pororoca", "prisma", "maverick"].includes(q.tipo)) { q.vida = 0; aviso(L, "estoura", { x: q.x, y: q.y + q.h / 2, cor: q.cor }); } }
     }
   }
   L.proj = L.proj.filter((q) => q.vida > 0);
   // Relógio e fim de round.
   if (L.fase == "luta") {
-    if (L.treino) { L.l.forEach((f) => { if (f.est == "parado" && f.vida < VIDA && L.q % 3 == 0 && f.t > 40) f.vida = Math.min(VIDA, f.vida + 2); }); p.poder = PODER_MAX * (L.poderCheio ? 1 : 0) || Math.max(p.poder, 40); }
+    if (L.treino) { for (const f of L.l) if (LIVRE[f.est] && f.vida < VIDA && f.t > 40) f.vida = Math.min(VIDA, f.vida + 0.7); }
     else if (--L.tempo <= 0) { L.fase = "tempo"; L.t = 0; aviso(L, "tempo", {}); }
   } else if (L.fase == "ko" || L.fase == "tempo") {
     if (++L.t == 70) {
       const v = p.vida == s.vida ? -1 : p.vida > s.vida ? 0 : 1;
-      if (v >= 0) { const f = L.l[v]; f.vitorias++; if (f.y <= 0) muda(f, "vence"); else f.vencer = 1; }
+      if (v >= 0) L.l[v].vitorias++;
       L.ganhouRound = v; aviso(L, "fimRound", { v, perfeito: v >= 0 && L.l[v].vida >= VIDA });
     }
-    for (const f of L.l) if (L.t > 70 && f.n == L.ganhouRound && (f.est == "parado" || f.est == "pousa")) muda(f, "vence");
+    if (L.t >= 70 && L.ganhouRound >= 0) for (const f of L.l) if (LIVRE[f.est] || f.est == "pousa") muda(f, f.n == L.ganhouRound ? "vence" : "perde");
     if (L.t > 190) { const v = L.l.findIndex((f) => f.vitorias >= 2); if (v >= 0) { L.fase = "acabou"; L.vencedor = v; aviso(L, "acabou", { v }); } else novoRound(L); }
   }
 }
 
 // =====================================================================
-// 3. ADVERSÁRIO: o computador aperta os mesmos botões que uma pessoa.
-// Ele não lê o futuro: só reage depois de "reage" quadros, e às vezes erra.
+// 3. ADVERSÁRIO: o computador aperta os mesmos botões que uma pessoa,
+// com os mesmos movimentos. Só reage depois de "reage" quadros e às vezes erra.
 // =====================================================================
 const FR = 1024, TR = 2048; // "para a frente" e "para trás", viram ESQ ou DIR na hora
 const NIVEIS = [
-  { nome: "Fácil",   reage: 22, defende: 0.18, combo: 0.15, especial: 0.25, ataca: 0.35, pausa: [30, 74], antiar: 0.1, dano: 0.62 },
-  { nome: "Normal",  reage: 14, defende: 0.42, combo: 0.5,  especial: 0.5,  ataca: 0.6,  pausa: [10, 34], antiar: 0.35, dano: 0.85 },
-  { nome: "Difícil", reage: 9,  defende: 0.66, combo: 0.82, especial: 0.75, ataca: 0.8,  pausa: [3, 16],  antiar: 0.65, dano: 1 },
-  { nome: "Chefe",   reage: 7,  defende: 0.74, combo: 0.9,  especial: 0.9,  ataca: 0.85, pausa: [2, 12],  antiar: 0.75, dano: 1.05 },
+  { nome: "Fácil",   reage: 22, defende: 0.18, combo: 0.12, especial: 0.2,  ataca: 0.32, pausa: [32, 78], antiar: 0.1,  dano: 0.6 },
+  { nome: "Normal",  reage: 14, defende: 0.42, combo: 0.5,  especial: 0.45, ataca: 0.6,  pausa: [12, 36], antiar: 0.35, dano: 0.85 },
+  { nome: "Difícil", reage: 9,  defende: 0.66, combo: 0.82, especial: 0.7,  ataca: 0.8,  pausa: [4, 17],  antiar: 0.65, dano: 1 },
+  { nome: "Chefe",   reage: 7,  defende: 0.74, combo: 0.9,  especial: 0.85, ataca: 0.85, pausa: [3, 13],  antiar: 0.75, dano: 1.05 },
 ];
+// Movimentos escritos como uma pessoa faria: [botões, quadros]. O treino usa os mesmos para demonstrar.
+const DIRECAO = { 1: BAIXO | TR, 2: BAIXO, 3: BAIXO | FR, 4: TR, 5: 0, 6: FR, 8: CIMA };
+const DA_LETRA = { Y: BY, X: BX, B: BB, A: BA };
+function fazerComando(id) {
+  const c = COMANDOS.find((c) => c.golpe == id);
+  if (c) { const s = { "66": "656", "22": "252" }[c.seq] || c.seq, u = DIRECAO[s[s.length - 1]]; return [[0, 2], ...[...s].slice(0, -1).map((d) => [DIRECAO[d], 3]), [u, 2], [u | c.bot, 3], [0, 3]]; }
+  const j = JUNTOS.find((j) => j[1] == id); if (j) return [[0, 2], [j[0], 3], [0, 3]];
+  if (id == "combo:aereo") return [[BAIXO, 3], [BAIXO | BX, 3], [BAIXO, 9], [CIMA | FR, 14], [0, 6], [BY, 3], [0, 9], [BB, 3], [0, 9], [BA, 3], [0, 3]];
+  if (id == "combo:poder") return [...fazerComando("combo:YX").slice(0, 3), [0, 6], ...fazerComando("projX").slice(1)];
+  if (id.startsWith("combo:")) return [...id.slice(6)].flatMap((l) => [[DA_LETRA[l], 3], [0, { Y: 7, B: 8, X: 13, A: 14 }[l]]]);
+  const p = id.slice(0, 2), b = DA_LETRA[id[2]]; return p == "ag" ? [[BAIXO, 6], [BAIXO | b, 3], [BAIXO, 6]] : p == "ar" ? [[CIMA | FR, 4], [0, 12], [b, 3], [0, 4]] : [[b, 3], [0, 3]];
+}
+function virar(b, f) { const d = f.lado > 0; if (b & FR) b = b & ~FR | (d ? DIR : ESQ); if (b & TR) b = b & ~TR | (d ? ESQ : DIR); return b; }
+
 function novaIA(nivel, semente) { return { p: NIVEIS[nivel], r: sorteio(semente || 7), fila: [], viu: -1, seg: -1, viuP: null, chato: 0 }; }
 
 function pensar(ia, L, n) {
   const f = L.l[n], o = L.l[1 - n], p = ia.p, r = ia.r;
   if (L.fase != "luta") { ia.fila = []; return 0; }
-  const d = Math.abs(f.x - o.x), faz = (...m) => { ia.fila = m.map((x) => x.slice()); };
+  const d = Math.abs(f.x - o.x), faz = (...m) => { ia.fila = m.map((x) => x.slice()); }, cmd = (id) => faz(...fazerComando(id));
   // Reagir a um golpe de perto.
-  if (o.est == "golpe" && ia.viu != o.serie && o.t >= Math.min(p.reage, 30)) {
+  if (o.est == "golpe" && ia.viu != o.serie && o.t >= p.reage && o.g.dano !== undefined) {
     ia.viu = o.serie; const g = o.g, resta = g.ini + g.at - o.t;
-    if (d < (g.cx ? g.cx[1] : 60) + 40 && resta > 0 && r() < p.defende) faz([DEF, resta + 5]);
-    else if (resta <= 0 && d < 60 && r() < p.combo) faz([SOCO, 2], [0, 3]); // errou, castiga
+    if (d < (g.cx ? g.cx[1] : 60) + 40 && resta > 0 && r() < p.defende) {
+      if (g.quebra) faz([BY, 2], [0, 4]); // o quebra-defesa se castiga com um soco rápido
+      else if (r() < p.especial * 0.12) cmd("contra"); else faz([TR | (g.baixo ? BAIXO : 0), resta + 5]);
+    } else if (resta <= 0 && d < 66 && r() < p.combo) faz([BY, 2], [0, 3]); // errou, castiga
   }
   // Coisa voando na direção dele.
   const q = L.proj.find((q) => q.n != n && ia.viuP != q && Math.abs(q.x - f.x) < 95 && q.t > p.reage * 0.6);
-  if (q) { ia.viuP = q; if (r() < p.defende + 0.15) q.super || r() < 0.55 ? faz([DEF, q.super ? 60 : 26]) : faz([CIMA | FR, 3], [0, 22], [CHUTE, 2]); }
-  // Pulou em cima: gancho ou poder que sobe.
-  if (o.y > 20 && o.vy < 1 && d < 66 && f.est != "golpe" && ia.viuAr != o.serie * 1000 + L.round) { ia.viuAr = o.serie * 1000 + L.round; if (r() < p.antiar) faz([BAIXO | SOCO, 2], [0, 4]); }
-  // Acertou: emenda.
-  if (f.est == "golpe" && f.acertos && ia.seg != f.serie) {
+  if (q) { ia.viuP = q; if (r() < p.defende + 0.15) q.super || r() < 0.55 ? faz([TR, q.super ? 60 : 26]) : faz([CIMA | FR, 3], [0, 14], [BA, 2]); }
+  // Pulou em cima: gancho ou golpe que sobe.
+  const salto = L.round * 1e6 + o.serie;
+  if (o.y > 20 && o.vy < 1 && d < 66 && f.est != "golpe" && o.est != "voa" && ia.viuAr != salto) { ia.viuAr = salto; if (r() < p.antiar) r() < p.especial * 0.5 ? cmd("sobe") : faz([BAIXO, 1], [BAIXO | BX, 2], [0, 4]); }
+  // Acertou: emenda um combo conhecido ou um especial.
+  if (f.est == "golpe" && f.acertos && ia.seg != f.serie && f.g.prio == 1 && !f.g.ar) {
     ia.seg = f.serie;
-    if (r() < p.combo) { const pod = f.poder >= CUSTO_ESPECIAL && r() < p.especial * 0.5; if (f.g.prox && !(pod && f.g.id == "soco2")) faz([0, 1], [SOCO, 2]); else if (f.g.cancela && pod) faz([0, 1], [PODER | (r() < 0.6 ? FR : 0), 2]); }
+    if (r() < p.combo) {
+      const op = f.d.sequencias.filter((s) => s.startsWith(f.cadeia) && s.length > f.cadeia.length);
+      if (f.g.id == "agX") faz(...fazerComando("combo:aereo").slice(3));
+      else if (f.poder >= PODER_MAX && r() < p.especial * 0.5) cmd("supremo");
+      else if (op.length && r() > p.especial * 0.25) faz([0, 1], [DA_LETRA[op[r() * op.length | 0][f.cadeia.length]], 2]);
+      else if (r() < p.especial) cmd(["giroB", "sobe", "projX", "investe"][r() * 4 | 0]);
+    }
   }
   if (!ia.fila.length) decidir();
   const m = ia.fila[0]; if (!m) return 0;
   if (--m[1] <= 0) ia.fila.shift();
-  let b = m[0]; const dir = f.lado > 0;
-  if (b & FR) b = b & ~FR | (dir ? DIR : ESQ); if (b & TR) b = b & ~TR | (dir ? ESQ : DIR);
-  return b;
+  return virar(m[0], f);
 
   function decidir() {
-    if (!["parado", "anda", "agacha", "defesa"].includes(f.est)) return;
+    if (!LIVRE[f.est]) return;
     const pausa = () => p.pausa[0] + (r() * (p.pausa[1] - p.pausa[0]) | 0), x = r();
     if (o.est == "caido" || o.est == "levanta") return faz(d < 60 ? [TR, 10] : d > 110 ? [FR, 8] : [0, 10]);
-    if (f.poder >= PODER_MAX && r() < p.especial * 0.5 && d < 260 && o.est != "defesa") return faz([0, 1], [PODER, 2], [0, 10]);
-    if (r() > p.ataca) return faz(x < 0.4 ? [0, pausa()] : x < 0.65 ? [TR, 10 + pausa() / 2] : x < 0.85 ? [FR, 12] : [DEF, 14]);
+    if (f.poder >= PODER_MAX && d < 170 && r() < p.especial * 0.35) return cmd("supremo");
+    if (f.poder >= NIVEL * 2 && d < 170 && r() < p.especial * 0.07) return cmd("superesp");
+    if (r() > p.ataca) return faz(x < 0.4 ? [0, pausa()] : x < 0.65 ? [TR, 8 + pausa() / 2 | 0] : x < 0.85 ? [FR, 10] : [BAIXO | TR, 14]);
     if (o.est == "defesa" || o.est == "bloq") ia.chato++; else ia.chato = Math.max(0, ia.chato - 0.3);
     if (d < 66) {
-      if (ia.chato > 1.5 && r() < 0.7) { ia.chato = 0; return faz([FR, 4], [DEF, 1], [DEF | SOCO, 2], [0, 4]); }
-      if (x < 0.5) return faz([SOCO, 2], [0, 4]);
-      if (x < 0.66) return faz([CHUTE, 2], [0, 6]);
-      if (x < 0.8) return faz([BAIXO | CHUTE, 2], [0, 6]);
-      if (x < 0.88) return faz([DEF, 1], [DEF | SOCO, 2], [0, 6]);
-      return faz([TR, 6], [0, 2], [TR, 3], [0, pausa()]);
+      if (ia.chato > 1.5 && r() < 0.7) { ia.chato = 0; return r() < 0.6 ? cmd("agarrao") : cmd("quebra"); }
+      if (x < 0.36) return faz([BY, 2], [0, 4]);
+      if (x < 0.52) return faz([BB, 2], [0, 4]);
+      if (x < 0.62) return faz([BA, 2], [0, 7]);
+      if (x < 0.72) return faz([BAIXO, 1], [BAIXO | BB, 2], [0, 4]);
+      if (x < 0.79) return faz([BAIXO, 1], [BAIXO | BA, 2], [0, 7]);
+      if (x < 0.85) return cmd("agarrao");
+      if (x < 0.85 + p.especial * 0.1) return cmd(["bracos", "pernas", "giroB"][r() * 3 | 0]);
+      return faz([TR, 6], [0, pausa()]);
     }
     if (d < 108) {
-      if (x < 0.3) return faz([CHUTE, 2], [0, 8]);
-      if (x < 0.62) return faz([FR, 4], [SOCO, 2], [0, 3]);
-      if (x < 0.62 + p.especial * 0.2 && f.poder >= CUSTO_ESPECIAL) return faz([FR, 2], [FR | PODER, 2], [0, 8]);
-      if (x < 0.9) return faz([CIMA | FR, 3], [0, 12], [r() < 0.6 ? CHUTE : SOCO, 2], [0, 4]);
+      if (x < 0.22) return faz([BA, 2], [0, 8]);
+      if (x < 0.38) return faz([BX, 2], [0, 8]);
+      if (x < 0.62) return faz([FR, 4], [BY, 2], [0, 3]);
+      if (x < 0.62 + p.especial * 0.22) return cmd(["giroA", "investe", "voa", "aereo"][r() * 4 | 0]);
+      if (x < 0.92) return faz([CIMA | FR, 3], [0, 12], [r() < 0.6 ? BA : BX, 2], [0, 4]);
       return faz([TR, 10]);
     }
-    if (f.poder >= CUSTO_ESPECIAL && d < 300 && x < p.especial * 0.5) return faz([0, 1], [PODER, 2], [0, pausa()]);
+    if (x < p.especial * 0.42) return cmd(f.poder >= NIVEL && r() < 0.3 ? "proj2" : r() < 0.5 ? "projY" : "projX");
+    if (x < p.especial * 0.48) return cmd("defende");
     if (x < 0.55) return faz([FR, 2], [0, 2], [FR, 12]);
-    if (x < 0.68 && d < 170) return faz([CIMA | FR, 3], [0, 14], [CHUTE, 2]);
+    if (x < 0.68) return faz([CIMA | FR, 3], [0, 14], [BA, 2]);
     return faz([FR, 14 + (r() * 16 | 0)]);
   }
 }
@@ -577,6 +845,20 @@ const POSES = {
   lacoP:      [-3, 31, -6, 0, -4, 27, 16, 4, -15, 0, 13, 0, 0],
   gritou:     [0, 31, -10, -14, 16, 24, -14, 24, -16, 0, 16, 0, 0],
   abre:       [0, 32, 6, 0, 28, 4, -26, 6, -10, 0, 12, 0, 0],
+  chuteB:     [5, 32, -8, 4, -6, 5, 15, 6, 42, 26, 0, 0, 0],
+  agSocoP:    [-2, 17, 14, 4, 4, 4, 14, 3, -13, 0, 13, 0, 0],
+  agSoco:     [3, 17, 26, 0, 8, 4, 30, 2, -14, 0, 15, 0, 0],
+  agChute:    [-3, 15, -10, 10, 2, -8, 14, 6, 41, 5, 4, 0, 0],
+  arSocoY:    [0, 35, 16, 2, 6, 4, 27, -8, -10, 16, 8, 22, 0],
+  arJoelho:   [0, 35, 4, 6, -8, 8, 14, 10, 20, 30, -6, 12, 0],
+  quebraP:    [-7, 29, -18, -4, -18, 16, 8, 10, -18, 0, 14, 0, 0],
+  contra:     [-3, 28, 4, 6, 18, 12, 20, -6, -16, 0, 14, 0, 0],
+  carrega:    [0, 25, -4, -10, 12, -14, -10, -14, -18, 0, 18, 0, 0],
+  corre1:     [4, 30, 26, 0, 16, 2, -8, -8, -22, 10, 22, 2, 0],
+  corre2:     [4, 33, 26, 0, 6, -6, 4, -6, 0, 12, 2, 0, 0],
+  corre3:     [4, 30, 26, 0, -8, -8, 16, 2, 22, 2, -22, 10, 0],
+  corre4:     [4, 33, 26, 0, 4, -6, 6, -6, 2, 0, 0, 12, 0],
+  perde:      [-2, 17, 34, 26, 9, -16, 13, -15, -14, 0, 9, 0, 0],
   vence:      [0, 34, -5, -10, 10, 28, -14, -14, -8, 0, 9, 0, 0],
   vence2:     [0, 32, -3, -6, 12, 25, -13, -13, -9, 0, 10, 0, 0],
 };
@@ -585,11 +867,12 @@ const POSES = {
 const cor3 = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
 const u32 = (r, g, b, a = 255) => (a << 24 | lim(b, 0, 255) << 16 | lim(g, 0, 255) << 8 | lim(r, 0, 255)) >>> 0;
 const memoTons = {};
-function tons(h) {
-  return memoTons[h] ??= [[0.26, 0.32], [0.5, 0.2], [0.78, 0.07], [1, 0], [1.22, -0.12]].map(([k, m], i) => {
+// O segundo número é o material: 1 pele, 2 pano, 3 couro, 4 metal, 5 cabelo.
+function tons(h, m = 2) {
+  return memoTons[h + m] ??= Object.assign([[0.26, 0.32], [0.5, 0.2], [0.78, 0.07], [1, 0], [1.22, -0.12]].map(([k, m], i) => {
     const c = cor3(h), s = m > 0 ? [48, 24, 78] : [255, 236, 190], w = Math.abs(m);
     return u32(...c.map((v, j) => Math.round(lim(v * k, 0, 255) * (1 - w) + s[j] * w)));
-  });
+  }), { m });
 }
 const TRAMA = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v / 16 - 0.47));
 
@@ -598,9 +881,12 @@ class Folha {
     this.c = document.createElement("canvas"); this.c.width = SW; this.c.height = SH; this.g = this.c.getContext("2d");
     this.img = this.g.createImageData(SW, SH); this.px = new Uint32Array(this.img.data.buffer);
     this.s = document.createElement("canvas"); this.s.width = SW; this.s.height = SH; this.sg = this.s.getContext("2d");
-    this.luz = [0.5, -0.6, 0.62];
+    this.luz = [0.5, -0.6, 0.62]; this.lado = 1; this.id = 0;
+    this.n = document.createElement("canvas"); this.n.width = SW; this.n.height = SH; this.ng = this.n.getContext("2d"); this.nimg = this.ng.createImageData(SW, SH); this.np = new Uint32Array(this.nimg.data.buffer);
   }
-  limpa() { this.px.fill(0); this.x0 = SW; this.x1 = 0; this.y0 = SH; this.y1 = 0; }
+  // Mapa de normais: para que lado o pixel olha, e no azul quem é e de que material.
+  norma(i, nx, ny, m) { this.np[i] = (255 << 24 | (192 + this.id * 32 + (m || 2) * 4) << 16 | (ny * 0.5 + 0.5) * 255 << 8 | (nx * this.lado * 0.5 + 0.5) * 255) >>> 0; }
+  limpa() { this.px.fill(0); this.np.fill(0); this.x0 = SW; this.x1 = 0; this.y0 = SH; this.y1 = 0; }
   ponto(x, y, c) { x |= 0; y |= 0; if (x >= 0 && y >= 0 && x < SW && y < SH) this.px[y * SW + x] = c; }
   // Cápsula: um tubo com luz. É a peça de braço, perna, tronco e cabeça.
   tubo(x0, y0, r0, x1, y1, r1, T, borda = 1, molde) {
@@ -612,7 +898,7 @@ class Folha {
       if (d2 > r * r) continue;
       const nx = ex / r, ny = ey / r, l = nx * lx + ny * ly + Math.sqrt(1 - nx * nx - ny * ny) * lz + TRAMA[(y & 3) << 2 | x & 3] * 0.13;
       let i = l < 0.02 ? 1 : l < 0.5 ? 2 : l < 0.9 ? 3 : 4; if (borda && d2 > (r - 1) * (r - 1) && l < 0.42) i = 0;
-      const c = molde ? molde(x, y, i, t) : 0; this.px[y * SW + x] = c || T[i];
+      const c = molde ? molde(x, y, i, t) : 0; this.px[y * SW + x] = c || T[i]; this.norma(y * SW + x, nx, ny, T.m);
     }
   }
   bola(x, y, r, T, b, m) { this.tubo(x, y, r, x, y, r, T, b, m); }
@@ -624,7 +910,7 @@ class Folha {
     for (let y = e; y <= d; y++) {
       const c = []; for (let i = 0; i < p.length; i++) { const [x0, y0] = p[i], [x1, y1] = p[(i + 1) % p.length], v = y + 0.5; if ((y0 <= v) != (y1 <= v)) c.push(x0 + (v - y0) / (y1 - y0) * (x1 - x0)); }
       c.sort((m, n) => m - n);
-      for (let k = 0; k + 1 < c.length; k += 2) for (let x = Math.ceil(c[k] - 0.5); x + 0.5 < c[k + 1]; x++) { if (x < 1 || x > SW - 2) continue; const u = (x + 0.5 - c[k]) / (c[k + 1] - c[k]) * 2 - 1, l = u * this.luz[0] * 0.9 + 0.62 + TRAMA[(y & 3) << 2 | x & 3] * 0.2 + Math.sin(u * 7) * 0.12; const i = l < 0.2 ? 1 : l < 0.55 ? 2 : l < 0.95 ? 3 : 4; this.px[y * SW + x] = molde && molde(x, y, i) || T[i]; }
+      for (let k = 0; k + 1 < c.length; k += 2) for (let x = Math.ceil(c[k] - 0.5); x + 0.5 < c[k + 1]; x++) { if (x < 1 || x > SW - 2) continue; const u = (x + 0.5 - c[k]) / (c[k + 1] - c[k]) * 2 - 1, l = u * this.luz[0] * 0.9 + 0.62 + TRAMA[(y & 3) << 2 | x & 3] * 0.2 + Math.sin(u * 7) * 0.12; const i = l < 0.2 ? 1 : l < 0.55 ? 2 : l < 0.95 ? 3 : 4; this.px[y * SW + x] = molde && molde(x, y, i) || T[i]; this.norma(y * SW + x, u * 0.85, 0.12, T.m); }
     }
   }
   // Contorno escuro em volta e fio de luz no lado do sol.
@@ -636,36 +922,40 @@ class Folha {
       if (branco) { p[i] = 0xffffffff; continue; }
       if (forca && (!p[i + ld] || !p[i - SW])) { const k = forca * (!p[i + ld] ? 1 : 0.6); p[i] = u32((v & 255) * (1 - k) + r * k, (v >> 8 & 255) * (1 - k) + g * k, (v >> 16 & 255) * (1 - k) + b * k); }
     }
-    for (const i of fora) p[i] = C;
-    this.g.putImageData(this.img, 0, 0);
+    for (const i of fora) { p[i] = C; this.np[i] = this.np[i + 1] || this.np[i - 1] || this.np[i + SW] || this.np[i - SW]; }
+    this.g.putImageData(this.img, 0, 0); if (this.comN) this.ng.putImageData(this.nimg, 0, 0);
     this.sg.globalCompositeOperation = "copy"; this.sg.drawImage(this.c, 0, 0); this.sg.globalCompositeOperation = "source-in"; this.sg.fillStyle = "#120a1e"; this.sg.fillRect(0, 0, SW, SH);
   }
 }
 
 // ---- Qual pose usar agora, e com que pressa chegar nela ----
 function poseDe(f, L) {
-  const q = L.q, P = POSES, g = f.g;
+  const q = L.q, P = POSES, g = f.g, M = f.d.poses || P; // M: as poses próprias de cada um
   switch (f.est) {
     case "parado": return [(q + f.n * 17) % 44 < 22 ? P.guarda : P.guarda2, 0.16];
     case "anda": { const i = (f.t / 6 | 0) % 4, o = f.dir == f.lado ? i : 3 - i; return [[P.anda1, P.anda2, P.anda3, P.anda4][o], 0.34]; }
     case "agacha": return [P.agacha, 0.4];
-    case "dash": return [f.dir == f.lado ? P.dash : P.dashT, 0.4];
+    case "corre": return [[P.corre1, P.corre2, P.corre3, P.corre4][(f.t / 4 | 0) % 4], 0.42];
+    case "recua": return [P.dashT, 0.4];
     case "pulo": return [f.vy > 0 ? P.sobeAr : P.desceAr, 0.25];
     case "pousa": return [P.agacha, 0.5];
-    case "defesa": return [f.agachado ? P.defesaB : P.defesa, 0.5];
-    case "bloq": return [f.agachado ? P.defesaB : P.defesa, 0.7];
+    case "defesa": return [f.agachado ? P.defesaB : M.defesa, 0.5];
+    case "bloq": return [f.agachado ? P.defesaB : M.defesa, 0.7];
     case "golpe": {
       if (g.laco && f.t < g.ini) return [P.lacoP, 0.4];
+      if (g.carrega) return [f.t % 10 < 5 ? P.carrega : P.agacha, 0.12 + (f.t % 10 < 5 ? 0.2 : 0)];
+      if (g.troca && f.t >= g.ini - 2 && f.t < g.ini + g.at) return [P[g.troca[((f.t - g.ini + 1) / (g.inter / 2) | 0) % 2]], 0.6];
       if (f.t < g.ini - 2) return [P[g.prep], 0.5]; if (f.t < g.ini + g.at + (g.solta ? 12 : 3)) return [P[g.pose], 0.72];
       if (g.ar) return [P.desceAr, 0.15]; if (f.y > 4) return [P.desceAr, 0.2];
-      return [g.id == "rasteira" || g.id == "gancho" ? P.agacha : P.guarda, 0.2];
+      return [/^ag[YXBA]$/.test(g.id) ? P.agacha : P.guarda, 0.2];
     }
-    case "dor": return [f.baixa ? P.dorB : P.dor, 0.6];
+    case "dor": return [f.tonto ? (f.t % 24 < 12 ? P.dor : P.dorB) : f.baixa ? P.dorB : P.dor, f.tonto ? 0.12 : 0.6];
     case "preso": return [P.dor, 0.4];
     case "voa": return [P.voa, 0.22];
     case "caido": return [P.caido, 0.5];
     case "levanta": return [P.levanta, 0.22];
-    case "vence": return [f.t % 36 < 18 ? P.vence : P.vence2, 0.18];
+    case "vence": { const v = M.vence; return [f.t % 36 < 18 ? v : v.map((x, i) => i == 1 ? x - 2 : i == 5 || i == 7 ? x - 3 : x), 0.18]; }
+    case "perde": return [M.perde || P.perde, 0.14];
   }
   return [P.guarda, 0.2];
 }
@@ -688,7 +978,7 @@ function junta(x0, y0, x1, y1, a, b, lado) {
 function desenharBoneco(F, d, pose, o = {}) {
   const c = d.corpo, e = d.esc, [qx, qh, tr, cb, mpx, mpy, mlx, mly, ppx, ppy, plx, ply, giro] = pose, rad = Math.PI / 180;
   F.limpa(); const q = o.q || 0, w = c.mulher ? 0.9 : 1;
-  const pele = tons(c.pele), cam = tons(c.camisa), cal = tons(c.calca), cab = tons(c.cabelo), det = tons(c.detalhe), sap = c.sapato ? tons(c.sapato) : pele, mang = tons(c.mangaCor || c.camisa);
+  const pele = tons(c.pele, 1), cam = tons(c.camisa), cal = tons(c.calca), cab = tons(c.cabelo, 5), det = tons(c.detalhe, c.chapeu == "couro" ? 3 : 2), sap = c.sapato ? tons(c.sapato, 3) : pele, mang = tons(c.mangaCor || c.camisa);
   const gx = Math.cos(giro * rad), gy = Math.sin(giro * rad), hx = SX + qx * e, hy = SY - qh * e - (o.alto || 0);
   // Gira tudo em volta do quadril.
   const G = (x, y) => [hx + x * gx - y * gy, hy + x * gy + y * gx];
@@ -698,7 +988,7 @@ function desenharBoneco(F, d, pose, o = {}) {
   const [cx, cy] = V(ox + Math.sin((tr * 0.6 + cb) * rad) * 14, oy + Math.cos((tr * 0.6 + cb) * rad) * 14);
   const ca = (giro + tr * 0.35 + cb) * rad, C = Math.cos(ca), S = Math.sin(ca), H = (u, v) => [cx + (u * C - v * S) * e, cy + (u * S + v * C) * e];
   const perna = (px, py, tom, longe) => {
-    const p = V(px - qx, py - qh), base = V(longe ? 2.5 : -2.5, -1); let b = junta(base[0], base[1], p[0], p[1], 18.5 * e, 18.5 * e, -1); const [jx, jy, fx, fy] = b, R = longe ? tom.map(escurece) : tom, Pl = longe ? pele.map(escurece) : pele, Sp = longe ? sap.map(escurece) : sap;
+    const p = V(px - qx, py - qh), base = V(longe ? 2.5 : -2.5, -1); let b = junta(base[0], base[1], p[0], p[1], 18.5 * e, 18.5 * e, -1); const [jx, jy, fx, fy] = b, R = longe ? escuro(tom) : tom, Pl = longe ? escuro(pele) : pele, Sp = longe ? escuro(sap) : sap;
     const largo = c.corda ? 1.25 : 1;
     F.tubo(base[0], base[1], 6.4 * e * largo * w, jx, jy, 5 * e * largo * w, c.saia ? Pl : R);
     const nua = c.curta || c.saia; F.tubo(jx, jy, (nua ? 4.2 : 4.9 * largo) * e * w, fx, fy - 2.4 * e, (nua ? 2.9 : c.corda ? 4.4 : 3.7) * e, nua ? Pl : R);
@@ -711,7 +1001,7 @@ function desenharBoneco(F, d, pose, o = {}) {
   };
   const braco = (mx, my, longe) => {
     const b = V(ox + (longe ? 3.5 : -3), oy - 2.5), p = V(ox + (longe ? 3.5 : -3) + mx, oy - 2.5 + my), [jx, jy, fx, fy] = junta(b[0], b[1], p[0], p[1], 14.5 * e, 14.5 * e, 1);
-    const Pl = longe ? pele.map(escurece) : pele, M = longe ? mang.map(escurece) : mang, k = c.mulher ? 0.84 : 1;
+    const Pl = longe ? escuro(pele) : pele, M = longe ? escuro(mang) : mang, k = c.mulher ? 0.84 : 1;
     F.tubo(b[0], b[1], 4.9 * e * k, jx, jy, 3.8 * e * k, c.manga == 2 ? M : Pl);
     if (c.manga == 1) F.tubo(b[0], b[1], 5.4 * e, b[0] + (jx - b[0]) * 0.6, b[1] + (jy - b[1]) * 0.6, 4.7 * e, M, 1, c.bolinha && bolas);
     F.tubo(jx, jy, 3.7 * e * k, fx, fy, 3 * e * k, c.manga == 2 ? M : Pl);
@@ -743,14 +1033,15 @@ function desenharBoneco(F, d, pose, o = {}) {
   if (c.mulher) { const b = V(ox * 0.82 + ct * 4.6, oy * 0.78 - st * 4); F.bola(b[0], b[1], 4.5 * e, cam, 0, molde); }
   { const a = V(-7 * ct + st * 4, 3 * ct + 7 * st * 0.2 + 1), b = V(7 * ct + st * 4, 3 * ct + 1 - 7 * st * 0.3); // cinto, cordão ou cós
     if (c.corda) { F.tubo(a[0], a[1], 1.7 * e, b[0], b[1], 1.7 * e, det); let [x, y] = V(5, 0); for (let i = 0; i < 5; i++) { const nx = x + (o.bal || 0) * 0.3 - 0.4, ny = y + 4; F.tubo(x, y, 1.4 * e, nx, ny, 1.4 * e, i % 2 ? tons("#3aa655") : det); x = nx; y = ny; } }
-    else if (c.colete || c.corrente) { F.tubo(a[0], a[1], 1.5 * e, b[0], b[1], 1.5 * e, tons("#2a1810")); F.bola(b[0] - 1, b[1], 1.7 * e, tons("#ffd76a"), 0); } }
-  if (c.corrente) for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI, p = V(ox * 0.84 + ct * (1 + Math.cos(a) * -6), oy * 0.86 - Math.sin(a) * 6); F.tubo(p[0], p[1], 0.8, p[0], p[1], 0.8, tons("#ffd23f"), 0); }
+    else if (c.colete || c.corrente) { F.tubo(a[0], a[1], 1.5 * e, b[0], b[1], 1.5 * e, tons("#2a1810", 3)); F.bola(b[0] - 1, b[1], 1.7 * e, tons("#ffd76a", 4), 0); } }
+  if (c.corrente) for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI, p = V(ox * 0.84 + ct * (1 + Math.cos(a) * -6), oy * 0.86 - Math.sin(a) * 6); F.tubo(p[0], p[1], 0.8, p[0], p[1], 0.8, tons("#ffd23f", 4), 0); }
   // Pescoço e cabeça.
-  const n = V(ox * 1.04, oy * 1.04); F.tubo(n[0], n[1], 3.7 * e * w, cx, cy + 3 * e, 3.4 * e * w, pele.map(escurece));
+  const n = V(ox * 1.04, oy * 1.04); F.tubo(n[0], n[1], 3.7 * e * w, cx, cy + 3 * e, 3.4 * e * w, escuro(pele));
   cabeca(F, d, H, e, { pele, cab, det, q, dor: o.dor, bravo: o.bravo, ok: o.ok, bal: o.bal || 0 });
   braco(mpx, mpy, 0);
   if (c.chapeu == "solto") { let [x, y] = V(ox - 2, oy + 3); for (let i = 0; i < 3; i++) { F.tubo(x, y, 2.8 * e, x + 0.4, y + 4, (2.6 - i * 0.4) * e, cab); y += 4; } }
 }
+const escuro = (T) => Object.assign(T.map(escurece), { m: T.m });
 const escurece = (v) => u32((v & 255) * 0.66 + 8, (v >> 8 & 255) * 0.6 + 4, (v >> 16 & 255) * 0.72 + 14);
 
 function cabeca(F, d, H, e, o) {
@@ -771,8 +1062,8 @@ function cabeca(F, d, H, e, o) {
   switch (c.chapeu) {
     case "palha": L(-9.6, -4.6, 1.8, 11.6, -4.2, 1.6, det); L(-3.4, -7, 5, 4, -7, 4.8, det); L(-6.8, -6, 1.1, 7.4, -5.8, 1.1, tons("#b03a2e"), 0); L(-5, 0, 3, -5, 2, 2.2, cab); break;
     case "couro": L(-10, -4.6, 2.2, 12, -4.4, 2, det); L(-3.2, -8, 5.4, 3.6, -8, 5, det); L(-7, -5.8, 1, 7, -5.8, 1, tons("#f0d08a"), 0); L(-5, 0, 3, -5, 3, 2.4, cab); break;
-    case "lenco": L(-3.4, -4.4, 6.2, 3, -6, 4.6, det); L(-6.4, -2, 4, -3, 0, 3, det); L(-9, -3, 2.4, -12 + o.bal * 0.6, 1, 1.6, det); L(5.6, -5.4, 1.4, -6, -1.6, 1.2, tons("#ffd76a"), 0); B(-1.6, 5, 1.5, tons("#ffd76a"), 0); break;
-    case "black": L(-4, -7, 5, 4, -7.4, 3.6, cab); L(-6, -4.4, 1.4, 7, -4.8, 1.3, det, 0); B(-1.6, 5.2, 1.5, tons("#ffd76a"), 0); break;
+    case "lenco": L(-3.4, -4.4, 6.2, 3, -6, 4.6, det); L(-6.4, -2, 4, -3, 0, 3, det); L(-9, -3, 2.4, -12 + o.bal * 0.6, 1, 1.6, det); L(5.6, -5.4, 1.4, -6, -1.6, 1.2, tons("#ffd76a", 4), 0); B(-1.6, 5, 1.5, tons("#ffd76a", 4), 0); break;
+    case "black": L(-4, -7, 5, 4, -7.4, 3.6, cab); L(-6, -4.4, 1.4, 7, -4.8, 1.3, det, 0); B(-1.6, 5.2, 1.5, tons("#ffd76a", 4), 0); break;
     case "solto": L(-4, -5, 5.6, 4, -6.4, 3.2, cab); L(-6, 0, 3.6, -4.4, 4, 3, cab); B(-1.4, 5, 1.4, tons("#ffffff"), 0); break;
     case "topete": L(-4, -5, 5.4, 4, -8, 4.6, cab); L(4, -9.4, 4.4, 8.4, -8.4, 3, cab); B(-1.6, -6, 5, cab); L(-1.6, -2, 1.5, -0.6, 4.6, 1.3, cab, 0); break;
   }
@@ -780,7 +1071,7 @@ function cabeca(F, d, H, e, o) {
 
 // Desenho parado do rosto e do corpo, para a seleção, a barra e a tela de versus.
 function retrato(id, w, h, zoom, o = {}) {
-  const F = new Folha(), d = LUTADORES[id]; F.luz = [0.55, -0.6, 0.6]; desenharBoneco(F, d, POSES[o.pose || "guarda"], { ok: o.ok, bravo: o.bravo, dor: o.dor }); F.acaba(cor3(d.energia), 0.6, 0);
+  const F = new Folha(), d = LUTADORES[id]; F.luz = [0.55, -0.6, 0.6]; desenharBoneco(F, d, o.pose == "vence" ? d.poses.vence : POSES[o.pose || "guarda"], { ok: o.ok, bravo: o.bravo, dor: o.dor }); F.acaba(cor3(d.energia), 0.6, 0);
   const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); g.imageSmoothingEnabled = false;
   if (o.vira) { g.translate(w, 0); g.scale(-1, 1); }
   if (o.corpo) g.drawImage(F.c, w / 2 - SX * zoom, h - 8 * zoom - SY * zoom, SW * zoom, SH * zoom);
@@ -914,7 +1205,9 @@ const ARENAS = [
       return [[0, c], [0.1, a], [0.3, b], [0.78, d]];
     } },
 ];
-function prepararArena(i) { const a = ARENAS[i]; if (!a.camadas) { a.camadas = a.monta(sorteio(i * 31 + 5)); } return a; }
+function prepararArena(i) { const a = ARENAS[i]; if (!a.camadas) { a.camadas = a.monta(sorteio(i * 31 + 5));
+    // Silhueta de cada camada, pintada com a profundidade dela.
+    a.fundo = a.camadas.map(([k, c], j) => { if (!j) return null; const m = tela(c.width, c.height); m.g.drawImage(c, 0, 0); m.g.globalCompositeOperation = "source-in"; m.g.fillStyle = "rgb(128,128," + PROFUNDO[j] + ")"; m.g.fillRect(0, 0, c.width, c.height); return m; }); } return a; }
 
 // =====================================================================
 // 6. EFEITOS: faíscas, poeira, brilhos, ondas, bois e carros.
@@ -1023,6 +1316,16 @@ const SONS = {
   queda: (t) => { nota(95, t, 0.2, "sine", 0.7, saidaE, 34); chiado(t, 0.15, 0.4, 350, 0.7, saidaE); },
   especial: (t) => { nota(300, t, 0.25, "sawtooth", 0.16, saidaE, 1100, 2200); chiado(t, 0.28, 0.25, 900, 1, saidaE, "bandpass", 3600); },
   super: (t) => { nota(70, t, 0.9, "sawtooth", 0.3, saidaE, 420, 1500); [0, 0.08, 0.16, 0.24].forEach((k, i) => nota([392, 523, 659, 1047][i], t + 0.1 + k, 0.5, "square", 0.09, saidaE, 0, 3400)); chiado(t, 0.8, 0.22, 400, 0.8, saidaE, "bandpass", 5000); },
+  supremo: (t) => { nota(48, t, 1.3, "sawtooth", 0.42, saidaE, 300, 1200); chiado(t, 1.1, 0.35, 200, 0.6, saidaE, "bandpass", 6000); [0, 3, 7, 12, 15, 19].forEach((k, i) => nota(220 * 2 ** (k / 12), t + 0.12 + i * 0.09, 0.9 - i * 0.08, "square", 0.1, saidaE, 0, 3000)); nota(55, t + 0.85, 0.6, "sine", 0.9, saidaE, 30); },
+  quebra: (t) => { nota(90, t, 0.35, "square", 0.3, saidaE, 40, 900); chiado(t, 0.3, 0.6, 3000, 0.7, saidaE, "highpass", 900); },
+  bracos: (t) => { for (let i = 0; i < 3; i++) chiado(t + i * 0.09, 0.08, 0.3, 1200, 1.4, saidaE, "bandpass", 3000); },
+  pernas: (t) => { for (let i = 0; i < 3; i++) chiado(t + i * 0.1, 0.11, 0.34, 500, 1.2, saidaE, "bandpass", 1700); },
+  esquiva: (t) => { chiado(t, 0.3, 0.28, 3200, 1.6, saidaE, "bandpass", 700); nota(700, t, 0.2, "sine", 0.1, saidaE, 1500); },
+  contra: (t) => nota(440, t, 0.16, "triangle", 0.2, saidaE, 660),
+  revide: (t) => { nota(880, t, 0.12, "square", 0.14, saidaE, 1760); nota(120, t + 0.06, 0.3, "sine", 0.9, saidaE, 40); chiado(t + 0.05, 0.2, 0.5, 1500, 0.6, saidaE); },
+  agarrao: (t) => { chiado(t, 0.16, 0.35, 420, 0.8, saidaE); nota(160, t, 0.14, "triangle", 0.3, saidaE, 110); },
+  escudo: (t) => { nota(330, t, 0.4, "triangle", 0.25, saidaE, 660); nota(495, t + 0.08, 0.4, "triangle", 0.18, saidaE, 990); },
+  carrega: (t) => { nota(110, t, 0.8, "sawtooth", 0.14, saidaE, 440, 1400); chiado(t, 0.8, 0.12, 500, 1, saidaE, "bandpass", 3000); },
   motor: (t) => { nota(60, t, 1.1, "sawtooth", 0.42, saidaE, 190, 700); nota(91, t, 1.1, "square", 0.16, saidaE, 260, 800); chiado(t + 0.5, 0.5, 0.25, 2400, 6, saidaE, "bandpass", 1700); },
   boi: (t) => { nota(130, t, 0.8, "sawtooth", 0.32, saidaE, 98, 620); for (let i = 0; i < 14; i++) chiado(t + 0.2 + i * 0.07, 0.06, 0.4, 170, 1, saidaE, "lowpass"); },
   agua: (t) => chiado(t, 1.1, 0.5, 500, 0.5, saidaE, "lowpass", 2600),
@@ -1067,19 +1370,20 @@ function musica() {
 
 // =====================================================================
 // 8. CONTROLES: toque com vários dedos, teclado para dois e controle de videogame.
+// Aqui só se descobre o que está apertado. Quem entende os golpes é o 2a-comandos.js.
 // =====================================================================
-const TECLAS = [
-  { KeyA: ESQ, KeyD: DIR, KeyW: CIMA, KeyS: BAIXO, KeyF: SOCO, KeyG: CHUTE, KeyH: DEF, KeyT: PODER, Space: PULO },
-  { ArrowLeft: ESQ, ArrowRight: DIR, ArrowUp: CIMA, ArrowDown: BAIXO, KeyK: SOCO, KeyL: CHUTE, KeyJ: DEF, KeyI: PODER },
-];
 const tecla = [0, 0], tatil = matchMedia("(pointer: coarse)").matches || "ontouchstart" in window;
-let toque = 0; const dedos = new Map(), $ = (s) => document.querySelector(s);
+let toque = 0, piscou = [0, 0]; // piscou: apertos tão rápidos que acabariam entre um quadro e outro
+const dedos = new Map(), $ = (s) => document.querySelector(s);
+let capturar = null; // na tela de remapear, a próxima tecla vem para cá
 addEventListener("keydown", (e) => {
-  iniciarSom(); if (e.code == "Escape" || e.code == "KeyP") { if (JOGO.lutando) { e.preventDefault(); pausar(); } return; }
+  iniciarSom(); if (capturar) { e.preventDefault(); capturar(e.code); return; }
+  if (e.code == "Escape" || e.code == "KeyP") { if (JOGO.lutando) { e.preventDefault(); pausar(); } return; }
   if (!JOGO.lutando || JOGO.pausado) return menuTeclado(e);
-  TECLAS.forEach((m, i) => { if (m[e.code]) { tecla[i] |= m[e.code]; e.preventDefault(); } });
+  if (e.code == "KeyR" && L.treino) return reiniciarTreino();
+  CFG.teclas.forEach((m, i) => { if (m[e.code]) { if (!e.repeat) piscou[i] |= m[e.code]; tecla[i] |= m[e.code]; e.preventDefault(); } });
 });
-addEventListener("keyup", (e) => TECLAS.forEach((m, i) => { if (m[e.code]) tecla[i] &= ~m[e.code]; }));
+addEventListener("keyup", (e) => CFG.teclas.forEach((m, i) => { if (m[e.code]) tecla[i] &= ~m[e.code]; }));
 addEventListener("blur", () => { tecla[0] = tecla[1] = 0; dedos.clear(); lerDedos(); });
 // Nos menus, as setas andam pelos botões.
 function menuTeclado(e) {
@@ -1087,65 +1391,266 @@ function menuTeclado(e) {
   const b = [...document.querySelectorAll("#menu button:not([disabled])")]; if (!b.length) return; e.preventDefault(); b[(b.indexOf(document.activeElement) + d + b.length) % b.length].focus(); tocar("move");
 }
 
-// Cada dedo guarda o que está apertando. Deslizar troca de botão sem levantar.
-const area = $("#toque"), dir = $("#dir"), bots = [...document.querySelectorAll("#acoes [data-b]")];
+const area = $("#toque"), dir = $("#dir"), bola = $("#bola"), losango = $("#acoes"), bots = [...document.querySelectorAll("#acoes [data-b]")];
+const direcional = () => CFG.controle != "cruz";
+// Oito direções. Para baixo as diagonais são largas (servem aos golpes especiais);
+// para cima são estreitas, para ninguém pular sem querer.
+function oito(x, y) {
+  const g = Math.atan2(-y, x) * 180 / Math.PI; // 0 direita, 90 cima
+  if (g > 72 && g < 108) return CIMA; if (g > 34 && g <= 72) return CIMA | DIR; if (g >= 108 && g < 146) return CIMA | ESQ;
+  if (g <= -68 && g >= -112) return BAIXO; if (g < -20 && g > -68) return BAIXO | DIR; if (g < -112 && g > -160) return BAIXO | ESQ;
+  return x > 0 ? DIR : ESQ;
+}
 // Direcional: nasce onde o dedo encosta e acompanha se ele escorregar.
-const bola = $("#bola"), direcional = () => CFG.controle != "cruz";
-function alavanca(e, d) {
-  const R = dir.offsetWidth / 2; let x = e.clientX - d.x, y = e.clientY - d.y, l = Math.hypot(x, y); if (l > R) { const k = 1 - R / l; d.x += x * k; d.y += y * k; x *= R / l; y *= R / l; l = R; }
-  dir.style.transform = "translate(" + (d.x - d.cx) + "px," + (d.y - d.cy) + "px)"; bola.style.transform = "translate(" + x + "px," + y + "px)"; if (l < R * 0.2) return 0;
-  let b = 0; if (Math.abs(x) > l * 0.42) b |= x > 0 ? DIR : ESQ; if (y > l * 0.55) b |= BAIXO; return b; // para cima não pula
+function alavanca(px, py, d) {
+  const R = dir.offsetWidth / 2; let x = px - d.x, y = py - d.y, l = Math.hypot(x, y); if (l > R) { const k = 1 - R / l; d.x += x * k; d.y += y * k; x *= R / l; y *= R / l; l = R; }
+  dir.style.transform = "translate(" + (d.x - d.cx) + "px," + (d.y - d.cy) + "px)"; bola.style.transform = "translate(" + x + "px," + y + "px)";
+  if (l < R * 0.24) return 0; const b = oito(x, y); return b & CIMA && l < R * 0.5 ? b & ~CIMA : b;
 }
-function onde(e, d) {
-  if (d.dir && direcional()) return alavanca(e, d);
-  if (d.dir) { const r = dir.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2; if (Math.hypot(x, y) < r.width * 0.13) return 0; const a = Math.round(Math.atan2(y, x) / (Math.PI / 4)) & 7; return [DIR, DIR | BAIXO, BAIXO, BAIXO | ESQ, ESQ, ESQ | CIMA, CIMA, CIMA | DIR][a]; }
-  // O dedo no meio de dois botões aperta os dois: Pulo e Chute, ou Defesa e Soco.
-  const p = bots.map((b) => { const r = b.getBoundingClientRect(); return { n: +b.dataset.b, t: Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) / r.width }; }).sort((a, b) => a.t - b.t);
-  if (p[0].t > 0.95) return 0; const par = p[0].n | p[1].n; return p[1].t < 0.66 && (par == (PULO | CHUTE) || par == (DEF | SOCO)) ? par : p[0].n;
+const VIZINHOS = [BY | BB, BX | BA, BY | BX, BB | BA]; // pares lado a lado no losango
+function onde(px, py, d) {
+  if (d.dir) { if (direcional()) return alavanca(px, py, d); const r = dir.getBoundingClientRect(), x = px - r.left - r.width / 2, y = py - r.top - r.height / 2; return Math.hypot(x, y) < r.width * 0.12 ? 0 : oito(x, y); }
+  // O dedo entre dois botões vizinhos aperta os dois.
+  const p = bots.map((b) => { const r = b.getBoundingClientRect(); return { n: +b.dataset.b, t: Math.hypot(px - r.left - r.width / 2, py - r.top - r.height / 2) / r.width }; }).sort((a, b) => a.t - b.t);
+  if (p[0].t > 0.9) return 0; const par = p[0].n | p[1].n; return p[1].t < 0.64 && VIZINHOS.includes(par) ? par : p[0].n;
 }
-function lerDedos() { toque = 0; if (![...dedos.values()].some((d) => d.dir)) { dir.style.transform = bola.style.transform = ""; } for (const d of dedos.values()) toque |= d.b; for (const b of bots) b.classList.toggle("on", !!(toque & +b.dataset.b)); for (const s of dir.querySelectorAll("i")) s.classList.toggle("on", !!(toque & +s.dataset.d)); }
-area.addEventListener("pointerdown", (e) => { iniciarSom(); if (e.target.closest("#pausa")) return; e.preventDefault(); const d = { dir: e.clientX < innerWidth * 0.47 }; if (d.dir) { if ([...dedos.values()].some((o) => o.dir)) return; dir.style.transform = ""; const r = dir.getBoundingClientRect(); d.cx = r.left + r.width / 2; d.cy = r.top + r.height / 2; d.x = e.clientX; d.y = e.clientY; } d.b = onde(e, d); dedos.set(e.pointerId, d); lerDedos(); if (d.b && CFG.vibra) vibrar(8); }, { passive: false });
-area.addEventListener("pointermove", (e) => { const d = dedos.get(e.pointerId); if (!d) return; const b = onde(e, d); if (d.dir || b) d.b = b; lerDedos(); });
-for (const ev of ["pointerup", "pointercancel"]) addEventListener(ev, (e) => { if (dedos.delete(e.pointerId)) lerDedos(); });
+function lerDedos() {
+  toque = 0; if (![...dedos.values()].some((d) => d.dir)) { dir.style.transform = bola.style.transform = ""; } for (const d of dedos.values()) toque |= d.b;
+  for (const b of bots) b.classList.toggle("on", !!(toque & +b.dataset.b)); for (const s of dir.querySelectorAll("i")) s.classList.toggle("on", !!(toque & +s.dataset.d));
+}
+area.addEventListener("pointerdown", (e) => {
+  iniciarSom(); e.preventDefault(); if (JOGO.editando) return pegar(e); const d = { dir: e.clientX < innerWidth * 0.5 };
+  if (d.dir) { if ([...dedos.values()].some((o) => o.dir)) return; dir.style.transform = ""; const r = dir.getBoundingClientRect(); d.cx = r.left + r.width / 2; d.cy = r.top + r.height / 2; d.x = e.clientX; d.y = e.clientY; }
+  d.b = onde(e.clientX, e.clientY, d); piscou[0] |= d.b; dedos.set(e.pointerId, d); lerDedos(); if (d.b && !d.dir) vibrar(10);
+}, { passive: false });
+area.addEventListener("pointermove", (e) => {
+  if (JOGO.editando) return arrastar(e); const d = dedos.get(e.pointerId); if (!d) return;
+  // O navegador junta vários movimentos num só: lê todos, para não perder a diagonal.
+  const ev = e.getCoalescedEvents?.() || []; for (const c of ev.length ? ev : [e]) { const b = onde(c.clientX, c.clientY, d); if (d.dir) { if (b != d.b) d.b = b; } else if (b && b != d.b) { piscou[0] |= b & ~d.b; d.b = b; vibrar(8); } }
+  lerDedos();
+});
+for (const ev of ["pointerup", "pointercancel"]) addEventListener(ev, (e) => { pego = null; if (dedos.delete(e.pointerId)) lerDedos(); });
 document.addEventListener("contextmenu", (e) => { if (e.target.closest("#toque,#cena")) e.preventDefault(); });
-document.addEventListener("touchmove", (e) => { if (!e.target.closest(".rola")) e.preventDefault(); }, { passive: false });
+document.addEventListener("touchmove", (e) => { if (!e.target.closest(".rola,#menu,input")) e.preventDefault(); }, { passive: false });
 function vibrar(n) { try { if (CFG.vibra) navigator.vibrate?.(n); } catch {} }
 
-function controle(i) { // controle de videogame ligado no aparelho
-  let p; try { p = [...(navigator.getGamepads?.() || [])].filter(Boolean)[i]; } catch {} if (!p) return 0; let b = 0; const a = p.axes, k = (n) => p.buttons[n]?.pressed;
-  if (a[0] < -0.5 || k(14)) b |= ESQ; if (a[0] > 0.5 || k(15)) b |= DIR; if (a[1] < -0.55 || k(12)) b |= CIMA; if (a[1] > 0.55 || k(13)) b |= BAIXO;
-  if (k(2)) b |= SOCO; if (k(0)) b |= CHUTE; if (k(4)) b |= PULO; if (k(1) || k(5)) b |= DEF; if (k(3) || k(7)) b |= PODER; return b;
+// ---- Arrumar os controles: arrastar, tamanho e transparência ----
+let pego = null; const posDe = () => CFG.pos[document.body.classList.contains("pe") ? "pe" : "de"];
+function pegar(e) { const k = e.clientX < innerWidth / 2 ? "dir" : "ac"; pego = { k, x: e.clientX, y: e.clientY, o: posDe()[k].slice() }; }
+function arrastar(e) {
+  if (!pego) return; const el = pego.k == "dir" ? dir : losango, P = posDe(); P[pego.k] = [pego.o[0] + e.clientX - pego.x, pego.o[1] + e.clientY - pego.y]; vestirControle();
+  const r = el.getBoundingClientRect(), dx = Math.max(0, 4 - r.left) - Math.max(0, r.right - innerWidth + 4), dy = Math.max(0, 4 - r.top) - Math.max(0, r.bottom - innerHeight + 4); P[pego.k][0] += dx; P[pego.k][1] += dy; vestirControle();
 }
-function botoes() { return JOGO.modo == "dois" ? [tecla[0] | toque | controle(0), tecla[1] | controle(1)] : [tecla[0] | tecla[1] | toque | controle(0), 0]; }
+function vestirControle() { const P = posDe(), s = document.body.style; document.body.classList.toggle("cruz", !direcional()); for (const [k, v] of [["dir", P.dir], ["ac", P.ac]]) { s.setProperty("--" + k + "x", v[0] + "px"); s.setProperty("--" + k + "y", v[1] + "px"); } s.setProperty("--op", CFG.opaco); JANELA.folga = CFG.folga; }
+
+// ---- Controle de videogame, com fio ou Bluetooth ----
+function gamepad(i) { try { return [...(navigator.getGamepads?.() || [])].filter(Boolean)[i]; } catch {} }
+function controle(i) {
+  const p = gamepad(i); if (!p) return 0; let b = 0; const a = p.axes, k = (n) => p.buttons[n]?.pressed;
+  if (a[0] < -0.45 || k(14)) b |= ESQ; if (a[0] > 0.45 || k(15)) b |= DIR; if (a[1] < -0.55 || k(12)) b |= CIMA; if (a[1] > 0.45 || k(13)) b |= BAIXO;
+  for (const n in CFG.gp) if (k(CFG.gp[n])) b |= +n; return b;
+}
+function botoes() {
+  const p = piscou; piscou = [0, 0]; const a = tecla[0] | toque | controle(0) | p[0], b = tecla[1] | p[1];
+  return JOGO.modo == "dois" ? [a, b | controle(1)] : [a | b, 0];
+}
 
 // Tela cheia: esconde as barras no Android. No iPhone, o jogo ensina o atalho.
 const raiz = document.documentElement, cheia = () => document.fullscreenElement || document.webkitFullscreenElement;
 async function telaCheia() {
-  try { if (cheia()) await (document.exitFullscreen || document.webkitExitFullscreen).call(document); else { await (raiz.requestFullscreen || raiz.webkitRequestFullscreen).call(raiz, { navigationUI: "hide" }); await screen.orientation?.lock?.("landscape").catch(() => {}); } }
+  try { if (cheia()) await (document.exitFullscreen || document.webkitExitFullscreen).call(document); else await (raiz.requestFullscreen || raiz.webkitRequestFullscreen).call(raiz, { navigationUI: "hide" }); }
   catch { recado("Este navegador não deixa esconder as barras. No iPhone, com o jogo no site, use Compartilhar › Adicionar à Tela de Início."); }
+}
+
+// =====================================================================
+// 9a. LUZ: o motor de luz na placa de vídeo (WebGL2).
+// O jogo desenha a cena pequena, em pixels, e entrega três imagens:
+//   cena    as cores | normais  para que lado cada pixel "olha", a profundidade e o material
+//   luz     o que brilha sozinho
+// Aqui a luz é calculada pixel por pixel e a imagem é ampliada com cara de cinema.
+// Se o aparelho não tiver WebGL2, ou no visual Leve, vale o desenho simples do 9-principal.js.
+// =====================================================================
+const PROFUNDO = [0, 40, 80, 120, 160]; // céu, morros, mata, beira, chão. Lutadores: de 192 para cima
+const LUZ = (() => {
+  const c = $("#gl"); let g = null, ok = false, P = {}, T = {}, F = {}, tam = "", meioF = true, vaoP, bufP;
+  const VS = "#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0,1);}";
+  const COMUM = `#version 300 es
+precision highp float; precision highp int; out vec4 o;
+float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float ruido(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*ruido(p);p=p*2.03+17.;a*=.5;}return s;}
+vec3 lin(vec3 c){return pow(c,vec3(2.2));}`;
+  // ---- 1. Iluminar a cena ----
+  const FS1 = COMUM + `
+uniform sampler2D sC,sN,sL,sF; uniform vec2 res; uniform float t,cam,molhado,cinema,escuro,raio,chao,horiz,neb,nuv; uniform vec3 sol,solCor,somb,nebCor,luzD; uniform vec4 rio; uniform vec4 lz[14]; uniform vec4 lc[14]; uniform int nl; uniform vec4 pes;
+vec4 N(ivec2 q){return texelFetch(sN,clamp(q,ivec2(0),ivec2(res)-1),0);} float cod(vec4 n){return floor(n.b*255.+.5);}
+vec3 brilha(ivec2 q){vec4 l=texelFetch(sL,clamp(q,ivec2(0),ivec2(res)-1),0);return lin(l.rgb*l.a);}
+float quem(vec2 p){float d=cod(N(ivec2(p)));return d>191.?(d>223.?2.:1.):0.;}
+float caustica(vec2 p){float k=1.;vec2 q=p;for(int i=0;i<3;i++){q+=vec2(sin(q.y*1.7+t*1.1+float(i)),cos(q.x*1.5-t*.9));k=min(k,abs(sin(q.x+q.y*.6)*cos(q.y-q.x*.4)));}return pow(1.-k,7.);}
+void main(){
+  vec2 p=gl_FragCoord.xy; ivec2 ip=ivec2(p); vec3 a=lin(texelFetch(sC,ip,0).rgb); vec4 n=N(ip); float d=cod(n); bool ator=d>191.,piso=d>150.&&d<170.;
+  float mat=ator?floor(mod(d,32.)/4.+.01):0.; vec3 nn=vec3(n.rg*2.-1.,0.); nn.z=sqrt(max(.05,1.-dot(nn.xy,nn.xy))); vec3 sd=normalize(luzD);
+  // Nuvens em camadas, com o lado do sol aceso e a base na sombra
+  if(d<1.&&nuv>0.&&cinema>1.){vec2 u=vec2(p.x+cam*.06+t*2.2,p.y*2.3)/62.;float f=fbm(u)+.16*fbm(u*3.1);float k=smoothstep(.5,.78,f)*smoothstep(horiz-22.,horiz-95.,p.y)*nuv;vec2 q=u+normalize(sol.xy-p)*.16;float som=fbm(q)+.16*fbm(q*3.1);float l=clamp(.55+(f-som)*3.2,0.,1.);a=mix(a,mix(a*.45,a*.7+solCor*.55,l),k*.85);}
+  // Ruído procedural: grão de terra e folha, preso ao cenário
+  if(!ator&&d>1.){float r=h2(floor(vec2(p.x+cam*(d<60.?.12:d<100.?.34:d<150.?.72:1.),p.y)));a*=1.+(r-.5)*(piso?.2:.1);}
+  vec3 col=a;
+  // Oclusão de ambiente: dobras do corpo e contato com o chão
+  if(ator){vec4 e=N(ip+ivec2(-2,0)),f=N(ip+ivec2(2,0)),b=N(ip+ivec2(0,2)),c=N(ip+ivec2(0,-2));float dv=0.;if(cod(e)>191.&&cod(f)>191.)dv+=f.r-e.r;if(cod(b)>191.&&cod(c)>191.)dv+=b.g-c.g;col*=1.-clamp(-dv*.95,0.,.5);col*=mix(.74,1.,smoothstep(0.,34.,chao-p.y+4.));}
+  else {for(int i=0;i<2;i++){vec2 q=(p-vec2(i==0?pes.x:pes.z,chao+1.))/vec2(24.,5.5);float al=1./(1.+(i==0?pes.y:pes.w)/26.);col*=1.-.62*al*exp(-dot(q,q)*1.5);}}
+  // Sombra de um lutador no outro
+  if(ator&&cinema>1.){float eu=quem(p),s=0.;for(int i=2;i<11;i++){vec2 q=p+sd.xy*float(i)*3.6;float w=quem(q);if(w>0.&&w!=eu)s+=.17;}col*=1.-min(s,.5);}
+  // Material: pele, pano, couro, metal, cabelo. Cada um brilha do seu jeito
+  float liso=mat==3.?.42:mat==4.?1.:mat==5.?.34:mat==1.?.2:.05, forma=mat==4.?26.:mat==3.?14.:mat==5.?18.:9.;
+  if(ator){vec3 hv=normalize(sd+vec3(0,0,1));float s=pow(max(dot(nn,hv),0.),forma*2.);col+=solCor*floor(s*3.+.5)/3.*liso*.75;
+    float bo=quem(p+vec2(sd.x>0.?1.5:-1.5,0.))*quem(p-vec2(0.,1.5));float contra=(bo<.5?1.:0.);col+=solCor*a*contra*1.1+solCor*contra*.07;
+    if(mat==1.){float fino=smoothstep(.75,.2,nn.z)*max(dot(nn.xy,normalize(sd.xy)),0.);col+=vec3(1.,.2,.08)*fino*solCor*.42;}}
+  // Luzes que se mexem: poderes, postes, batidas, raios
+  vec3 veu=vec3(0);
+  for(int i=0;i<nl;i++){vec2 dl=lz[i].xy-p;float ds=length(dl),k=max(0.,1.-ds/lz[i].z);k*=k;if(k<=0.)continue;vec3 cl=lin(lc[i].rgb)*lc[i].a;
+    if(ator){vec3 l=normalize(vec3(dl,lz[i].z*.4));float df=floor(max(dot(nn,l),0.)*4.+.5)/4.;vec3 hv=normalize(l+vec3(0,0,1));float sp=pow(max(dot(nn,hv),0.),forma);col+=a*cl*k*df*1.9+cl*k*floor(sp*3.+.4)/3.*liso*.8;}
+    else col+=a*cl*k*(piso?1.3:d<1.?.05:.7);
+    veu+=cl*k*.02; if(lz[i].w>0.&&dl.y<0.){float co=smoothstep(.5,.1,abs(dl.x)/(-dl.y*.62+5.))*exp(dl.y/62.);veu+=cl*co*.1*(.65+.5*fbm(vec2(p.x+cam*.72,p.y-t*5.)/22.));}}
+  // Claridade do sol se espalhando pelo cenário
+  if(!ator)col+=a*solCor*exp(-length((sol.xy-p)*vec2(.8,.62))/70.)*(piso?1.5:.7)*step(.01,sol.z);
+  // Sombra direcional: a silhueta deitada no chão, nítida no pé e macia longe
+  if(piso&&p.y>chao-2.){float v=(p.y-chao)/somb.y;vec2 b=vec2(p.x-somb.x*(p.y-chao),chao-v);float r=.4+max(v,0.)*.022,s=0.;for(int i=0;i<9;i++){float g=float(i)*2.4;vec2 q=b+vec2(cos(g),sin(g))*sqrt(float(i)/9.)*r*2.;s+=min(1.,quem(q));}s/=9.;col=mix(col,col*vec3(.3,.25,.42),min(.88,s*(somb.z*1.25+.32))*(1.-.3*clamp(v/110.,0.,1.)));}
+  // Cáusticas: a malha de luz na água
+  if(rio.y>0.&&d>70.&&d<100.&&p.y>rio.x&&p.y<rio.y&&a.b>a.r*1.1){float k=(p.y-rio.x)/(rio.y-rio.x);float c=caustica(vec2(p.x+cam*.3,p.y*2.6)/mix(5.,11.,k));col+=solCor*c*(.1+.26*k)+a*c*.5;}
+  // Reflexo no molhado: nítido na poça, borrado na lama
+  if(piso&&molhado>0.){float po=molhado<.4?.12:smoothstep(.98,1.25,a.b/max(a.r,.001)),li=mix(.5,1.,po),rg=mix(3.4,.7,po);float ond=sin(p.y*.9+t*3.)*.8*(1.-po*.5)+(h2(floor(p/vec2(3.,1.)))-.5)*rg;vec3 rf=vec3(0);float w=0.;
+    if(p.y>chao){for(int i=-1;i<2;i++){vec2 q=vec2(p.x+ond+float(i)*rg,chao-(p.y-chao)*1.55);if(quem(q)>0.){rf+=lin(texelFetch(sC,ivec2(q),0).rgb);w+=1.;}}}
+    col=mix(col,rf/max(w,1.),w/3.*molhado*li*1.5);
+    vec3 es=vec3(0);for(int i=0;i<7;i++){vec2 q=vec2(p.x+ond*1.6,horiz-(p.y-horiz)*(1.1+float(i)*.42));if(q.y>0.)es+=brilha(ivec2(q));}col+=es/7.*molhado*li*1.7;if(w<1.&&po>.2)col=mix(col,lin(texelFetch(sC,ivec2(clamp(p.x+ond,0.,res.x-1.),max(4.,horiz-34.-(p.y-horiz)*1.2)),0).rgb)*1.15,po*.45);}
+  // Névoa com volume: adensa perto do chão e entre as camadas, e pega a cor das luzes
+  if(neb>0.){float prof=d<1.?.25:d<60.?.95:d<100.?.7:d<150.?.36:piso?.16:.05;float al=exp(-max(0.,horiz+8.-p.y)/46.);float f=fbm(vec2(p.x+cam*.5+t*7.,p.y*1.9+t*1.3)/44.);float k=clamp(neb*prof*al*(.35+1.35*f),0.,.85);vec3 cn=nebCor*(1.+.8*exp(-length(sol.xy-p)/70.)*sol.z)+veu*3.;col=mix(col,cn,k);}
+  col+=veu; col+=brilha(ip)*1.15;
+  if(raio>.02)col+=a*raio*vec3(1.7,2.,2.6)*(ator?.6+1.1*max(-nn.y,0.):.8);
+  col=mix(col,col*vec3(.2,.13,.34),escuro*(ator?.12:.85));
+  vec4 f=texelFetch(sF,ip,0); col=mix(col,lin(f.rgb)*1.45,f.a); o=vec4(col,1.);
+}`;
+  // ---- 2. Raios de sol ----
+  const FS2 = COMUM + `uniform sampler2D sA,sN; uniform vec2 res,des; uniform vec3 sol; void main(){vec2 u=gl_FragCoord.xy/des,s=sol.xy/res,q=u,v=(s-u)/26.;float k=1.;vec3 c=vec3(0);q+=v*h2(gl_FragCoord.xy);for(int i=0;i<26;i++){if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){float ceu=1.-step(.01,texture(sN,q).b);vec3 a=texture(sA,q).rgb;c+=a*ceu*exp(-length((q-s)*res)/26.)*k*3.;}q+=v;k*=.955;}o=vec4(c/26.*sol.z*1.5*exp(-length((u-s)*res)/46.),1.);}`;
+  // ---- 3. Brilho: separa o que é forte e espalha em três tamanhos ----
+  const FS3 = COMUM + `uniform sampler2D sA; uniform vec2 des,org; uniform float corte; void main(){vec2 u=gl_FragCoord.xy/des,e=1./org;vec3 c=vec3(0);float w=0.;for(int y=-2;y<3;y++)for(int x=-2;x<3;x++){float k=exp(-float(x*x+y*y)*.32);vec3 a=texture(sA,u+vec2(x,y)*e).rgb;if(corte>0.){float m=max(a.r,max(a.g,a.b));a*=max(0.,m-corte)/max(m,.001);a=min(a,vec3(9.));}c+=a*k;w+=k;}o=vec4(c/w,1.);}`;
+  // ---- 4. Ampliar, lente, movimento e cor ----
+  const FS4 = COMUM + `uniform sampler2D sA,sR,sB1,sB2,sB3; uniform vec2 des,res,trem,mov; uniform vec4 vis,ond[3]; uniform float t,expo,gotas,clarao,sat,cinema; uniform vec3 fria,quente;
+vec3 pega(vec2 q){return texelFetch(sA,ivec2(clamp(q,vec2(0),res-1.)),0).rgb;}
+vec3 filme(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+void main(){vec2 v=vec2(gl_FragCoord.x,des.y-gl_FragCoord.y)/des;vec2 q=vis.xy+(v+trem)*vis.zw,q0=q;float cr=0.;
+  for(int i=0;i<3;i++){if(ond[i].w<=0.)continue;vec2 r=q-ond[i].xy;float l=length(r),k=exp(-pow((l-ond[i].z)/9.,2.))*ond[i].w;q-=r/max(l,1.)*k*9.;cr+=k;}
+  if(gotas>0.){vec2 g=v*vec2(des.x/des.y,1.)*5.5;vec2 c=floor(g);float s=h2(c+floor(t*.22+h2(c)));if(s>.8){vec2 m=fract(g)-.5-(vec2(h2(c+3.),h2(c+7.))-.5)*.5;m.y*=.78;float r=.1+.1*h2(c+9.),l=length(m);if(l<r){q+=-m/r*13.*gotas*(1.-l/r*.3);cr+=.12;}}}
+  vec3 c=vec3(0);float lm=length(mov);if(lm>.4){for(int i=0;i<6;i++)c+=pega(q+mov*(float(i)/5.-.5));c/=6.;}else c=pega(q);
+  if(cr>.02&&cinema>1.){float k=min(cr,1.)*2.4;c.r=mix(c.r,pega(q+vec2(k,0)).r,.8);c.b=mix(c.b,pega(q-vec2(k,0)).b,.8);}
+  vec2 u=q0/res;c+=texture(sB1,u).rgb*.2+texture(sB2,u).rgb*.16+texture(sB3,u).rgb*.1+texture(sR,u).rgb*.34;
+  c=max(c-.011,0.)*expo*1.06;float y=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(y),c,sat);c*=mix(fria,quente,smoothstep(.02,.5,y));c=filme(c*.92);c=pow(c,vec3(1./2.2));
+  vec2 z=(v-vec2(.5,.55))*vec2(1.,.92);c*=1.-smoothstep(.36,.86,length(z))*.62;c+=(h2(gl_FragCoord.xy+fract(t)*91.)-.5)*.022;c=mix(c,vec3(1),clarao);o=vec4(c,1.);}`;
+  // ---- Partículas instanciadas: um só comando desenha milhares ----
+  const VP = `#version 300 es
+layout(location=0) in vec4 a; layout(location=1) in vec4 b; layout(location=2) in vec4 cr; uniform vec2 res; uniform float t,chuva,cam; out vec4 cor; float h(float n){return fract(sin(n*127.1)*43758.5453);}
+void main(){vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1)-.5;if(chuva>0.){float i=float(gl_InstanceID),z=.45+.55*h(i);vec2 p=vec2(mod(h(i+.3)*(res.x+60.)+t*46.*z-cam*z,res.x+60.)-30.,mod(h(i+.7)*340.+t*(330.+190.*z),330.)-40.);vec2 k=q*vec2(1.,6.+9.*z);k.x+=k.y*.13;p+=k;cor=vec4(vec3(.5,.62,.75)*z,.16+.3*z);gl_Position=vec4(p/res*2.-1.,0,1);return;}
+vec2 d=b.xy;float l=length(d);vec2 e=l>.01?d/l:vec2(1,0);vec2 k=q*a.zw;vec2 p=a.xy+e*k.x+vec2(-e.y,e.x)*k.y;cor=vec4(pow(cr.rgb,vec3(2.2))*b.z,cr.a);gl_Position=vec4(p/res*2.-1.,0,1);}`;
+  const FP = "#version 300 es\nprecision highp float; in vec4 cor; out vec4 o; void main(){o=cor;}";
+
+  function prog(v, f) { const p = g.createProgram(); for (const [t, s] of [[g.VERTEX_SHADER, v], [g.FRAGMENT_SHADER, f]]) { const h = g.createShader(t); g.shaderSource(h, s); g.compileShader(h); if (!g.getShaderParameter(h, g.COMPILE_STATUS)) throw Error(g.getShaderInfoLog(h)); g.attachShader(p, h); } g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) throw Error(g.getProgramInfoLog(p)); const u = {}, n = g.getProgramParameter(p, g.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const a = g.getActiveUniform(p, i), k = a.name.replace("[0]", ""); u[k] = g.getUniformLocation(p, a.name); } return { p, u }; }
+  function tex(filtro) { const t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); for (const [k, v] of [[g.TEXTURE_MIN_FILTER, filtro], [g.TEXTURE_MAG_FILTER, filtro], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, k, v); return t; }
+  function alvo(w, h) { const t = tex(g.LINEAR); meioF ? g.texImage2D(g.TEXTURE_2D, 0, g.RGBA16F, w, h, 0, g.RGBA, g.HALF_FLOAT, null) : g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, w, h, 0, g.RGBA, g.UNSIGNED_BYTE, null); const f = g.createFramebuffer(); g.bindFramebuffer(g.FRAMEBUFFER, f); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, t, 0); if (g.checkFramebufferStatus(g.FRAMEBUFFER) != g.FRAMEBUFFER_COMPLETE) throw Error("alvo"); return { t, f, w, h }; }
+  function abrir() {
+    try {
+      g = c.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "high-performance", preserveDrawingBuffer: false }); if (!g) return;
+      meioF = !!(g.getExtension("EXT_color_buffer_float") || g.getExtension("EXT_color_buffer_half_float"));
+      P = { luz: prog(VS, FS1), raios: prog(VS, FS2), borra: prog(VS, FS3), fim: prog(VS, FS4), part: prog(VP, FP) }; T = { C: tex(g.NEAREST), N: tex(g.NEAREST), L: tex(g.NEAREST), F: tex(g.NEAREST) }; F = {}; tam = "";
+      vaoP = g.createVertexArray(); bufP = g.createBuffer(); g.bindVertexArray(vaoP); g.bindBuffer(g.ARRAY_BUFFER, bufP); for (let i = 0; i < 3; i++) { g.enableVertexAttribArray(i); g.vertexAttribPointer(i, 4, g.FLOAT, false, 48, i * 16); g.vertexAttribDivisor(i, 1); } g.bufferData(g.ARRAY_BUFFER, 48 * 1600, g.DYNAMIC_DRAW); g.bindVertexArray(null); T.vao = g.createVertexArray(); ok = true;
+    } catch (e) { console.warn("Sem motor de luz:", e.message); ok = false; }
+  }
+  c.addEventListener("webglcontextlost", (e) => { e.preventDefault(); ok = false; }); c.addEventListener("webglcontextrestored", abrir); abrir();
+  const dados = new Float32Array(1600 * 12);
+  function passada(p, dst, w, h, u, t) {
+    g.useProgram(p.p); g.bindFramebuffer(g.FRAMEBUFFER, dst); g.viewport(0, 0, w, h); let i = 0; for (const k in t) if (p.u[k]) { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, t[k]); g.uniform1i(p.u[k], i++); }
+    for (const k in u) { const l = p.u[k], v = u[k]; if (!l) continue; if (k == "nl") g.uniform1i(l, v); else if (typeof v == "number") g.uniform1f(l, v); else if (v.length == 2) g.uniform2f(l, v[0], v[1]); else if (v.length == 3) g.uniform3f(l, v[0], v[1], v[2]); else g.uniform4fv(l, v); }
+  }
+  const tri = () => { g.bindVertexArray(T.vao); g.drawArrays(g.TRIANGLES, 0, 3); };
+  return {
+    get ok() { return ok; }, get hdr() { return meioF; }, canvas: c,
+    quadro(q) { // q: tudo que muda a cada quadro, montado no 9-principal.js
+      const W = q.cena.width, H = q.cena.height; if (tam != W + "x" + H) { for (const k in F) { g.deleteTexture(F[k].t); g.deleteFramebuffer(F[k].f); } F = { A: alvo(W, H), R: alvo(W >> 1, H >> 1), B1: alvo(W >> 1, H >> 1), B2: alvo(W >> 2, H >> 2), B3: alvo(W >> 3, H >> 3) }; tam = W + "x" + H; }
+      g.disable(g.BLEND); g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL, g.NONE); for (const [k, v] of [["C", q.cena], ["N", q.normais], ["L", q.luz], ["F", q.frente]]) { g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, T[k]); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, v); }
+      const res = [W, H]; passada(P.luz, F.A.f, W, H, { ...q.u, res }, { sC: T.C, sN: T.N, sL: T.L, sF: T.F }); tri();
+      // Partículas por cima da cena já iluminada, ainda em HDR.
+      g.enable(g.BLEND); g.blendFuncSeparate(g.SRC_ALPHA, g.ONE_MINUS_SRC_ALPHA, g.ZERO, g.ONE); g.bindVertexArray(vaoP);
+      if (q.chuva) { passada(P.part, F.A.f, W, H, { res, t: q.u.t, cam: q.u.cam, chuva: 1 }, {}); g.bindVertexArray(vaoP); g.drawArraysInstanced(g.TRIANGLE_STRIP, 0, 4, q.chuva); }
+      const n = Math.min(1600, q.parts(dados)); if (n) { passada(P.part, F.A.f, W, H, { res, t: 0, cam: 0, chuva: 0 }, {}); g.bindVertexArray(vaoP); g.bindBuffer(g.ARRAY_BUFFER, bufP); g.bufferSubData(g.ARRAY_BUFFER, 0, dados.subarray(0, n * 12)); g.drawArraysInstanced(g.TRIANGLE_STRIP, 0, 4, n); } g.disable(g.BLEND);
+      if (q.raios) { passada(P.raios, F.R.f, F.R.w, F.R.h, { res, des: [F.R.w, F.R.h], sol: q.u.sol }, { sA: F.A.t, sN: T.N }); tri(); } else { g.bindFramebuffer(g.FRAMEBUFFER, F.R.f); g.clearColor(0, 0, 0, 1); g.clear(g.COLOR_BUFFER_BIT); }
+      let a = F.A; for (const k of ["B1", "B2", "B3"]) { const d = F[k]; passada(P.borra, d.f, d.w, d.h, { des: [d.w, d.h], org: [a.w, a.h], corte: k == "B1" ? (meioF ? 0.85 : 0.6) : 0 }, { sA: a.t }); tri(); a = d; }
+      if (c.width != q.DW || c.height != q.DH) { c.width = q.DW; c.height = q.DH; } passada(P.fim, null, q.DW, q.DH, { ...q.fim, des: [q.DW, q.DH], res, t: q.u.t }, { sA: F.A.t, sR: F.R.t, sB1: F.B1.t, sB2: F.B2.t, sB3: F.B3.t }); tri();
+    },
+  };
+})();
+
+// ---- Clima de luz de cada arena ----
+// neb: névoa | nuv: nuvens | expo: exposição | fria e quente: cor das sombras e das luzes
+const CLIMA_LUZ = {
+  poeira:  { sol: "#ffb057", forca: 1, neb: 0.24, nebCor: "#d9583c", nuv: 0.8, raios: 1.2, expo: 0.78, fria: [0.86, 0.86, 1.18], quente: [1.12, 0.92, 0.88], sat: 1.1 },
+  inverno: { sol: "#a9c8dc", forca: 0.5, neb: 0.42, nebCor: "#6f8794", nuv: 0.9, raios: 0, expo: 0.98, fria: [0.86, 0.98, 1.16], quente: [1.02, 1, 0.98], sat: 1.05 },
+  orla:    { sol: "#b9c8ff", forca: 0.42, neb: 0.26, nebCor: "#2b2f66", nuv: 0.55, raios: 0.5, expo: 1.02, fria: [0.88, 0.9, 1.22], quente: [1.08, 1, 0.9], sat: 1.14 },
+  xingu:   { sol: "#ffdcae", forca: 0.85, neb: 0.24, nebCor: "#e8b9a8", nuv: 0.8, raios: 1, expo: 0.9, fria: [0.9, 0.93, 1.22], quente: [1.1, 0.96, 0.92], sat: 1.34 },
+};
+const linear = (h, k = 1) => cor3(h).map((v) => (v / 255) ** 2.2 * k), cor01 = (h) => cor3(h).map((v) => v / 255);
+const normC = tela(480, ALT), frenteC = tela(480, ALT), usaGL = () => VIS > 0 && LUZ.ok;
+let luzesVivas = [], lentes = [], borrao = [0, 0]; // clarões de batida, ondas de choque e desfoque
+function clarear(x, y, cor, r, v, q = 14) { luzesVivas.push({ x, y, cor, r, v, q, t: q }); }
+function choque(x, y, f = 1) { if (!CALMO) { lentes.push({ x, y, r: 4, f }); if (lentes.length > 3) lentes.shift(); } }
+const CALMO = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function moverLuz() { for (const z of luzesVivas) z.t--; luzesVivas = luzesVivas.filter((z) => z.t > 0); for (const z of lentes) { z.r += 7; z.f *= 0.9; } lentes = lentes.filter((z) => z.f > 0.04); borrao[0] *= 0.78; borrao[1] *= 0.78; }
+
+// Junta tudo e manda para a placa de vídeo.
+function comporGL(t, v) {
+  const A = ARENA, K = CLIMA_LUZ[A.id], C = Math.round(cam), [p, s] = L.l, lz = new Float32Array(56), lc = new Float32Array(56); let n = 0;
+  const poe = (x, y, r, cor, f, poste = 0) => { if (n > 13 || x < -r || x > W + r) return; const [a, b, c] = cor01(cor); lz.set([x, y, r, poste], n * 4); lc.set([a, b, c, f], n * 4); n++; };
+  for (const z of luzesVivas) poe(z.x - C, CHAO - z.y, z.r, z.cor, z.v * z.t / z.q);
+  for (const q of L.proj) if (q.super || q.vida > 0) { if (q.tipo == "chuva" && q.y > 150) continue; poe(q.x - C + (q.tipo == "maverick" || q.tipo == "prisma" ? q.lado * 62 : 0), CHAO - q.y - q.h / 2, q.super ? 120 : 84, q.cor, q.super ? 1.5 : 1.2); }
+  for (const f of L.l) { const g = f.g; if (f.est == "golpe" && g && g.especial) poe(f.x - C + f.lado * 18, CHAO - f.y - 46, 78, f.d.energia, 1); else if (f.poder >= PODER_MAX && f.vida > 0) poe(f.x - C, CHAO - f.y - 40, 52, f.d.energia, 0.14 + 0.05 * Math.sin(t / 130)); }
+  for (const z of A.luzes || []) poe(z.x - cam * z.p, z.y, z.r * 2.1, z.cor, z.a * 0.95, z.y < 140 ? 1 : 0);
+  const sx = W * (A.sol ? A.sol.x : 0.5), sy = A.sol ? A.sol.y : 20, esc = L.escuro > 0 ? Math.min(1, L.escuro / 25) : 0, on = new Float32Array(12); lentes.forEach((z, i) => on.set([z.x - C, CHAO - z.y, z.r, z.f], i * 4));
+  LUZ.quadro({ cena, normais: normC, luz: luzC, frente: frenteC, DW, DH, chuva: A.clima == "chuva" ? (VIS > 1 ? 420 : 220) : 0, raios: VIS > 1 && K.raios > 0 && !esc, parts: partsGL,
+    u: { t: t / 1000, cam: C, molhado: (A.molhado || 0) * 1.7, cinema: VIS, escuro: esc * 0.9, raio, chao: CHAO, horiz: HORIZ, neb: K.neb, nuv: K.nuv, sol: [sx, sy, K.raios], solCor: linear(K.sol, K.forca), somb: [A.sombra.inclina, Math.max(A.sombra.alto, 0.2), A.sombra.a * 1.25], nebCor: linear(K.nebCor), luzD: A.luz, rio: A.rio ? [A.rio[0], A.rio[1], 0, 0] : [0, 0, 0, 0], lz, lc, nl: n, pes: [p.x - C, p.y, s.x - C, s.y] },
+    fim: { vis: v.vis, trem: CALMO ? [0, 0] : v.trem, mov: VIS > 1 && !CALMO ? borrao : [0, 0], ond: on, expo: K.expo, gotas: A.clima == "chuva" && VIS > 1 && !CALMO ? 0.8 : 0, clarao: Math.min(0.75, clarao), sat: K.sat, cinema: VIS, fria: K.fria, quente: K.quente } });
+}
+// Passa as partículas para a placa: posição, tamanho, direção, brilho e cor.
+function partsGL(d) {
+  let n = 0; const C = Math.round(cam), poe = (x, y, w, h, vx, vy, br, c, a) => { if (n >= 1590) return; d.set([x, y, w, h, vx, vy, br, 0, c[0], c[1], c[2], a], n * 12); n++; };
+  for (const p of parts) {
+    const k = 1 - p.t / p.v, x = p.x - C, y = CHAO - p.y, a = p.a * Math.min(1, k * 1.6), c = p.c01 ??= cor01(p.cor), br = p.luz ? 2.6 : 1; if (x < -40 || x > W + 40) continue;
+    if (p.anel) { const m = 44; for (let i = 0; i < m; i++) { const an = i / m * 6.283; poe(x + Math.cos(an) * p.r, y + Math.sin(an) * p.r, 1 + k * 4, 1 + k * 3, -Math.sin(an), Math.cos(an), br, c, a); } }
+    else if (p.risco) poe(x, y, Math.max(p.r, Math.hypot(p.vx, p.vy) * 2.6), Math.max(1, p.r), p.vx, -p.vy, br * 1.3, c, a);
+    else if (p.luz) poe(x, y, p.r * 1.6, p.r * 1.6, 1, 0, br, c, a);
+    else { const r = Math.max(1, p.r); poe(x, y, r * 2, r, 1, 0, br, c, a * 0.75); poe(x, y, r, r * 2, 1, 0, br, c, a * 0.75); poe(x + r * 0.7, y - r * 0.7, r, r, 1, 0, br * 1.15, c, a * 0.5); }
+  }
+  return n;
 }
 
 // =====================================================================
 // 9. PRINCIPAL: junta tudo. Roda a luta a 60 passos por segundo, desenha
 // a cena pequena em pixels e amplia com luz, brilho e cores de cinema.
 // =====================================================================
-const cena = tela(480, ALT), luzC = tela(480, ALT), meio = tela(240, 135), mini = tela(120, 68), cv = $("#cena"), cx = cv.getContext("2d", { alpha: false });
+const cena = tela(480, ALT), luzC = tela(480, ALT), meio = tela(240, 135), mini = tela(120, 68), cv = $("#cena"), cx = cv.getContext("2d");
 let W = 480, DW = 960, DH = 540, L = null, ias = [null, null], cam = 120, zoom = 1, treme = 0, lento = 0, clarao = 0, raio = 0, quadro = 0, rastros = [];
 const folhas = [new Folha(), new Folha()], anuncios = [], hud = { fant: [100, 100], combo: [null, null], golpe: [null, null] };
-const NOMES_VIS = ["Leve", "Bonito", "Cinema"]; let rostos = {};
+const NOMES_VIS = ["Leve", "Bonito", "Cinema"]; let rostos = {}; const memoG = {}; const retratoGrande = (id) => memoG[id] ??= retrato(id, 59, 59, 1, { bravo: 1 });
 
 // VH: quanto do cenário aparece na altura. Menos cenário, lutador maior.
 // HW: largura do painel de vida, em unidades próprias, para a letra não encolher em pé.
 let VH = ALT, HW = 480, sobeCam = 0;
 function medir() {
   const pe = innerHeight > innerWidth, w = innerWidth; document.body.classList.toggle("pe", pe);
-  const h = pe ? Math.round(Math.min(w * 1.25, Math.max(innerHeight * 0.42, innerHeight - 330))) : innerHeight, d = Math.min(devicePixelRatio || 1, [1.25, 2, 2][VIS]);
+  const h = pe ? Math.round(Math.min(w * 1.32, Math.max(innerHeight * 0.42, innerHeight - 318))) : innerHeight, d = Math.min(devicePixelRatio || 1, [1.25, 1.6, 2][VIS]);
   VH = pe ? ALT : 206; W = Math.round(VH * w / h); if (pe) { if (W > 300) { VH = Math.round(ALT * 300 / W); W = 300; } } else W = lim(W, 300, 470);
   let cw = w, ch = Math.round(w * VH / W); if (ch > h) { ch = h; cw = Math.round(h * W / VH); }
   DH = Math.min(1080, Math.round(ch * d)); DW = Math.round(DH * W / VH); HW = pe ? 290 : Math.round(ALT * W / VH); cv.width = DW; cv.height = DH; cv.style.width = cw + "px"; cv.style.height = ch + "px"; cv.style.left = (w - cw) / 2 + "px"; cv.style.top = pe ? "env(safe-area-inset-top)" : (h - ch) / 2 + "px";
-  document.body.style.setProperty("--ch", ch + "px"); for (const c of [cena, luzC]) { c.width = W; c.height = ALT; c.g.imageSmoothingEnabled = false; }
+  document.body.style.setProperty("--ch", ch + "px"); { const e = LUZ.canvas.style; e.cssText = cv.style.cssText; }
+  for (const c of [cena, luzC, normC, frenteC]) { c.width = W; c.height = ALT; c.g.imageSmoothingEnabled = false; }
   // Tamanho dos controles: o que cabe, vezes a escolha do jogador.
-  const livre = pe ? innerHeight - ch - 18 : innerHeight * 0.76, cabe = Math.min(livre / 262, (w - 16) / 356); document.body.style.setProperty("--u", Math.min(cabe, Math.min(1.12, cabe) * [0.84, 1, 1.18][CFG.tam]).toFixed(3) + "px");
+  if (document.body.style) vestirControle(); const livre = pe ? innerHeight - ch - 20 : innerHeight * 0.62, cabe = Math.min(livre / 206, (w - 14) / 366); document.body.style.setProperty("--u", Math.min(cabe * 1.15, Math.min(1.12, cabe) * CFG.escala).toFixed(3) + "px");
 }
 addEventListener("resize", medir); addEventListener("orientationchange", () => setTimeout(medir, 300));
 
@@ -1162,16 +1667,21 @@ function avisos() {
       case "acerto": {
         L.l[1 - e.n].branco = quadro;
         const f = e.forte || e.sup, n = f ? 22 : 12; faiscas(e.x, e.y, n, e.cor, f ? 1.25 : 0.9); anel(e.x, e.y, f ? e.cor : "#ffffff", 4, f ? 4 : 2.6); if (f) faiscas(e.x, e.y, 8, "#ffffff", 1.8);
-        treme = Math.max(treme, e.sup ? 6 : f ? 5 : 2); s(f ? "forte" : "soco"); if (!demo && (e.n == 1 || f)) vibrar(f ? 35 : 14); if (e.combo > 1) hud.combo[e.n] = { n: e.combo, t: 70, d: (hud.combo[e.n]?.d || 0) + e.dano }; else hud.combo[e.n] = { n: 1, t: 0, d: e.dano }; missao(e); break; }
-      case "defendeu": faiscas(e.x, e.y, 7, "#9fd8ff", 0.8); if (e.perfeita) { anel(e.x, e.y, "#7fe8ff", 8, 5); clarao = 0.35; s("perfeita"); if (!demo) hud.golpe[e.n] = { t: "DEFESA PERFEITA", q: 60, cor: "#7fe8ff" }; missao({ n: e.n, golpe: "perfeita" }); } else s("defesa"); break;
-      case "vento": s("vento"); break; case "pulo": s("pulo"); poeira(e.x, 5, ARENA.po); break; case "pousa": poeira(e.x, 6, ARENA.po); break;
+        clarear(e.x, e.y, e.cor, f ? 110 : 60, f ? 1.5 : 0.8, f ? 16 : 9); if (f) { borrao[0] = e.lado * (e.sup ? 6 : 4); if (e.sup || e.combo > 3) choque(e.x, e.y, 0.7); }
+        treme = Math.max(treme, e.sup ? 6 : f ? 5 : 2); s(f ? "forte" : "soco"); if (!demo && (e.n == 1 || f)) vibrar(f ? 35 : 14); if (e.combo > 1) hud.combo[e.n] = { n: e.combo, t: 74, d: e.total }; else hud.combo[e.n] = { n: 1, t: 0, d: e.dano }; if (e.golpe == "revide") s("revide"); treinoAviso(e); break; }
+      case "defendeu": faiscas(e.x, e.y, 7, "#9fd8ff", 0.8); if (e.perfeita) { anel(e.x, e.y, "#7fe8ff", 8, 5); clarao = 0.35; s("perfeita"); if (!demo) hud.golpe[e.n] = { t: "DEFESA PERFEITA", q: 60, cor: "#7fe8ff" }; } else if (e.escudo) { anel(e.x, e.y, L.l[e.n].d.energia, 14, 4); s("perfeita"); if (!demo) hud.golpe[e.n] = { t: "PROTEGIDO", q: 50, cor: L.l[e.n].d.energia }; } else s("defesa"); break;
+      case "vento": s("vento"); treinoAviso(e); break; case "pulo": s("pulo"); poeira(e.x, 5, ARENA.po); break; case "pousa": poeira(e.x, 6, ARENA.po); break;
       case "dash": s("vento"); poeira(e.x, 9, ARENA.po, 1.2, -e.dir * 1.4); break; case "queda": s("queda"); poeira(e.x, 18, ARENA.po, 1.5); treme = Math.max(treme, e.forte ? 5 : 3); break;
-      case "especial": s("especial"); hud.golpe[e.n] = { t: e.nome.toUpperCase(), q: 50, cor: L.l[e.n].d.energia }; break;
-      case "super": s("super"); hud.super = { n: e.n, t: e.nome, q: 64 }; anel(e.x, e.y, "#ffffff", 4, 9); break;
-      case "solta": if (["maverick", "prisma"].includes(e.tipo2)) s("motor"); else if (e.tipo2 == "boiada") s("boi"); else if (["pororoca", "onda"].includes(e.tipo2)) s("agua"); if (e.sup) treme = 8; break;
-      case "estoura": faiscas(e.x, e.y, 12, e.cor); anel(e.x, e.y, e.cor); break;
-      case "semPoder": if (e.n == 0 || JOGO.modo == "dois") { s("nega"); hud.golpe[e.n] = { t: "SEM PODER", q: 34, cor: "#b0a8c0" }; } break;
-      case "ko": lento = 62; clarao = 0.8; treme = 11; s("ko"); vibrar([60, 40, 120]); if (!demo) anunciar("NOCAUTE!", "#ff4a3c", 100, 34); faiscas(e.x, e.y, 50, "#ffd24d", 2); anel(e.x, e.y, "#ffffff", 6, 8); break;
+      case "especial": s(e.golpe == "carrega" ? "carrega" : e.golpe == "defende" ? "escudo" : "especial"); hud.golpe[e.n] = { t: e.nome.toUpperCase() + (e.custo ? " +" : ""), q: 50, cor: L.l[e.n].d.energia }; if (e.custo) { anel(e.x, e.y, "#ffffff", 6, 5); clarao = 0.18; } treinoAviso(e); break;
+      case "dupla": s(e.marca); if (e.marca != "agarrao") hud.golpe[e.n] = { t: e.nome.toUpperCase(), q: 40, cor: { quebra: "#ff8a5c", esquiva: "#b8f0ff", contra: "#ffe14d" }[e.marca] || "#fff" }; if (e.marca == "contra") anel(e.x, e.y, "#ffe14d", 20, -0.8); if (e.marca == "esquiva") poeira(e.x, 10, ARENA.po, 1.4); treinoAviso(e); break;
+      case "contra": s("revide"); choque(e.x, e.y, 0.9); clarao = 0.4; anel(e.x, e.y, e.cor, 6, 7); faiscas(e.x, e.y, 20, "#ffe14d", 1.6); if (!demo) hud.golpe[e.n] = { t: "CONTRA-ATAQUE!", q: 60, cor: "#ffe14d" }; break;
+      case "quebrou": s("quebra"); choque(e.x, e.y, 0.8); clarear(e.x, e.y, "#ff8a5c", 120, 2); faiscas(e.x, e.y, 26, "#ff8a5c", 1.6); anel(e.x, e.y, "#ff8a5c", 6, 6); treme = 6; if (!demo) hud.golpe[1 - e.n] = { t: "DEFESA QUEBRADA!", q: 64, cor: "#ff8a5c" }; break;
+      case "escudo": anel(e.x, e.y, e.cor, 30, -1); break; case "agarrou": s("agarrao"); break;
+      case "combo": if (!demo) hud.golpe[e.n] = { t: "COMBO " + [...e.seq].join(" "), q: 64, cor: "#ffe14d" }; treinoAviso({ ...e, golpe: "combo:" + e.seq }); break;
+      case "super": s(e.supremo ? "supremo" : "super"); hud.super = { n: e.n, t: e.nome, q: e.supremo ? 92 : 56, tot: e.supremo ? 92 : 56, supremo: e.supremo }; if (e.supremo) vibrar([40, 30, 90]); treinoAviso({ ...e, golpe: e.supremo ? "supremo" : "superesp" }); anel(e.x, e.y, "#ffffff", 4, 9); choque(e.x, e.y, e.supremo ? 1.6 : 1); clarear(e.x, e.y, L.l[e.n].d.energia, 110, 1, 50); break;
+      case "solta": if (["maverick", "prisma"].includes(e.tipo2)) s("motor"); else if (e.tipo2 == "boiada") s("boi"); else if (["pororoca", "onda"].includes(e.tipo2)) s("agua"); if (e.sup) treme = 8; if (e.sup > 1) lento = Math.max(lento, 26); break;
+      case "estoura": clarear(e.x, e.y, e.cor, 80, 1.4); faiscas(e.x, e.y, 12, e.cor); anel(e.x, e.y, e.cor); break;
+      case "ko": choque(e.x, e.y, 1.5); clarear(e.x, e.y, "#ffd890", 220, 1.8, 40); lento = 62; clarao = 0.8; treme = 11; s("ko"); vibrar([60, 40, 120]); if (!demo) anunciar("NOCAUTE!", "#ff4a3c", 100, 34); faiscas(e.x, e.y, 50, "#ffd24d", 2); anel(e.x, e.y, "#ffffff", 6, 8); break;
       case "tempo": if (!demo) anunciar("TEMPO!", "#ffe14d", 70, 32); s("gongo"); break;
       case "fimRound": if (!demo) { anunciar(e.v < 0 ? "EMPATE" : e.perfeito ? "PERFEITO!" : L.l[e.v].d.nome + " VENCE", "#ffffff", 110, 20); if (e.v == 0 || JOGO.modo == "dois") s("vitoria"); } break;
       case "acabou": demo ? novaDemo() : setTimeout(fimDeLuta, 300); break;
@@ -1181,17 +1691,17 @@ function avisos() {
 }
 
 function umPasso() {
-  const [a, b] = JOGO.lutando ? botoes() : [0, 0], P = (i, x) => ias[i] ? pensar(ias[i], L, i) : x; passo(L, P(0, a), P(1, b)); avisos();
+  let [a, b] = JOGO.lutando ? botoes() : [0, 0]; if (JOGO.demo) a = passoDemo(); if (L.treino) b = passoBoneco(); const P = (i, x) => ias[i] ? pensar(ias[i], L, i) : x; passo(L, P(0, a), P(1, b)); avisos();
   for (const f of L.l) { if (!L.parada || f.est == "dor" && f.t < 2) animar(f, L); efeitoCorpo(f); }
-  if (!L.parada || quadro % 2) moverParts(); treme *= 0.86; clarao *= 0.86; raio *= 0.9;
+  if (!L.parada || quadro % 2) moverParts(); moverLuz(); treme *= 0.86; clarao *= 0.86; raio *= 0.9;
   hud.fant = hud.fant.map((v, i) => { const f = L.l[i], o = f.vida / VIDA * 100; return v > o && f.est != "dor" && f.est != "voa" ? Math.max(o, v - 1.1) : Math.max(v, o); });
   for (const c of [...hud.combo, ...hud.golpe]) if (c) c.t > 0 && typeof c.t == "number" ? c.t-- : c.q > 0 && c.q--; if (hud.super && --hud.super.q <= 0) hud.super = null;
   const A = anuncios[0]; if (A && ++A.q > A.d) anuncios.shift(); clima();
-  if (L.treino && JOGO.boneco == "parado" && ias[1]) ias[1] = null;
+  if (L.treino) historico();
 }
 function efeitoCorpo(f) {
-  const g = f.g; if (f.est != "golpe" || !g || L.parada) return; const at = f.t >= g.ini && f.t < g.ini + g.at;
-  if (g.especial && !g.solta && at) { part({ x: f.x + (rnd() - 0.5) * 30, y: f.y + 15 + rnd() * 60, vx: -f.lado * 1.5, cor: f.d.energia, v: 16, r: 2, luz: 1 }); if (f.t % 3 == 0) rastros.push({ n: f.n, x: f.x, y: f.y, lado: f.lado, a: 0.5, cor: f.d.energia, c: null }); if (g.fumaca || (g.anda && f.y <= 0)) poeira(f.x, 1, g.fumaca ? "#cfc8d4" : ARENA.po, 1.6); }
+  const g = f.g; if (f.escudo > 0 && quadro % 6 == 0) { const a = quadro / 9; part({ x: f.x + Math.cos(a) * 26, y: f.y + 42 + Math.sin(a) * 38, cor: f.d.energia, v: 18, r: 1, luz: 1 }); } if (f.tonto && f.est == "dor" && quadro % 7 == 0) part({ x: f.x + Math.cos(quadro / 8) * 16, y: f.y + 92, cor: "#ffe14d", v: 14, r: 1, luz: 1 }); if (f.est == "corre" && f.t % 5 == 0) poeira(f.x, 3, ARENA.po, 1); if (g && g.fantasma && f.t % 3 == 0 && f.t < 20) rastros.push({ n: f.n, x: f.x, y: f.y, lado: f.lado, a: 0.5, cor: "#b8f0ff", c: null }); if (f.est != "golpe" || !g || L.parada) return; const at = f.t >= g.ini && f.t < g.ini + g.at;
+  if (g.especial && !g.solta && at) { part({ x: f.x + (rnd() - 0.5) * 30, y: f.y + 15 + rnd() * 60, vx: -f.lado * 1.5, cor: f.d.energia, v: 16, r: 2, luz: 1 }); if (f.t % 3 == 0 && !g.carrega) rastros.push({ n: f.n, x: f.x, y: f.y, lado: f.lado, a: 0.5, cor: f.d.energia, c: null }); if (g.carrega && f.t % 2 == 0) { const a = rnd() * 6.28; part({ x: f.x + Math.cos(a) * 34, y: f.y + 40 + Math.sin(a) * 40, vx: -Math.cos(a) * 2, vy: -Math.sin(a) * 2, cor: f.d.energia, v: 16, r: 1, luz: 1 }); } if (g.fumaca || (g.anda && f.y <= 0)) poeira(f.x, 1, g.fumaca ? "#cfc8d4" : ARENA.po, 1.6); }
   if (g.solta && f.t < g.ini && g.especial) { const a = rnd() * 6.28; part({ x: f.x + f.lado * 18 + Math.cos(a) * 26, y: f.y + 44 + Math.sin(a) * 26, vx: -Math.cos(a) * 2, vy: -Math.sin(a) * 2, cor: f.d.energia, v: 12, r: 1, luz: 1 }); }
 }
 function clima() {
@@ -1199,30 +1709,30 @@ function clima() {
   if (c == "poeira" && quadro % 5 == 0) part({ x, y: 5 + rnd() * 150, vx: 0.8 + rnd(), vy: (rnd() - 0.5) * 0.2, v: 130, r: 1, cor: rnd() < 0.5 ? "#ffd08a" : "#ff9a50", a: 0.7, luz: rnd() < 0.3, atr: 1 });
   if (c == "vagalume" && quadro % 16 == 0) part({ x, y: 20 + rnd() * 110, vx: (rnd() - 0.5) * 0.7, vy: (rnd() - 0.4) * 0.4, v: 150, r: 1, cor: "#d8ff7a", luz: 1, atr: 1 });
   if (c == "nevoa" && quadro % 40 == 0) part({ x: cam - 10, y: 100 + rnd() * 70, vx: 1.5 + rnd(), vy: Math.sin(quadro) * 0.2, v: 400, r: 1.5, cor: "#5a3a4a", atr: 1, ave: 1 });
-  if (c == "chuva") { if (quadro % 2 == 0) part({ x, y: rnd() * 14 - 14, vy: 0.7, vx: (rnd() - 0.5), g: -0.1, v: 7, r: 1, cor: "#cfe4ee", a: 0.8 }); if (rnd() < 0.0018) { raio = 1; if (JOGO.lutando) setTimeout(() => tocar("trovao"), 350); } }
+  if (c == "chuva") { if (quadro % (usaGL() ? 1 : 2) == 0) part({ x, y: rnd() * 14 - 14, vy: 0.7, vx: (rnd() - 0.5), g: -0.1, v: 7, r: 1, cor: "#cfe4ee", a: 0.8 }); if (rnd() < 0.0018) { raio = 1; if (JOGO.lutando) setTimeout(() => tocar("trovao"), 350); } }
 }
 
 // ---- Desenho da cena pequena ----
 function desenhar(t) {
-  const g = cena.g, l = luzC.g, A = ARENA, [p, s] = L.l; l.globalCompositeOperation = "source-over"; l.clearRect(0, 0, W, ALT); l.globalCompositeOperation = "lighter";
+  const g = cena.g, l = luzC.g, A = ARENA, [p, s] = L.l, GL = usaGL(), nn = normC.g, gf = GL ? frenteC.g : g; if (GL) { gf.clearRect(0, 0, W, ALT); nn.fillStyle = "rgb(128,128,0)"; nn.fillRect(0, 0, W, ALT); A.camadas.forEach(([k], j) => { if (j) nn.drawImage(A.fundo[j], -Math.round(cam * k), 0); }); nn.fillStyle = "rgb(128,96," + PROFUNDO[4] + ")"; nn.fillRect(0, HORIZ, W, ALT - HORIZ); } l.globalCompositeOperation = "source-over"; l.clearRect(0, 0, W, ALT); l.globalCompositeOperation = "lighter";
   const folga = 34, esq = PAREDE_E - folga, larg = PAREDE_D - PAREDE_E + folga * 2, alvo = larg <= W ? MUNDO / 2 - W / 2 : lim((p.x + s.x) / 2 - W / 2, esq, esq + larg - W); cam += (alvo - cam) * 0.14; const C = Math.round(cam);
   // Céu, sol e camadas.
   for (const [k, c] of A.camadas) {
     g.drawImage(c, k ? -Math.round(cam * k) : 0, 0);
-    if (!k && A.sol) { const x = W * A.sol.x | 0, y = A.sol.y, r = A.sol.r; for (let j = -r; j <= r; j++) { const m = Math.sqrt(r * r - j * j) | 0; if (!A.sol.lua && r > 30 && j > 4 && (j + 60) % 7 < 2) continue; caixa(g, x - m, y + j, m * 2, 1, A.sol.lua ? (j < -4 ? "#fff" : "#e4e8fa") : j < 0 ? "#fff6cf" : j < r * 0.5 ? "#ffe48c" : "#ffc24d"); } if (A.sol.lua) { caixa(g, x - 6, y - 5, 5, 4, "#c4cae4"); caixa(g, x + 3, y + 3, 6, 5, "#c4cae4"); caixa(g, x + 4, y - 9, 3, 3, "#d0d6ec"); } brilho(l, x, y, r * 3.2, A.sol.cor, A.sol.lua ? 0.5 : 0.5); }
+    if (!k && A.sol) { const x = W * A.sol.x | 0, y = A.sol.y, r = A.sol.r; for (let j = -r; j <= r; j++) { const m = Math.sqrt(r * r - j * j) | 0; if (!A.sol.lua && r > 30 && j > 4 && (j + 60) % 7 < 2) continue; caixa(g, x - m, y + j, m * 2, 1, A.sol.lua ? (j < -4 ? "#fff" : "#e4e8fa") : j < 0 ? "#fff6cf" : j < r * 0.5 ? "#ffe48c" : "#ffc24d"); } if (A.sol.lua) { caixa(g, x - 6, y - 5, 5, 4, "#c4cae4"); caixa(g, x + 3, y + 3, 6, 5, "#c4cae4"); caixa(g, x + 4, y - 9, 3, 3, "#d0d6ec"); } brilho(l, x, y, r * (GL ? 1.9 : 3.2), A.sol.cor, A.sol.lua ? 0.5 : 0.5); }
     if (A.rio && k > 0.2 && k < 0.5) rio(g, l, A, t);
   }
-  if (raio > 0.05) { g.globalAlpha = raio * 0.6; g.fillStyle = "#dfeaff"; g.fillRect(0, 0, W, HORIZ); g.globalAlpha = 1; }
+  if (raio > 0.05 && !GL) { g.globalAlpha = raio * 0.6; g.fillStyle = "#dfeaff"; g.fillRect(0, 0, W, HORIZ); g.globalAlpha = 1; }
   if (A.gente) torcida(g, A, t);
   for (const z of A.luzes || []) { const x = z.x - cam * z.p; if (x > -60 && x < W + 60) brilho(l, x, z.y, z.r * (1 + Math.sin(t / 90 + z.x) * 0.03), z.cor, z.a); }
   // Chão, linha por linha.
   const n = ALT - HORIZ; for (let y = 0; y < n; y += 2) { const k = 0.76 + y / (CHAO - HORIZ) * 0.24; g.drawImage(A.chao, Math.max(0, Math.round(cam * k + 8 * (1 - k))), y, W, 2, 0, HORIZ + y, W, 2); }
-  if (A.molhado && VIS) for (const z of A.luzes || []) { const x = z.x - cam * z.p; if (x > -30 && x < W + 30) for (let y = 0; y < 50; y += 3) { l.globalAlpha = 0.13 * (1 - y / 50); l.fillStyle = z.cor; l.fillRect(x - 5 + Math.sin(y + t / 160) * 3 | 0, 212 + y, 10, 2); } } l.globalAlpha = 1;
+  if (A.molhado && VIS && !GL) for (const z of A.luzes || []) { const x = z.x - cam * z.p; if (x > -30 && x < W + 30) for (let y = 0; y < 50; y += 3) { l.globalAlpha = 0.13 * (1 - y / 50); l.fillStyle = z.cor; l.fillRect(x - 5 + Math.sin(y + t / 160) * 3 | 0, 212 + y, 10, 2); } } l.globalAlpha = 1;
   // Escurece no poder máximo.
-  const esc = L.escuro > 0 ? Math.min(1, L.escuro / 25) * 0.62 : 0; if (esc) { g.globalAlpha = esc; g.fillStyle = "#0a0420"; g.fillRect(0, 0, W, ALT); g.globalAlpha = 1; l.clearRect(0, 0, W, ALT); }
+  const esc = L.escuro > 0 ? Math.min(1, L.escuro / 25) * 0.62 : 0; if (esc && !GL) { g.globalAlpha = esc; g.fillStyle = "#0a0420"; g.fillRect(0, 0, W, ALT); g.globalAlpha = 1; l.clearRect(0, 0, W, ALT); }
   // Lutadores: primeiro as folhas, depois sombra, reflexo e corpo.
-  for (const f of L.l) { const F = folhas[f.n], lado = ladoVisual(f), lu = A.luz; F.luz = [lu[0] * lado, lu[1], lu[2]]; f.o = { bal: f.bal, balY: f.balY, dor: f.est == "dor" || f.est == "voa" || f.est == "preso" || f.est == "caido", bravo: f.est == "golpe", ok: f.est == "vence", arma: f.g && f.g.arma }; desenharBoneco(F, f.d, f.pose || POSES.guarda, f.o); F.acaba(esc ? cor3(f.d.energia) : A.contra, esc ? 0.7 : A.forca, quadro - (f.branco ?? -9) < 3); }
-  for (const f of L.l) {
+  for (const f of L.l) { const F = folhas[f.n], lado = ladoVisual(f), lu = A.luz; F.luz = [lu[0] * lado, lu[1], lu[2]]; F.lado = lado; F.id = f.n; F.comN = GL; f.o = { bal: f.bal, balY: f.balY, dor: f.est == "dor" || f.est == "voa" || f.est == "preso" || f.est == "caido", bravo: f.est == "golpe" || f.est == "corre", ok: f.est == "vence", arma: f.g && f.g.arma }; desenharBoneco(F, f.d, f.pose || POSES.guarda, f.o); F.acaba(esc ? cor3(f.d.energia) : A.contra, esc ? 0.7 : A.forca, quadro - (f.branco ?? -9) < 2); }
+  if (!GL) for (const f of L.l) {
     const x = f.x - C, S = A.sombra, lado = ladoVisual(f), F = folhas[f.n], k = 1 / (1 + f.y / 90);
     g.save(); g.globalAlpha = S.a * k; if (VIS) { g.setTransform(lado, 0, -S.inclina * S.alto, -S.alto, Math.round(x + S.inclina * f.y * 0.25), CHAO + f.y * 0.05); g.drawImage(F.s, -SX, -SY); } g.restore();
     g.fillStyle = "#0c0618"; g.globalAlpha = 0.36 * k; for (let j = -3; j <= 3; j++) { const m = 21 * k * Math.sqrt(1 - (j / 3.6) ** 2); g.fillRect(x - m | 0, CHAO + j, m * 2 | 0, 1); } g.globalAlpha = 1;
@@ -1232,12 +1742,12 @@ function desenhar(t) {
   const frente = L.l.findIndex((f) => f.est == "golpe"), ordem = frente == 0 ? [s, p] : [p, s];
   for (const f of ordem) {
     let x = f.x - C; if (L.parada > 1 && (f.est == "dor" || f.est == "voa") && L.fase != "intro") x += quadro % 4 < 2 ? 2 : -2;
-    const y = CHAO - f.y, lado = ladoVisual(f); sprite(g, folhas[f.n].c, x, y, lado); extras(g, l, f, x, y, lado, t);
+    const y = CHAO - f.y, lado = ladoVisual(f); sprite(g, folhas[f.n].c, x, y, lado); if (GL) sprite(nn, folhas[f.n].n, x, y, lado); extras(gf, l, f, x, y, lado, t);
   }
-  desenharProjeteis(g, l, L, cam); desenharParts(g, l, cam);
+  desenharProjeteis(gf, l, L, cam); if (!GL) desenharParts(g, l, cam);
   // Frente: chuva, névoa.
-  if (A.clima == "chuva") { g.fillStyle = "#cfe0ee"; const n = VIS ? 90 : 40; for (let i = 0; i < n; i++) { const v = 5 + i % 4, x = (i * 97.3 + t * 0.07 * v + 2000 - cam * 0.6) % (W + 40) - 20, y = (i * 53.7 + t * 0.11 * v) % ALT; g.globalAlpha = 0.2 + (i % 4) * 0.09; for (let k = 0; k < 9; k += 3) g.fillRect(x + k * 0.45 | 0, y + k | 0, 1, 3); } g.globalAlpha = 1; }
-  if (VIS && (A.clima == "nevoa" || A.clima == "chuva" || A.clima == "poeira")) nevoa(g, A, t);
+  if (A.clima == "chuva" && !GL) { g.fillStyle = "#cfe0ee"; const n = VIS ? 90 : 40; for (let i = 0; i < n; i++) { const v = 5 + i % 4, x = (i * 97.3 + t * 0.07 * v + 2000 - cam * 0.6) % (W + 40) - 20, y = (i * 53.7 + t * 0.11 * v) % ALT; g.globalAlpha = 0.2 + (i % 4) * 0.09; for (let k = 0; k < 9; k += 3) g.fillRect(x + k * 0.45 | 0, y + k | 0, 1, 3); } g.globalAlpha = 1; }
+  if (VIS && !GL && (A.clima == "nevoa" || A.clima == "chuva" || A.clima == "poeira")) nevoa(g, A, t);
 }
 const ladoVisual = (f) => f.g && f.g.giro && f.t >= f.g.ini - 2 && f.t < f.g.ini + f.g.at ? f.lado * ((f.t / 4 | 0) % 2 ? -1 : 1) : f.lado;
 function rio(g, l, A, t) {
@@ -1253,7 +1763,7 @@ function extras(g, l, f, x, y, lado, t) {
   const q = f.g, m = f.o.maoP; if (f.poder >= PODER_MAX && VIS && f.vida > 0) { brilho(l, x, y - 42, 50 + Math.sin(t / 120) * 5, f.d.energia, 0.28); if (quadro % 9 == 0) part({ x: f.x + (rnd() - 0.5) * 34, y: f.y + rnd() * 30, vy: 1.4, cor: f.d.energia, v: 24, r: 1, luz: 1 }); }
   if (f.est != "golpe" || !q || !m) return; const at = f.t >= q.ini - 2 && f.t < q.ini + q.at + 4, X = x + (m[0] - SX) * lado, Y = y + m[1] - SY;
   if (q.arma && at) { for (let i = -14; i < 40; i++) caixa(g, X + lado * i * 0.35, Y - i, i > 24 ? 7 : 3, 1, i > 24 ? "#eaffff" : "#5fe0ff"); brilho(l, X + lado * 10, Y - 28, 32, "#5fe0ff", 0.9); }
-  if (q.laco) { const o = L.l[1 - f.n], n = f.t < q.ini ? 0 : f.acertos ? Math.abs(o.x - f.x) : Math.min(1, (f.t - q.ini + 1) / 4) * Math.max(0, 1 - Math.max(0, f.t - 24) / 12) * 158; if (n > 16) { for (let i = 16; i < n; i += 2) caixa(g, x + lado * i, Y + Math.sin(i / 14 + t / 60) * 2, 2, 2, i % 4 ? "#d8b070" : "#8a5c30"); for (let a = 0; a < 6.28; a += 0.3) caixa(g, x + lado * (n + Math.cos(a) * 9), Y + Math.sin(a) * 13, 2, 2, "#e8c890"); } else if (f.t < q.ini) for (let a = 0; a < 6.28; a += 0.35) caixa(g, X + Math.cos(a + t / 40) * 19, Y - 8 + Math.sin(a + t / 40) * 6, 2, 2, "#d8b070"); }
+  if (q.laco) { const o = L.l[1 - f.n], n = f.t < q.ini ? 0 : f.acertos ? Math.abs(o.x - f.x) : Math.min(1, (f.t - q.ini + 1) / 4) * Math.max(0, 1 - Math.max(0, f.t - 24) / 12) * (q.cx[1] + 6); if (n > 16) { for (let i = 16; i < n; i += 2) caixa(g, x + lado * i, Y + Math.sin(i / 14 + t / 60) * 2, 2, 2, i % 4 ? "#d8b070" : "#8a5c30"); for (let a = 0; a < 6.28; a += 0.3) caixa(g, x + lado * (n + Math.cos(a) * 9), Y + Math.sin(a) * 13, 2, 2, "#e8c890"); } else if (f.t < q.ini) for (let a = 0; a < 6.28; a += 0.35) caixa(g, X + Math.cos(a + t / 40) * 19, Y - 8 + Math.sin(a + t / 40) * 6, 2, 2, "#d8b070"); }
   if (q.especial && f.t < q.ini + 6) brilho(l, X, Y, 24 + (f.t % 4) * 2, f.d.energia, 0.9);
   if (q.giro && at) { g.globalAlpha = 0.55; for (let a = 0; a < 5; a += 0.12) { const r = q.roda ? 50 : 42, k = a + f.t * 0.6; caixa(g, x + Math.cos(k) * r, y - (q.fumaca ? 40 : 58) + Math.sin(k) * r * 0.26, 4 - a * 0.6, 2, a < 1 ? "#fff" : f.d.energia); } g.globalAlpha = 1; brilho(l, x, y - 50, 48, f.d.energia, 0.4); }
 }
@@ -1264,12 +1774,14 @@ function nevoa(g, A, t) {
 }
 
 // ---- Ampliação com luz e cor ----
-function compor() {
-  const k = DH / VH; let z = 1; if (L.escuro > 60 && L.parada) z = 1.14; else if (lento > 0) z = 1.2; zoom += (z - zoom) * 0.12; const f = L.l, foco = L.escuro > 60 && hud.super ? f[hud.super.n].x - cam : (f[0].x + f[1].x) / 2 - cam;
+function compor(t) {
+  const k = DH / VH; let z = 1; if (hud.super && L.parada) z = hud.super.supremo ? 1.75 : 1.2; else if (lento > 0) z = 1.2; zoom += (z - zoom) * (hud.super ? 0.1 : 0.12); const f = L.l, foco = hud.super && L.parada ? f[hud.super.n].x - cam : (f[0].x + f[1].x) / 2 - cam;
   // Deitado, a câmera sobe junto com quem pula.
   const alto = Math.max(f[0].y, f[1].y), ate = VH < ALT ? lim((alto - 34) * 0.75, 0, ALT - VH) : 0; sobeCam += (ate - sobeCam) * 0.16;
   const w = W / zoom, h = VH / zoom, sx = lim(foco - w / 2, 0, W - w), sy = lim(ALT - VH - sobeCam + (VH - h) * 0.72, 0, ALT - h), tx = (rnd() - 0.5) * treme * k * 0.8, ty = (rnd() - 0.5) * treme * k * 0.8;
-  cx.globalCompositeOperation = "source-over"; cx.globalAlpha = 1; cx.imageSmoothingEnabled = false; const m = treme > 0.5 ? 6 * k : 0; cx.drawImage(cena, sx, sy, w, h, tx - m, ty - m, DW + m * 2, DH + m * 2);
+  cx.globalCompositeOperation = "source-over"; cx.globalAlpha = 1; LUZ.canvas.hidden = !usaGL();
+  if (usaGL()) { cx.clearRect(0, 0, DW, DH); return comporGL(t, { vis: [sx, sy, w, h], trem: [tx / DW, ty / DH] }); }
+  cx.imageSmoothingEnabled = false; const m = treme > 0.5 ? 6 * k : 0; cx.drawImage(cena, sx, sy, w, h, tx - m, ty - m, DW + m * 2, DH + m * 2);
   if (VIS) {
     cx.imageSmoothingEnabled = true; cx.globalCompositeOperation = "lighter";
     meio.g.globalCompositeOperation = "copy"; meio.g.imageSmoothingEnabled = true; meio.g.drawImage(luzC, 0, 0, 240, 135); cx.globalAlpha = 0.62; cx.drawImage(meio, sx / W * 240, sy / ALT * 135, w / W * 240, h / ALT * 135, tx, ty, DW, DH);
@@ -1292,14 +1804,24 @@ function painel(t) {
     const x0 = 19; R(bx(x0 - 1.5, larg + 3), 9.5, larg + 3, 13, "#160a22"); R(bx(x0, larg), 11, larg, 10, "#4a1524");
     R(bx(x0, larg * hud.fant[i] / 100), 11, larg * hud.fant[i] / 100, 10, "#fff0d0"); const cor = v > 0.5 ? ["#ffe14d", "#ffb020"] : v > 0.25 ? ["#ffb040", "#f07020"] : quadro % 20 < 10 ? ["#ff6a50", "#d02a30"] : ["#ff9a80", "#e04040"]; R(bx(x0, larg * v), 11, larg * v, 10, cor[1]); R(bx(x0, larg * v), 11, larg * v, 5, cor[0]); R(bx(x0, larg * v), 12, larg * v, 1.2, "rgba(255,255,255,.65)");
     const r = rostos[f.d.id], rx = bx(x0 + larg + 3, 25); R(rx - 1.5, 6.5, 28, 28, "#160a22"); R(rx, 8, 25, 25, mix(f.d.energia, "#2a1440", 0.55)); c.imageSmoothingEnabled = false; c.save(); if (i) { c.translate((rx + 25) * k, 8 * k); c.scale(-1, 1); c.drawImage(r, 0, 0, 25 * k, 25 * k); } else c.drawImage(r, rx * k, 8 * k, 25 * k, 25 * k); c.restore();
-    texto(f.d.nome, i ? M + x0 : M - x0, 33, 6.5, "#fff", i ? "left" : "right"); for (let j = 0; j < 2 && !L.treino; j++) { const px = bx(x0 + larg - 8 - j * 10, 7); R(px - 1, 25, 9, 9, "#160a22"); R(px, 26, 7, 7, f.vitorias > j ? "#ffe14d" : "#4a3a5c"); }
-    // Poder: cinco gomos. Cheio, pisca e libera o golpe máximo.
-    const pl = larg * 0.62, cheio = f.poder >= PODER_MAX; R(bx(x0 - 1.5, pl + 3), 37.5, pl + 3, 7, "#160a22"); R(bx(x0, pl), 39, pl, 4, "#2c2048"); R(bx(x0, pl * f.poder / 100), 39, pl * f.poder / 100, 4, cheio && quadro % 12 < 6 ? "#ffffff" : f.d.energia); for (let j = 1; j < 5; j++) R(bx(x0 + pl * j / 5, 0.8), 39, 0.8, 4, "#160a22"); if (cheio) texto("MÁXIMO!", i ? M + x0 + pl + 5 : M - x0 - pl - 5, 44.5, 5.5, quadro % 16 < 8 ? "#fff" : f.d.energia, i ? "left" : "right");
-    const cb = hud.combo[i]; if (cb && cb.t > 0 && cb.n > 1) { const p = 1 + Math.max(0, cb.t - 62) * 0.05, X = i ? HW - 14 : 14; texto(cb.n + "", X, 88, 22 * p, "#ffe14d", i ? "right" : "left"); texto("GOLPES", X, 99, 7, "#fff", i ? "right" : "left"); if (cb.n > 4) texto(cb.n > 7 ? "ÉGUA!!" : "PAI D'ÉGUA!", X, 111, 7, "#ff7a4a", i ? "right" : "left"); }
+    texto(f.d.nome, i ? M + x0 : M - x0, 33, Math.min(6.5, (larg - 22) / f.d.nome.length), "#fff", i ? "left" : "right"); for (let j = 0; j < 2 && !L.treino; j++) { const px = bx(x0 + larg - 8 - j * 10, 7); R(px - 1, 25, 9, 9, "#160a22"); R(px, 26, 7, 7, f.vitorias > j ? "#ffe14d" : "#4a3a5c"); }
+    // Energia: três níveis. Cada gomo cheio libera um golpe mais forte.
+    const pl = larg * 0.72, nv = Math.floor(f.poder / NIVEL), CN = [f.d.energia, f.d.energia, "#ffb020", "#ff5a3c"]; R(bx(x0 - 1.5, pl + 3), 37.5, pl + 3, 8, "#160a22"); R(bx(x0, pl), 39, pl, 5, "#2c2048");
+    for (let j = 0; j < 3; j++) { const v = lim(f.poder / NIVEL - j, 0, 1), gw = pl / 3 - 1; if (v) { R(bx(x0 + j * pl / 3, gw * v), 39, gw * v, 5, v == 1 && nv == 3 && quadro % 14 < 7 ? "#fff" : v == 1 ? CN[nv] : mix(f.d.energia, "#2c2048", 0.45)); R(bx(x0 + j * pl / 3, gw * v), 39, gw * v, 1.4, "rgba(255,255,255,.5)"); } R(bx(x0 + (j + 1) * pl / 3 - 1, 1), 39, 1, 5, "#160a22"); }
+    if (nv) texto(nv == 3 ? "MÁX" : nv + "", i ? M + x0 + pl + 5 : M - x0 - pl - 5, 45.5, 7, nv == 3 && quadro % 16 < 8 ? "#fff" : CN[nv], i ? "left" : "right");
+    const cb = hud.combo[i]; if (cb && cb.t > 0 && cb.n > 1) { const p = 1 + Math.max(0, cb.t - 62) * 0.05, X = i ? HW - 14 : 14; texto(cb.n + "", X, 88, 22 * p, "#ffe14d", i ? "right" : "left"); texto("GOLPES", X, 99, 7, "#fff", i ? "right" : "left"); texto("DANO " + Math.round(cb.d), X, 110, 6, "#ffb199", i ? "right" : "left"); if (cb.n > 4) texto(cb.n > 7 ? "ÉGUA!!" : "PAI D'ÉGUA!", X, 121, 7, "#ff7a4a", i ? "right" : "left"); }
     const gp = hud.golpe[i]; if (gp && gp.q > 0) texto(gp.t, i ? HW - 14 : 14, 60, 7, gp.cor, i ? "right" : "left");
   });
   R(M - 15, 7, 30, 21, "#160a22"); const T = Math.ceil(L.tempo / 60); texto(L.treino ? "∞" : T, M, 24, 12, T <= 10 && !L.treino ? "#ff6a50" : "#fff", "center");
-  if (hud.super) { const q = 64 - hud.super.q, a = Math.min(1, q / 6), f = L.l[hud.super.n].d; c.globalAlpha = a; R(0, 118, HW, 30, "rgba(16,6,34,.82)"); R(0, 118, HW, 1.5, f.energia); R(0, 146.5, HW, 1.5, f.energia); texto(hud.super.t, M + (1 - a) * 60, 139, Math.min(15, (HW - 40) / hud.super.t.length), f.energia, "center"); c.globalAlpha = 1; }
+  if (hud.super) { const S = hud.super, q = S.tot - S.q, e = Math.min(1, q / 7), sai = Math.min(1, S.q / 8), f = L.l[S.n].d, al = S.supremo ? 84 : 30, y0 = S.supremo ? 96 : 118; c.save(); c.globalAlpha = Math.min(e, sai);
+    R(0, y0, HW, al, "rgba(16,6,34,.86)");
+    if (S.supremo) { // cena do golpe supremo: rosto em corte, riscos de energia e nome
+      c.beginPath(); c.rect(0, y0 * k, HW * k, al * k); c.clip(); for (let i = 0; i < 26; i++) { const yy = y0 + (i * 37 % al), v = 5 + i % 5, x = HW - ((q * v * 2.2 + i * 61) % (HW + 90)); R(S.n ? HW - x - 60 : x, yy, 40 + i % 4 * 16, i % 3 ? 1 : 2, i % 4 ? mix(f.energia, "#2a1440", 0.35) : "#fff"); }
+      const ro = retratoGrande(f.id), t = 118, x = (S.n ? HW - 104 : -14) + (S.n ? 1 : -1) * (1 - e) * 120 + (S.n ? -1 : 1) * q * 0.12; c.imageSmoothingEnabled = false; if (S.n) { c.translate((x + t) * k, 0); c.scale(-1, 1); c.drawImage(ro, 0, (y0 - 12) * k, t * k, t * k); } else c.drawImage(ro, x * k, (y0 - 12) * k, t * k, t * k); c.restore(); c.save(); c.globalAlpha = Math.min(e, sai);
+      const tx = S.n ? 10 : HW - 10, tam = Math.min(17, (HW - 104) / S.t.split(" ").reduce((a, b) => Math.max(a, b.length), 1) * 1), ps = S.t.split(" ").reduce((l, w) => { const u = l[l.length - 1]; if (u && (u + " " + w).length * tam < HW - 96) l[l.length - 1] = u + " " + w; else l.push(w); return l; }, []);
+      ps.forEach((w, i) => texto(w, tx + (S.n ? -1 : 1) * (1 - e) * 80, y0 + al / 2 + (i - (ps.length - 1) / 2) * (tam + 6) + tam * 0.4, tam, f.energia, S.n ? "left" : "right"));
+    } else texto(S.t, M + (1 - e) * 60, 139, Math.min(15, (HW - 40) / S.t.length), f.energia, "center");
+    R(0, y0, HW, 1.8, f.energia); R(0, y0 + al - 1.8, HW, 1.8, f.energia); c.restore(); }
   const A = anuncios[0]; if (A && !hud.super) { const p = A.q < 8 ? 1 + (8 - A.q) * 0.16 : 1, tam = Math.min(A.tam, (HW - 30) / A.t.length); c.globalAlpha = Math.min(1, (A.d - A.q) / 10); texto(A.t, M, 118 + tam / 2, tam * p, A.cor, "center"); c.globalAlpha = 1; }
 }
 
@@ -1308,7 +1830,7 @@ let antes = 0, sobra = 0, somaT = 0, nT = 0;
 function volta(t) {
   requestAnimationFrame(volta); const dt = Math.min(80, t - antes); antes = t; musica(); if (!L || document.hidden) return;
   if (!JOGO.pausado) { sobra += dt * (lento > 0 ? 0.32 : 1); let n = 0; while (sobra >= 16.6 && n++ < 5) { sobra -= 16.667; quadro++; umPasso(); if (lento > 0) lento--; } if (n > 5) sobra = 0; }
-  desenhar(t); compor(); if (JOGO.lutando) painel(t);
+  desenhar(t); compor(t); if (JOGO.lutando) painel(t);
   // Se o aparelho engasgar, o visual baixa um nível sozinho.
   if (JOGO.lutando && !JOGO.pausado && !CFG.visFixo && VIS) { somaT += dt; if (++nT >= 150) { if (somaT / nT > 25) { VIS--; medir(); recado("Visual " + NOMES_VIS[VIS] + " para rodar liso"); } somaT = nT = 0; } }
 }
@@ -1321,14 +1843,14 @@ function salvar() { try { localStorage.setItem("pixelfighter", JSON.stringify(CF
 function mostrar(classe, html) { menu.className = classe; menu.innerHTML = html; menu.hidden = false; menu.scrollTop = 0; const b = menu.querySelector("[autofocus],button"); if (b && !tatil) b.focus({ preventScroll: true }); }
 function botao(t, acao, x = "") { return '<button type="button" data-a="' + acao + '" ' + x + ">" + t + "</button>"; }
 let tRec; function recado(t) { const r = $("#recado"); r.textContent = t; r.hidden = false; clearTimeout(tRec); tRec = setTimeout(() => (r.hidden = true), 4200); }
-menu.addEventListener("click", (e) => { iniciarSom(); const b = e.target.closest("[data-a]"); if (!b || b.disabled) return; const [f, ...a] = b.dataset.a.split(":"); tocar(f == "travado" ? "nega" : "escolhe"); ACOES[f](...a); });
+menu.addEventListener("click", (e) => { iniciarSom(); const b = e.target.closest("[data-a]"); if (!b || b.disabled) return; const [f, ...a] = b.dataset.a.includes("|") ? b.dataset.a.split("|") : b.dataset.a.split(":"); tocar(f == "travado" ? "nega" : "escolhe"); ACOES[f](...a); });
 $("#pausa").addEventListener("click", () => { iniciarSom(); pausar(); });
 const liberado = (id) => !LUTADORES[id].chefe || CFG.abertos.includes(id);
 
 // Na abertura, dois computadores lutam ao fundo.
 function novaDemo() { const t = TODOS.slice().sort(() => rnd() - 0.5); montar(t[0], t[1], rnd() * 4 | 0); ias = [novaIA(2, 5), novaIA(2, 9)]; L.fase = "luta"; L.ev.length = 0; }
 function montar(a, b, arena, o = {}) { ARENA = prepararArena(arena); L = novaLuta({ a, b, semente: rnd() * 1e9 | 0, ...o }); parts = []; rastros = []; anuncios.length = 0; hud.combo = [null, null]; hud.golpe = [null, null]; hud.super = null; hud.fant = [100, 100]; lento = 0; cam = (MUNDO - W) / 2; for (const f of L.l) { f.pose = POSES.guarda.slice(); } }
-function sairDaLuta() { JOGO.lutando = JOGO.pausado = false; document.body.classList.remove("jogando"); $("#toque").hidden = true; $("#treino").hidden = true; dedos.clear(); lerDedos(); }
+function sairDaLuta() { JOGO.lutando = JOGO.pausado = JOGO.editando = false; JOGO.demo = null; document.body.classList.remove("jogando"); $("#toque").hidden = true; $("#treino").hidden = $("#hist").hidden = true; dedos.clear(); lerDedos(); }
 
 function abertura() {
   sairDaLuta(); trocarTema(4); novaDemo(); const n = CFG.titulos;
@@ -1336,7 +1858,7 @@ function abertura() {
 }
 function fichaDe(id) {
   const d = LUTADORES[id], b = (n, v) => "<li><span>" + n + '</span><i style="--v:' + v + '%"></i></li>';
-  return "<h2>" + d.nome + "</h2><h3>" + d.titulo + "</h3><p>" + d.sobre + '</p><ul class="barras">' + b("Força", 50 + (d.forca - 0.93) * 270) + b("Rapidez", (d.vel / 1.25 - 1.5) * 90) + b("Alcance", { dandara: 95, frank: 80, ze: 85, tiao: 70, lene: 60, jussara: 55 }[id]) + '</ul><dl><dt>Poder</dt><dd>' + d.esp1.nome + "</dd><dt>Frente + Poder</dt><dd>" + d.esp2.nome + "</dd><dt>Barra cheia</dt><dd>" + d.sup.nome + "</dd></dl>";
+  return "<h2>" + d.nome + "</h2><h3>" + d.titulo + "</h3><p>" + d.sobre + '</p><ul class="barras">' + b("Força", 50 + (d.forca - 0.93) * 270) + b("Rapidez", (d.vel / 1.25 - 1.5) * 90) + b("Alcance", { dandara: 95, frank: 80, ze: 85, tiao: 70, lene: 60, jussara: 55 }[id]) + '</ul><dl><dt>Marca</dt><dd>' + d.g.projY.nome + "</dd><dt>Especial</dt><dd>" + d.g.giroA.nome + "</dd><dt>Supremo</dt><dd>" + d.g.supremo.nome + "</dd></dl>";
 }
 function escolher1(quem = 1) {
   JOGO.quem = quem; const atual = quem == 1 ? JOGO.p1 : JOGO.p2, tit = JOGO.modo == "dois" ? "Jogador " + quem : quem == 1 ? "Escolha teu lutador" : "Escolha o adversário", podeChefe = (id) => liberado(id) || quem == 2 || JOGO.modo == "dois";
@@ -1357,12 +1879,12 @@ async function versus() {
 function lutar() {
   const m = JOGO.modo, chefe = LUTADORES[JOGO.p2].chefe, niv = m == "torneio" ? [0, 1, 1, 2, 3][Math.min(4, JOGO.degrau + (JOGO.duro || 0))] : m == "treino" ? 1 : CFG.nivel;
   const nv = m == "torneio" ? Math.max(0, niv - (CFG.nivel == 0 ? 1 : 0) + (CFG.nivel == 2 ? 1 : 0)) : niv, n = Math.min(3, nv);
-  montar(JOGO.p1, JOGO.p2, JOGO.arena, { treino: m == "treino", dano: [1, m == "dois" ? 1 : NIVEIS[n].dano] }); ias = [null, m == "dois" || m == "treino" ? null : novaIA(n, rnd() * 1e6 | 0)]; if (m == "treino") JOGO.boneco = "parado";
+  montar(JOGO.p1, JOGO.p2, JOGO.arena, { treino: m == "treino", dano: [1, m == "dois" ? 1 : NIVEIS[n].dano] }); ias = [null, m == "dois" || m == "treino" ? null : novaIA(n, rnd() * 1e6 | 0)];
   menu.hidden = true; JOGO.lutando = true; JOGO.pausado = false; document.body.classList.add("jogando"); $("#toque").hidden = !tatil; somaT = nT = 0; trocarTema(ARENAS[JOGO.arena].musica); if (m == "treino") montarTreino();
 }
 function pausar() {
   if (!JOGO.lutando || JOGO.pausado || L.fase == "acabou") return; JOGO.pausado = true; dedos.clear(); lerDedos(); tecla[0] = tecla[1] = 0; $("#toque").hidden = true;
-  mostrar("pausa", "<h1>Pausa</h1><nav>" + botao("Continuar", "continua", 'class="forte" autofocus') + (JOGO.modo == "treino" ? botao("Adversário: " + { parado: "parado", defende: "só defende", luta: "luta" }[JOGO.boneco], "boneco") : "") + botao("Golpes", "golpes") + botao("Ajustes", "ajustes") + botao("Recomeçar", "versus") + botao("Sair da luta", "inicio") + "</nav>");
+  mostrar("pausa", "<h1>Pausa</h1><nav>" + botao("Continuar", "continua", 'class="forte" autofocus') + (JOGO.modo == "treino" ? botao("Adversário: " + BONECO[JOGO.boneco], "boneco") + botao("Energia infinita: " + (JOGO.infinita ? "sim" : "não"), "infinita") : "") + botao("Golpes", "golpes") + botao("Ajustes", "ajustes") + botao("Recomeçar", "versus") + botao("Sair da luta", "inicio") + "</nav>");
 }
 function placar(v) { const s = L.l[v].stat; return '<ul class="placar"><li><b>' + s.golpes + "</b>golpes certos</li><li><b>" + s.combo + "</b>maior combo</li><li><b>" + s.perfeitas + "</b>defesas perfeitas</li></ul>"; }
 function fimDeLuta() {
@@ -1377,23 +1899,73 @@ function final(extra) {
   mostrar("fim campeao", '<div class="fig"></div><div><h1>Campeão da Transamazônica!</h1><blockquote>“' + d.ganhou + "”</blockquote><p>" + d.nome + " atravessou a poeira, a chuva e a noite. Agora a estrada tem um novo dono.</p>" + extra + "<nav>" + botao("Início", "inicio", 'class="forte" autofocus') + "</nav></div>"); menu.querySelector(".fig").append(retrato(d.id, 130, 135, 1, { corpo: 1, pose: "vence", ok: 1 })); tocar("vitoria");
 }
 
-const COMANDOS = [["Soco, Soco, Soco", "Combo de três"], ["Baixo + Soco", "Gancho, pega quem pula"], ["Baixo + Chute", "Rasteira, derruba"], ["Defesa + Soco", "Agarrão, passa pela defesa"], ["Defesa na hora do golpe", "Defesa perfeita, enche o poder"], ["Frente, Frente", "Arrancada"], ["Pulo + Chute", "Voadora. Com direção, pula para aquele lado"], ["Golpe certo + Poder", "Emenda o combo"]];
-function ajuda(volta = "inicio") {
-  const t = tatil ? "" : '<h2>Teclado</h2><table><tr><th></th><th>Jogador 1</th><th>Jogador 2</th></tr><tr><td>Andar, pular, agachar</td><td>W A S D (Espaço pula)</td><td>Setas</td></tr><tr><td>Soco</td><td>F</td><td>K</td></tr><tr><td>Chute</td><td>G</td><td>L</td></tr><tr><td>Defesa</td><td>H</td><td>J</td></tr><tr><td>Poder</td><td>T</td><td>I</td></tr></table><p>Sozinho, valem os dois lados do teclado. Controle de videogame também funciona. Esc pausa.</p>';
-  const d = JOGO.pausado && L ? L.l[0].d : null;
-  mostrar("texto rola", "<header>" + botao("‹ Voltar", volta, 'class="volta"') + "<h1>" + (d ? "Golpes de " + d.nome : "Como jogar") + "</h1></header><section>" + (d ? '<ul class="golpes"><li><b>Poder</b><span>' + d.esp1.nome + "</span></li><li><b>Frente + Poder</b><span>" + d.esp2.nome + "</span></li><li><b>Poder com a barra cheia</b><span>" + d.sup.nome + "</span></li></ul>" : "<p>Vence quem ganhar dois rounds. Bater e defender enchem a barra de poder. Cada golpe de poder gasta um gomo. Com a barra cheia, o botão Poder solta o golpe máximo.</p>") + '<h2>Comandos</h2><ul class="golpes">' + COMANDOS.map(([a, b]) => "<li><b>" + a + "</b><span>" + b + "</span></li>").join("") + "</ul>" + t + "</section>");
+// ---- Ajuda e lista de golpes ----
+const BOTAO_COR = { X: "x", Y: "y", A: "a", B: "b" };
+const pintar = (c) => c.replace(/[XYAB]/g, (l) => '<i class="bt ' + BOTAO_COR[l] + '">' + l + "</i>");
+function tabelaDeGolpes(d, clica) {
+  const l = listaDeGolpes(d), g = [...new Set(l.map((x) => x.grupo))], ord = ["Básicos", "Dois botões", "Especiais", "Energia", "Combos"];
+  return ord.filter((x) => g.includes(x)).map((n) => "<h2>" + n + '</h2><ul class="golpes">' + l.filter((x) => x.grupo == n).map((x) => { const c = "<b>" + x.nome + (x.forca == 2 ? " forte" : x.forca == 3 ? " aprimorado" : "") + (x.custo ? " <em>" + x.custo + (x.custo > 1 ? " níveis" : " nível") + "</em>" : "") + "</b><span>" + pintar(x.cmd) + "</span>"; return "<li>" + (clica ? '<button type="button" data-a="treinar|' + x.id + '">' + c + "</button>" : c) + "</li>"; }).join("") + "</ul>").join("");
 }
-function ajustes(volta) {
-  JOGO.voltaAj = volta || JOGO.voltaAj || "inicio"; const l = (n, v, a) => botao("<span>" + n + "</span><b>" + v + "</b>", "aj:" + a), s = (v) => (v ? "Ligado" : "Desligado");
-  mostrar("texto ajustes rola", "<header>" + botao("‹ Voltar", JOGO.voltaAj, 'class="volta"') + "<h1>Ajustes</h1></header><section>" + l("Visual", NOMES_VIS[VIS], "vis") + l("Música", s(CFG.musica), "musica") + l("Efeitos de som", s(CFG.som), "som") + (tatil ? l("Controle", direcional() ? "Direcional" : "Cruz", "controle") + l("Tamanho dos botões", ["Pequeno", "Médio", "Grande"][CFG.tam], "tam") + l("Vibração", s(CFG.vibra), "vibra") : "") + l("Torneio", NIVEIS[CFG.nivel].nome, "nivel") + l("Tela cheia", cheia() ? "Sair" : "Entrar", "cheia") + "<p>Se o jogo engasgar no celular, use o visual Leve.</p></section>");
+function ajuda(volta = "inicio", quem) {
+  const d = LUTADORES[quem || (JOGO.pausado && L ? L.l[0].d.id : JOGO.p1)], luta = volta != "inicio", nomeT = (c) => c.replace(/^Key|^Digit/, "").replace("Numpad", "Num ").replace("ArrowLeft", "←").replace("ArrowRight", "→").replace("ArrowUp", "↑").replace("ArrowDown", "↓"), de = (i, b) => nomeT(Object.keys(CFG.teclas[i]).find((k) => CFG.teclas[i][k] == b) || "?");
+  const t = tatil ? "<p>Com um dedo entre dois botões vizinhos, os dois são apertados. Para <i class='bt y'>Y</i><i class='bt a'>A</i> e <i class='bt x'>X</i><i class='bt b'>B</i>, use dois dedos.</p>" : "<table><tr><th></th><th>Jogador 1</th><th>Jogador 2</th></tr>" + [["Andar", 1, 2], ["Pular e agachar", 4, 8], ["Soco fraco (Y)", 16], ["Soco forte (X)", 64], ["Chute fraco (B)", 32], ["Chute forte (A)", 128]].map(([n, ...b]) => "<tr><td>" + n + "</td>" + [0, 1].map((i) => "<td>" + b.map((k) => de(i, k)).join(" ") + "</td>").join("") + "</tr>").join("") + "</table><p>Sozinho, valem os dois lados do teclado. Controle de videogame também funciona. Esc pausa.</p>";
+  mostrar("texto rola", "<header>" + botao("‹ Voltar", volta, 'class="volta"') + "<h1>" + (luta ? d.nome : "Como jogar") + "</h1></header><section>" + (luta ? "" : '<p>Vence quem ganhar dois rounds. <b>Segure para trás para defender</b>, e para trás e para baixo contra rasteira. Dois toques para a frente correm, dois para trás esquivam. Bater, defender e apanhar enchem a energia, que tem três níveis.</p>' + t + '<div class="quem">' + TODOS.map((id) => botao(LUTADORES[id].nome, "golpesDe:" + id, id == d.id ? 'class="sel"' : "")).join("") + "</div>") + (JOGO.modo == "treino" && luta ? "<p>Toque num golpe para treinar.</p>" : "") + tabelaDeGolpes(d, JOGO.modo == "treino" && luta) + "</section>");
 }
 
-// ---- Treino: missões que ensinam o jogo ----
-const MISSOES = [["Acerta um soco", (e) => e.golpe == "soco"], ["Derruba com a rasteira", (e) => e.golpe == "rasteira"], ["Sobe um gancho", (e) => e.golpe == "gancho"], ["Faz o combo de 3 socos", (e) => e.golpe == "final"], ["Usa o agarrão", (e) => e.golpe == "agarrao"], ["Acerta um golpe no ar", (e) => e.golpe == "arSoco" || e.golpe == "arChute"], ["Acerta teu Poder", (e) => e.golpe == "esp1"], ["Frente + Poder", (e) => e.golpe == "esp2"], ["Combo de 5 golpes", (e) => e.combo >= 5], ["Golpe máximo", (e) => e.golpe == "sup"]];
-const DICAS = ["Chega perto e aperta Soco", "Baixo + Chute", "Baixo + Soco", "Soco, Soco, Soco sem parar", "De perto: segura Defesa e aperta Soco", "Pulo e Chute juntos, ou um depois do outro", "Aperta Poder", "Segura Frente e aperta Poder", "Soco, Soco e emenda Frente + Poder", "Barra cheia: aperta Poder"];
-function montarTreino() { JOGO.missao = 0; mostrarMissao(); }
-function mostrarMissao() { const i = JOGO.missao, c = $("#treino"); c.hidden = false; c.innerHTML = i < MISSOES.length ? "<b>" + (i + 1) + "/" + MISSOES.length + " " + MISSOES[i][0] + "</b><span>" + DICAS[i] + "</span>" : "<b>Treino completo!</b><span>Agora encara o Torneio</span>"; L.poderCheio = i == 9; if (i == 8) L.l[0].poder = 100; }
-function missao(e) { if (!L.treino || e.n != 0 || !JOGO.lutando || JOGO.missao >= MISSOES.length) return; if (MISSOES[JOGO.missao][1](e)) { JOGO.missao++; tocar("perfeita"); hud.golpe[0] = { t: "BOA!", q: 60, cor: "#7dff9a" }; mostrarMissao(); } }
+// ---- Ajustes ----
+function ajustes(volta) {
+  JOGO.voltaAj = volta || JOGO.voltaAj || "inicio"; const l = (n, v, a) => botao("<span>" + n + "</span><b>" + v + "</b>", "aj:" + a), s = (v) => (v ? "Ligado" : "Desligado");
+  mostrar("texto ajustes rola", "<header>" + botao("‹ Voltar", JOGO.voltaAj, 'class="volta"') + "<h1>Ajustes</h1></header><section>" + l("Visual", NOMES_VIS[VIS], "vis") + l("Música", s(CFG.musica), "musica") + l("Efeitos de som", s(CFG.som), "som") + l("Dificuldade do torneio", NIVEIS[CFG.nivel].nome, "nivel") + l("Tempo para fazer os golpes", CFG.folga > 1 ? "Folgado" : "Normal", "folga") + (tatil ? l("Direções", direcional() ? "Direcional" : "Cruz", "controle") + botao("<span>Tamanho, posição e transparência</span><b>Arrumar</b>", "arrumar") + l("Vibração", s(CFG.vibra), "vibra") : "") + botao("<span>Trocar teclas e botões</span><b>Abrir</b>", "remapear:" + (tatil ? 2 : 0)) + l("Tela cheia", cheia() ? "Sair" : "Entrar", "cheia") + "<p>Se os golpes especiais não saírem, use o tempo Folgado. Se o jogo engasgar, use o visual Leve.</p></section>");
+}
+// Trocar teclas: jogador 1, jogador 2 ou controle de videogame.
+const NOMES_B = [[1, "Esquerda"], [2, "Direita"], [4, "Cima"], [8, "Baixo"], [16, "Y, soco fraco"], [64, "X, soco forte"], [32, "B, chute fraco"], [128, "A, chute forte"]];
+let esperaGp = 0;
+function remapear(i, espera) {
+  i = +i; const nomeT = (c) => c.replace(/^Key|^Digit/, "").replace("Numpad", "Num ").replace("Arrow", "Seta "), m = i < 2 ? CFG.teclas[i] : null;
+  mostrar("texto ajustes rola", "<header>" + botao("‹ Voltar", "ajustes", 'class="volta"') + '<h1>Teclas e botões</h1></header><section><div class="quem">' + ["Jogador 1", "Jogador 2", "Controle"].map((n, k) => botao(n, "remapear:" + k, k == i ? 'class="sel"' : "")).join("") + "</div>" + NOMES_B.filter(([b]) => m || b > 8).map(([b, n]) => botao("<span>" + n + "</span><b>" + (espera == b ? (m ? "Aperte uma tecla" : "Aperte um botão") : m ? nomeT(Object.keys(m).find((k) => m[k] == b) || "nenhuma") : "Botão " + CFG.gp[b]) + "</b>", "pegaTecla:" + i + ":" + b)).join("") + botao("Voltar ao padrão", "padrao:" + i) + (m ? "" : "<p>Ligue o controle por cabo ou Bluetooth e aperte qualquer botão dele antes de trocar.</p>") + "</section>");
+}
+function esperarGp(b) { const n = ++esperaGp; const olha = () => { if (n != esperaGp) return; const p = gamepad(0), k = p ? p.buttons.findIndex((x) => x.pressed) : -1; if (k >= 0) { const velho = CFG.gp[b]; for (const o in CFG.gp) if (CFG.gp[o] == k) CFG.gp[o] = velho; CFG.gp[b] = k; salvar(); return remapear(2); } requestAnimationFrame(olha); }; olha(); }
+// Arrumar os controles na tela.
+function arrumar() {
+  JOGO.editando = true; $("#toque").hidden = false; const f = (n, id, v, a, b) => '<label for="' + id + '">' + n + '</label><input type="range" id="' + id + '" min="' + a + '" max="' + b + '" value="' + v + '">';
+  mostrar("arrumar", "<h1>Arraste os controles</h1>" + f("Tamanho", "aTam", CFG.escala * 100, 70, 130) + f("Transparência", "aOp", 100 - CFG.opaco * 100, 0, 75) + '<div class="par">' + botao("Restaurar", "restaura") + botao("Pronto", "pronto", 'class="forte"') + "</div>");
+  $("#aTam").oninput = (e) => { CFG.escala = e.target.value / 100; medir(); }; $("#aOp").oninput = (e) => { CFG.opaco = 1 - e.target.value / 100; vestirControle(); };
+}
+
+// ---- Treinamento ----
+const BONECO = { parado: "parado", defende: "defende em pé", baixo: "defende agachado", ataca: "ataca", luta: "luta" };
+let alvoT = 0, listaT = [], filaDemo = [], histT = [], bonecoQ = 0;
+function montarTreino() { listaT = listaDeGolpes(L.l[0].d); JOGO.boneco = "parado"; ias[1] = null; histT = []; alvoT = Math.min(alvoT, listaT.length - 1); if (JOGO.infinita) L.energiaInfinita = 1; $("#hist").hidden = false; mostrarAlvo(); }
+function mostrarAlvo(res = "", ok) {
+  const x = listaT[alvoT], c = $("#treino"); c.hidden = false; c.className = ok === undefined ? "" : ok ? "certo" : "errado";
+  c.innerHTML = '<button type="button" data-t="-1" aria-label="Golpe anterior">‹</button><div><b>' + x.nome + (x.forca == 2 ? " forte" : x.forca == 3 ? " aprimorado" : "") + '</b><span class="cmd">' + pintar(x.cmd) + '</span><small>' + (res || (x.custo ? "Gasta " + x.custo + (x.custo > 1 ? " níveis" : " nível") : alvoT + 1 + " de " + listaT.length)) + '</small></div><button type="button" data-t="1" aria-label="Próximo golpe">›</button><button type="button" data-t="demo">Ver</button><button type="button" data-t="zera" aria-label="Recomeçar">↺</button>';
+  L.energiaInfinita = JOGO.infinita ? 1 : 0; if (x.custo && !JOGO.infinita) L.l[0].poder = Math.max(L.l[0].poder, x.custo * NIVEL);
+}
+$("#treino").addEventListener("click", (e) => { const t = e.target.closest("[data-t]")?.dataset.t; if (!t) return; tocar("move"); if (t == "demo") return demonstrar(); if (t == "zera") return reiniciarTreino(); alvoT = (alvoT + +t + listaT.length) % listaT.length; mostrarAlvo(); });
+function reiniciarTreino() { posicionar(L); L.fase = "luta"; JOGO.demo = null; parts = []; histT = []; hud.combo = [null, null]; mostrarAlvo(); }
+function demonstrar() { reiniciarTreino(); const x = listaT[alvoT]; if (x.id == "voa") L.l[0].x -= 20; else { L.l[0].x += 16; L.l[1].x -= 16; } if (x.custo) L.l[0].poder = PODER_MAX; filaDemo = [[0, 24], ...fazerComando(x.id).map((m) => m.slice())]; JOGO.demo = x.id; mostrarAlvo("Olha como se faz"); }
+function passoDemo() { const m = filaDemo[0]; if (!m) { if (L.l[0].est == "parado" && !L.parada) { JOGO.demo = null; mostrarAlvo("Agora é contigo"); } return 0; } if (--m[1] <= 0) filaDemo.shift(); return virar(m[0], L.l[0]); }
+function passoBoneco() {
+  const f = L.l[1], o = L.l[0]; if (JOGO.boneco == "luta" || JOGO.demo) return 0; if (JOGO.boneco == "defende") return virar(o.est == "golpe" || L.proj.length ? TR : 0, f); if (JOGO.boneco == "baixo") return virar(BAIXO | (o.est == "golpe" || L.proj.length ? TR : 0), f);
+  if (JOGO.boneco == "ataca") { bonecoQ++; const t = bonecoQ % 80, k = (bonecoQ / 80 | 0) % 4; if (Math.abs(f.x - o.x) > 70 && t < 60) return virar(FR, f); if (t > 64 && t < 68) return [BY, BA, BAIXO | BA, BX][k]; if (t > 60 && t <= 64) return k == 2 ? BAIXO : 0; } return 0;
+}
+// Mostra as últimas direções e botões apertados.
+function historico() {
+  const f = L.l[0], u = f.hist[f.hist.length - 1], n = numero(u.x, u.y, f.lado), b = f.novo & ACOES4; if (L.parada && !b) return;
+  if (n == f.antN && !b) return; const mudou = n != f.antN; f.antN = n; const ult = histT[0];
+  if (b && ult && ult.b && L.q - ult.q <= 4 && !mudou) { ult.b |= b; } else if (b || n != 5) histT.unshift({ n: mudou || b ? n : 5, b, q: L.q }); histT.length = Math.min(histT.length, 11);
+  $("#hist").innerHTML = histT.map((h) => "<span>" + (h.n != 5 ? SETA[h.n] : h.b ? "" : "•") + (h.b ? pintar(letras(h.b).replace(/\+/g, "")) : "") + "</span>").join("");
+}
+// Compara o que saiu com o golpe escolhido.
+let tRes = 0;
+function treinoAviso(e) {
+  if (!L.treino || e.n != 0 || !JOGO.lutando || JOGO.demo || !listaT.length) return; const x = listaT[alvoT], agora = performance.now(); if (agora < tRes) return;
+  const certo = () => { tRes = agora + 1100; tocar("perfeita"); mostrarAlvo("Acertou!", true); const a = alvoT; setTimeout(() => { if (L?.treino && alvoT == a && JOGO.lutando) { alvoT = (a + 1) % listaT.length; mostrarAlvo(); } }, 1100); };
+  if (x.id == "combo:aereo") { if (e.tipo == "acerto" && e.combo >= 4 && e.golpe.startsWith("ar")) certo(); return; }
+  if (x.id == "combo:poder") { if (e.tipo == "acerto" && e.combo >= 3 && ["projX", "projY"].includes(e.golpe)) certo(); return; }
+  if (x.id.startsWith("combo:")) { if (e.golpe == x.id) certo(); else if (e.tipo == "acerto" && e.combo > 1) mostrarAlvo(e.combo + " golpes, continua"); return; }
+  if (e.tipo == "acerto" || !e.golpe) return; if (e.golpe == x.id) certo(); else if (!e.golpe.startsWith("combo")) mostrarAlvo("Saiu: " + L.l[0].d.g[e.golpe].nome, false);
+}
 
 const ACOES = {
   inicio: abertura, travado: () => recado("Vence esse chefe para lutar com ele"),
@@ -1407,15 +1979,15 @@ const ACOES = {
   proxima() { JOGO.p2 = JOGO.escada[JOGO.degrau]; JOGO.arena = JOGO.p2 == "frank" ? 0 : JOGO.p2 == "lene" ? 2 : [3, 1, 0][JOGO.degrau % 3]; versus(); },
   arena(i) { JOGO.arena = +i; versus(); }, nivel(i) { CFG.nivel = +i; salvar(); menu.querySelectorAll(".niveis button").forEach((b, j) => b.classList.toggle("sel", j == i)); },
   versus, lutar, continua() { menu.hidden = true; JOGO.pausado = false; $("#toque").hidden = !tatil; }, pausar2() { JOGO.pausado = false; pausar(); },
-  golpes: () => ajuda("pausar2"), ajuda: () => ajuda(), ajustes: () => ajustes(JOGO.lutando ? "pausar2" : "inicio"),
-  boneco() { const o = ["parado", "defende", "luta"]; JOGO.boneco = o[(o.indexOf(JOGO.boneco) + 1) % 3]; ias[1] = JOGO.boneco == "luta" ? novaIA(1, 3) : null; if (JOGO.boneco == "defende") ias[1] = { p: NIVEIS[2], r: () => 0, so: 1 }; ACOES.pausar2(); },
-  aj(k) { if (k == "vis") { VIS = CFG.vis = (VIS + 1) % 3; CFG.visFixo = 1; medir(); } else if (k == "controle") { CFG.controle = direcional() ? "cruz" : "direcional"; vestirControle(); } else if (k == "tam") { CFG.tam = (CFG.tam + 1) % 3; medir(); } else if (k == "nivel") CFG.nivel = (CFG.nivel + 1) % 3; else if (k == "cheia") { telaCheia().then(() => ajustes()); return; } else CFG[k] = CFG[k] ? 0 : 1; volumes(); salvar(); ajustes(); },
+  golpes: () => ajuda("pausar2"), golpesDe: (id) => ajuda("inicio", id), ajuda: () => ajuda(),
+  remapear: (i) => { capturar = null; esperaGp++; remapear(i); }, padrao(i) { if (+i < 2) CFG.teclas[+i] = { ...TECLAS_PADRAO[+i] }; else CFG.gp = { ...GP_PADRAO }; salvar(); remapear(i); },
+  pegaTecla(i, b) { i = +i; b = +b; remapear(i, b); if (i == 2) return esperarGp(b); capturar = (c) => { capturar = null; if (c != "Escape") { const m = CFG.teclas[i]; for (const k in m) if (m[k] == b) delete m[k]; for (const t of CFG.teclas) delete t[c]; m[c] = b; salvar(); } remapear(i); }; },
+  arrumar, restaura() { CFG.pos = { pe: { dir: [0, 0], ac: [0, 0] }, de: { dir: [0, 0], ac: [0, 0] } }; CFG.escala = 1; CFG.opaco = 0.8; medir(); arrumar(); }, pronto() { JOGO.editando = false; $("#toque").hidden = true; salvar(); ajustes(); },
+  treinar(id) { alvoT = listaT.findIndex((x) => x.id == id); ACOES.continua(); reiniciarTreino(); }, infinita() { JOGO.infinita = !JOGO.infinita; mostrarAlvo(); ACOES.pausar2(); }, ajustes: () => ajustes(JOGO.lutando ? "pausar2" : "inicio"),
+  boneco() { const o = Object.keys(BONECO); JOGO.boneco = o[(o.indexOf(JOGO.boneco) + 1) % o.length]; ias[1] = JOGO.boneco == "luta" ? novaIA(1, 3) : null; ACOES.pausar2(); },
+  aj(k) { if (k == "vis") { VIS = CFG.vis = (VIS + 1) % 3; CFG.visFixo = 1; medir(); } else if (k == "controle") { CFG.controle = direcional() ? "cruz" : "direcional"; vestirControle(); } else if (k == "folga") { CFG.folga = CFG.folga > 1 ? 1 : 1.6; vestirControle(); } else if (k == "nivel") CFG.nivel = (CFG.nivel + 1) % 3; else if (k == "cheia") { telaCheia().then(() => ajustes()); return; } else CFG[k] = CFG[k] ? 0 : 1; volumes(); salvar(); ajustes(); },
 };
-// No treino, "só defende" segura a defesa o tempo todo.
-{ const p0 = pensar; pensar = (ia, L, n) => ia.so ? DEF : p0(ia, L, n); }
-
 document.addEventListener("visibilitychange", () => { if (document.hidden) { pausar(); ac?.suspend?.(); } else ac?.resume?.().catch(() => {}); });
-function vestirControle() { document.body.classList.toggle("cruz", !direcional()); }
 async function comecar() {
   try { await Promise.all([document.fonts.load("8px 'Press Start 2P'"), document.fonts.load("16px 'VT323'")]); } catch {}
   vestirControle(); medir(); prepararSprites(); for (const k of TODOS) rostos[k] = retrato(k, 26, 26, 1); abertura(); requestAnimationFrame(volta);
