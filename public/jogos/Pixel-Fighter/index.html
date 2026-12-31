@@ -2,13 +2,13 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2pEV3rykDhuQkWihsWEfIOtOClGG/ePoCLmkypkg9T0='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; manifest-src 'self'; connect-src wss://crm.ousadiamarketing.com.br; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IwDxNFOPWI5Pk3xcFFLQ5l9f9EDy7Y7YNYgnU0r9G+4='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; manifest-src 'self'; connect-src wss://crm.ousadiamarketing.com.br; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Pixel Fighter: Transamazônica</title>
 <meta name="description" content="Jogo de luta na Transamazônica, com pororoca, chuva de açaí e estouro da boiada. Encara?">
 <meta name="robots" content="noindex"><link rel="canonical" href="https://ousadiamarketing.com.br/jogos/Pixel-Fighter/">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Ousadia Marketing"><meta property="og:url" content="https://ousadiamarketing.com.br/jogos/Pixel-Fighter/">
-<meta property="og:title" content="Pixel Fighter: Transamazônica"><meta property="og:description" content="Jogo de luta na Transamazônica, com pororoca, chuva de açaí e estouro da boiada. Encara?"><meta property="og:image" content="https://ousadiamarketing.com.br/jogos/Pixel-Fighter/capa-6.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Pixel Fighter: Transamazônica"><meta property="og:description" content="Jogo de luta na Transamazônica, com pororoca, chuva de açaí e estouro da boiada. Encara?"><meta property="og:image" content="https://ousadiamarketing.com.br/jogos/Pixel-Fighter/capa-6-elenco.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Pixel Fighter"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#160a22">
 <style>
@@ -154,6 +154,7 @@ canvas.hd { image-rendering: auto !important; }
 .carrega { display: grid; align-content: center; justify-items: center; gap: 16px; text-align: center; } .carrega h1 { color: var(--sol); font-size: clamp(16px, calc(var(--vw) * 4), 28px); } .carrega p { font-size: 24px; } .trilho { width: min(300px, 80%); height: 14px; border-radius: 8px; background: #2c1548; overflow: hidden; } .trilho i { display: block; height: 100%; width: 0; background: linear-gradient(#ffe08a, #ff9a2c); transition: width .25s; }
 .grade { grid-template-columns: repeat(6, minmax(0, 1fr)); } .pe .grade { grid-template-columns: repeat(4, minmax(0, 1fr)); } .pe .carta canvas { max-height: calc(var(--vh) * 11); }
 .pe #treino { width: calc(var(--vw) * 97); } .pe #treino div { flex: 1; min-width: 0; } .pe #treino .cmd { font-size: 17px; white-space: normal; } .pe #treino .cmd .bt { font-size: 14px; } .pe #treino b, .pe #treino small { font-size: 17px; overflow-wrap: anywhere; } .pe #treino [data-t=demo] span { display: none; } .pe #treino button { padding: 0 9px; }
+.versao { display: block; margin-top: 12px; font: 24px/1 "VT323", monospace; color: #ffe9b8; text-shadow: 0 2px 6px #160a22; }
 
 </style>
 </head>
@@ -177,6 +178,7 @@ globalThis.SITE = 1;
 // PIXEL FIGHTER: Transamazônica
 // 0. AJUSTES: o que o jogo guarda neste aparelho.
 // =====================================================================
+const VERSAO = "6"; // aparece na abertura; mudar a cada versão publicada
 // Teclado. Os números são os botões do 2a-comandos.js: 1 esquerda, 2 direita, 4 cima, 8 baixo, 16 Y, 32 B, 64 X, 128 A.
 const TECLAS_PADRAO = [
   { KeyA: 1, KeyD: 2, KeyW: 4, KeyS: 8, KeyJ: 16, KeyK: 32, KeyI: 64, KeyL: 128 },
@@ -2775,7 +2777,7 @@ function sairDaLuta() { HD.vez = (HD.vez || 0) + 1; sairDaEscola(); sairDaProva(
 
 function abertura() {
   sairDaLuta(); trocarTema(4); novaDemo(); const n = CFG.titulos;
-  mostrar("abertura", '<div class="logo"><h1>PIXEL<br>FIGHTER</h1><p>TRANSAMAZÔNICA</p>' + (globalThis.SITE ? '<a class="site" href="/jogos/">‹ Mais jogos da Ousadia</a>' : "") + '</div><nav>' + botao("Torneio", "modo:torneio", 'class="forte" autofocus') + '<div class="par">' + botao("Luta rápida", "modo:rapida") + botao("Treino", "treinos") + '</div><div class="par">' + botao("Carteirinha", "carteira") + botao("Modo TV", "modoTv") + "</div>" + (tatil ? "" : botao("2 jogadores", "modo:dois")) + '<div class="par">' + botao("Como jogar", "ajuda") + botao("Ajustes", "ajustes") + "</div></nav>" + (n ? '<p class="titulos">' + n + (n > 1 ? " torneios vencidos" : " torneio vencido") + "</p>" : ""));
+  mostrar("abertura", '<div class="logo"><h1>PIXEL<br>FIGHTER</h1><p>TRANSAMAZÔNICA</p><small class="versao">Versão ' + VERSAO + '</small>' + (globalThis.SITE ? '<a class="site" href="/jogos/">‹ Mais jogos da Ousadia</a>' : "") + '</div><nav>' + botao("Torneio", "modo:torneio", 'class="forte" autofocus') + '<div class="par">' + botao("Luta rápida", "modo:rapida") + botao("Treino", "treinos") + '</div><div class="par">' + botao("Carteirinha", "carteira") + botao("Modo TV", "modoTv") + "</div>" + (tatil ? "" : botao("2 jogadores", "modo:dois")) + '<div class="par">' + botao("Como jogar", "ajuda") + botao("Ajustes", "ajustes") + "</div></nav>" + (n ? '<p class="titulos">' + n + (n > 1 ? " torneios vencidos" : " torneio vencido") + "</p>" : ""));
 }
 function fichaDe(id) {
   const d = LUTADORES[id], b = (n, v) => "<li><span>" + n + '</span><i style="--v:' + v + '%"></i></li>';
