@@ -59,6 +59,8 @@ export const JOGOS: Jogo[] = [
     nome: "Arena Amazônia: o Guardião da Floresta",
     pasta: "Pixel-Fighter",
     capa: "capa-8.jpg",
+    trailer: "u9-HdX7WY-k",
+    tutorial: "d3ZE8Z0WzqI",
     descricao:
       "A floresta está queimando e alguém precisa defender. Na Jornada, cada lutador tem a sua história: enfrente o Garimpeiro, o Madeireiro e um gigante que ninguém esperava. São 15 lutadores, com Boto, Saci, Curupira, Matinta e Boitatá. Tem dupla, torneio, X1 e torneio online com até 8 pessoas, além de escolinha para as crianças. É o antigo Pixel Fighter, de cara nova. Versão de teste.",
     etiquetas: ["Luta", "1 a 8 pessoas", "Online"],
