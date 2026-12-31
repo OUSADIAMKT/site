@@ -58,7 +58,7 @@ export const JOGOS: Jogo[] = [
   {
     nome: "Pixel Fighter: Transamazônica",
     pasta: "Pixel-Fighter",
-    capa: "capa-7-elenco.jpg",
+    capa: "capa-71-elenco.jpg",
     descricao:
       "Luta em HD com a cara da Amazônia. São 12 lutadores, com Boto, Saci, Curupira, Matinta e Boitatá, e cada um luta na sua casa: trapiche, açaizal, feira, mata fechada. Aprenda na escolinha, tire a carteirinha e encare o torneio. Chame alguém para o X1, monte um torneio online com até 8 pessoas e suba no ranking da semana. Versão de teste.",
     etiquetas: ["Luta", "1 a 8 pessoas", "Online"],
