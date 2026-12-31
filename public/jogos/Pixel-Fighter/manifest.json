@@ -1,13 +1,13 @@
 {
-  "name": "Pixel Fighter: Transamazônica",
-  "short_name": "Pixel Fighter",
+  "name": "Arena Amazônia: o Guardião da Floresta",
+  "short_name": "Arena Amazônia",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "portrait",
-  "background_color": "#160a22",
-  "theme_color": "#160a22",
+  "background_color": "#0a1a12",
+  "theme_color": "#0a1a12",
   "icons": [
     {
       "src": "icone-192.png",

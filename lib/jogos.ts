@@ -56,11 +56,11 @@ export const JOGOS: Jogo[] = [
     etiquetas: ["Aventura", "1 pessoa", "Celular e computador"],
   },
   {
-    nome: "Pixel Fighter: Transamazônica",
+    nome: "Arena Amazônia: o Guardião da Floresta",
     pasta: "Pixel-Fighter",
-    capa: "capa-71-elenco.jpg",
+    capa: "capa-8.jpg",
     descricao:
-      "Luta em HD com a cara da Amazônia. São 12 lutadores, com Boto, Saci, Curupira, Matinta e Boitatá, e cada um luta na sua casa: trapiche, açaizal, feira, mata fechada. Aprenda na escolinha, tire a carteirinha e encare o torneio. Chame alguém para o X1, monte um torneio online com até 8 pessoas e suba no ranking da semana. Versão de teste.",
+      "A floresta está queimando e alguém precisa defender. Na Jornada, cada lutador tem a sua história: enfrente o Garimpeiro, o Madeireiro e um gigante que ninguém esperava. São 15 lutadores, com Boto, Saci, Curupira, Matinta e Boitatá. Tem dupla, torneio, X1 e torneio online com até 8 pessoas, além de escolinha para as crianças. É o antigo Pixel Fighter, de cara nova. Versão de teste.",
     etiquetas: ["Luta", "1 a 8 pessoas", "Online"],
   },
 ];
