@@ -24,6 +24,9 @@ import { origemDaRequisicao } from "./lead.js";
 const JOGOS = {
   "sos-banzeiro": (s) => 15 + s * 3.5,
   "pixel-fighter": (s) => 120 + s * 35, // torneio: até 600 pontos por luta vencida
+  // Arena Amazônia, Jornada: um rank por categoria (0 Iniciante a 4 Épico). Nomes à parte de
+  // "pixel-fighter-", que a limpeza das semanas apagaria.
+  ...Object.fromEntries([0, 1, 2, 3, 4].map((d) => [`arena-j${d}`, () => 5000])),
 };
 const LIMITE = 240;
 const JANELA = 1000 * 60 * 10;
