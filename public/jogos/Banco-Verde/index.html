@@ -3227,7 +3227,7 @@ function passar(dt) {
 function solta(x, y, n, cores, f = 160, g = 420, r = 5) { if (!calmo) for (let i = 0; i < n; i++) fx.push({ x, y, vx: rnd(-f, f), vy: rnd(-f * 1.5, -f * 0.2), g, t: 0, v: rnd(0.5, 1), r: rnd(r * 0.6, r), c: um(cores) }); }
 
 // ---- Quem decide: robôs e limite de tempo (só no aparelho que manda) ----
-const LIMITE = { rolar: 20, comprar: 15, crescer: 12, carona: 18, troca: 10, vender: 60 }, MONTAR = 15, PENSAR = 20; // segundos. PENSAR: depois do "Deixa eu pensar"
+const LIMITE = { rolar: 20, comprar: 15, crescer: 12, carona: 18, troca: 10, vender: 60 }, MONTAR = 30, PENSAR = 25; // segundos. PENSAR: depois do "Deixa eu pensar"
 function tempoDe(E) {
   if (E.fase == "leilao") return E.lei.top < 0 && E.lei.fora.length <= (E.lei.de == null ? 0 : 1) ? 10 : max(4, resta);
   const p = E.ps[ator(E)]; if (E.fase == "fim" || p.bot) return 0;
@@ -3280,7 +3280,7 @@ async function correr() {
   }
   animando = false; robT = V.fase == "leilao" ? 0.6 : V.fase == "troca" ? rnd(2.2, 3) : rnd(0.6, 1.1); if (V.ps[ator(V)]?.vis) robT = 0.4; $("#acao").classList.remove("anima"); focar(); hud(); painel();
 }
-function assumir(E, t) { ger++; E.div ||= []; E.nego ||= 0; rasc = null; posRef = null; for (const k in entrou) delete entrou[k]; passeio(false); fila = []; esperas.length = 0; animando = false; rapido = 1; mover = null; D.on = 0; D.u = 1; J = E; V = copia(E); ultN = E.n; resta = limite = t || 0; robT = 1.2; fx.length = 0; fechar(); focar(); base = null; $("#resumo").hidden = true; if (E.n <= 1) marca(); hud(); painel(); if (E.fase == "fim") telaFim(); }
+function assumir(E, t) { ger++; E.div ||= []; E.nego ||= 0; rasc = null; posRef = null; for (const k in entrou) delete entrou[k]; passeio(false); fila = []; esperas.length = 0; animando = false; rapido = 1; mover = null; D.on = 0; D.u = 1; J = E; V = copia(E); ultN = E.n; resta = limite = t || 0; robT = 1.2; fx.length = 0; fechar(); if (E.n <= 1) pronta = null; focar(); base = null; $("#resumo").hidden = true; if (E.n <= 1) marca(); hud(); painel(); if (E.fase == "fim") telaFim(); }
 
 // ---- Resumo no fim de cada rodada ----
 let base = null; // patrimônio, posições e maior aluguel desde o começo da rodada
@@ -3356,7 +3356,7 @@ const ANIMA = {
   async renasce(e) { V.ps[e.i].vis = false; som("cresce"); sente(e.i, "festa", 2); solta(...centro(V.ps[e.i].pos), 30, ["#ffe14a", "#fff"], 220); narra(`<b>${nome(e.i)} voltou à vida</b> com ${din(V.ps[e.i].din)}!`, e.i, "festa"); hud(); await lendo(1.8); },
   async livre(e) { if (!e.hip) { V.neg[e.k].ass = 0; som("visagem"); } olha(e.k); narra(e.hip ? `<b>${CASAS[e.k].n}</b> está hipotecado: ${nome(e.i)} não paga` : `Assombrado! ${nome(e.i)} não paga aluguel`, e.i, "festa"); sente(e.i, "festa"); await lendo(1.2); },
   async rodada(e) { await resumoRodada(); posRef = posicoes(V); marca(); V.rod = e.r; hud(); faixa(e.aperto ? "Hora do aperto!" : `Rodada ${e.r}`, e.aperto ? "3 últimas rodadas: aluguel 50% mais caro" : e.r == V.max ? "É a última!" : ""); som(e.aperto ? "visagem" : "vez"); await espera(e.aperto ? 1.6 : 0.7); },
-  async oferta(e) { if (meu(e.para) && !tela.hidden) fechar(); narra(`${nome(e.de)} ${e.contra ? "fez uma contraproposta para" : "quer negociar com"} ${nome(e.para)}`, e.de); som("carta"); await lendo(0.6); },
+  async oferta(e) { if (!e.contra && pronta?.de === e.de) { pronta = null; barraFixa(); } if (meu(e.para) && !tela.hidden) fechar(); narra(`${nome(e.de)} ${e.contra ? "fez uma contraproposta para" : "quer negociar com"} ${nome(e.para)}`, e.de); som("carta"); await lendo(0.6); },
   async pensa(e) { narra(`${nome(e.i)} tem interesse e pediu ${PENSAR} segundos para pensar`, e.i, "festa"); som("vez"); sente(e.i, "festa"); await espera(0.7); },
   async trocou(e) { const o = e.o; for (const k of o.dou) V.neg[k].d = o.para; for (const k of o.quero) V.neg[k].d = o.de; if (o.din) { soma(o.de, -o.din); soma(o.para, o.din); moedas(o.din > 0 ? o.de : o.para, o.din > 0 ? o.para : o.de); } for (const k of [...o.dou, ...o.quero]) solta(centro(k)[0], centro(k)[1] - 20, 16, ["#fff", cor(V.neg[k].d)]); cam.foco = 0; som("compra"); sente(o.de, "festa"); sente(o.para, "festa"); const fica = (i, l, v) => `${nome(i)} recebe <b>${[...l.map((k) => CASAS[k].n), ...(v > 0 ? [din(v)] : [])].join(" + ")}</b>`; narra(`<b>Negócio fechado!</b> ${[o.quero.length || o.din < 0 ? fica(o.de, o.quero, -o.din) : "", o.dou.length || o.din > 0 ? fica(o.para, o.dou, o.din) : ""].filter(Boolean).join(", ")}`, o.de, "festa"); hud(); await lendo(1.9); },
   async recusou(e) { narra(e.tempo ? `${nome(e.para)} não respondeu a tempo. Sem negócio.` : `${nome(e.para)} não aceitou`, e.para); await lendo(0.8); },
@@ -3545,8 +3545,8 @@ for (const e of ["fullscreenchange", "webkitfullscreenchange"]) document.addEven
 // ---- Interface ----
 const B = (t, acao, cls = "", v = "", x = "") => `<button class="b ${cls}" data-a="${acao}" data-v="${v}" ${x}>${t}</button>`;
 const rol = () => $("#tela>.caixa") || tela;
-function abrir(id, html) { tela.dataset.t = id; tela.innerHTML = html; tela.hidden = false; caras(tela); const x = rol(); x.scrollTop = 0; x.classList.toggle("curta", x.scrollHeight <= x.clientHeight + 2); }
-function fechar() { tela.hidden = true; tela.innerHTML = ""; tela.dataset.t = ""; if (T) { T = null; espalha(1); } $("#jogo").hidden = !V; }
+function abrir(id, html) { if (T?.prep && id != "prepara") { guardaT(); T = null; } tela.dataset.t = id; tela.innerHTML = html; tela.hidden = false; caras(tela); const x = rol(); x.scrollTop = 0; x.classList.toggle("curta", x.scrollHeight <= x.clientHeight + 2); }
+function fechar() { tela.hidden = true; tela.innerHTML = ""; tela.dataset.t = ""; if (T) { const prep = T.prep; if (prep) guardaT(); T = null; if (!prep) espalha(1); } $("#jogo").hidden = !V; }
 function faixa(a, b) { const f = $("#faixa"); f.innerHTML = `<b>${a}</b><span>${b}</span>`; f.classList.remove("on"); void f.offsetWidth; f.classList.add("on"); }
 function dizer(t) { const f = $("#aviso"); f.textContent = t; f.classList.add("on"); clearTimeout(avisoT); avisoT = setTimeout(() => f.classList.remove("on"), 3200); }
 const cara = (p, i, h = "ok", cls = "") => `<canvas class="${cls}" width="160" height="160" data-p="${p}" data-c="${i}" data-h="${h}"></canvas>`, obj = (o, cls = "") => `<canvas class="${cls}" width="140" height="140" data-o="${o}"></canvas>`, ico = (k) => `<canvas class="ico" width="110" height="110" data-k="${k}"></canvas>`;
@@ -3581,11 +3581,11 @@ function cartaz(o) {
 const relogin = (t) => (limite ? `<p class="prazo">${t} <strong class="seg">${Math.ceil(resta)}</strong></p>` : "");
 function mostraRasc(r) { rasc = r; if (!V || animando) return; focar(); if (!meu(ator(V))) painel(); }
 function espalha(fim) { // manda o rascunho para os outros aparelhos, no máximo 4 vezes por segundo
-  if (!online()) return; clearTimeout(rascT);
+  if (!online() || T?.prep) return; clearTimeout(rascT);
   const vai = () => { const r = fim || !T ? null : { de: T.de, para: T.para, dou: T.dou, quero: T.quero, din: T.dd - T.dq, contra: T.contra ? 1 : 0 }; if (tipo == "guest") mandar(link, { rasc: r }); else { rasc = r; cast({ rasc: r }); } };
   if (fim) vai(); else rascT = setTimeout(vai, 250);
 }
-function fimDoRascunho() { if (T) { fechar(); dizer("Acabou o tempo de montar a proposta. Joga o dado!"); } }
+function fimDoRascunho() { if (T && !T.prep) { fechar(); dizer("Acabou o tempo de montar a proposta. Joga o dado!"); } }
 function narra(t, i = null, h = "ok") { ultMsg = t; if (animando && !/jogou o dado|sopra o dado/.test(t)) { logar(t); }
   $("#acao").innerHTML = `<div class="narra">${i == null ? "" : V.ps[i].vis ? "" : cara(V.ps[i].p, i, h)}<p>${t}</p></div>`; caras($("#acao")); }
 const barra = () => (limite ? `<div id="barra"><i style="width:${(resta / limite) * 100}%"></i></div>` : "");
@@ -3604,6 +3604,7 @@ function telaBanco() {
 let viuAviso = "";
 function painel() {
   if (!V || animando) return; const f = V.fase, i = ator(V), a = $("#acao"), p = V.ps[i], sou = meu(i); if (f == "fim") return void (a.innerHTML = "");
+  acompanhaProposta();
   let h = "";
   if (f == "leilao") return painelLeilao();
   if (!sou && f == "troca") { const r = rasc, o = r || V.of; h = `<h3>${r ? `${nome(i)} está mudando a proposta` : `${o.pensa ? `${nome(i)} tem interesse!` : `${nome(o.de)} ${o.contra ? "fez uma contraproposta" : "quer negociar"}`}`}</h3>${cartaz(o)}${p.bot ? `<p class="prazo">${nome(i)} está pensando…</p>` : relogin(r ? "Tempo para enviar:" : o.pensa ? `${nome(i)} está pensando:` : `${nome(i)} tem que responder:`)}`; }
@@ -3613,7 +3614,7 @@ function painel() {
     const quem = meus().length > 1 ? `${nome(i)}, ` : "";
     if (f == "rolar") {
       const k = V.cresceu ? null : NEG.filter((x) => podeCrescer(V, i, x) && temPar(V, x)).sort((x, y) => V.neg[x].nv - V.neg[y].nv || CASAS[y].preco - CASAS[x].preco);
-      h = `<h3>${p.vis ? `${quem}assombra aí!` : `${quem ? nome(i) + ", é a tua vez!" : "Tua vez!"}`}</h3>${p.vis ? "" : avisoDupla(i, 1) + faixaFrente(i)}<button class="b am rola" id="rola">${p.vis ? "Soltar a Visagem" : "Segura e solta o dado"}</button>${k?.length ? `<div class="linha">${k.slice(0, 2).map((x) => B(`Crescer ${CASAS[x].n}<small>${din(obra(x))}, aluguel vai a ${din(aluguelCom(x, V.neg[x].nv + 1))}</small>`, "cresce", "vd mini", x)).join("")}</div>` : ""}${p.vis ? "" : botaoBanco(i)}`;
+      h = `<h3>${p.vis ? `${quem}assombra aí!` : `${quem ? nome(i) + ", é a tua vez!" : "Tua vez!"}`}</h3>${p.vis ? "" : cartaoPronta(i) || avisoDupla(i, 1) + faixaFrente(i)}<button class="b am rola" id="rola">${p.vis ? "Soltar a Visagem" : "Segura e solta o dado"}</button>${k?.length ? `<div class="linha">${k.slice(0, 2).map((x) => B(`Crescer ${CASAS[x].n}<small>${din(obra(x))}, aluguel vai a ${din(aluguelCom(x, V.neg[x].nv + 1))}</small>`, "cresce", "vd mini", x)).join("")}</div>` : ""}${p.vis ? "" : botaoBanco(i)}`;
     }
     if (f == "comprar") h = negocio(V.k, `Aluguel ${alugCom(V.k, 1, i)}${CASAS[V.k].est ? `. Quanto mais companhias, maior${nCias(V, i) ? `. Tu já tem <strong>${nCias(V, i)}</strong>` : ""}` : V.neg[PAR[V.k]].d == i ? ". <strong>Fecha a dupla!</strong>" : V.neg[PAR[V.k]].d >= 0 ? `. O par é de ${nome(V.neg[PAR[V.k]].d)}` : `. Par: ${CASAS[PAR[V.k]].n}`}`) + `<div class="linha">${B(`Comprar ${din(CASAS[V.k].preco)}`, "sim", "vd")}${B("Pôr em leilão", "nao", "cl")}</div>`;
     if (f == "crescer") h = negocio(V.k, `Teu negócio. O aluguel vai de ${din(aluguel(V, V.k))} para ${din(aluguelCom(V.k, V.neg[V.k].nv + 1))}`) + `<div class="linha">${B(`Crescer ${din(obra(V.k))}`, "sim", "vd")}${B("Agora não", "nao", "cl")}</div>`;
@@ -3636,10 +3637,36 @@ function painelLeilao() {
     : l.length ? (L.top == l[0] ? `<h3>O maior lance é teu!</h3>` : L.de === l[0] ? `<h3>É o teu negócio. O dinheiro vem para ti!</h3>` : L.fora.includes(l[0]) ? `<h3>Tu saiu desse leilão</h3>` : `<div class="linha">${[m, m + 20, m + 50].map((v, x) => B(din(v), "lance", x ? "am" : "vd", l[0] + ":" + v, pode(l[0], v) ? "" : "disabled")).join("")}${B("Passo", "passo", "cl")}</div>`) : "";
   a.innerHTML = barra() + cab + btn; caras(a); barraFixa();
 }
-function barraFixa() { avisaVez(); const i = eu1(), b = $("#btroca"); b.classList.toggle("off", !podePropor(i)); b.classList.toggle("ja", podePropor(i)); const n = i == null ? 0 : anuncios(i).length; $("#bplaca").dataset.n = n || ""; }
+function barraFixa() { avisaVez(); const i = eu1(), b = $("#btroca"); b.classList.toggle("off", !podePropor(i) && !podePreparar(i)); b.textContent = pronta && pronta.de === i ? "Guardada" : "Negociar"; b.classList.toggle("ja", podePropor(i)); const n = i == null ? 0 : anuncios(i).length; $("#bplaca").dataset.n = n || ""; }
 const naVez = (i) => i != null && !animando && V.vez == i && V.fase == "rolar" && !V.ps[i].vis, podePropor = (i) => naVez(i) && podeOferta(V, i) && NEG.some((k) => V.neg[k].d >= 0);
 const lista = (l) => l.map((k) => `<span class="tag" style="--g:${GRUPOS[CASAS[k].g].c}">${CASAS[k].n}${V.neg[k].nv > 1 ? " nv" + V.neg[k].nv : ""}</span>`).join("");
 function resumo(o) { const d = lista(o.dou) + (o.din > 0 ? `<span class="tag dn">${din(o.din)}</span>` : ""), q = lista(o.quero) + (o.din < 0 ? `<span class="tag dn">${din(-o.din)}</span>` : ""); return `<div class="res"><div><small>Tu recebe</small>${d || "<i>nada</i>"}</div><div><small>Tu entrega</small>${q || "<i>nada</i>"}</div></div>`; }
+
+// ---- Proposta guardada: monta fora da vez, com calma, e envia com um toque ----
+let pronta = null; // fica só neste aparelho; ninguém mais vê antes de enviar
+const podePreparar = (i) => i != null && !!V && V.fase != "fim" && meus().length == 1 && meu(i) && !V.ps[i].vis && !podePropor(i) && NEG.some((k) => V.neg[k].d >= 0);
+const ofertaDe = (t) => ({ de: t.de, para: t.para, dou: [...t.dou], quero: [...t.quero], din: t.dd - t.dq });
+const completa = (t) => (t.modo == "c" ? t.quero.length && t.dd > 0 : t.modo == "v" ? t.dou.length && t.dq > 0 : t.dou.length + t.quero.length > 0);
+const podeMandar = (t) => !!completa(t) && ofertaOk(V, ofertaDe(t));
+const mesaAgora = () => JSON.stringify([NEG.map((k) => [V.neg[k].d, V.neg[k].hip]), V.ps.map((p) => [p.din, p.vis])]);
+function guardaT() { if (T && (T.dou.length || T.quero.length)) pronta = { ...T, dou: [...T.dou], quero: [...T.quero] }; else pronta = null; }
+function limpaT() { // tira o que já não vale: o negócio pode ter trocado de dono
+  if (!V.ps[T.para] || V.ps[T.para].vis) { T.para = V.ps.findIndex((p, i) => i != T.de && !p.vis); T.quero = []; }
+  T.dou = T.dou.filter((k) => V.neg[k].d === T.de); T.quero = T.quero.filter((k) => V.neg[k].d === T.para);
+  T.dd = max(0, min(T.dd, V.ps[T.de].din)); T.dq = max(0, min(T.dq, V.ps[T.para]?.din || 0));
+}
+function pedeTempo() { if (tipo == "host") pausar(); if (tipo == "guest") mandar(link, { pausa: 1 }); }
+function acompanhaProposta() { // chamada a cada mudança na mesa
+  if (!T || !T.prep) return;
+  if (podePropor(T.de)) { T.prep = false; pedeTempo(); limpaT(); telaTroca(); dizer("É a tua vez! Toca em Enviar proposta."); }
+  else if (T.sig != mesaAgora()) { limpaT(); telaTroca(); }
+}
+function cartaoPronta(i) {
+  const t = pronta; if (!t || t.de != i || !podePropor(i)) return "";
+  if (!podeMandar(t)) return `<div class="linha">${B("Revisar a proposta guardada<small>algo mudou na mesa</small>", "troca", "cl mini")}</div>`;
+  const o = ofertaDe(t);
+  return `<p class="prazo">Proposta pronta para <b>${nome(o.para)}</b></p>${resumo({ dou: o.quero, quero: o.dou, din: -o.din })}<div class="linha">${B("Enviar proposta", "manda", "vd")}${B("Ajustar", "troca", "cl")}</div>`;
+}
 
 // ---- Telas de consulta e troca ----
 function telaCasa(k) {
@@ -3661,9 +3688,11 @@ function telaMesa(foco = null) {
   if (foco != null) $("#mesa" + foco)?.scrollIntoView({ block: "center" });
 }
 function abrirTroca(de, para, pre = {}) {
-  if (!pre.contra && !podePropor(de)) return dizer(de == null || V.ps[de].vis ? "Agora não dá para negociar." : !naVez(de) ? "Negociar é só na tua vez, antes do dado." : V.nego ? "Já negociou nesta vez. Agora é jogar o dado!" : "Ninguém tem negócio ainda.");
+  const prep = !pre.contra && podePreparar(de);
+  if (!pre.contra && !prep && !podePropor(de)) return dizer(de == null || V.ps[de].vis ? "Agora não dá para negociar." : !naVez(de) ? "Negociar é só na tua vez, antes do dado." : V.nego ? "Já negociou nesta vez. Agora é jogar o dado!" : "Ninguém tem negócio ainda.");
   const o = V.ps.map((_, i) => i).filter((i) => i != de && !V.ps[i].vis && donos(V, i).length + donos(V, de).length); if (!o.length) return dizer("Ninguém tem negócio para trocar ainda.");
-  T = { de, modo: pre.contra ? "t" : pre.modo || "c", para: para ?? o.find((i) => donos(V, i).length) ?? o[0], dou: pre.dou || [], quero: pre.quero || [], dd: max(0, pre.din || 0), dq: max(0, -(pre.din || 0)), contra: pre.contra }; if (tipo == "host") pausar(); if (tipo == "guest") mandar(link, { pausa: 1 }); if (T.modo == "c" && !donos(V, T.para).length) T.modo = "v"; sugere(); telaTroca();
+  if (!pre.contra && !pre.quero && pronta && pronta.de == de) { T = { ...pronta, dou: [...pronta.dou], quero: [...pronta.quero], prep }; limpaT(); if (!prep) pedeTempo(); return telaTroca(); }
+  T = { prep, de, modo: pre.contra ? "t" : pre.modo || "c", para: para ?? o.find((i) => donos(V, i).length) ?? o[0], dou: pre.dou || [], quero: pre.quero || [], dd: max(0, pre.din || 0), dq: max(0, -(pre.din || 0)), contra: pre.contra }; if (!prep) pedeTempo(); if (T.modo == "c" && !donos(V, T.para).length) T.modo = "v"; sugere(); telaTroca();
 }
 let pausou = "";
 function pausar() { const c1 = [V.rod, V.vez, V.fase].join(); if (pausou == c1 || !limite || V.fase != "rolar") return; pausou = c1; resta = limite = MONTAR; cast({ mais: resta }); }
@@ -3677,7 +3706,7 @@ function contaTroca() { // só os números, para não tirar o cursor da caixinha
   if (modo == "c") { ok = quero.length && dd > 0; t = ok ? `${eu2} paga <b>${din(dd)}</b> e fica com <b>${f(quero)}</b>, de ${nome(para)}.` : quero.length ? "Diz quanto tu paga." : "Marca o que tu quer comprar."; }
   else if (modo == "v") { ok = dou.length && dq > 0; t = ok ? `${nome(para)} paga <b>${din(dq)}</b> e fica com <b>${f(dou)}</b>.` : dou.length ? "Diz quanto tu quer receber." : "Marca o que tu quer vender."; }
   else { ok = dou.length + quero.length > 0; t = ok ? `${eu2} dá <b>${f(dou, dd)}</b> e recebe <b>${f(quero, dq)}</b> de ${nome(para)}.` : "Marca pelo menos um negócio, de um dos lados."; $("#tdou").textContent = din(vale(dou) + dd); $("#tquero").textContent = din(vale(quero) + dq); }
-  espalha(); $("#tfrase").innerHTML = t; $("#tela [data-a=enviar]").disabled = !ok; const g = $("#sug"); if (g) { const v = sugestao(); g.hidden = !v || v == (modo == "c" ? dd : dq); g.textContent = "Usar o preço sugerido: " + din(v); }
+  espalha(); $("#tfrase").innerHTML = t; $("#tela [data-a=enviar],#tela [data-a=guarda]").disabled = !ok; const g = $("#sug"); if (g) { const v = sugestao(); g.hidden = !v || v == (modo == "c" ? dd : dq); g.textContent = "Usar o preço sugerido: " + din(v); }
 }
 function telaTroca() {
   const { modo, de, para, dou, quero } = T, y = rol().scrollTop, nd = nome(para);
@@ -3686,7 +3715,8 @@ function telaTroca() {
   const col = (i, l, a, d) => `<div class="lado"><h3>${a == "dou" ? "Tu oferece" : "Tu pede"}</h3>${caixa(d, a == "dou" ? "Dinheiro que tu oferece" : "Dinheiro que tu pede")}<small class="tem">${a == "dou" ? "Tens" : "Tem"} ${din(V.ps[i].din)}</small>${itens(i, l, a)}<div class="soma">Total <b id="t${a}"></b></div></div>`;
   const preço = (d, t, i) => `<div class="lado preço"><h3>${t}</h3>${caixa(d, t)}<small class="tem">${i == de ? "Tens" : nd + " tem"} ${din(V.ps[i].din)}</small><button id="sug" data-a="sug" hidden></button></div>`;
   const corpo = modo == "c" ? `<h3>Qual tu quer comprar de ${nd}?</h3><div class="lista">${itens(para, quero, "quero")}</div>${preço("dd", "Quanto tu paga", de)}` : modo == "v" ? `<h3>O que tu quer vender para ${nd}?</h3><div class="lista">${itens(de, dou, "dou")}</div>${preço("dq", "Quanto tu quer receber", para)}` : `<div class="duas">${col(de, dou, "dou", "dd")}${col(para, quero, "quero", "dq")}</div>`;
-  abrir("troca", `<div class="caixa"><h2>${T.contra ? "Contraproposta" : "Fazer proposta"}</h2>${limite ? `<div class="rel"><span><i style="width:${(resta / limite) * 100}%"></i></span><strong class="seg">${Math.ceil(resta)}</strong></div>` : ""}${T.contra ? "" : `<div class="abas">${[["c", "Comprar", "só dinheiro"], ["v", "Vender", "só dinheiro"], ["t", "Trocar", "negócio e dinheiro"]].map(([m, n, s]) => `<button class="${m == modo ? "on" : ""}" data-a="modo" data-v="${m}" aria-pressed="${m == modo}">${n}<small>${s}</small></button>`).join("")}</div><div class="gente">${V.ps.map((p, i) => (i == de || p.vis || (modo == "c" && !donos(V, i).length) ? "" : `<button class="${i == para ? "on" : ""}" data-a="com" data-v="${i}" style="--c:${cor(i)}">${cara(p.p, i)}<span>${esc(p.n)}</span></button>`)).join("")}</div>`}${corpo}<p id="tfrase"></p><div class="fim gruda">${B("Cancelar", "fechar", "cl")}${B("Enviar proposta", "enviar", "am")}</div></div>`); rol().scrollTop = y; contaTroca();
+  T.sig = mesaAgora();
+  abrir(T.prep ? "prepara" : "troca", `<div class="caixa"><h2>${T.contra ? "Contraproposta" : T.prep ? "Preparar proposta" : "Fazer proposta"}</h2>${T.prep ? "<p>Monta sem pressa: só tu vê. Na tua vez é só enviar.</p>" : ""}${limite && !T.prep ? `<div class="rel"><span><i style="width:${(resta / limite) * 100}%"></i></span><strong class="seg">${Math.ceil(resta)}</strong></div>` : ""}${T.contra ? "" : `<div class="abas">${[["c", "Comprar", "só dinheiro"], ["v", "Vender", "só dinheiro"], ["t", "Trocar", "negócio e dinheiro"]].map(([m, n, s]) => `<button class="${m == modo ? "on" : ""}" data-a="modo" data-v="${m}" aria-pressed="${m == modo}">${n}<small>${s}</small></button>`).join("")}</div><div class="gente">${V.ps.map((p, i) => (i == de || p.vis || (modo == "c" && !donos(V, i).length) ? "" : `<button class="${i == para ? "on" : ""}" data-a="com" data-v="${i}" style="--c:${cor(i)}">${cara(p.p, i)}<span>${esc(p.n)}</span></button>`)).join("")}</div>`}${corpo}<p id="tfrase"></p><div class="fim gruda">${T.prep ? B("Descartar", "descarta", "cl") + B("Guardar proposta", "guarda", "am") : B("Cancelar", "fechar", "cl") + B("Enviar proposta", "enviar", "am")}</div></div>`); rol().scrollTop = y; contaTroca();
 }
 const poeGrana = (d, v) => (T[d] = max(0, min(V.ps[d == "dd" ? T.de : T.para].din, floor(v) || 0)));
 
@@ -3713,7 +3743,7 @@ const duracao = (n) => { const v = rodadas(n); return `<div class="rodadas"><h3>
 const salvo = () => { const j = ler("jogo", null); return j && Array.isArray(j.ps) && j.neg?.length == CASAS.length && j.fase != "fim" ? j : null; };
 const VITRINE = { neg: CASAS.map((q, k) => (q.t == "neg" ? { d: k % 4 ? k % 8 : -1, nv: 1 + (k % 3), ass: 0 } : null)), ps: OBJETOS.map((_, o) => ({ o, pos: o * 3, vis: false })) };
 // Celular que guardou a página antiga: confere a edição no site e recarrega sozinho.
-const EDICAO = 18;
+const EDICAO = 19;
 async function novidade() {
   if (semRede() || !/^https?:$/.test(location.protocol)) return;
   try { const d = await (await fetch(location.pathname + "versao.json?" + Date.now(), { cache: "no-store" })).json(); if (d.v > EDICAO && !V && !rede && !location.search.includes("v=" + d.v)) location.replace(location.pathname + "?v=" + d.v + location.hash); } catch {}
@@ -3735,7 +3765,7 @@ const TELAS = {
     $("#popup").innerHTML = `<div class="caixa" role="dialog" aria-modal="true" aria-label="${P1 ? "Escolher personagem" : "Escolher objeto"}"><h2>${P1 ? "Escolhe teu personagem" : "Escolhe teu objeto"}</h2><div class="vitrine"><button data-a="gira" data-v="-1" aria-label="Anterior">‹</button><canvas id="grande" width="480" height="360"></canvas><button data-a="gira" data-v="1" aria-label="Próximo">›</button></div><h3 id="qual"></h3><div class="quem">${nomes.map((n, k) => `<button class="tipo" data-a="olhar" data-v="${k}" ${de[k] ? "disabled" : ""}>${P1 ? cara(k, i ?? k) : obj(k)}<span>${de[k] ? "Com " + esc(de[k]) : n}</span></button>`).join("")}</div><div class="fim">${B("Cancelar", "fpopup", "cl")}${B("Escolher", "escolhi", "am")}</div></div>`;
     $("#popup").hidden = false; caras($("#popup")); olharOpcao(X.v);
   },
-  regras() { abrir("regras", `<div class="caixa"><h2>Como jogar</h2><ol><li><b>Segura o dado</b> para chacoalhar e solta para jogar. É <b>um lançamento por vez</b>, qualquer que seja o número.</li><li><b>★</b> avisa quando alguém pode fechar uma dupla ou ficar com as 4 companhias já no próximo dado.</li><li>No fim de cada rodada, um <b>resumo</b> mostra quem ganhou e quem perdeu.</li><li>Na sala online, <b>saiu alguém, entra um robô</b>, mesmo se for quem criou a sala. Quem chega com a partida andando pode <b>assumir um robô</b>.</li><li>Na sala online tem <b>chat</b>, com frases prontas e campo para escrever. O <b>pino com o rosto</b> mostra em que casa cada pessoa está. O da vez é maior e tem borda amarela. No botão <b>Reagir</b>, o emoji sobe do teu objeto e todos veem. Dá para silenciar qualquer pessoa, e quem cuida da sala pode deixar só as frases.</li><li>Na sala online, dá para usar uma <b>TV</b> só para mostrar o tabuleiro: Sala online, código, Usar como TV.</li><li>Antes de jogar, a faixa em cima do botão mostra <b>o que acontece com cada número do dado</b>: vermelho paga, verde ganha ou passa de graça, branco está livre, amarelo é teu.</li><li>Caiu em negócio livre? <b>Compra</b> ou manda para o <b>leilão</b> de 10 segundos.</li><li>Caiu no negócio dos outros? Paga aluguel.</li><li><b>Companhias:</b> Água, Transporte, Energia e Internet, uma em cada lado. O aluguel é <b>o número do dado vezes um valor</b>: $${REG.vezes.join(", $")}, para quem tem 1, 2, 3 ou as 4. Companhia não cresce.</li><li><b>Fecha a dupla</b> da mesma cor e o aluguel dobra. Com a dupla, dá para crescer um negócio antes de jogar o dado. Caindo no que é teu, também.</li><li><b>Propor:</b> compra ou vende só com dinheiro, ou troca negócio por negócio. <b>Só na tua vez, antes do dado</b>, e uma negociação por vez. Todo mundo vê a proposta sendo montada. Na sala online, são <b>15 segundos</b> para montar. Quem recebe tem <b>10 segundos</b> para dizer <b>Quero</b> ou <b>Não quero</b>. Tem interesse, mas quer outro valor? <b>Deixa eu pensar</b> dá <b>20 segundos</b> para fazer a contraproposta. Depois dela, são 10 segundos para fechar. Acabou o tempo, não tem negócio.</li><li><b>Vende-se:</b> toca no botão <b>Vende-se</b>, põe o preço nos teus negócios quando quiser, e qualquer um compra com um toque, na vez dele. Lá também aparece o que os outros estão vendendo.</li><li><b>Ranking:</b> fica no canto e mostra o patrimônio. Toca nele para ver a mesa com os negócios de todos.</li><li>A ordem é sorteada, e quem joga depois começa com um pouco mais de dinheiro.</li><li>Nas <b>3 últimas rodadas</b>, o aluguel sobe 50%.</li><li>Faltou dinheiro para pagar? Tu escolhe: <b>vender</b> à banca por 60% do valor, <b>hipotecar</b> por 50% e continuar dono, ou <b>leiloar</b> para os outros.</li><li><b>Hipotecado</b> não cobra aluguel. Para liberar, na tua vez e antes do dado, toca em <b>Pagar o banco</b>: custa 60% do valor. Tocando em um negócio teu, dá também para hipotecar ou leiloar (um leilão por vez).</li><li>Acabou tudo, tu vira <b>Visagem</b>: assombra negócios e, com dois sustos, volta à vida.</li><li>O negócio comprado fica da <b>cor do dono</b>, e o <b>rosto dele aparece do lado de fora</b> do tabuleiro. Os teus têm borda dourada e <b>estrela</b>; tracejado está livre; faixa ligando dois é dupla fechada.</li></ol><p>No fim, vence o <b>maior patrimônio</b>: dinheiro, negócios e obras.</p><p>Toca em qualquer casa para ver os valores. Toca para pular uma mensagem. O relógio lá em cima mostra tudo o que já rolou.</p><div class="fim">${B("Entendi", "casa", "am")}</div></div>`); },
+  regras() { abrir("regras", `<div class="caixa"><h2>Como jogar</h2><ol><li><b>Segura o dado</b> para chacoalhar e solta para jogar. É <b>um lançamento por vez</b>, qualquer que seja o número.</li><li><b>★</b> avisa quando alguém pode fechar uma dupla ou ficar com as 4 companhias já no próximo dado.</li><li>No fim de cada rodada, um <b>resumo</b> mostra quem ganhou e quem perdeu.</li><li>Na sala online, <b>saiu alguém, entra um robô</b>, mesmo se for quem criou a sala. Quem chega com a partida andando pode <b>assumir um robô</b>.</li><li>Na sala online tem <b>chat</b>, com frases prontas e campo para escrever. O <b>pino com o rosto</b> mostra em que casa cada pessoa está. O da vez é maior e tem borda amarela. No botão <b>Reagir</b>, o emoji sobe do teu objeto e todos veem. Dá para silenciar qualquer pessoa, e quem cuida da sala pode deixar só as frases.</li><li>Na sala online, dá para usar uma <b>TV</b> só para mostrar o tabuleiro: Sala online, código, Usar como TV.</li><li>Antes de jogar, a faixa em cima do botão mostra <b>o que acontece com cada número do dado</b>: vermelho paga, verde ganha ou passa de graça, branco está livre, amarelo é teu.</li><li>Caiu em negócio livre? <b>Compra</b> ou manda para o <b>leilão</b> de 10 segundos.</li><li>Caiu no negócio dos outros? Paga aluguel.</li><li><b>Companhias:</b> Água, Transporte, Energia e Internet, uma em cada lado. O aluguel é <b>o número do dado vezes um valor</b>: $${REG.vezes.join(", $")}, para quem tem 1, 2, 3 ou as 4. Companhia não cresce.</li><li><b>Fecha a dupla</b> da mesma cor e o aluguel dobra. Com a dupla, dá para crescer um negócio antes de jogar o dado. Caindo no que é teu, também.</li><li><b>Propor:</b> compra ou vende só com dinheiro, ou troca negócio por negócio. A proposta é enviada <b>só na tua vez, antes do dado</b>, uma por vez. Fora da vez, toca em <b>Negociar</b>, monta com calma e guarda: na tua vez é só enviar. Todo mundo vê a proposta sendo montada. Na sala online, são <b>30 segundos</b> para montar na vez. Quem recebe tem <b>10 segundos</b> para dizer <b>Quero</b> ou <b>Não quero</b>. Tem interesse, mas quer outro valor? <b>Deixa eu pensar</b> dá <b>25 segundos</b> para fazer a contraproposta. Depois dela, são 10 segundos para fechar. Acabou o tempo, não tem negócio.</li><li><b>Vende-se:</b> toca no botão <b>Vende-se</b>, põe o preço nos teus negócios quando quiser, e qualquer um compra com um toque, na vez dele. Lá também aparece o que os outros estão vendendo.</li><li><b>Ranking:</b> fica no canto e mostra o patrimônio. Toca nele para ver a mesa com os negócios de todos.</li><li>A ordem é sorteada, e quem joga depois começa com um pouco mais de dinheiro.</li><li>Nas <b>3 últimas rodadas</b>, o aluguel sobe 50%.</li><li>Faltou dinheiro para pagar? Tu escolhe: <b>vender</b> à banca por 60% do valor, <b>hipotecar</b> por 50% e continuar dono, ou <b>leiloar</b> para os outros.</li><li><b>Hipotecado</b> não cobra aluguel. Para liberar, na tua vez e antes do dado, toca em <b>Pagar o banco</b>: custa 60% do valor. Tocando em um negócio teu, dá também para hipotecar ou leiloar (um leilão por vez).</li><li>Acabou tudo, tu vira <b>Visagem</b>: assombra negócios e, com dois sustos, volta à vida.</li><li>O negócio comprado fica da <b>cor do dono</b>, e o <b>rosto dele aparece do lado de fora</b> do tabuleiro. Os teus têm borda dourada e <b>estrela</b>; tracejado está livre; faixa ligando dois é dupla fechada.</li></ol><p>No fim, vence o <b>maior patrimônio</b>: dinheiro, negócios e obras.</p><p>Toca em qualquer casa para ver os valores. Toca para pular uma mensagem. O relógio lá em cima mostra tudo o que já rolou.</p><div class="fim">${B("Entendi", "casa", "am")}</div></div>`); },
 };
 let X = null;
 function pegos(i) {
@@ -3809,6 +3839,9 @@ const ACOES = {
   propoe2: (k) => abrirTroca(eu1(), V.neg[k].d, { quero: [+k], modo: "t" }),
   marca(v) { const [a, k] = v.split(":"), l = T[a], x = l.indexOf(+k); x < 0 ? l.push(+k) : l.splice(x, 1); sugere(); telaTroca(); },
   grana(v) { const [d, x] = v.split(":"); T.mexeu = 1; poeGrana(d, T[d] + +x); $("#" + d).value = T[d] || ""; contaTroca(); },
+  guarda() { fechar(); painel(); barraFixa(); dizer("Proposta guardada. Na tua vez é só enviar."); },
+  descarta() { T = null; pronta = null; fechar(); painel(); barraFixa(); },
+  manda() { if (!pronta || !podePropor(pronta.de) || !podeMandar(pronta)) return painel(); agora({ t: "oferta", o: ofertaDe(pronta) }, pronta.de); },
   pensa() { agora({ t: "pensa" }); },
   contra() { const o = V.of; T = null; abrirTroca(o.para, o.de, { dou: [...o.quero], quero: [...o.dou], din: -o.din, contra: 1 }); },
   enviar() { const o = { para: T.para, dou: T.dou, quero: T.quero, din: T.dd - T.dq }, a = { t: T.contra ? "contra" : "oferta", o }, de = T.de; fechar(); agora(a, de); },
