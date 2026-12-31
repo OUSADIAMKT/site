@@ -21,7 +21,10 @@ import { db } from "./_db.js";
 import { origemDaRequisicao } from "./lead.js";
 
 // Por jogo: quantos pontos cabem, no máximo, em `s` segundos.
-const JOGOS = { "sos-banzeiro": (s) => 15 + s * 3.5 };
+const JOGOS = {
+  "sos-banzeiro": (s) => 15 + s * 3.5,
+  "pixel-fighter": (s) => 120 + s * 35, // torneio: até 600 pontos por luta vencida
+};
 const LIMITE = 240;
 const JANELA = 1000 * 60 * 10;
 const tentativas = new Map();

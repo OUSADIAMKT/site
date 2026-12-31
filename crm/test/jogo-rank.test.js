@@ -110,3 +110,20 @@ test("semana zera na segunda de Belém, cidades somam os 5 melhores e apagar tir
     assert.equal(r.corpo.cidades, null);
   } finally { usarBanco(null); await pg.close(); }
 });
+
+test("Pixel Fighter tem rank próprio, separado do Banzeiro, com teto por tempo", async () => {
+  const pg = await banco();
+  try {
+    const luta = (n, nome, pontos, tempo) => ({ jogo: "pixel-fighter", chave: K(n), nome, cidade: "altamira", pontos, tempo });
+    await chamar("POST", jogada(1, "Ana", 40));
+    let r = await chamar("POST", luta(1, "Ana", 1500, 240));
+    assert.equal(r.codigo, 200);
+    assert.equal(r.corpo.total, 1);
+    assert.equal(r.corpo.semana.eu.pontos, 1500);
+    assert.equal(r.corpo.cidades[0].pontos, 1500);
+    assert.equal((await chamar("POST", luta(2, "Beto", 3000, 20))).codigo, 400, "pontos demais para o tempo");
+    await chamar("POST", { jogo: "pixel-fighter", chave: K(1), apagar: true });
+    r = await chamar("GET", { jogo: "sos-banzeiro" });
+    assert.equal(r.corpo.total, 1, "sair de um rank não tira do outro");
+  } finally { usarBanco(null); await pg.close(); }
+});
