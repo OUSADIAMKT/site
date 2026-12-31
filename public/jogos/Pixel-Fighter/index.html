@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xTHXMj0KWjWV734ClTWn4j52DsM96pb+9aAxigWluhE='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; manifest-src 'self'; connect-src 'self' wss://crm.ousadiamarketing.com.br https://crm.ousadiamarketing.com.br; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QXdLeirOJ+OVInFskvdjxII+YnI45aiF0aCsqjVOfmQ='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self'; manifest-src 'self'; connect-src 'self' wss://crm.ousadiamarketing.com.br https://crm.ousadiamarketing.com.br; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Arena Amazônia: o Guardião da Floresta</title>
 <meta name="description" content="Jogo de luta na Amazônia. Escolha teu lutador, junte as pistas e salve a floresta do Garimpeiro e do Madeireiro. Encara?">
@@ -316,7 +316,7 @@ globalThis.SITE = 1;
 // ARENA AMAZÔNIA: o Guardião da Floresta (antes, Pixel Fighter)
 // 0. AJUSTES: o que o jogo guarda neste aparelho.
 // =====================================================================
-const VERSAO = "8"; // aparece na abertura; mudar a cada versão publicada
+const VERSAO = "9"; // aparece na abertura; mudar a cada versão publicada
 // Teclado. Os números são os botões do 2a-comandos.js: 1 esquerda, 2 direita, 4 cima, 8 baixo, 16 Y, 32 B, 64 X, 128 A.
 const TECLAS_PADRAO = [
   { KeyA: 1, KeyD: 2, KeyW: 4, KeyS: 8, KeyJ: 16, KeyK: 32, KeyI: 64, KeyL: 128 },
@@ -1139,7 +1139,7 @@ function passoAli(L) {
 }
 function passo(L, a, b, c = 0) {
   const [p, s] = L.l; L.q++;
-  if (L.fase == "intro") { a = b = 0; c = 0; if (++L.t > 100) { L.fase = "luta"; L.t = 0; aviso(L, "lutem", {}); } }
+  if (L.fase == "intro") { a = b = 0; c = 0; if (++L.t > (L.round == 1 && !L.treino ? 180 : 100)) { L.fase = "luta"; L.t = 0; aviso(L, "lutem", {}); } }
   if (L.fase != "luta" && L.fase != "intro") a = b = c = 0;
   ler(L, p, a); ler(L, s, b); if (L.ali) ler(L, L.ali, c);
   if (L.parada > 0) { L.parada--; return; }
@@ -1197,7 +1197,7 @@ function passo(L, a, b, c = 0) {
       L.ganhouRound = v; aviso(L, "fimRound", { v, perfeito: v >= 0 && L.l[v].vida >= VIDA });
     }
     if (L.t >= 70 && L.ganhouRound >= 0) for (const f of gente(L)) if (LIVRE[f.est] || f.est == "pousa") muda(f, f.n == L.ganhouRound ? "vence" : "perde");
-    if (L.t > 190 && L.ali) { L.fase = "acabou"; L.vencedor = L.ganhouRound; aviso(L, "acabou", { v: L.vencedor }); } else if (L.t > 190 && L.times) trocarDupla(L, L.ganhouRound); else if (L.t > 190) { const v = L.l.findIndex((f) => f.vitorias >= 2); if (v >= 0) { L.fase = "acabou"; L.vencedor = v; aviso(L, "acabou", { v }); } else novoRound(L); }
+    if (L.t > (L.ganhouRound >= 0 ? 260 : 190) && L.ali) { L.fase = "acabou"; L.vencedor = L.ganhouRound; aviso(L, "acabou", { v: L.vencedor }); } else if (L.t > (L.ganhouRound >= 0 ? 260 : 190) && L.times) trocarDupla(L, L.ganhouRound); else if (L.t > (L.ganhouRound >= 0 ? 260 : 190)) { const v = L.l.findIndex((f) => f.vitorias >= 2); if (v >= 0) { L.fase = "acabou"; L.vencedor = v; aviso(L, "acabou", { v }); } else novoRound(L); }
   }
 }
 
@@ -2031,10 +2031,10 @@ function oito(x, y) {
   if (g <= -68 && g >= -112) return BAIXO; if (g < -20 && g > -68) return BAIXO | DIR; if (g < -112 && g > -160) return BAIXO | ESQ;
   return x > 0 ? DIR : ESQ;
 }
-// Direcional: nasce onde o dedo encosta e acompanha se ele escorregar.
+// Direcional fixo: a base não sai do lugar, só a bolinha anda dentro dela.
 function alavanca(px, py, d) {
-  const R = dir.offsetWidth / 2; let x = px - d.x, y = py - d.y, l = Math.hypot(x, y); if (l > R) { const k = 1 - R / l; d.x += x * k; d.y += y * k; x *= R / l; y *= R / l; l = R; }
-  dir.style.transform = "translate(" + (d.x - d.cx) + "px," + (d.y - d.cy) + "px)"; bola.style.transform = "translate(" + x + "px," + y + "px)";
+  const R = dir.offsetWidth / 2; let x = px - d.cx, y = py - d.cy, l = Math.hypot(x, y); if (l > R) { x *= R / l; y *= R / l; l = R; }
+  bola.style.transform = "translate(" + x * 0.6 + "px," + y * 0.6 + "px)"; // o botão amarelo não sai do anel
   if (l < R * 0.24) return 0; const b = oito(x, y); return b & CIMA && l < R * 0.5 ? b & ~CIMA : b;
 }
 const VIZINHOS = [BY | BB, BX | BA, BY | BX, BB | BA]; // pares lado a lado no losango
@@ -2045,12 +2045,12 @@ function onde(px, py, d) {
   if (p[0].t > 0.9) return 0; const par = p[0].n | p[1].n; return p[1].t < 0.64 && VIZINHOS.includes(par) ? par : p[0].n;
 }
 function lerDedos() {
-  toque = 0; if (![...dedos.values()].some((d) => d.dir)) { dir.style.transform = bola.style.transform = ""; } acesoAntes = -1; for (const d of dedos.values()) toque |= d.b;
+  toque = 0; if (![...dedos.values()].some((d) => d.dir)) { bola.style.transform = ""; } acesoAntes = -1; for (const d of dedos.values()) toque |= d.b;
   for (const b of bots) b.classList.toggle("on", !!(toque & +b.dataset.b)); for (const s of dir.querySelectorAll("i")) s.classList.toggle("on", !!(toque & +s.dataset.d));
 }
 area.addEventListener("pointerdown", (e) => {
   iniciarSom(); e.preventDefault(); if (JOGO.editando) return pegar(e); if (e.target.closest("#forca")) { piscou[0] |= BF; vibrar(12); return; } if (e.target.closest("#dom")) { piscou[0] |= BD; vibrar(12); return; } const [ex, ey] = ponto(e.clientX, e.clientY), d = { dir: ex < TELA.w * 0.5 };
-  if (d.dir) { if ([...dedos.values()].some((o) => o.dir)) return; dir.style.transform = ""; const r = caixaDe(dir); d.cx = r.left + r.width / 2; d.cy = r.top + r.height / 2; d.x = ex; d.y = ey; }
+  if (d.dir) { if ([...dedos.values()].some((o) => o.dir)) return; const r = caixaDe(dir); d.cx = r.left + r.width / 2; d.cy = r.top + r.height / 2; }
   d.b = onde(ex, ey, d); piscou[0] |= d.b; dedos.set(e.pointerId, d); lerDedos(); if (d.b && !d.dir) vibrar(10);
 }, { passive: false });
 area.addEventListener("pointermove", (e) => {
@@ -2303,6 +2303,8 @@ function avisos() {
   const demo = !JOGO.lutando;
   for (const e of L.ev) {
     const s = (n) => demo || tocar(n);
+    if (e.tipo == "round" || e.tipo == "queda") demo || personalidade(e);
+    if (e.tipo == "fimRound") queueMicrotask(() => demo || personalidade(e)); // depois do letreiro normal
     switch (e.tipo) {
       case "round": hud.fant = [100, 100]; if (!demo) anunciar(L.ali ? "OS DOIS CONTRA ELE!" : L.treino ? "TREINO" : L.l[0].vitorias == 1 && L.l[1].vitorias == 1 ? "ROUND FINAL" : "ROUND " + e.n, "#ffe14d", 62); s("gongo"); break;
       case "lutem": if (!demo) anunciar("BORA!", "#ff5a3c", 40, 34); s("escolhe"); break;
@@ -2501,7 +2503,7 @@ function painel(t) {
       ps.forEach((w, i) => texto(w, tx + (S.n ? -1 : 1) * (1 - e) * 80, y0 + al / 2 + (i - (ps.length - 1) / 2) * (tam + 6) + tam * 0.4, tam, f.energia, S.n ? "left" : "right"));
     } else texto(S.t, M + (1 - e) * 60, 139, Math.min(15, (HW - 40) / S.t.length), f.energia, "center");
     R(0, y0, HW, 1.8, f.energia); R(0, y0 + al - 1.8, HW, 1.8, f.energia); c.restore(); }
-  painelPegada((t, x, y, tam, cor, al) => texto(t, x, y, tam * 0.6, cor, al)); painelTime(0); painelAliado((t, x, y, tam, cor, al) => texto(t, x, y, tam * 0.6, cor, al), 0); const A = anuncios[0]; if (A && !hud.super) { const p = A.q < 8 ? 1 + (8 - A.q) * 0.16 : 1, tam = Math.min(A.tam, (HW - 30) / A.t.length); c.globalAlpha = Math.min(1, (A.d - A.q) / 10); texto(A.t, M, 118 + tam / 2, tam * p, A.cor, "center"); c.globalAlpha = 1; }
+  painelPegada((t, x, y, tam, cor, al) => texto(t, x, y, tam * 0.6, cor, al)); painelTime(0); painelAliado((t, x, y, tam, cor, al) => texto(t, x, y, tam * 0.6, cor, al), 0); const A = anuncios[0]; if (A && !hud.super) { const p = A.q < 8 ? 1 + (8 - A.q) * 0.16 : 1, tam = Math.min(A.tam, (HW - 30) / A.t.length); c.globalAlpha = Math.min(1, (A.d - A.q) / 10); texto(A.t, M, 118 + tam / 2, tam * p, A.cor, "center"); if (A.sub) texto(A.sub, M, 138 + tam, 11, "#ffe14d", "center"); c.globalAlpha = 1; }
 }
 
 // ---- Barra do agarrão: o ponteiro corre, o verde é a hora de apertar ----
@@ -2587,6 +2589,59 @@ function falar(t, ritmo = 0.92) {
 }
 function calar() { try { globalThis.speechSynthesis?.cancel(); } catch {} }
 try { globalThis.speechSynthesis?.getVoices(); } catch {}
+
+// ---- Personalidade: comemorações, frases de entrada e provocações ----
+const FESTA = {"tiao":[[0,0,538,503,0.3,0],[542,0,417,595,0.3,0],[963,0,296,579,0.358,0],[1263,0,378,564,0.3,0],[0,599,297,546,0.338,0],[301,599,295,599,0.33,0]],"jussara":[[0,0,338,568,0.338,0],[342,0,263,586,0.343,0],[609,0,296,453,0.411,43],[909,0,317,578,0.433,0],[1230,0,299,568,0.337,0],[0,590,301,571,0.329,0]],"ze":[[0,0,426,595,0.494,0],[430,0,414,605,0.3,0],[848,0,304,553,0.351,0],[1156,0,317,624,0.386,0],[0,628,432,541,0.3,0],[436,628,398,530,0.407,66]],"dandara":[[0,0,479,360,0.607,0],[483,0,604,523,0.48,0],[1091,0,349,590,0.3,0],[0,594,427,577,0.3,0],[431,594,352,557,0.621,0],[787,594,343,563,0.372,0]],"boto":[[0,0,290,604,0.456,0],[294,0,362,457,0.467,0],[660,0,491,557,0.474,0],[1155,0,397,589,0.477,0],[0,608,399,408,0.496,0],[403,608,451,587,0.446,0]],"raimundo":[[0,0,409,556,0.3,0],[413,0,335,615,0.452,0],[752,0,328,567,0.325,0],[1084,0,347,561,0.3,0],[1435,0,321,557,0.34,0],[0,619,601,558,0.429,0]],"curupira":[[0,0,489,523,0.528,0],[493,0,344,516,0.434,0],[841,0,287,529,0.383,0],[1132,0,366,510,0.447,0],[0,533,515,391,0.578,0],[519,533,506,519,0.464,0]],"matinta":[[0,0,484,590,0.369,0],[488,0,482,532,0.356,0],[974,0,448,574,0.378,0],[0,594,448,559,0.421,0],[452,594,733,581,0.441,0],[0,1179,690,558,0.388,22]],"saci":[[0,0,512,561,0.492,0],[516,0,494,559,0.492,0],[1014,0,443,523,0.3,0],[0,565,417,572,0.3,0],[421,565,261,536,0.324,0],[686,565,283,529,0.428,0]],"boitata":[[0,0,532,456,0.492,33],[536,0,473,564,0.468,0],[1013,0,368,572,0.617,0],[0,576,517,552,0.42,0],[521,576,377,562,0.416,0],[902,576,330,605,0.382,0]],"paje":[[0,0,371,585,0.467,0],[375,0,433,594,0.539,0],[812,0,392,589,0.493,0],[1208,0,440,596,0.538,0],[0,600,435,585,0.401,0],[439,600,383,595,0.487,0]],"frank":[[0,0,364,550,0.3,0],[368,0,352,554,0.3,0],[724,0,281,617,0.349,0],[1009,0,283,626,0.357,0],[1296,0,302,610,0.346,0],[0,630,284,620,0.357,0]],"garimpeiro":[[0,0,291,529,0.597,0],[295,0,347,573,0.561,0],[646,0,401,536,0.303,0],[1051,0,428,529,0.3,0],[0,577,471,579,0.388,0],[475,577,505,590,0.401,0]],"madeireiro":[[0,0,296,393,0.308,0],[300,0,268,379,0.351,0],[572,0,281,407,0.405,0],[857,0,405,412,0.542,0],[1266,0,283,401,0.362,0],[0,416,292,395,0.35,0]],"mapinguari":[[0,0,428,474,0.487,0],[432,0,525,537,0.415,0],[961,0,467,513,0.375,0],[0,541,489,526,0.403,0],[493,541,545,450,0.497,0],[1042,541,534,547,0.489,0]]};
+const FESTA_NOME = {"tiao":["Remada da vitória","Chapéu pro alto","Cafezinho"],"jussara":["Cesto cheio","Na peconha","Açaí com farinha"],"ze":["Gira o laço","Tira o chapéu","Montaria no ar"],"dandara":["Aú","Toque de berimbau","Ginga"],"boto":["Cortesia do Boto","Dança de salão","Salto do boto"],"raimundo":["Olha o tambaqui!","Conta o apurado","Pregão da feira"],"curupira":["Dança dos pés virados","Assobio da mata","Planta uma muda"],"matinta":["Assobio na noite","Café da Matinta","Voo da coruja"],"saci":["Redemoinho","Chapéu roubado","Pito e risada"],"boitata":["Espiral de fogo","Olhos de brasa","Bote pro alto"],"paje":["Maracá","Bênção da mata","Recado do passarinho"],"frank":["Ronco do motor","Braços cruzados","Óculos escuros"],"garimpeiro":["Beijo na pepita","Bateia cheia","Chuva de ouro"],"madeireiro":["Motosserra pro alto","Pé no toco","Conta o lucro"],"mapinguari":["Urro","Bate no peito","A mata floresce"]};
+const FESTA_REF = {"tiao":[4,1.05],"jussara":[4,1.04],"ze":[2,1.05],"dandara":[4,1.0],"boto":[0,1.04],"raimundo":[2,1.04],"curupira":[5,1.06],"matinta":[0,1.05],"saci":[4,1.08],"boitata":[2,1.05],"paje":[5,1.04],"frank":[4,1.06],"garimpeiro":[0,1.03],"madeireiro":[4,1.02],"mapinguari":[5,0.98]};
+const PERS_FRASES = {"tiao":[["O rio ensina: quem tem pressa, vira a canoa.","Cheguei remando. Volto remando e ganhando.","Calma, parente. A maré hoje tá comigo."],["Tá enjoado, é? Nem balançou ainda!","Isso foi soco ou foi marola?","Segura firme, que lá vem banzeiro!"]],"jussara":[["Subo em açaizeiro antes do sol. Tu acha que me cansa?","Açaí tá colhido. Agora vou colher tua coragem.","Chega mais, mas chega sabendo!"],["Égua, já cansou?","Tu bate fraco que só açaí aguado!","Olha pra cima, que eu tô mais alta!"]],"ze":[["Já segurei boi brabo na chuva. Tu é bezerro.","Ajeita o chapéu, que o rodeio vai começar.","No meu curral, quem manda sou eu!"],["Êêê, bezerro desmamado!","Laço nem precisei usar ainda!","Pula mais, boizinho, pula mais!"]],"dandara":[["Entra na roda. O berimbau já chamou.","Pede licença e vem jogar comigo.","Minha ginga não avisa. Fica esperto!"],["Procurou e não achou, né?","Teu pé tá pregado no chão?","Ginga, meu bem, senão tu cai!"]],"boto":[["Linda noite, né? Não repara no chapéu.","Me concede essa dança?","Vim pra festa, mas aceito uma briga."],["Perdeu o passo, foi?","Encantado em te derrubar!","Calma, que o luar ainda nem saiu."]],"raimundo":[["Olha o tambaqui! Leva dois e apanha três!","Chega, freguês! Hoje tem promoção de peia!","Cinquenta anos de feira. Tu não me enrola."],["Fiado eu não vendo, mas cascudo eu dou!","Tá mais mole que peixe de ontem!","Quer troco, freguês?"]],"curupira":[["Tu seguiu a pegada errada, foi?","Entrou na minha mata. Agora procura a saída!","Meus pés vão pra trás, mas eu só vou pra frente!"],["Perdido de novo?","Fiu, fiu! Tô aqui atrás de ti!","Nem a tua sombra te acha!"]],"matinta":[["Ouviu o assobio? Agora me deve um café.","Fiiiu... cheguei, meu netinho.","A noite é minha, e a porta tá aberta."],["Cadê meu café, hein?","Treme não, que ainda é cedo.","Vou assobiar no teu telhado!"]],"saci":[["Piscou, perdeu! Cadê teu chapéu?","Um pé só e ainda te dou vantagem!","Segura o gorro, que lá vem vento!"],["Errou! Errou feio!","Quer que eu amarre teu cabelo?","Com dois pés e tropeçando?"]],"boitata":[["Quem queima a mata, eu queimo de volta.","Meus olhos já te viram no escuro.","Acordaste o fogo que protege."],["Tá sentindo o calor?","Foge enquanto há caminho.","Tua coragem virou cinza."]],"paje":[["Escuta a floresta antes de brigar com ela.","Respira, meu filho. Depois vem.","Os antigos estão olhando."],["Muita força, pouco juízo.","A árvore que verga não quebra. Aprende.","Ainda dá tempo de ouvir."]],"frank":[["Essa estrada tem dono, garoto. E ele tá na tua frente.","Encosta pro lado, que o Frank vai passar.","Tu não tem freio nem motor pra mim."],["Come poeira!","Isso é tudo? Meu retrovisor bate mais forte.","Engata a ré, garoto!"]],"garimpeiro":[["Rio limpo não dá ouro. Sai da frente!","Tudo que brilha nessa terra é meu.","Vou te peneirar igual cascalho!"],["Não vale nem um grama!","Afundou na lama, foi?","Passa teu ouro pra cá!"]],"madeireiro":[["Árvore em pé é dinheiro parado. E tu tá em pé.","Liga o motor, que hoje tem derrubada.","Não tem mata que me segure."],["Lá vai madeira!","Tu é galho seco!","Chora não, que árvore não chora."]],"mapinguari":[["Eu guardo esta mata desde antes do primeiro nome.","Quem pisa aqui precisa me respeitar.","A floresta chamou. Eu vim."],["A terra treme por ti, pequeno.","Tão pequeno... e tão barulhento.","Volta para casa enquanto pode."]]};
+const VOZ_JEITO = {"tiao":[0.95,1.0],"jussara":[1.25,1.08],"ze":[0.8,1.0],"dandara":[1.4,1.12],"boto":[0.9,0.92],"raimundo":[0.75,1.12],"curupira":[1.6,1.2],"matinta":[1.05,0.78],"saci":[1.8,1.3],"boitata":[0.45,0.85],"paje":[0.65,0.82],"frank":[0.6,0.98],"garimpeiro":[0.85,1.15],"madeireiro":[0.55,1.05],"mapinguari":[0.3,0.75]}; // [tom, ritmo] da voz do aparelho
+const VOZ_AUDIO = {}; // lutador com áudio gravado em audio/<id>-e1.mp3 … -p3.mp3
+const RODIZIO = {}; // cada um usa uma de cada vez
+const vezDe = (k) => (RODIZIO[k] = ((RODIZIO[k] ?? Math.random() * 3 | 0) + 1) % 3);
+let FESTA_AGORA = null, filaVoz = [], vozVez = 0, vozOcupada = false, ultimaProvoca = 0, somVoz = null;
+const carregaFesta = (id) => FESTA[id] && querHD() && imagemHD(id + "-festa").catch(() => delete HD.vem[id + "-festa"]);
+function festaHD(c, f, x, y, lado) {
+  const A = FESTA_AGORA, id = f.d.id; if (!A || A.L !== L || A.n !== f.n) return false;
+  const im = HD.img[id + "-festa"]; if (!im) return false;
+  const [ri, rm] = FESTA_REF[id], e = HD_POS[id].guarda[3] * escHD(id) * rm / FESTA[id][ri][3];
+  const [sx, sy, w, h, ax, dy] = FESTA[id][A.i * 2 + (((quadro - A.q) / 20) | 0) % 2];
+  c.save(); c.translate(x, y - dy * e); c.scale(lado, 1); c.drawImage(im, sx, sy, w, h, -ax * w * e, -h * e, w * e, h * e); c.restore(); return true;
+}
+const balao = document.createElement("div"); balao.setAttribute("role", "status"); balao.hidden = true;
+balao.style.cssText = "position:fixed;z-index:6;max-width:min(46vw,300px);padding:7px 11px;border-radius:12px;background:#fff7e6;color:#2a1420;border:2px solid #2a1420;font:700 13px/1.25 system-ui,sans-serif;pointer-events:none;box-shadow:0 4px 0 rgba(0,0,0,.35)";
+document.body.append(balao);
+function calarLutador() { vozVez++; filaVoz = []; vozOcupada = false; balao.hidden = true; if (somVoz) { somVoz.pause(); somVoz = null; } try { globalThis.speechSynthesis?.cancel(); } catch {} }
+function dizer(n, tipo) {
+  const d = L.l[n]?.d; if (!d) return; const id = d.id == "ferido" ? "mapinguari" : d.id; if (!PERS_FRASES[id]) return;
+  const i = vezDe(id + tipo); filaVoz.push({ n, id, tipo, i, nome: d.nome, texto: PERS_FRASES[id][tipo == "e" ? 0 : 1][i] }); if (!vozOcupada) tocarFila();
+}
+function tocarFila() {
+  const q = filaVoz.shift(), vez = vozVez; if (!q) { vozOcupada = false; balao.hidden = true; return; } vozOcupada = true;
+  const r = caixaDe($("#cena")); balao.textContent = q.nome + ": " + q.texto; balao.style.top = r.top + r.height * 0.2 + "px"; balao.style.left = balao.style.right = "";
+  balao.style[q.n ? "right" : "left"] = Math.max(8, r.width * 0.04 + (q.n ? 0 : r.left)) + "px"; balao.hidden = false;
+  let feito = false; const fim = () => { if (feito || vez != vozVez) return; feito = true; setTimeout(() => vez == vozVez && tocarFila(), 250); };
+  const ler = Math.max(1500, q.texto.length * 55);
+  if (!CFG.voz) return void setTimeout(fim, ler);
+  setTimeout(fim, ler + 2500); // se a voz não avisar que acabou
+  if (VOZ_AUDIO[q.id]) { somVoz = new Audio("audio/" + q.id + "-" + q.tipo + (q.i + 1) + ".mp3?v=" + VERSAO); somVoz.onended = fim; somVoz.play().catch(() => setTimeout(fim, ler)); return; }
+  try {
+    const S = globalThis.speechSynthesis; if (!S) return void setTimeout(fim, ler);
+    const vs = S.getVoices().filter((v) => /^pt.BR/i.test(v.lang)), f = new SpeechSynthesisUtterance(q.texto), k = Object.keys(PERS_FRASES).indexOf(q.id);
+    f.lang = "pt-BR"; if (vs.length) f.voice = vs[k % vs.length]; [f.pitch, f.rate] = VOZ_JEITO[q.id]; f.onend = () => setTimeout(fim, 100); S.speak(f);
+  } catch { setTimeout(fim, ler); }
+}
+// Chamado a cada aviso da luta. Nada aqui mexe na simulação.
+function personalidade(e) {
+  if (ESC || PROVA) return;
+  if (e.tipo == "round") { calarLutador(); FESTA_AGORA = null; ultimaProvoca = performance.now(); for (const f of L.l) carregaFesta(f.d.id); dizer(0, "e"); if (!L.ali) dizer(1, "e"); }
+  else if (e.tipo == "queda" && L.fase == "luta" && !vozOcupada && performance.now() - ultimaProvoca > 7000) {
+    const caiu = L.l.find((f) => Math.abs(f.x - e.x) < 1); if (caiu) { ultimaProvoca = performance.now(); dizer(1 - L.l.indexOf(caiu), "p"); }
+  } else if (e.tipo == "fimRound" && e.v >= 0 && !L.ali) {
+    const id = L.l[e.v].d.id; if (!FESTA[id]) return; calarLutador(); const i = vezDe(id + "f"); FESTA_AGORA = { L, n: e.v, i, q: quadro };
+    anunciar(L.l[e.v].d.nome + " VENCE", "#ffffff", 170, 20, FESTA_NOME[id][i]); dizer(e.v, "p");
+  }
+}
 
 // ---- Dedos que mostram onde apertar ----
 const maos = [0, 1, 2].map(() => { const m = document.createElement("div"); m.className = "mao"; m.hidden = true; m.innerHTML = desenho("dedo"); document.body.append(m); return m; });
@@ -3054,7 +3109,7 @@ function desenharHD(t) {
     if (brilha || cheio) pecaHD(c, "aura", x, y - 46, brilha ? 96 : 82, { soma: 1, a: (brilha ? 0.5 : 0.24) + Math.sin(t / 70) * 0.08 });
     if (m.t < 5 && m.a != m.n && (ativo || brilha)) corpoHD(c, f, m.a, x - lado * 3, y, lado, { a: 0.32 * (1 - m.t / 5) }); // rastro da pose anterior
     if ((f.est == "corre" || g && g.fantasma) && VIS) corpoHD(c, f, m.n, x - lado * 9, y, lado, { a: 0.22 });
-    corpoHD(c, f, m.n, x, y, lado, o);
+    if (!(m.n == "vence" && festaHD(c, f, x, y, lado))) corpoHD(c, f, m.n, x, y, lado, o);
     if (f.branco && quadro - f.branco < 3 && quadro >= f.branco) { // clarão de quem apanhou
       const q = HD_POS[f.d.id][m.n]; brancoHD ||= tela(8, 8); if (brancoHD.width < q[2] || brancoHD.height < q[3]) { brancoHD.width = Math.max(brancoHD.width, q[2]); brancoHD.height = Math.max(brancoHD.height, q[3]); } const b = brancoHD.g; b.globalCompositeOperation = "copy"; b.drawImage(HD.img[f.d.id], q[0], q[1], q[2], q[3], 0, 0, q[2], q[3]); b.globalCompositeOperation = "source-atop"; b.fillStyle = "#fff4dc"; b.fillRect(0, 0, brancoHD.width, brancoHD.height); const ax = HD_EIXO[f.d.id][m.n] ?? 0.5; c.save(); c.translate(x, y); c.rotate(0); c.scale(lado, 1); c.globalAlpha = 0.6 - (quadro - f.branco) * 0.18; c.drawImage(brancoHD, 0, 0, q[2], q[3], -ax * q[2] * escHD(f.d.id), -q[3] * escHD(f.d.id), q[2] * escHD(f.d.id), q[3] * escHD(f.d.id)); c.restore();
     }
@@ -3117,7 +3172,7 @@ function painelHD(t) {
     c.globalCompositeOperation = "lighter"; for (let i = 0; i < 22; i++) { const yy = y - 6 + i * 41 % (alt + 12), x = ((q * (6 + i % 5) * 2 + i * 61) % (HW + 90)) - 60; c.fillStyle = i % 3 ? "rgba(255,150,60,.3)" : "rgba(255,240,200,.5)"; c.fillRect((S.n ? HW - x - 60 : x) * k, yy * k, (40 + i % 4 * 18) * k, (0.6 + i % 3 * 0.5) * k); } c.globalCompositeOperation = "source-over";
     if (S.supremo) { const p = HD_POS[f.id].guarda, l = 178, w = l * p[2] / p[3] * 1.05, x = (S.n ? HW - 58 : 58) + u * (1 - e) * 120 - u * q * 0.1; c.save(); c.translate(x * k, 0); c.scale(S.n ? -1 : 1, 1); c.drawImage(HD.img[f.id], p[0], p[1], p[2], p[3] * 0.6, -w / 2 * k * 1.25, (y - 12) * k, w * 1.25 * k, l * 0.75 * k); c.restore(); }
     const ps = S.supremo ? S.t.split(" ").reduce((r, w) => { const z = r[r.length - 1]; if (z && (z + " " + w).length < 13) r[r.length - 1] = z + " " + w; else r.push(w); return r; }, []) : [S.t], tam = S.supremo ? 25 : 24, xx = S.supremo ? (S.n ? 12 : HW - 14) : M; ps.forEach((w, i) => letra(w, xx - u * (1 - e) * -60, y + alt / 2 + (i - (ps.length - 1) / 2) * tam + tam * 0.34, tam, "#ffe9b8", S.supremo ? (S.n ? "left" : "right") : "center")); c.restore(); }
-  painelPegada(letra); painelTime(1); painelAliado(letra, 1); const A = anuncios[0]; if (A && !hud.super) { const z = A.q < 8 ? 1 + (8 - A.q) * 0.16 : 1, tam = Math.min(A.tam * 1.6, (HW - 30) / A.t.length * 2.1); c.globalAlpha = Math.min(1, (A.d - A.q) / 10); letra(A.t, M, 122 + tam * 0.3, tam * z, A.cor, "center"); c.globalAlpha = 1; }
+  painelPegada(letra); painelTime(1); painelAliado(letra, 1); const A = anuncios[0]; if (A && !hud.super) { const z = A.q < 8 ? 1 + (8 - A.q) * 0.16 : 1, tam = Math.min(A.tam * 1.6, (HW - 30) / A.t.length * 2.1); c.globalAlpha = Math.min(1, (A.d - A.q) / 10); letra(A.t, M, 122 + tam * 0.3, tam * z, A.cor, "center"); if (A.sub) letra(A.sub, M, 126 + tam * 1.1, Math.min(17, (HW - 30) / A.sub.length * 2.1), "#ffe14d", "center"); c.globalAlpha = 1; }
 }
 
 // =====================================================================
@@ -3130,7 +3185,7 @@ const REDE_V = 4, NO_X1 = TODOS.length - 2; // o Mapinguari, último da lista, n
 const ATRASO = 2, FOLGA_REDE = 9, GUARDA = 40; // quadros: atraso do botão, quanto dá para adiantar, quanto fica guardado
 let REDE = null; // { cod, eu (0 cria, 1 entra), casa, outro, est, luta }
 const euN = () => (REDE && REDE.luta ? REDE.eu : JOGO.robo ? JOGO.robo - 1 : 0), online = () => !!(REDE && REDE.luta);
-const FALAS = ["Égua!", "Te mete!", "Boa!", "Bora de novo?", "Foi sorte!", "Valeu!"];
+const FRASES = ["Égua!", "Te mete!", "Boa!", "Bora de novo?", "Foi sorte!", "Valeu!"];
 
 // ---- Guardar e voltar a luta ----
 const SO_DESENHO = new Set(["d", "n", "hd", "hl", "pose", "branco", "bal", "balY", "antX"]);
@@ -3712,7 +3767,7 @@ const liberado = (id) => !LUTADORES[id].chefe || CFG.abertos.includes(id);
 // Na abertura, dois computadores lutam ao fundo.
 function novaDemo() { const t = TODOS.slice().sort(() => rnd() - 0.5); if (querHD()) { const d = (HD.demo ||= [t[0], t[1], casaDe(t[1])]); montar(...d); if (!valeHD()) setTimeout(() => { if (!JOGO.lutando && querHD() && L.palco == d[2] && !menu.matches(".carrega")) abrirHD(...d).catch(() => {}); }, 400); } else montar(t[0], t[1], casaDe(t[1])); ias = [novaIA(2, 5), novaIA(2, 9)]; L.fase = "luta"; L.ev.length = 0; }
 function montar(a, b, arena, o = {}) { ARENA = { ...prepararArena(PALCOS[arena].base) }; if (querHD()) ARENA.clima = PALCOS[arena].clima; L = novaLuta({ a, b, semente: rnd() * 1e9 | 0, times: JOGO.montando && JOGO.dupla ? [timeD(0), timeD(1)] : null, ...o }); L.palco = arena; L.ceu = o.ceu == 1 && PALCOS[arena].base == 2 ? 0 : o.ceu || 0; if (L.ceu > 1) ARENA.clima = "chuva"; else if (L.ceu == 1 && ARENA.clima != "poeira") ARENA.clima = "vagalume"; HD.fx = []; for (const f of L.l) f.hd = null; parts = []; rastros = []; anuncios.length = 0; hud.combo = [null, null]; hud.golpe = [null, null]; hud.super = null; hud.fant = [100, 100]; lento = 0; cam = (MUNDO - W) / 2; for (const f of L.l) { f.pose = POSES.guarda.slice(); } }
-function sairDaLuta() { HD.vez = (HD.vez || 0) + 1; sairDaEscola(); sairDaProva(); semMao(); JOGO.montando = 0; JOGO.ali = 0; caraM.hidden = true; JOGO.lutando = JOGO.pausado = JOGO.editando = false; JOGO.demo = null; JOGO.robo = 0; document.body.classList.remove("jogando"); $("#toque").hidden = true; $("#treino").hidden = $("#hist").hidden = true; dedos.clear(); lerDedos(); }
+function sairDaLuta() { calarLutador(); HD.vez = (HD.vez || 0) + 1; sairDaEscola(); sairDaProva(); semMao(); JOGO.montando = 0; JOGO.ali = 0; caraM.hidden = true; JOGO.lutando = JOGO.pausado = JOGO.editando = false; JOGO.demo = null; JOGO.robo = 0; document.body.classList.remove("jogando"); $("#toque").hidden = true; $("#treino").hidden = $("#hist").hidden = true; dedos.clear(); lerDedos(); }
 
 function abertura() {
   sairDaLuta(); JOGO.modo = ""; JOGO.dupla = JOGO.montando = 0; trocarTema(4); L = null; const n = CFG.titulos, j = jornadaSalva(), ic = (t, k) => "<i class='ico' style='--i:" + ICONES.indexOf(k) + "'></i><span>" + t + "</span>";
