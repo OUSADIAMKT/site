@@ -70,6 +70,7 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
   tituloResumo: "Seu ponto de partida no curso",
   tituloPlano: "Seu caminho no curso",
   aprofundamento: "ia",
+  duracao: "~5 minutos",
   dimensoes: [
     {
       key: "experiencia",
