@@ -127,3 +127,30 @@ test("Pixel Fighter tem rank próprio, separado do Banzeiro, com teto por tempo"
     assert.equal(r.corpo.total, 1, "sair de um rank não tira do outro");
   } finally { usarBanco(null); await pg.close(); }
 });
+
+test("Arena: Jornada rápida demais ou com pontos demais para o tempo não entra", async () => {
+  const pg = await banco();
+  try {
+    const j = (n, pontos, tempo) => ({ jogo: "arena-j2", chave: K(n), nome: "Ana", cidade: "altamira", pontos, tempo });
+    assert.equal((await chamar("POST", j(1, 3000, 10), undefined, "2.2.2.2")).codigo, 400, "menos de 1 minuto de luta");
+    assert.equal((await chamar("POST", j(1, 3500, 2400), undefined, "2.2.2.2")).codigo, 400, "rapidez já não vale aos 40 minutos");
+    assert.equal((await chamar("POST", j(1, 5000, 300), undefined, "2.2.2.2")).codigo, 200);
+    assert.equal((await chamar("POST", j(2, 2900, 2400), undefined, "2.2.2.2")).codigo, 200);
+  } finally { usarBanco(null); await pg.close(); }
+});
+
+test("palavrão esticado ou no diminutivo não passa; nomes parecidos passam", async () => {
+  for (const n of ["Puuuta", "Merdinha", "Putão", "Pooorra", "Fodinha", "Viadinho", "Cuzinho"]) assert.ok(feio(n), n);
+  for (const n of ["Rolinha", "Painho", "Paulinho", "Porã", "Lucca", "Cornélio", "Macacos da Mata"]) assert.ok(!feio(n), n);
+  assert.ok(!feio("Ponta Porã", true));
+});
+
+test("placar em rajada do mesmo IP é freado", async () => {
+  const pg = await banco();
+  try {
+    let ultimo;
+    for (let i = 0; i < 61; i++) ultimo = await chamar("POST", jogada(i % 9 + 1, "Ana", 10 + i), undefined, "3.3.3.3");
+    assert.equal(ultimo.codigo, 429);
+    assert.equal((await chamar("GET", { jogo: "sos-banzeiro" }, undefined, "3.3.3.3")).codigo, 200, "olhar a lista continua");
+  } finally { usarBanco(null); await pg.close(); }
+});
