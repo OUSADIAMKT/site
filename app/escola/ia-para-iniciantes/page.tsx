@@ -12,116 +12,95 @@ import { GrafismoDiamonds, Paddle } from "@/components/ui/Motifs";
 import { SITE, wa } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Inteligência Artificial do Zero à Prática | Curso com Jackson Satoyiro · Escola Ousadia",
+  title: "Primeiros Passos de IA para Empreendedores | Curso com Jackson Satoyiro · Escola Ousadia",
   description:
-    "Curso de IA para quem nunca usou: 30 horas, 70% de prática e nenhuma programação. Em cada aula você sai com algo pronto: um texto, um plano, uma imagem, um fluxo de trabalho. Funciona no celular, com planos gratuitos. Com Jackson Satoyiro.",
+    "Curso híbrido de IA para quem tem negócio: 10 horas, sendo 6 presenciais (sábado 30 e domingo 31 de janeiro de 2027, das 9h ao meio-dia) e 4 online. Você sai com posts do mês, respostas para o WhatsApp e modelo de orçamento prontos. Sem programação, com planos gratuitos. Com Jackson Satoyiro.",
   alternates: { canonical: `${SITE.url}/escola/ia-para-iniciantes` },
 };
 
 /**
- * Landing do curso "Inteligência Artificial do Zero à Prática", no molde de
- * `/escola/social-media-ousado`. Fonte: `lib/PPC/PPC - IA Para Iniciantes.md`
- * (projeto pedagógico de 17/10/2026). Esta rota estática tem prioridade sobre
- * `/escola/[curso]`, que deixou de gerar este slug. O slug e o nome curto
- * ("IA para iniciantes") ficam iguais em `CURSOS` porque o Diagnóstico
- * recomenda o curso por esse nome.
+ * Landing do curso "Primeiros Passos de IA para Empreendedores".
  *
- * Formato definido pelo usuário em 18/10/2026: curso só GRAVADO, sem turma
- * presencial, sem encontros ao vivo e sem acompanhamento online. Por isso a
- * metodologia do PPC aparece no formato "Gravado" (vídeos curtos por momento
- * da aula, exercícios com gabarito comentado), sem duplas, presença ou nota.
- * Investimento e tempo de acesso ainda não foram definidos: enquanto
- * `INSCRICAO_LINK` ficar vazio, as CTAs caem no WhatsApp de atendimento.
+ * Reescrita em 01/01/2027 a pedido do usuário: a página do antigo curso
+ * gravado "Inteligência Artificial do Zero à Prática" (30h, 8 módulos) passou
+ * a anunciar o curso híbrido de IA para empreendedores: 6h presenciais no
+ * sábado 30 e no domingo 31/01/2027, das 9h ao meio-dia, mais 4h online,
+ * 10h no total. O endereço continua o mesmo porque o Diagnóstico de IA leva
+ * pra cá (`lib/diagnostico-ia.ts`, inclusive a âncora `#modulos`).
+ *
+ * Ainda não informados pelo usuário (aparecem como "pendente" e as CTAs caem
+ * no WhatsApp): datas e formato das 4h online, local do presencial, vagas,
+ * investimento e certificado.
  */
 
 /** Checkout do curso. Vazio = WhatsApp de atendimento. */
 const INSCRICAO_LINK: string | null = null;
 
+const NOME = "Primeiros Passos de IA para Empreendedores";
+
 const NAO_E = [
   "Não é curso de programação.",
   "Não ensina a “ficar rico com IA”.",
-  "Não trata a IA como fonte infalível: ela é um assistente rápido, que erra e precisa de supervisão.",
+  "Não trata a IA como fonte infalível: ela é um assistente rápido, que erra e precisa de alguém no comando. Você.",
 ];
 
-/** Público do PPC (Etapa 1), com o exemplo de aplicação no curso. */
 const PUBLICO = [
-  { t: "Iniciante absoluto", d: "Pra perder o medo e entender o que é IA.", ex: "Primeira conversa com um assistente no celular" },
-  { t: "Profissional, CLT ou autônomo", d: "Pra ganhar tempo em tarefas repetitivas.", ex: "E-mails, relatórios, atas e planilhas" },
-  { t: "Pequeno empresário e MEI", d: "Pra vender mais e se organizar.", ex: "Posts, respostas a clientes, orçamentos, cardápios" },
-  { t: "Criador de conteúdo e marketing", d: "Pra ter ideias, roteiros e peças visuais.", ex: "Calendário de conteúdo, roteiro de Reels, imagens" },
-  { t: "Estudante", d: "Pra estudar melhor, sem colar.", ex: "Plano de estudos, explicações, simulados" },
-  { t: "Educador", d: "Pra preparar aulas e materiais.", ex: "Planos de aula, atividades adaptadas, rubricas" },
+  { t: "Dono de pequeno negócio e MEI", d: "Pra vender mais e se organizar.", ex: "Posts, atendimento, cardápio, orçamento" },
+  { t: "Autônomo e prestador de serviço", d: "Pra responder cliente e montar proposta sem perder a noite.", ex: "Respostas prontas, agenda, propostas" },
+  { t: "Creator que vende", d: "Pra divulgar o que você vende com mais ideia e menos tempo.", ex: "Ideias, roteiros, legendas e peças visuais" },
+  { t: "Quem nunca usou IA", d: "Pra perder o medo e começar do zero, no celular.", ex: "Primeira conversa com um assistente" },
 ];
 
 const FORMATO = [
-  { valor: "30h", label: "de curso, com certificado" },
-  { valor: "8", label: "módulos, do zero ao projeto" },
-  { valor: "20", label: "aulas gravadas" },
+  { valor: "10h", label: "de curso no total" },
+  { valor: "6h", label: "presenciais, em 2 manhãs" },
+  { valor: "4h", label: "online" },
   { valor: "70%", label: "do tempo em prática" },
 ];
 
-/** O ritmo de toda aula no formato gravado (PPC, Metodologia + "Adaptação por formato"). */
-const AULA = [
-  { h: "Vídeo", t: "Abertura com um problema real que a aula vai resolver" },
-  { h: "Vídeo", t: "Conceito essencial: só o necessário pra fazer, com uma analogia" },
-  { h: "Vídeo", t: "Demonstração na tela, incluindo um erro proposital da IA" },
-  { h: "Você faz", t: "Prática guiada: pause o vídeo e faça junto, passo a passo" },
-  { h: "Você faz", t: "Desafio com um problema seu, do seu trabalho ou da sua vida" },
-  { h: "Gabarito", t: "Resposta comentada pra você conferir o que fez" },
-  { h: "Fechamento", t: "Minuto do senso crítico, quiz rápido e registro no Diário de Prompts" },
+/** Agenda: os dois encontros presenciais e a parte online. */
+const AGENDA = [
+  { h: "Sábado 30/01", t: "Encontro presencial 1, das 9h ao meio-dia: IA no seu negócio" },
+  { h: "Domingo 31/01", t: "Encontro presencial 2, das 9h ao meio-dia: IA que vende" },
+  { h: "Online", t: "4 horas online: IA no automático e revisão do seu kit" },
 ];
 
-/** Os 8 módulos e as 20 aulas (PPC, Etapa 2). */
-const MODULOS: { t: string; aulas: string[]; sai: string }[] = [
+/** As três etapas do curso (10h). */
+const ETAPAS: { t: string; carga: string; temas: string[]; sai: string }[] = [
   {
-    t: "Desvendando a IA",
-    aulas: ["O que é IA e como ela “pensa”", "O que a IA faz, o que não faz e quem são as ferramentas"],
-    sai: "Primeiras conversas com uma IA, já sabendo por que ela às vezes inventa respostas",
+    t: "Presencial 1 · IA no seu negócio",
+    carga: "3h · sábado 30/01",
+    temas: [
+      "O que é IA, o que ela faz e onde ela erra",
+      "Conhecendo ChatGPT, Gemini, Claude e Copilot",
+      "Escrever pedidos que funcionam com o Método RECEITA",
+    ],
+    sai: "Dez prompts testados no seu próprio negócio",
   },
   {
-    t: "Dominando os assistentes",
-    aulas: ["Conhecendo ChatGPT, Gemini, Claude e Copilot", "Como conversar com uma IA", "IA no cotidiano: estudar, analisar e resolver"],
-    sai: "Cinco tarefas reais do seu dia a dia resolvidas com IA",
+    t: "Presencial 2 · IA que vende",
+    carga: "3h · domingo 31/01",
+    temas: [
+      "Calendário de posts do mês",
+      "Atendimento no WhatsApp: respostas prontas pro que o cliente mais pergunta",
+      "Orçamento e proposta em minutos",
+      "Plano da semana em uma página",
+    ],
+    sai: "Posts do mês, roteiro de atendimento e modelo de orçamento prontos",
   },
   {
-    t: "Engenharia de prompts",
-    aulas: ["Anatomia de um bom prompt: o Método RECEITA", "Refinar e encadear", "Minha biblioteca de prompts"],
-    sai: "Dez prompts próprios, testados e guardados, e o tema do seu projeto final",
-  },
-  {
-    t: "Produtividade e organização",
-    aulas: ["Escrita do dia a dia", "Organização e decisões"],
-    sai: "Um fluxo pessoal de produtividade em uma página",
-  },
-  {
-    t: "Criatividade e conteúdo",
-    aulas: ["Ideias, textos e roteiros", "Imagens e design com IA", "Vídeo, apresentações e direitos autorais"],
-    sai: "Um projeto criativo completo, com texto, roteiro e peças visuais",
-  },
-  {
-    t: "Negócios e marketing",
-    aulas: ["Pesquisa, público e concorrência", "Marketing e campanhas", "Atendimento, vendas e propostas"],
-    sai: "Uma solução de IA para um negócio real ou fictício",
-  },
-  {
-    t: "Automação e assistentes",
-    aulas: ["Assistentes, agentes e automações", "Minha primeira automação"],
-    sai: "Uma automação simples ou um assistente personalizado funcionando",
-  },
-  {
-    t: "Projeto final",
-    aulas: ["Oficina do projeto final", "Projeto pronto e encerramento"],
-    sai: "Um projeto pronto, que resolve um problema real com IA",
+    t: "Online · IA no automático",
+    carga: "4h",
+    temas: [
+      "Uma automação simples ou um assistente personalizado, sem código",
+      "IA responsável: LGPD, dados de cliente e respostas inventadas",
+      "Revisão do seu kit antes de usar com cliente de verdade",
+    ],
+    sai: "Uma automação ou assistente funcionando e o kit revisado",
   },
 ];
 
-/** Aulas de 1h30 somadas no formato "4h30". */
-function duracao(aulas: number) {
-  const min = aulas * 90;
-  return `${Math.floor(min / 60)}h${min % 60 ? String(min % 60).padStart(2, "0") : ""}`;
-}
-
-/** O Método RECEITA (PPC, Módulo 3). */
+/** O Método RECEITA. */
 const RECEITA = [
   { l: "R", t: "Responsável", d: "Quem a IA deve ser?" },
   { l: "E", t: "Entorno", d: "Qual é a situação?" },
@@ -135,93 +114,88 @@ const RECEITA = [
 const FIOS = [
   {
     t: "Diário de Prompts",
-    d: "Você guarda os prompts que funcionaram. No fim do curso, ele vira a sua biblioteca pessoal.",
+    d: "Você guarda os prompts que funcionaram no seu negócio. No fim do curso, ele vira a sua biblioteca pessoal.",
   },
   {
-    t: "Projeto do aluno",
-    d: "A partir do Módulo 3, cada um escolhe um problema real. Os módulos seguintes alimentam esse projeto.",
+    t: "Seu negócio no centro",
+    d: "Cada exercício usa o seu negócio de verdade: o seu cliente, o seu produto, a sua cidade.",
   },
   {
     t: "IA responsável",
-    d: "Privacidade, LGPD, respostas inventadas e direitos autorais aparecem dentro das tarefas, na hora em que o risco surge.",
+    d: "Privacidade, LGPD, dados de cliente e respostas inventadas aparecem dentro das tarefas, na hora em que o risco surge.",
   },
 ];
 
-/** Materiais complementares (PPC completo em PDF, Etapa 4). */
-const MATERIAIS = [
-  { t: "Biblioteca de 50 prompts", d: "Modelos prontos pra adaptar, em 8 finalidades: estudar, escrever, organizar, criar conteúdo, vender, atender, revisar e automatizar." },
-  { t: "Apostila do aluno", d: "O essencial de cada módulo em uma página, pra revisar antes e depois de cada módulo." },
-  { t: "Guia de ferramentas gratuitas", d: "Quais assistentes e apps usar, pra quê, o que o plano gratuito permite e quais as alternativas." },
-  { t: "Guia de IA responsável", d: "Privacidade, LGPD, respostas inventadas, vieses, direitos autorais e golpes com voz e imagem falsas." },
-  { t: "Checklist de boas práticas", d: "O que conferir antes de pedir, antes de usar a resposta e antes de publicar. Pra imprimir ou salvar no celular." },
-  { t: "Glossário de 40 termos", d: "Prompt, alucinação, agente, automação, deepfake e outros, explicados em linguagem simples." },
-];
-
-/** Exemplos de projeto final (PPC, Módulo 8). */
-const PROJETOS = [
-  "Calendário de conteúdo de um mês para um salão de beleza",
-  "Kit de atendimento de uma loja de material de construção",
-  "Atas e relatórios de uma cooperativa em metade do tempo",
-  "Sequência de aulas de Ciências com atividades adaptadas",
-  "Formulário de encomendas de uma confeitaria ligado a uma planilha",
-  "Rotina semanal, compras e controle de gastos de uma família",
+/** O que o aluno leva no fim do curso. */
+const KIT = [
+  "Dez prompts testados no seu negócio, guardados no seu Diário de Prompts",
+  "Calendário de posts de um mês",
+  "Roteiro de atendimento para o WhatsApp",
+  "Modelo de orçamento ou proposta",
+  "Uma automação simples ou assistente personalizado",
+  "Checklist de uso responsável antes de usar com cliente",
 ];
 
 /** Respostas em texto puro — as únicas que entram no JSON-LD. */
 const FAQ_TEXTO = [
   {
     q: "Preciso saber programar?",
-    a: "Não. O curso não tem programação. Até a automação do Módulo 7 é feita com ferramentas sem código.",
+    a: "Não. O curso não tem programação. Até a automação da parte online é feita com ferramentas sem código.",
   },
   {
     q: "Nunca usei IA. O curso é pra mim?",
-    a: "É exatamente pra você. Basta saber navegar na internet pelo celular ou computador, ter um e-mail ativo e saber copiar e colar texto. O curso vai no seu ritmo: pode pausar e rever cada aula quantas vezes precisar.",
+    a: "É. Basta saber usar o WhatsApp e a internet no celular, ter um e-mail ativo e saber copiar e colar texto. A gente começa do zero.",
   },
   {
     q: "Só tenho celular. Consigo fazer?",
-    a: "Consegue. As atividades foram pensadas para os aplicativos de celular dos assistentes de IA.",
+    a: "Consegue. As atividades foram pensadas para os aplicativos de celular dos assistentes de IA. Leve o celular carregado nos encontros presenciais.",
   },
   {
     q: "Vou precisar pagar alguma ferramenta?",
-    a: "Não. Nenhuma atividade obrigatória exige assinatura paga. Quando uma ferramenta paga aparece em aula, a aula mostra a alternativa gratuita, e você aprende a alternar entre ferramentas quando o limite gratuito acabar.",
+    a: "Não. Nenhuma atividade obrigatória exige assinatura paga. Usamos os planos gratuitos dos assistentes.",
   },
   {
     q: "Como funciona o curso?",
-    a: "É 100% gravado: você assiste quando e onde quiser, no seu ritmo. Cada aula é dividida em vídeos curtos, de 8 a 12 minutos, com exercícios passo a passo e gabarito comentado. Não há encontros ao vivo nem acompanhamento online: tudo o que você precisa está nas aulas e nos materiais.",
+    a: "São 10 horas no total. Seis são presenciais, em duas manhãs: sábado 30 e domingo 31 de janeiro de 2027, das 9h ao meio-dia. As outras quatro são online. Você leva o celular e um problema real do seu negócio, e 70% do tempo é prática.",
   },
   {
-    q: "A IA vai tomar o meu emprego?",
-    a: "O curso trata isso sem alarmismo e sem promessa: a IA muda tarefas antes de mudar profissões. Julgamento, relacionamento, responsabilidade e conhecimento do contexto local continuam humanos, e quem entende a ferramenta tem mais opções.",
-  },
-  {
-    q: "Como sei se estou aprendendo?",
-    a: "Cada aula termina com um quiz rápido e cada exercício tem resposta comentada, pra você mesmo conferir o que fez. O foco é no que você consegue fazer, não no que decorou: ao longo dos módulos você monta um portfólio de entregas e, no fim, um projeto que resolve um problema real seu.",
+    q: "A IA vai tomar o meu negócio?",
+    a: "Não. Ela acelera tarefas. Quem decide, revisa, atende e conhece o cliente continua sendo você. Quem entende a ferramenta ganha tempo pra cuidar do que importa.",
   },
 ];
 
 const FAQ: FaqItem[] = [
   ...FAQ_TEXTO,
   {
-    q: "Quanto custa e por quanto tempo tenho acesso?",
+    q: "Onde é o presencial e quando é a parte online?",
     a: (
       <>
-        <ContentSlot label="Investimento, forma de pagamento e tempo de acesso às aulas gravadas." />
+        <ContentSlot label="Local do presencial e datas e formato das 4 horas online." />
+        <p className="mt-3">Enquanto isso, chama a gente no WhatsApp.</p>
+      </>
+    ),
+  },
+  {
+    q: "Quanto custa?",
+    a: (
+      <>
+        <ContentSlot label="Investimento, forma de pagamento, vagas e certificado." />
         <p className="mt-3">Enquanto isso, chama a gente no WhatsApp.</p>
       </>
     ),
   },
 ];
 
-export default function IaParaIniciantesPage() {
-  const atendimento = wa("escola", "Inteligência Artificial do Zero à Prática");
+export default function IaParaEmpreendedoresPage() {
+  const atendimento = wa("escola", NOME);
   const inscricaoHref = INSCRICAO_LINK ?? atendimento;
 
   const cursoJsonLd = {
     "@context": "https://schema.org",
     "@type": "Course",
-    name: "Inteligência Artificial do Zero à Prática",
+    name: NOME,
     description:
-      "Curso de 30 horas para iniciantes, sem programação: assistentes de IA, prompts, produtividade, criação de conteúdo, negócios e automação sem código, com 70% do tempo em prática.",
+      "Curso híbrido de 10 horas de IA para empreendedores, sem programação: assistentes de IA, Método RECEITA, conteúdo, atendimento, orçamento, produtividade e automação sem código, com 70% do tempo em prática.",
     provider: {
       "@type": "Organization",
       name: "Ousadia Marketing",
@@ -230,8 +204,9 @@ export default function IaParaIniciantesPage() {
     instructor: { "@type": "Person", name: "Jackson Satoyiro" },
     hasCourseInstance: {
       "@type": "CourseInstance",
-      courseMode: "Online",
-      courseWorkload: "PT30H",
+      courseMode: "Blended",
+      courseWorkload: "PT10H",
+      startDate: "2027-01-30",
       instructor: { "@type": "Person", name: "Jackson Satoyiro" },
     },
     inLanguage: "pt-BR",
@@ -246,22 +221,22 @@ export default function IaParaIniciantesPage() {
       <FaqJsonLd items={FAQ_TEXTO} />
 
       <PageHero
-        eyebrow="Curso · 30 horas · 70% prática · com Jackson Satoyiro"
+        eyebrow="Curso híbrido · 10 horas · 6h presenciais + 4h online · com Jackson Satoyiro"
         motif="river"
         title={
           <>
-            Inteligência Artificial{" "}
-            <span className="text-amarelo">do Zero à Prática</span>
+            Primeiros Passos de IA{" "}
+            <span className="text-amarelo">para Empreendedores</span>
           </>
         }
-        lead="Pra quem nunca usou IA e quer sair de cada aula com algo pronto nas mãos: um texto, um plano, uma imagem, um fluxo de trabalho. Sem programação, com calma, com exemplos brasileiros e sem prometer milagre."
+        lead="Em um fim de semana, você sai com a IA trabalhando no seu negócio: posts do mês, respostas prontas para o WhatsApp e orçamento que se escreve em minutos. Sem programação, com ferramentas gratuitas e exemplos de negócios daqui."
       >
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <a href={inscricaoHref} className="btn btn-primary">
-            Quero fazer o curso <ArrowRight size={16} />
+            Quero minha vaga <ArrowRight size={16} />
           </a>
           <span className="font-mono text-xs text-cinza-ink">
-            Curso gravado · no seu ritmo · só planos gratuitos
+            Sábado 30 e domingo 31/01/2027 · 9h ao meio-dia · presencial + 4h online
           </span>
         </div>
       </PageHero>
@@ -272,19 +247,20 @@ export default function IaParaIniciantesPage() {
         <div className="container-site relative">
           <div className="grid gap-12 lg:grid-cols-[1.2fr_.8fr]">
             <Reveal>
-              <p className="eyebrow mb-4">IA como ferramenta de trabalho</p>
+              <p className="eyebrow mb-4">IA como ferramenta do seu negócio</p>
               <h2 className="headline-section max-w-2xl">
-                A IA já está no seu celular. Falta saber usar bem
+                A IA já está no seu celular. Falta colocar ela pra trabalhar
               </h2>
               <div className="text-body mt-8 space-y-5 text-lg">
                 <p>
-                  Ela já está no WhatsApp, no buscador, no editor de texto e no
-                  Canva. Quem não entende o que ela faz usa mal, ou não usa.
+                  Ela já está no WhatsApp, no buscador e no Canva. Quem tem
+                  negócio pequeno ganha mais com ela nas tarefas de todo dia:
+                  responder cliente, montar post, fazer orçamento, organizar a
+                  semana.
                 </p>
                 <p>
-                  O ganho real vem do uso de todo dia: escrever um e-mail
-                  difícil, resumir um documento, planejar a semana, criar um
-                  post. Isso se aprende em horas, não em meses.
+                  Isso se aprende em horas, não em meses. Em duas manhãs você já
+                  sai usando.
                 </p>
                 <p>
                   E o risco também é real: respostas inventadas, dados de
@@ -326,10 +302,10 @@ export default function IaParaIniciantesPage() {
           <Reveal>
             <p className="eyebrow mb-4">Público</p>
             <h2 className="headline-section max-w-2xl">
-              Pra quem nunca usou IA, ou usa sem saber direito
+              Pra quem tem negócio e quer a IA trabalhando a favor
             </h2>
           </Reveal>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {PUBLICO.map((p, i) => (
               <Reveal key={p.t} delay={i * 0.05}>
                 <div className="card-surface flex h-full flex-col p-6">
@@ -345,7 +321,7 @@ export default function IaParaIniciantesPage() {
         </div>
       </section>
 
-      {/* Formato e ritmo da aula */}
+      {/* Formato e agenda */}
       <section className="relative overflow-hidden bg-roxo section-padding">
         <GrafismoDiamonds
           color="#ffffff"
@@ -356,14 +332,13 @@ export default function IaParaIniciantesPage() {
             <Reveal>
               <p className="eyebrow mb-4">Formato</p>
               <h2 className="headline-section">
-                Mão na massa em{" "}
-                <span className="text-amarelo">toda aula</span>
+                Duas manhãs presenciais{" "}
+                <span className="text-amarelo">e 4 horas online</span>
               </h2>
               <p className="text-body mt-5 max-w-md">
-                O curso é gravado e toda aula segue o mesmo ritmo, pra você
-                saber o que esperar: vídeos curtos de 8 a 12 minutos, e a maior
-                parte do tempo com você fazendo no seu celular, com gabarito
-                comentado pra conferir.
+                No presencial, a maior parte do tempo é você fazendo no seu
+                celular, com o Jackson do lado. Na parte online, você coloca a
+                IA no automático e revisa o seu kit antes de usar com cliente.
               </p>
               <dl className="mt-8 grid grid-cols-2 gap-4">
                 {FORMATO.map((f) => (
@@ -379,15 +354,19 @@ export default function IaParaIniciantesPage() {
             </Reveal>
             <Reveal delay={0.06}>
               <ol className="card-surface divide-y divide-white/10 p-2">
-                {AULA.map((a) => (
-                  <li key={a.t} className="flex gap-5 px-4 py-3.5">
-                    <span className="w-24 shrink-0 font-mono text-xs uppercase tracking-wide text-amarelo">
+                {AGENDA.map((a) => (
+                  <li key={a.h} className="flex gap-5 px-4 py-3.5">
+                    <span className="w-28 shrink-0 font-mono text-xs uppercase tracking-wide text-amarelo">
                       {a.h}
                     </span>
                     <span className="text-sm text-foreground">{a.t}</span>
                   </li>
                 ))}
               </ol>
+              <ContentSlot
+                className="mt-4"
+                label="Datas e formato das 4 horas online e local do presencial."
+              />
             </Reveal>
           </div>
         </div>
@@ -431,16 +410,16 @@ export default function IaParaIniciantesPage() {
                   <p>
                     O Jackson foi servidor público por 18 anos antes de fundar a
                     Ousadia Marketing. Desde 2020 conduz turmas presenciais de
-                    marketing e conteúdo no Norte do Brasil: a Imersão ABC do
-                    Marketing Digital, que depois virou o Destrave, e o Amazon
+                    marketing e conteúdo no Norte do Brasil, e o Amazon
                     Marketing Day, congresso de marketing feito na Amazônia.
                   </p>
                   <p>
-                    No Inteligência Artificial do Zero à Prática, ele leva o
-                    mesmo jeito de ensinar: uma ideia por vez, com analogia e
-                    exemplo da região, e muito tempo de prática. Pra quem chega
+                    No Primeiros Passos de IA para Empreendedores, ele leva o
+                    mesmo jeito de ensinar: uma ideia por vez, com exemplo de
+                    negócio da região, e muito tempo de prática. Pra quem chega
                     com medo de “não saber mexer”, o primeiro objetivo é sair da
-                    primeira aula tendo conversado com uma IA.
+                    primeira manhã com a IA já resolvendo uma tarefa do seu
+                    negócio.
                   </p>
                 </div>
               </div>
@@ -449,7 +428,7 @@ export default function IaParaIniciantesPage() {
         </div>
       </section>
 
-      {/* Módulos (âncora usada pelo Diagnóstico de IA, nível Praticante) */}
+      {/* Conteúdo (âncora usada pelo Diagnóstico de IA) */}
       <section id="modulos" className="fold-light relative scroll-mt-20 overflow-hidden">
         <WaveDivider
           className="absolute inset-x-0 top-0 rotate-180"
@@ -458,26 +437,24 @@ export default function IaParaIniciantesPage() {
         <div className="container-site relative section-padding">
           <div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
             <Reveal>
-              <p className="eyebrow mb-4">A trilha</p>
+              <p className="eyebrow mb-4">O conteúdo</p>
               <h2 className="headline-section">
-                8 módulos, do primeiro “oi” ao projeto
+                10 horas, do primeiro “oi” ao negócio no automático
               </h2>
               <p className="text-body mt-5 max-w-md">
-                Entender, conversar, instruir com precisão, aplicar no trabalho,
-                conectar ferramentas e resolver um problema real. Cada módulo usa
-                o anterior e termina com uma entrega que vai pro seu portfólio.
+                Entender, conversar, instruir com precisão, aplicar no que vende
+                e colocar no automático. Cada etapa termina com uma entrega pro
+                seu negócio.
               </p>
               <p className="text-body mt-6 max-w-md border-l-2 border-floresta-deep pl-4 text-sm">
-                <strong>Já usa IA no trabalho?</strong> O curso é um só, e o
-                conteúdo mais denso está nos módulos finais: produtividade com
-                medição (4), conteúdo (5), negócios e marketing (6), automação e
-                assistentes (7) e o projeto final (8). Pra você, os primeiros
-                servem de revisão rápida.
+                <strong>Já usa IA?</strong> O conteúdo mais denso está no
+                domingo (conteúdo, atendimento e orçamento) e na parte online
+                (automação). O sábado serve de revisão rápida.
               </p>
             </Reveal>
             <Reveal delay={0.06}>
               <ol className="space-y-3">
-                {MODULOS.map((m, i) => (
+                {ETAPAS.map((m, i) => (
                   <li key={m.t}>
                     <details className="card-surface group p-5 [&_summary::-webkit-details-marker]:hidden">
                       <summary className="flex cursor-pointer list-none items-start gap-4">
@@ -487,7 +464,7 @@ export default function IaParaIniciantesPage() {
                         <span className="flex-1">
                           <h3 className="font-display text-base">{m.t}</h3>
                           <span className="font-mono text-[11px] uppercase tracking-wide text-cinza-ink">
-                            {m.aulas.length} aulas · {duracao(m.aulas.length)}
+                            {m.carga}
                           </span>
                         </span>
                         <ChevronDown
@@ -498,7 +475,7 @@ export default function IaParaIniciantesPage() {
                       </summary>
                       <div className="mt-4 pl-12">
                         <ul className="text-body space-y-1.5 text-sm">
-                          {m.aulas.map((a) => (
+                          {m.temas.map((a) => (
                             <li key={a}>· {a}</li>
                           ))}
                         </ul>
@@ -528,9 +505,10 @@ export default function IaParaIniciantesPage() {
               <span className="text-amarelo">instrução clara</span>
             </h2>
             <p className="text-body mt-5 max-w-2xl">
-              No Módulo 3 você aprende o Método RECEITA: sete ingredientes,
-              numa palavra fácil de lembrar, pra escrever pedidos que funcionam
-              de primeira, sem depender de prompt pronto da internet.
+              No primeiro encontro você aprende o Método RECEITA: sete
+              ingredientes, numa palavra fácil de lembrar, pra escrever pedidos
+              que funcionam de primeira, sem depender de prompt pronto da
+              internet.
             </p>
           </Reveal>
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-7">
@@ -562,7 +540,7 @@ export default function IaParaIniciantesPage() {
         </div>
       </section>
 
-      {/* Projeto final e certificado */}
+      {/* Kit do seu negócio */}
       <section className="fold-light relative overflow-hidden">
         <WaveDivider
           className="absolute inset-x-0 top-0 rotate-180"
@@ -571,24 +549,20 @@ export default function IaParaIniciantesPage() {
         <div className="container-site relative section-padding">
           <div className="grid gap-12 lg:grid-cols-2">
             <Reveal>
-              <p className="eyebrow mb-4">Projeto final</p>
+              <p className="eyebrow mb-4">O que você leva</p>
               <h2 className="headline-section max-w-xl">
-                Você termina resolvendo{" "}
-                <span className="text-floresta-deep">um problema real</span>
+                Você termina com o{" "}
+                <span className="text-floresta-deep">kit do seu negócio</span>
               </h2>
               <p className="text-body mt-5 max-w-md">
-                Cada aluno escolhe um problema do próprio trabalho, negócio ou
-                vida e monta a solução ao longo do curso: o que fez com IA, o que
-                conferiu e o que continua sendo decisão sua. O último módulo traz
-                o checklist pra revisar o projeto antes de usar de verdade.
+                Nada de exercício genérico: tudo o que você faz no curso é pro
+                seu negócio de verdade, e no fim está pronto pra usar na
+                segunda-feira.
               </p>
             </Reveal>
             <Reveal delay={0.06}>
-              <p className="font-mono text-xs uppercase tracking-wide text-floresta-deep">
-                Exemplos de projeto
-              </p>
-              <ul className="mt-4 space-y-3">
-                {PROJETOS.map((t) => (
+              <ul className="space-y-3">
+                {KIT.map((t) => (
                   <li key={t} className="card-surface flex items-start gap-3 p-4">
                     <span className="mt-0.5 text-floresta" aria-hidden>
                       ✓
@@ -602,32 +576,6 @@ export default function IaParaIniciantesPage() {
         </div>
       </section>
 
-      {/* Materiais (PPC completo, Etapa 4) */}
-      <section className="relative overflow-hidden bg-ink section-padding">
-        <div className="container-site relative">
-          <Reveal>
-            <p className="eyebrow mb-4">Materiais</p>
-            <h2 className="headline-section max-w-2xl">
-              Você leva o curso <span className="text-amarelo">pra casa</span>
-            </h2>
-            <p className="text-body mt-5 max-w-2xl">
-              Além das aulas, cada aluno recebe o material de apoio pra revisar
-              e continuar usando depois de terminar o curso.
-            </p>
-          </Reveal>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {MATERIAIS.map((m, i) => (
-              <Reveal key={m.t} delay={i * 0.04}>
-                <div className="card-surface h-full p-6">
-                  <h3 className="font-display text-lg">{m.t}</h3>
-                  <p className="text-body mt-2 text-sm">{m.d}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Turma */}
       <section className="relative overflow-hidden bg-roxo section-padding">
         <GrafismoDiamonds
@@ -636,24 +584,24 @@ export default function IaParaIniciantesPage() {
         />
         <div className="container-site relative">
           <Reveal>
-            <p className="eyebrow mb-4 text-center">Acesso</p>
+            <p className="eyebrow mb-4 text-center">Turma</p>
             <h2 className="headline-section mx-auto max-w-2xl text-center">
-              Comece quando quiser, <span className="text-amarelo">no seu ritmo</span>
+              Sábado 30 e domingo 31 de janeiro,{" "}
+              <span className="text-amarelo">das 9h ao meio-dia</span>
             </h2>
             <p className="text-body mx-auto mt-5 max-w-xl text-center">
-              20 aulas gravadas, em vídeos curtos, com exercícios e gabarito
-              comentado. Sem dia nem horário marcado: você assiste pelo celular
-              ou computador quando der.
+              Seis horas presenciais em duas manhãs, mais quatro horas online.
+              Dez horas no total, com 70% de prática.
             </p>
           </Reveal>
           <ContentSlot
             className="mx-auto mt-10 max-w-xl"
-            label="Investimento, forma de pagamento e tempo de acesso às aulas gravadas."
+            label="Local do presencial, vagas, investimento, forma de pagamento e certificado."
           />
           <Reveal delay={0.12}>
             <div className="mt-10 flex flex-col items-center gap-3">
               <a href={inscricaoHref} className="btn btn-primary">
-                Quero fazer o curso <ArrowRight size={16} />
+                Quero minha vaga <ArrowRight size={16} />
               </a>
             </div>
           </Reveal>
@@ -686,12 +634,12 @@ export default function IaParaIniciantesPage() {
       <CtaFinal
         title={
           <>
-            A IA erra, ajuda e muda rápido.{" "}
-            <span className="text-amarelo">Quem sabe usar decide melhor.</span>
+            Um fim de semana que vira{" "}
+            <span className="text-amarelo">ferramenta pro ano inteiro.</span>
           </>
         }
-        lead="Trinta horas pra sair do zero e usar IA no trabalho com autonomia, senso crítico e responsabilidade."
-        ctaLabel="Quero fazer o curso"
+        lead="Dez horas pra colocar a IA trabalhando no seu negócio, com autonomia, senso crítico e responsabilidade."
+        ctaLabel="Quero minha vaga"
         href={inscricaoHref}
         waveColor="var(--paper)"
       />

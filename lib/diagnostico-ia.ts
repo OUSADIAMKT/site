@@ -6,8 +6,10 @@
  * perguntas cada, 2 perguntas sem ponto (dificuldade e objetivo) e resultado
  * enxuto com gráficos. Conteúdo amarrado ao PPC do curso Inteligência
  * Artificial do Zero à Prática (`lib/PPC/PPC - IA Para Iniciantes.md`): o
- * exemplo da LGPD é o da aula 1.2, o pedido da açaiteria segue o Método
- * RECEITA (Módulo 3) e o plano de 30 dias usa os módulos reais do curso.
+ * exemplo da LGPD é o da aula 1.2 e o pedido da açaiteria segue o Método
+ * RECEITA. Desde 01/01/2027 a página do curso anuncia o Primeiros Passos de
+ * IA para Empreendedores (10h híbridas), e o plano de 30 dias aponta os
+ * encontros dele (sábado, domingo e parte online).
  *
  * Destinos combinados com o usuário: Descobridor e Explorador vão pro curso;
  * Praticante vai pro curso, com foco nos módulos finais (conteúdo mais denso);
@@ -329,16 +331,16 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
       missao:
         "Abra uma IA no celular (ChatGPT, Gemini, Claude ou Copilot), cole o comando abaixo e peça pelo menos um ajuste na resposta.",
       plano: [
-        { semana: "Semana 1", foco: "O que é IA, o que ela faz e onde ela erra", onde: "Módulo 1" },
-        { semana: "Semana 2", foco: "Escolher um assistente e conversar bem com ele", onde: "Módulo 2" },
-        { semana: "Semana 3", foco: "Escrever pedidos com o Método RECEITA", onde: "Módulo 3" },
-        { semana: "Semana 4", foco: "Resolver uma tarefa real sua, do começo ao fim", onde: "Módulo 3" },
+        { semana: "Semana 1", foco: "O que é IA, o que ela faz e onde ela erra", onde: "Encontro de sábado" },
+        { semana: "Semana 2", foco: "Escolher um assistente e conversar bem com ele", onde: "Encontro de sábado" },
+        { semana: "Semana 3", foco: "Escrever pedidos com o Método RECEITA", onde: "Encontro de sábado" },
+        { semana: "Semana 4", foco: "Resolver uma tarefa real sua, do começo ao fim", onde: "Encontro de sábado" },
       ],
       destino: {
         tipo: "curso",
-        titulo: "Inteligência Artificial do Zero à Prática",
+        titulo: "Primeiros Passos de IA para Empreendedores",
         texto:
-          "O curso foi feito pra quem está exatamente onde você está: gravado, no seu ritmo, sem programação e só com planos gratuitos. Comece pelos Módulos 1 a 3.",
+          "O curso foi feito pra quem está exatamente onde você está: 10 horas, sem programação e só com planos gratuitos, começando do zero no encontro presencial de sábado.",
         botao: "Conhecer o curso",
         href: CURSO,
       },
@@ -356,16 +358,16 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
       missao:
         "Pegue uma tarefa real desta semana e reescreva o seu pedido com contexto, objetivo, formato e um exemplo. Compare com a resposta que você teria do jeito antigo.",
       plano: [
-        { semana: "Semana 1", foco: "Os 7 ingredientes de um bom pedido (RECEITA)", onde: "Módulo 3" },
-        { semana: "Semana 2", foco: "Refinar respostas e guardar os prompts que funcionam", onde: "Módulo 3" },
-        { semana: "Semana 3", foco: "IA nos textos e na organização do seu trabalho", onde: "Módulo 4" },
-        { semana: "Semana 4", foco: "Montar o seu fluxo pessoal de produtividade", onde: "Módulo 4" },
+        { semana: "Semana 1", foco: "Os 7 ingredientes de um bom pedido (RECEITA)", onde: "Encontro de sábado" },
+        { semana: "Semana 2", foco: "Refinar respostas e guardar os prompts que funcionam", onde: "Encontro de sábado" },
+        { semana: "Semana 3", foco: "IA nos textos e na organização do seu trabalho", onde: "Encontro de domingo" },
+        { semana: "Semana 4", foco: "Montar o seu fluxo pessoal de produtividade", onde: "Encontro de domingo" },
       ],
       destino: {
         tipo: "curso",
-        titulo: "Inteligência Artificial do Zero à Prática",
+        titulo: "Primeiros Passos de IA para Empreendedores",
         texto:
-          "No curso, o seu ponto de virada está no Módulo 3 (Método RECEITA e biblioteca de prompts) e no Módulo 4 (produtividade). Os módulos iniciais servem de revisão rápida.",
+          "No curso, o seu ponto de virada está no Método RECEITA, no encontro de sábado, e no conteúdo, atendimento e orçamento do domingo.",
         botao: "Conhecer o curso",
         href: CURSO,
       },
@@ -383,17 +385,17 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
       missao:
         "Faça a mesma tarefa duas vezes esta semana, uma sem IA e outra com. Anote o tempo e a qualidade das duas, contando a revisão.",
       plano: [
-        { semana: "Semana 1", foco: "Mapear suas tarefas e medir antes e depois", onde: "Módulo 4" },
-        { semana: "Semana 2", foco: "IA em conteúdo: ideias, roteiro e peças com identidade", onde: "Módulo 5" },
-        { semana: "Semana 3", foco: "IA em negócio: pesquisa, campanha, atendimento e proposta", onde: "Módulo 6" },
-        { semana: "Semana 4", foco: "Seu primeiro assistente ou automação sem código", onde: "Módulo 7" },
+        { semana: "Semana 1", foco: "Mapear suas tarefas e medir antes e depois", onde: "Encontro de domingo" },
+        { semana: "Semana 2", foco: "IA em conteúdo: ideias, roteiro e peças com identidade", onde: "Encontro de domingo" },
+        { semana: "Semana 3", foco: "IA em negócio: pesquisa, campanha, atendimento e proposta", onde: "Encontro de domingo" },
+        { semana: "Semana 4", foco: "Seu primeiro assistente ou automação sem código", onde: "Parte online" },
       ],
       destino: {
         tipo: "curso",
-        titulo: "Os módulos finais do curso",
+        titulo: "O domingo e a parte online do curso",
         texto:
-          "O curso é um só, e é nos módulos finais que está o conteúdo mais denso: produtividade com medição (Módulo 4), conteúdo (Módulo 5), negócios e marketing (Módulo 6), automação e assistentes (Módulo 7) e o projeto final (Módulo 8). Os iniciais servem de revisão rápida.",
-        botao: "Ver os módulos do curso",
+          "O curso é um só, e o conteúdo mais denso está no domingo (conteúdo, atendimento, orçamento e produtividade) e na parte online (automação e assistentes). O sábado serve de revisão rápida.",
+        botao: "Ver o conteúdo do curso",
         href: `${CURSO}#modulos`,
       },
     },

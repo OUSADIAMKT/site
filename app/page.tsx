@@ -88,7 +88,7 @@ const CICLO: { n: string; t: string; estagio: EstagioTipo; d: string }[] = [
   },
 ];
 
-const TRILHAS = ["ugc-creator", "social-media-ousado", "ia-para-iniciantes", "destrave"];
+const TRILHAS = ["ugc-creator", "social-media-ousado", "ia-para-iniciantes", "social-media-de-eventos"];
 
 const NAO_FAZEMOS = [
   {

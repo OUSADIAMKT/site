@@ -226,7 +226,7 @@ const VALORES: {
     t: "IA como ferramenta",
     d: "A máquina serve à sua voz, nunca a substitui. Velocidade sem perder a alma.",
     acoes: [
-      "Curso de IA para iniciantes, pra quem nunca usou e tem medo de começar.",
+      "Curso de IA para empreendedores, pra colocar a IA trabalhando no negócio sem precisar programar.",
       "IA pra acelerar roteiro e produção, sempre com a voz e a revisão de gente.",
     ],
     foto: { src: "/sobre/aula-ia.webp", alt: "Jackson dando a aula Criação de Conteúdo com IA" },

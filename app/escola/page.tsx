@@ -58,13 +58,15 @@ export default function EscolaPage() {
         </a>
       </PageHero>
 
-      {/* Próximo evento da Escola: a Imersão Destrave presencial (30 e 31/01/2027).
-          A Oficina Destrave de 29/11 encerrou e está na lista de espera. */}
+      {/* Próximo evento da Escola: Primeiros Passos de IA para Empreendedores,
+          presencial no sábado 30 e no domingo 31/01/2027 (das 9h ao meio-dia),
+          mais 4h online. Substituiu a Destrave Imersão, que saiu do site em
+          01/01/2027. */}
       <section className="relative bg-ink pt-12">
         <div className="container-site">
           <Reveal>
             <Link
-              href="/escola/destrave"
+              href="/escola/ia-para-iniciantes"
               className="card-surface group grid items-center gap-6 border-2 border-amarelo/60 p-6 transition-colors hover:border-amarelo sm:grid-cols-[auto_1fr_auto] sm:p-8"
             >
               <span className="grid h-20 w-20 place-items-center rounded-2xl bg-amarelo text-ink-void">
@@ -77,18 +79,19 @@ export default function EscolaPage() {
               </span>
               <span>
                 <span className="font-mono text-xs uppercase tracking-[0.18em] text-amarelo">
-                  Presencial · Altamira/PA · próximo evento da Escola
+                  Presencial + online · próximo evento da Escola
                 </span>
                 <span className="font-display mt-2 block text-2xl">
-                  Destrave Imersão: dois dias pra perder a trava de gravar
+                  Primeiros Passos de IA para Empreendedores
                 </span>
                 <span className="text-body mt-2 block">
-                  12 vagas, com Jackson, Tháscila e Juh. Quer a Oficina Destrave
-                  online? A turma de 29/11 encerrou: entre na lista de espera.
+                  Sábado 30 e domingo 31 de janeiro, das 9h ao meio-dia, mais 4
+                  horas online. Dez horas pra colocar a IA trabalhando no seu
+                  negócio, com Jackson Satoyiro.
                 </span>
               </span>
               <span className="btn btn-primary">
-                Ver a imersão <ArrowRight size={16} />
+                Ver o curso <ArrowRight size={16} />
               </span>
             </Link>
           </Reveal>

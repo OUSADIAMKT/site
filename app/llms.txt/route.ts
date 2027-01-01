@@ -119,7 +119,7 @@ const PERGUNTAS: [string, string][] = [
   ],
   [
     "E se eu tiver vergonha de gravar?",
-    "O curso Destrave é dedicado a isso: técnica, passo a passo, para perder o medo da câmera.",
+    "O pilar Destrave da Comunidade Creators da Amazônia é dedicado a isso: técnica, passo a passo, para perder o medo da câmera.",
   ],
   [
     "Os cursos têm garantia?",

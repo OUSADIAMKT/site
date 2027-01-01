@@ -12,7 +12,7 @@ import { CURSOS, getCurso, waCurso } from "@/lib/site";
 import { getConteudo } from "@/lib/cursos-conteudo";
 
 /** Cursos com landing própria em `app/escola/<slug>/` — a rota estática ganha. */
-const COM_LANDING_PROPRIA = ["social-media-ousado", "ia-para-iniciantes", "destrave"];
+const COM_LANDING_PROPRIA = ["social-media-ousado", "ia-para-iniciantes", "social-media-de-eventos"];
 
 export function generateStaticParams() {
   return CURSOS.filter((c) => !COM_LANDING_PROPRIA.includes(c.slug)).map(
