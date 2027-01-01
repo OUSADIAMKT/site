@@ -7,7 +7,7 @@ import { DIAGNOSTICO_IA } from "@/lib/diagnostico-ia";
 export const metadata: Metadata = {
   title: "Diagnóstico de IA da Ousadia: qual é o nível de IA do seu negócio?",
   description:
-    "12 perguntas, ~5 minutos, resultado na hora. Descubra o nível de IA do seu negócio (Descobridor, Explorador, Praticante ou Estrategista), o quanto seus processos estão prontos e o que resolver em cada encontro do curso presencial.",
+    "12 perguntas, ~3 minutos, resultado na hora. Descubra o nível de IA do seu negócio (Descobridor, Explorador, Praticante ou Estrategista), o quanto seus processos estão prontos e o que resolver em cada encontro do curso presencial.",
   alternates: { canonical: "/diagnostico/ia" },
   openGraph: {
     title: "Diagnóstico de IA da Ousadia",
