@@ -3,10 +3,16 @@
  * -------------------------------------------------------------------
  * Guarda cada resposta de `/diagnostico/ia` na aba "IA" da planilha "Leads
  * Diagnóstico de IA", monta a aba "Painel" (contagens, médias e gráficos) e
- * devolve ao site a média de quem já fez (GET ?medias=ia). Versão 3
- * (18/10/2026): 4 competências, dificuldade e objetivo, data como data de
- * verdade, aba Painel. A aba antiga ("Untitled") guarda as respostas da
- * versão 1 (inclusive a do Jackson, real): NÃO apague.
+ * devolve ao site a média de quem já fez (GET ?medias=ia). Versão 4
+ * (01/01/2027): diagnóstico de 12 perguntas pro curso presencial de IA para
+ * Empreendedores. Colunas novas `negocio` e `segmento`, a competência
+ * "processos" no lugar de "produtividade" e `objetivo` agora é "o que quer
+ * resolver". Grava numa aba NOVA, "IA 2027", pra não misturar com as médias
+ * da versão anterior. As abas antigas ("IA" da versão 3 e "Untitled" da
+ * versão 1, inclusive a resposta real do Jackson) ficam guardadas: NÃO apague.
+ *
+ * Depois de implantar: apague a aba "Painel" e rode `montarPainel` uma vez no
+ * editor (botão Executar), pra o painel passar a ler a aba nova.
  *
  * O Diagnóstico de Social Media tem planilha e script próprios
  * (`diagnostico-social-media-google-sheets.gs`), porque a mentora recebe
@@ -37,7 +43,7 @@ var SHEET_ID = "1lBB1aMhAjT3VglxVafMydlN69sFbQliiFQrFAhst3QM";
 
 var TESTE = "ia";
 var NOME = "Diagnóstico de IA da Ousadia";
-var ABA = "IA";
+var ABA = "IA 2027";
 
 // E-mail que recebe aviso de cada resposta (vários: separe por vírgula). Vazio = sem aviso.
 var EMAIL_AVISO = "ousadiamkt@gmail.com";
@@ -50,18 +56,18 @@ var DIMENSOES = [
   { key: "experiencia", nome: "Experiência e uso" },
   { key: "comunicacao", nome: "Comunicação com a IA" },
   { key: "critico", nome: "Senso crítico e segurança" },
-  { key: "produtividade", nome: "Produtividade e resultados" },
+  { key: "processos", nome: "Processos do negócio" },
 ];
 
 // Tamanho máximo de cada campo.
-var LIMITE = { respostas: 400, profissao: 120, nome: 120, dificuldade: 120, objetivo: 120 };
+var LIMITE = { respostas: 400, profissao: 120, nome: 120, dificuldade: 120, objetivo: 120, negocio: 80, segmento: 80 };
 var LIMITE_PADRAO = 80;
 
 // Abaixo disso o site não mostra a média (poucos dados, risco de expor alguém).
 var MINIMO_PARA_MEDIA = 10;
 
 function colunas() {
-  var c = ["data", "nome", "email", "whatsapp", "profissao", "faixa_etaria", "nivel", "pontos"];
+  var c = ["data", "nome", "email", "whatsapp", "profissao", "faixa_etaria", "negocio", "segmento", "nivel", "pontos"];
   DIMENSOES.forEach(function (d) { c.push(d.key + "_pct"); });
   return c.concat(["dificuldade", "objetivo", "alerta", "respostas", "consentimento", "politica"]);
 }
@@ -125,9 +131,12 @@ function doPost(e) {
           "WhatsApp: " + limpar(dados.whatsapp, 40) + "\n" +
           "Profissão: " + limpar(dados.profissao, 120) + "\n" +
           "Faixa etária: " + limpar(dados.faixa_etaria, 40) + "\n" +
+          "Negócio: " + limpar(dados.negocio, 80) + "\n" +
+          "Segmento: " + limpar(dados.segmento, 80) + "\n" +
           "Nível: " + limpar(dados.nivel, 40) + " (" + limpar(dados.pontos, 10) + " pontos)\n" +
           "Dificuldade: " + limpar(dados.dificuldade, 120) + "\n" +
-          "Objetivo: " + limpar(dados.objetivo, 120) + "\n\n" +
+          "Processos (POP e respostas prontas): " + limpar(dados.processos_pct, 5) + "%\n" +
+          "Quer resolver: " + limpar(dados.objetivo, 120) + "\n\n" +
           "Planilha: " + p.getUrl(),
       });
     }
@@ -224,8 +233,12 @@ function montarPainel() {
   painel.getRange("D4").setFormula(contaPor("nivel", "Nível"));
   painel.getRange("D11").setValue("Por dificuldade").setFontWeight("bold");
   painel.getRange("D12").setFormula(contaPor("dificuldade", "Dificuldade"));
-  painel.getRange("D22").setValue("Por objetivo").setFontWeight("bold");
-  painel.getRange("D23").setFormula(contaPor("objetivo", "Objetivo"));
+  painel.getRange("D22").setValue("O que querem resolver").setFontWeight("bold");
+  painel.getRange("D23").setFormula(contaPor("objetivo", "Quer resolver"));
+  painel.getRange("D33").setValue("Por negócio").setFontWeight("bold");
+  painel.getRange("D34").setFormula(contaPor("negocio", "Negócio"));
+  painel.getRange("D43").setValue("Por segmento").setFontWeight("bold");
+  painel.getRange("D44").setFormula(contaPor("segmento", "Segmento"));
   painel.getRange("G3").setValue("Por faixa etária").setFontWeight("bold");
   painel.getRange("G4").setFormula(contaPor("faixa_etaria", "Faixa etária"));
   painel.getRange("G14").setValue("Por mês").setFontWeight("bold");
@@ -235,7 +248,7 @@ function montarPainel() {
   );
 
   [1, 4, 7].forEach(function (c) { painel.setColumnWidth(c, 230); });
-  painel.getRangeList(["A4:A5", "A7:B7", "D4:E4", "D12:E12", "D23:E23", "G4:H4", "G15:I15"])
+  painel.getRangeList(["A4:A5", "A7:B7", "D4:E4", "D12:E12", "D23:E23", "D34:E34", "D44:E44", "G4:H4", "G15:I15"])
     .setFontWeight("bold");
 
   var grafico = function (tipo, faixa, titulo, linha) {
@@ -253,7 +266,9 @@ function montarPainel() {
   grafico(Charts.ChartType.COLUMN, "A7:B" + (7 + DIMENSOES.length), "Média das competências (%)", 1);
   grafico(Charts.ChartType.PIE, "D4:E8", "Pessoas por nível", 20);
   grafico(Charts.ChartType.BAR, "D12:E19", "O que mais atrapalha", 39);
-  grafico(Charts.ChartType.BAR, "D23:E29", "O que querem conquistar", 58);
+  grafico(Charts.ChartType.BAR, "D23:E30", "O que querem resolver", 58);
+  grafico(Charts.ChartType.PIE, "D34:E40", "Pessoas por negócio", 77);
+  grafico(Charts.ChartType.BAR, "D44:E51", "Pessoas por segmento", 96);
 }
 
 /** 1 → A, 27 → AA. */

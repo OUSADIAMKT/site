@@ -5,14 +5,14 @@ import { QuizArea } from "@/components/diagnostico-area/QuizArea";
 import { DIAGNOSTICO_IA } from "@/lib/diagnostico-ia";
 
 export const metadata: Metadata = {
-  title: "Diagnóstico de IA da Ousadia: qual é o seu nível com a Inteligência Artificial?",
+  title: "Diagnóstico de IA da Ousadia: qual é o nível de IA do seu negócio?",
   description:
-    "10 perguntas, ~4 minutos, resultado na hora. Descubra seu nível com a IA (Descobridor, Explorador, Praticante ou Estrategista), veja um painel das suas 4 competências e receba uma missão e um plano de 30 dias.",
+    "12 perguntas, ~5 minutos, resultado na hora. Descubra o nível de IA do seu negócio (Descobridor, Explorador, Praticante ou Estrategista), o quanto seus processos estão prontos e o que resolver em cada encontro do curso presencial.",
   alternates: { canonical: "/diagnostico/ia" },
   openGraph: {
     title: "Diagnóstico de IA da Ousadia",
     description:
-      "Descubra seu nível com a Inteligência Artificial, o que te trava e por onde continuar.",
+      "Descubra o nível de IA do seu negócio, o que trava e por onde começar.",
     url: "/diagnostico/ia",
     images: OG_IMAGEM,
   },
@@ -26,18 +26,18 @@ export default function DiagnosticoIAPage() {
         motif="river"
         title={
           <>
-            Qual é o seu nível com a{" "}
-            <span className="text-amarelo">IA</span>?
+            Qual é o nível de{" "}
+            <span className="text-amarelo">IA</span> do seu negócio?
           </>
         }
-        lead="Experiência, comunicação com a IA, senso crítico e produtividade: um teste com situações reais pra mostrar onde você está, o que te trava e qual é o próximo passo. Sem julgamento, com direção."
+        lead="Seu negócio, seus processos e o seu uso de IA: um teste com situações reais pra mostrar onde você está, o que trava e o que resolver primeiro. Sem julgamento, com direção."
       />
 
       <section className="relative overflow-hidden section-padding">
         <div className="container-site relative max-w-4xl">
           <QuizArea
             cfg={DIAGNOSTICO_IA}
-            waHref={wa("escola", "Inteligência Artificial do Zero à Prática")}
+            waHref={wa("escola", "Primeiros Passos de IA para Empreendedores")}
           />
         </div>
       </section>

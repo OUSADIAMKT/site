@@ -32,6 +32,10 @@ import {
   type ResultadoArea,
 } from "@/lib/diagnostico-area";
 import { waDiagnostico } from "@/lib/site";
+import { aprofundarIA } from "@/lib/diagnostico-ia-aprofundar";
+
+/** Montadores do resultado aprofundado, pelo nome em `cfg.aprofundamento`. */
+const APROFUNDAR = { ia: aprofundarIA };
 
 type Tela = "intro" | "quiz" | "captura" | "resultado";
 
@@ -57,7 +61,7 @@ export function QuizArea({
   const [nome, setNome] = useState("");
   const [erro, setErro] = useState(false);
   const [consentErro, setConsentErro] = useState(false);
-  const [copiado, setCopiado] = useState(false);
+  const [copiado, setCopiado] = useState<string | null>(null);
 
   const topo = useRef<HTMLDivElement>(null);
   function irParaTopo() {
@@ -159,8 +163,8 @@ export function QuizArea({
   async function copiar(texto: string) {
     try {
       await navigator.clipboard.writeText(texto);
-      setCopiado(true);
-      setTimeout(() => setCopiado(false), 2500);
+      setCopiado(texto);
+      setTimeout(() => setCopiado(null), 2500);
     } catch {
       // Sem permissão de área de transferência: o texto continua na tela.
     }
@@ -491,7 +495,7 @@ function Resultado({
   medias: MediasArea | null;
   nome: string;
   waHref: string;
-  copiado: boolean;
+  copiado: string | null;
   onCopiar: (t: string) => void;
   onRecomecar: () => void;
 }) {
@@ -499,6 +503,9 @@ function Resultado({
   const proximo = cfg.niveis[cfg.niveis.indexOf(nivel) + 1];
   const destino = nivel.destino;
   const comando = res.objetivo?.comando;
+  const ap = cfg.aprofundamento
+    ? APROFUNDAR[cfg.aprofundamento](res.porChave, res.dims)
+    : undefined;
 
   const kpis = [
     { rotulo: "Nível", valor: nivel.nome, cor: nivel.cor },
@@ -588,7 +595,45 @@ function Resultado({
         )}
       </div>
 
-      {res.alerta && cfg.alerta && (
+      {ap && (
+        <div className="card-surface p-7 sm:p-10">
+          <p className="eyebrow">Raio-x do seu negócio</p>
+          <p className="text-body mt-3 max-w-2xl text-sm">
+            O que cada nota quer dizer na prática, pro seu dia a dia.
+          </p>
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {ap.raiox.map((d) => (
+              <div key={d.titulo} className="rounded-xl border border-border bg-white/[0.03] p-5">
+                <div className="flex items-baseline justify-between gap-3">
+                  <p className="font-display text-lg leading-tight">{d.titulo}</p>
+                  <p className="font-mono text-sm text-amarelo">{d.nota}</p>
+                </div>
+                <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-cinza-ink">
+                  {d.nivel}
+                </p>
+                <p className="text-body mt-3 text-sm">{d.texto}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {ap?.seguranca ? (
+        <div className="rounded-2xl border-2 border-amarelo bg-amarelo/10 p-7 sm:p-8">
+          <p className="font-mono text-xs uppercase tracking-widest text-amarelo">
+            {ap.seguranca.titulo}
+          </p>
+          <p className="font-display mt-3 text-lg">{ap.seguranca.texto}</p>
+          <ul className="mt-4 space-y-2">
+            {ap.seguranca.passos.map((p) => (
+              <li key={p} className="text-body flex gap-3 text-sm">
+                <Check size={16} className="mt-0.5 shrink-0 text-amarelo" aria-hidden />
+                {p}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : res.alerta && cfg.alerta && (
         <div className="rounded-2xl border-2 border-amarelo bg-amarelo/10 p-7 sm:p-8">
           <p className="font-mono text-xs uppercase tracking-widest text-amarelo">
             {cfg.alerta.titulo}
@@ -621,7 +666,80 @@ function Resultado({
         </div>
       </div>
 
+      {ap && (
+        <>
+          {/* Ação de hoje */}
+          <div className="card-surface p-7 sm:p-10">
+            <p className="eyebrow">{ap.acao.titulo}</p>
+            <ol className="mt-6 space-y-3">
+              {ap.acao.passos.map((p) => (
+                <li key={p} className="flex gap-3 text-[0.95rem] leading-snug">
+                  <Check size={16} className="mt-1 shrink-0 text-amarelo" aria-hidden />
+                  {p}
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {/* Prompts */}
+          <div className="card-surface p-7 sm:p-10">
+            <p className="eyebrow">3 prompts prontos pro seu negócio</p>
+            <p className="text-body mt-3 max-w-2xl text-sm">
+              Cole numa IA gratuita (ChatGPT, Gemini, Claude ou Copilot) e troque o
+              que está entre colchetes pelas suas informações.
+            </p>
+            <div className="mt-6 space-y-4">
+              {ap.prompts.map((p) => (
+                <CaixaComando
+                  key={p.titulo}
+                  titulo={p.titulo}
+                  texto={p.texto}
+                  copiado={copiado === p.texto}
+                  onCopiar={onCopiar}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* POP */}
+          {ap.pop && (
+            <div className="card-surface p-7 sm:p-10">
+              <p className="eyebrow">Modelo de POP pro seu negócio</p>
+              <h3 className="font-display mt-3 text-xl">{ap.pop.titulo}</h3>
+              <p className="text-body mt-3 max-w-2xl text-sm">{ap.pop.intro}</p>
+              <dl className="mt-6 grid gap-3 sm:grid-cols-2">
+                {ap.pop.linhas.map((l) => (
+                  <div key={l.rotulo} className="rounded-xl border border-border bg-white/[0.03] p-4">
+                    <dt className="font-mono text-[10px] uppercase tracking-widest text-cinza-ink">
+                      {l.rotulo}
+                    </dt>
+                    <dd className="mt-1.5 text-sm leading-snug">{l.texto}</dd>
+                  </div>
+                ))}
+              </dl>
+              <ol className="mt-6 list-decimal space-y-2 pl-5 text-[0.95rem] leading-snug">
+                {ap.pop.passos.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ol>
+              <p className="mt-5 border-l-2 border-amarelo pl-4 text-sm">
+                <strong>Conferir no fim:</strong> {ap.pop.conferir}
+              </p>
+              <div className="mt-6">
+                <CaixaComando
+                  titulo="Ajustar o POP com IA"
+                  texto={ap.pop.comando}
+                  copiado={copiado === ap.pop.comando}
+                  onCopiar={onCopiar}
+                />
+              </div>
+            </div>
+          )}
+        </>
+      )}
+
       {/* Missão */}
+      {!ap && (
       <div className="card-surface p-7 sm:p-10">
         <p className="eyebrow">Sua missão de hoje</p>
         <p className="font-display mt-4 text-lg leading-snug">{nivel.missao}</p>
@@ -653,8 +771,8 @@ function Resultado({
                 className="btn btn-ghost !px-3 !py-1.5 text-xs"
                 onClick={() => onCopiar(comando)}
               >
-                {copiado ? <Check size={14} /> : <Copy size={14} />}
-                {copiado ? "Copiado" : "Copiar"}
+                {copiado === comando ? <Check size={14} /> : <Copy size={14} />}
+                {copiado === comando ? "Copiado" : "Copiar"}
               </button>
             </div>
             <p className="mt-3 font-mono text-[0.85rem] leading-relaxed">{comando}</p>
@@ -664,10 +782,42 @@ function Resultado({
           </div>
         )}
       </div>
+      )}
+
+      {/* Ponto de partida: respostas das perguntas com `campo` + o que quer resolver */}
+      {(res.campos.length > 0 || res.objetivo?.noCurso) && (
+        <div className="card-surface p-7 sm:p-10">
+          <p className="eyebrow">{cfg.tituloResumo ?? "Seu ponto de partida"}</p>
+          {res.campos.length > 0 && (
+            <dl className="mt-6 grid gap-3 sm:grid-cols-2">
+              {res.campos.map((c) => (
+                <div
+                  key={c.campo}
+                  className="rounded-xl border border-border bg-white/[0.03] p-4"
+                >
+                  <dt className="font-mono text-[10px] uppercase tracking-widest text-cinza-ink">
+                    {c.rotulo}
+                  </dt>
+                  <dd className="mt-1.5 leading-snug">{c.resposta}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {res.objetivo?.noCurso && (
+            <div className="mt-6 border-l-2 border-amarelo pl-4">
+              <p className="font-mono text-[10px] uppercase tracking-widest text-cinza-ink">
+                O que você quer resolver
+              </p>
+              <p className="font-display mt-1.5 text-lg">{res.objetivo.lab}</p>
+              <p className="text-body mt-2 text-sm">{res.objetivo.noCurso}</p>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Plano */}
       <div className="card-surface p-7 sm:p-10">
-        <p className="eyebrow">Seu plano de 30 dias</p>
+        <p className="eyebrow">{cfg.tituloPlano ?? "Seu plano de 30 dias"}</p>
         <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {nivel.plano.map((p) => (
             <li
@@ -687,18 +837,39 @@ function Resultado({
 
       {/* Destino */}
       <div className="rounded-2xl border border-amarelo/50 bg-amarelo/[0.06] p-7 sm:p-10">
-        <p className="eyebrow">Seu próximo passo</p>
+        <p className="eyebrow">{ap ? "Se quiser ir mais longe com a gente" : "Seu próximo passo"}</p>
+        {ap && (
+          <p className="text-body mt-3 max-w-2xl text-sm">
+            Tudo o que está acima é seu, com ou sem curso.
+          </p>
+        )}
         <h3 className="font-display mt-3 text-xl">{destino.titulo}</h3>
         <p className="text-body mt-3 max-w-2xl">{destino.texto}</p>
+        {res.avisos.map((a) => (
+          <p key={a} className="text-body mt-4 max-w-2xl border-l-2 border-amarelo pl-4 text-sm">
+            {a}
+          </p>
+        ))}
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           {destino.tipo === "curso" ? (
             <>
               <Link href={destino.href} className="btn btn-primary">
                 {destino.botao} <ArrowRight size={16} />
               </Link>
-              <a href={waHref} className="btn btn-secondary">
-                Tirar dúvidas no WhatsApp
-              </a>
+              {destino.extraWhatsapp ? (
+                <a
+                  href={waDiagnostico(destino.extraWhatsapp.mensagem)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary"
+                >
+                  {destino.extraWhatsapp.botao}
+                </a>
+              ) : (
+                <a href={waHref} className="btn btn-secondary">
+                  Tirar dúvidas no WhatsApp
+                </a>
+              )}
             </>
           ) : (
             <>
@@ -729,5 +900,35 @@ function Resultado({
         <RotateCcw size={16} /> Refazer o diagnóstico
       </button>
     </section>
+  );
+}
+
+/** Caixa com um comando pronto e o botão de copiar. */
+function CaixaComando({
+  titulo,
+  texto,
+  copiado,
+  onCopiar,
+}: {
+  titulo: string;
+  texto: string;
+  copiado: boolean;
+  onCopiar: (t: string) => void;
+}) {
+  return (
+    <div className="rounded-xl border border-border bg-black/25 p-5">
+      <div className="flex items-center justify-between gap-4">
+        <p className="font-mono text-[10px] uppercase tracking-widest text-rio">{titulo}</p>
+        <button
+          type="button"
+          className="btn btn-ghost !px-3 !py-1.5 text-xs"
+          onClick={() => onCopiar(texto)}
+        >
+          {copiado ? <Check size={14} /> : <Copy size={14} />}
+          {copiado ? "Copiado" : "Copiar"}
+        </button>
+      </div>
+      <p className="mt-3 font-mono text-[0.85rem] leading-relaxed">{texto}</p>
+    </div>
   );
 }
