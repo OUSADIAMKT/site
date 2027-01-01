@@ -26,11 +26,18 @@ const JOGOS = {
   "pixel-fighter": (s) => 120 + s * 35, // torneio: até 600 pontos por luta vencida
   // Arena Amazônia, Jornada: um rank por categoria (0 Iniciante a 4 Épico). Nomes à parte de
   // "pixel-fighter-", que a limpeza das semanas apagaria.
-  ...Object.fromEntries([0, 1, 2, 3, 4].map((d) => [`arena-j${d}`, () => 5000])),
+  // A conta do jogo (pontosJ): 1000 + até 2000 pelos golpes + até 2000 pela rapidez, que
+  // só vale inteira até 10 minutos de luta e some aos 40. Jornada em menos de 1 minuto
+  // de luta não existe.
+  ...Object.fromEntries([0, 1, 2, 3, 4].map((d) => [`arena-j${d}`, (s) => (s < 60 ? 0 : 3000 + 2000 * Math.max(0, Math.min(1, (2400 - s) / 1800)))])),
 };
 const LIMITE = 240;
+// Placar novo é mais raro que olhar a lista: uma partida termina a cada minuto ou mais.
+// Folga para uma sala de aula inteira no mesmo IP, aperto para quem manda placar em rajada.
+const LIMITE_PLACAR = 60;
 const JANELA = 1000 * 60 * 10;
 const tentativas = new Map();
+const placares = new Map();
 
 const PROIBIDAS = ["caralho", "porra", "buceta", "boceta", "xoxota", "piroca", "pirocudo", "rola", "pau", "penis", "cu", "cuzao", "cuzinho", "puta", "putinha", "puto", "viado", "viadinho", "bicha", "sapatao", "traveco", "arrombado", "foder", "foda", "fodase", "fdp", "merda", "bosta", "vagabunda", "vadia", "piranha", "macaco", "nazista", "hitler", "estupro", "estuprador", "pedofilo", "corno", "otario", "retardado", "mongol", "punheta", "gozada", "sexo", "xvideos", "pornhub"];
 const CURTAS = new Set(["cu", "pau", "rola", "puto", "foda", "bicha", "macaco", "corno", "sexo", "mongol", "piranha", "bosta", "porra", "merda", "puta", "penis", "vadia"]);
@@ -40,11 +47,32 @@ const simples = (t) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 // "Pau d'Arco" é cidade.
 const DE_CIDADE = new Set(["pau", "rola", "macaco", "piranha"]);
 
+// Letra esticada ("puuuta") e diminutivo ou aumentativo ("merdinha", "putão") também
+// contam. "Rolinha" é passarinho e "Painho" é pai.
+const SUFIXOS = ["inha", "inho", "zinha", "zinho", "ao", "ona", "oes", "s", "es", "uda", "udo", "ada", "ado"];
+const INOCENTES = new Set(["rolinha", "rolinhas", "painho", "bichos", "macacos"]);
+const sem2 = (t) => t.replace(/([a-z])\1+/g, "$1");
+
+function palavraFeia(w, cidade) {
+  if (INOCENTES.has(w)) return false;
+  return PROIBIDAS.some((p) => {
+    if (cidade && DE_CIDADE.has(p)) return false;
+    if (w === p) return true;
+    if (p.length < 4) return false;
+    const raiz = /[aeiou]$/.test(p) ? p.slice(0, -1) : p;
+    return SUFIXOS.some((x) => w === p + x || w === raiz + x);
+  });
+}
+
 export function feio(texto, cidade = false) {
   const t = simples(texto);
   const palavras = t.split(/[^a-z]+/).filter(Boolean);
   const junto = t.replace(/[^a-z]/g, "");
-  return PROIBIDAS.some((p) => !(cidade && DE_CIDADE.has(p)) && (palavras.includes(p) || junto === p || (!CURTAS.has(p) && p.length > 4 && junto.includes(p))));
+  const direto = (w) => palavraFeia(w, cidade);
+  // A versão sem letra repetida só é conferida quando havia letra repetida: "Porã" não vira "porra".
+  const esticado = (w) => sem2(w) !== w && PROIBIDAS.some((p) => !(cidade && DE_CIDADE.has(p)) && sem2(p) === sem2(w)) || (sem2(w) !== w && palavraFeia(sem2(w), cidade));
+  return palavras.some((w) => direto(w) || esticado(w)) || direto(junto) || esticado(junto)
+    || PROIBIDAS.some((p) => !(cidade && DE_CIDADE.has(p)) && !CURTAS.has(p) && p.length > 4 && (junto.includes(p) || sem2(junto).includes(sem2(p))));
 }
 
 /** Só letras, espaço, hífen, ponto e apóstrofo: não cabe telefone, @ nem link. */
@@ -60,16 +88,16 @@ const MIUDAS = new Set(["de", "do", "da", "dos", "das", "e"]);
 export const tituloDaCidade = (c) => c.toLocaleLowerCase("pt-BR").split(" ")
   .map((p, i) => (i && MIUDAS.has(p) ? p : p.replace(/^\p{L}|(?<=[-'’])\p{L}/gu, (l) => l.toLocaleUpperCase("pt-BR")))).join(" ");
 
-function excedeu(ip) {
+function excedeu(ip, mapa = tentativas, limite = LIMITE) {
   const agora = Date.now();
-  const r = tentativas.get(ip);
+  const r = mapa.get(ip);
   if (!r || agora - r.desde > JANELA) {
-    tentativas.set(ip, { contagem: 1, desde: agora });
-    if (tentativas.size > 5000) for (const [k, v] of tentativas) if (agora - v.desde > JANELA) tentativas.delete(k);
+    mapa.set(ip, { contagem: 1, desde: agora });
+    if (mapa.size > 5000) for (const [k, v] of mapa) if (agora - v.desde > JANELA) mapa.delete(k);
     return false;
   }
   r.contagem += 1;
-  return r.contagem > LIMITE;
+  return r.contagem > limite;
 }
 
 /** Semana ISO no horário de Belém (UTC-3): "2026w53". */
@@ -142,6 +170,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
     if (req.method === "POST" && c.pontos !== undefined) {
+      if (excedeu(ip, placares, LIMITE_PLACAR)) return res.status(429).json({ error: "Muito placar seguido. Tenta daqui a pouco." });
       const nome = limpar(c.nome, 16), cidade = limpar(c.cidade, 40);
       if (!nome) return res.status(400).json({ campo: "nome", error: "Usa só letras no nome, de 2 a 16." });
       if (feio(nome)) return res.status(400).json({ campo: "nome", error: "Esse nome não dá. Escolhe outro." });

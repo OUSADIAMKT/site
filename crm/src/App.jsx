@@ -6,6 +6,7 @@ import Midias from "./Midias.jsx";
 import Conversas from "./Conversas.jsx";
 import Contatos from "./Contatos.jsx";
 import Turmas from "./Turmas.jsx";
+import RankJogos from "./RankJogos.jsx";
 import Disparos from "./Disparos.jsx";
 import Clientes from "./Clientes.jsx";
 import Agenda from "./Agenda.jsx";
@@ -80,7 +81,7 @@ class Cerca extends Component {
 
 // Telas do REPORT: trabalham com os clientes da agência, não com o cliente
 // do atendimento escolhido na lateral.
-const DA_AGENCIA = ["relatorios", "campanhas", "conexoes"];
+const DA_AGENCIA = ["relatorios", "campanhas", "conexoes", "jogos"];
 
 // A Meta devolve o login do Facebook para /?aba=contas&report=... Lê uma
 // vez e limpa o endereço, para um F5 não repetir o aviso.
@@ -330,6 +331,7 @@ export default function App() {
               {abaAtual === "turmas"     && <Turmas cliente={cliente} />}
               {abaAtual === "disparos"   && <Disparos cliente={cliente} />}
               {abaAtual === "relatorios" && <Relatorios irPara={setAba} />}
+              {abaAtual === "jogos"      && <RankJogos />}
               {abaAtual === "campanhas"  && <Campanhas irPara={setAba} />}
               {abaAtual === "conexoes"   && <Conexoes retorno={retorno} />}
             </Cerca>

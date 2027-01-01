@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
+<!-- Trava: a página só roda código do próprio site e só conversa com o servidor da Ousadia. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' data: blob: https://crm.ousadiamarketing.com.br wss://crm.ousadiamarketing.com.br; frame-src 'none'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>SOS Banzeiro</title>
 <meta name="description" content="Pilota, negocia, faz escolhas e enfrenta a fumaça no Xingu. A gente só colhe o que planta. Um jogo da Ousadia Games.">
 <meta name="theme-color" content="#0b3a40"><meta property="og:title" content="SOS Banzeiro"><meta property="og:description" content="Mundo aberto no rio Xingu. A gente só colhe o que planta."><link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png">
@@ -185,6 +187,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <script src="three.min.js?v=13"></script><script src="arte.js?v=13"></script><script src="som.js?v=13"></script><script>
 {const vai=(l)=>l.length&&new Promise(r=>{const s=document.createElement('script');s.src=l[0];s.onload=()=>r(vai(l.slice(1)));document.body.append(s)});
 const f=Promise.all(['400 60px "Alfa Slab One"','600 17px Barlow','700 17px Barlow'].map(x=>document.fonts.load(x))).catch(()=>{});
-Promise.race([f,new Promise(r=>setTimeout(r,4000))]).then(()=>{letra(document.querySelector('#logo').getContext('2d'),'SOS',560,120,132);letra(document.querySelector('#logo').getContext('2d'),'BANZEIRO',560,310,172);setTimeout(()=>vai(['mundo.js?v=13','efeitos.js?v=13','cidade.js?v=13','bichos.js?v=13','mini.js?v=13','jogo.js?v=13']),40)})}
+Promise.race([f,new Promise(r=>setTimeout(r,4000))]).then(()=>{letra(document.querySelector('#logo').getContext('2d'),'SOS',560,120,132);letra(document.querySelector('#logo').getContext('2d'),'BANZEIRO',560,310,172);setTimeout(()=>vai(['mundo.js?v=13','efeitos.js?v=13','cidade.js?v=13','bichos.js?v=13','mini.js?v=13','jogo.js?v=14']),40)})}
 </script>
 </body></html>
