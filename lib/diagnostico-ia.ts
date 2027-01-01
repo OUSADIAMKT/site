@@ -151,7 +151,7 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
         {
           lab: "Postar com frequência sem perder horas",
           noCurso:
-            "No domingo (31/01) você monta o calendário de posts do mês do seu negócio e sai com ele pronto.",
+            "O curso não é de criação de conteúdo, mas no sábado (30/01) você monta o documento-base do seu negócio, que deixa qualquer pedido de post no jeito do seu negócio.",
           oportunidades: [
             "Ter 30 ideias de conteúdo e escolher as 5 que têm a cara do seu negócio.",
             "Transformar uma história real do negócio em roteiro de vídeo curto.",
@@ -211,7 +211,7 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
         {
           lab: "Vender mais e atrair clientes novos",
           noCurso:
-            "O domingo (31/01) é o encontro \"IA que vende\": conteúdo, atendimento e orçamento trabalhando juntos.",
+            "No sábado (30/01) a IA faz o diagnóstico do seu negócio com você, e no domingo (31/01) você leva a IA pro atendimento e pro orçamento.",
           oportunidades: [
             "Entender o que o seu cliente pergunta antes de comprar.",
             "Planejar uma campanha de 2 semanas com objetivo e forma de medir.",
@@ -423,7 +423,7 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
       plano: [
         { semana: "Antes do curso", foco: "Fazer a missão de hoje e anotar 3 tarefas que se repetem no seu negócio", onde: "Em casa" },
         { semana: "Sábado 30/01", foco: "O que é IA, onde ela erra e como pedir com o Método RECEITA", onde: "Presencial 1 · 9h ao meio-dia" },
-        { semana: "Domingo 31/01", foco: "Posts do mês, respostas do WhatsApp e orçamento do seu negócio", onde: "Presencial 2 · 9h ao meio-dia" },
+        { semana: "Domingo 31/01", foco: "Respostas do WhatsApp, orçamento e a tarefa que se repete no seu negócio", onde: "Presencial 2 · 9h ao meio-dia" },
         { semana: "Online", foco: "Revisar o seu kit com calma antes de usar com cliente", onde: "4h online" },
       ],
       destino: {
@@ -450,14 +450,14 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
       plano: [
         { semana: "Antes do curso", foco: "Guardar os 3 pedidos que você mais faz pra IA hoje", onde: "Em casa" },
         { semana: "Sábado 30/01", foco: "Os 7 ingredientes de um bom pedido (RECEITA) e 10 prompts testados no seu negócio", onde: "Presencial 1 · 9h ao meio-dia" },
-        { semana: "Domingo 31/01", foco: "Conteúdo, atendimento e orçamento com IA: o seu ponto de virada", onde: "Presencial 2 · 9h ao meio-dia" },
+        { semana: "Domingo 31/01", foco: "Atendimento, orçamento e a tarefa que se repete, com IA: o seu ponto de virada", onde: "Presencial 2 · 9h ao meio-dia" },
         { semana: "Online", foco: "Sua primeira automação simples, sem código", onde: "4h online" },
       ],
       destino: {
         tipo: "curso",
         titulo: "Primeiros Passos de IA para Empreendedores",
         texto:
-          "No curso, o seu ponto de virada está no Método RECEITA, no sábado 30/01, e no conteúdo, atendimento e orçamento do domingo 31/01. São duas manhãs presenciais, das 9h ao meio-dia, mais 4h online.",
+          "No curso, o seu ponto de virada está no Método RECEITA e no diagnóstico do seu negócio, no sábado 30/01, e no atendimento e orçamento do domingo 31/01. São duas manhãs presenciais, das 9h ao meio-dia, mais 4h online.",
         botao: "Conhecer o curso",
         href: CURSO,
       },
@@ -477,14 +477,14 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
       plano: [
         { semana: "Antes do curso", foco: "Medir o tempo de 2 tarefas que se repetem, sem IA", onde: "Em casa" },
         { semana: "Sábado 30/01", foco: "Revisão rápida do Método RECEITA e prompts fixos pro seu negócio", onde: "Presencial 1 · 9h ao meio-dia" },
-        { semana: "Domingo 31/01", foco: "Conteúdo, atendimento, orçamento e plano da semana com IA", onde: "Presencial 2 · 9h ao meio-dia" },
+        { semana: "Domingo 31/01", foco: "Atendimento, orçamento e a tarefa que se repete, com IA", onde: "Presencial 2 · 9h ao meio-dia" },
         { semana: "Online", foco: "Seu primeiro assistente ou automação sem código", onde: "4h online" },
       ],
       destino: {
         tipo: "curso",
         titulo: "Primeiros Passos de IA para Empreendedores",
         texto:
-          "O conteúdo mais denso do curso está no domingo 31/01 (conteúdo, atendimento, orçamento e plano da semana) e na parte online (automação e assistentes). O sábado 30/01 serve de revisão rápida e de base pros seus prompts fixos.",
+          "Pra você, o sábado 30/01 rende mais no diagnóstico do negócio com a IA como consultora; o domingo 31/01 leva a IA pro atendimento, pro orçamento e pra tarefa que se repete; e a parte online monta o seu assistente e a rotina de uso.",
         botao: "Conhecer o curso",
         href: CURSO,
       },

@@ -523,9 +523,9 @@ export const CURSOS: Curso[] = [
     nome: "IA para Empreendedores",
     emoji: "🤖",
     promessa:
-      "Em um fim de semana, a IA trabalhando no seu negócio: posts do mês, respostas pro WhatsApp e orçamento em minutos, sem programação.",
+      "A IA como consultora do seu negócio: o básico do ChatGPT, do Claude, do Gemini e do Muse, o diagnóstico do negócio e a IA no seu dia a dia, sem programação.",
     resumo:
-      "Primeiros passos de IA pra quem tem negócio: 10 horas, sendo 6 presenciais (sábado 30 e domingo 31/01/2027, das 9h ao meio-dia) e 4 online, com 70% de prática e Jackson Satoyiro conduzindo.",
+      "Primeiros passos de IA pra quem tem negócio: 10 horas, sendo 6 presenciais (sábado 30 e domingo 31/01/2027, das 9h ao meio-dia) e 4 online, com Jackson Satoyiro conduzindo.",
     detalhado: false,
     visivel: true,
   },
