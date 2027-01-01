@@ -135,6 +135,7 @@ function doPost(e) {
           "Segmento: " + limpar(dados.segmento, 80) + "\n" +
           "Nível: " + limpar(dados.nivel, 40) + " (" + limpar(dados.pontos, 10) + " pontos)\n" +
           "Dificuldade: " + limpar(dados.dificuldade, 120) + "\n" +
+          "Processos (POP e respostas prontas): " + limpar(dados.processos_pct, 5) + "%\n" +
           "Quer resolver: " + limpar(dados.objetivo, 120) + "\n\n" +
           "Planilha: " + p.getUrl(),
       });
