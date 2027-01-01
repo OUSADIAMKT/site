@@ -5,15 +5,17 @@
  * Tudo aqui é conteúdo fixo, montado a partir das respostas, sem chamar
  * nenhuma IA:
  * - raio-x: o que a nota de cada competência significa pro negócio;
- * - segurança: um cuidado específico pra quem errou as perguntas de dados;
- * - ação de 15 minutos pra hoje, conforme o que a pessoa quer resolver;
- * - 3 prompts prontos, montados com a área do negócio (pergunta 2) e o que
- *   ela quer resolver (pergunta 3);
- * - modelo de POP da tarefa que mais se repete na área, pra quem ainda não
- *   tem passo a passo escrito (pergunta 10).
+ * - comparação: o mesmo pedido escrito como no Google e escrito completo, pra
+ *   quem conversa com a IA em poucas palavras;
+ * - a regra da casa (segurança), pra todo mundo;
+ * - ação de 15 minutos e 3 prompts prontos, pela área do negócio
+ *   (`segmento`) e pela primeira coisa que a pessoa quer sair sabendo
+ *   (`objetivo`, pelo `id` da opção);
+ * - modelo de POP da tarefa que mais se repete na área, pra quem respondeu
+ *   que o negócio para ou anda "de cabeça" sem ela (`semana`).
  *
- * As chaves das perguntas (`segmento`, `objetivo`, `o1`, `k1`, `k2`) e a ordem
- * das opções vêm de `lib/diagnostico-ia.ts`: mudou lá, confira aqui.
+ * As chaves e os `id` das opções vêm de `lib/diagnostico-ia.ts`: mudou lá,
+ * confira aqui.
  */
 import type { Aprofundamento, RespostasPorChave } from "@/lib/diagnostico-area";
 
@@ -206,7 +208,7 @@ const SEGMENTOS: Segmento[] = [
 ];
 
 /* ------------------------------------------------------------------ *
- * O que quer resolver (pergunta "objetivo", na ordem das opções)
+ * O que a pessoa quer sair sabendo (pergunta "objetivo", pelo `id`)
  * ------------------------------------------------------------------ */
 
 type Dor = {
@@ -214,31 +216,50 @@ type Dor = {
   prompts: (s: Segmento) => { titulo: string; texto: string }[];
 };
 
-const DORES: Dor[] = [
-  // Postar com frequência sem perder horas
-  {
+const DORES: Record<"consultor" | "pedidos" | "atendimento" | "orcamento" | "processo" | "automacao", Dor> = {
+  consultor: {
     acao: [
-      "Minutos 0 a 5: cole o primeiro prompt abaixo numa IA gratuita.",
-      "Minutos 5 a 10: escolha as 5 ideias que têm a cara do seu negócio.",
-      "Minutos 10 a 15: peça a legenda da primeira e poste hoje.",
+      "Minutos 0 a 5: cole o primeiro prompt abaixo e responda as perguntas que a IA fizer.",
+      "Minutos 5 a 10: peça pra ela juntar tudo num resumo de uma página e guarde nas notas do celular.",
+      "Minutos 10 a 15: cole o terceiro prompt com 3 tarefas que se repetem e anote qual ela indica.",
     ],
     prompts: (s) => [
       {
-        titulo: "30 ideias de post",
-        texto: `Tenho ${s.exemplo} em [sua cidade]. Meus clientes são ${s.cliente}. Dê 30 ideias de post pro Instagram: 10 que ensinam algo, 10 de bastidores e 10 divertidas. Evite ideias que serviriam pra qualquer negócio.`,
+        titulo: "A IA entrevista você",
+        texto: `Tenho ${s.exemplo} em [sua cidade]. Me entreviste, uma pergunta por vez, sobre o meu público, o que eu vendo, os preços, o que me diferencia, o meu jeito de falar com o cliente e o que eu nunca prometo. No fim, organize tudo num documento de uma página.`,
       },
       {
-        titulo: "Calendário do mês",
-        texto: `Com estas 5 ideias: [cole as ideias], monte um calendário de 4 semanas ${s.pra}, com 3 posts por semana. Em tabela: dia, formato (foto, carrossel ou vídeo curto), ideia e chamada pro WhatsApp.`,
+        titulo: "A IA como advogada do diabo",
+        texto: `Este é o resumo ${s.de}: [cole o resumo]. Faça o papel de advogado do diabo: aponte 3 forças, 3 fraquezas, 2 oportunidades e 2 ameaças, sem elogio vazio. Diga também o que você não conseguiu avaliar por falta de informação.`,
       },
       {
-        titulo: "Roteiro de vídeo curto",
-        texto: `Escreva um roteiro de vídeo de 30 segundos sobre ${s.produto} ${s.de}. Comece com uma frase que prenda nos 3 primeiros segundos, mostre isso na prática e termine convidando pra chamar no WhatsApp. Diga o que aparece na tela em cada parte.`,
+        titulo: "O problema que vale resolver primeiro",
+        texto: `Estas são tarefas que se repetem toda semana ${s.em}: [lista]. Pra cada uma, diga se segue sempre os mesmos passos, quanto tempo deve tomar e o risco de dar errado com o cliente. Indique qual resolver primeiro com IA e por quê.`,
       },
     ],
   },
-  // Responder clientes no WhatsApp mais rápido
-  {
+  pedidos: {
+    acao: [
+      "Minutos 0 a 5: pegue o último pedido que você fez pra uma IA.",
+      "Minutos 5 a 10: reescreva com o primeiro prompt abaixo, trocando o que está entre colchetes.",
+      "Minutos 10 a 15: compare as duas respostas e guarde o pedido novo nas notas do celular.",
+    ],
+    prompts: (s) => [
+      {
+        titulo: "Pedido completo",
+        texto: `Tenho ${s.exemplo} e meus clientes são ${s.cliente}. Preciso de [o que você quer]. Responda em [lista, tabela ou mensagem curta], num tom [próximo, formal ou divertido]. Não invente preço, prazo nem dado: onde faltar informação, escreva [preencher].`,
+      },
+      {
+        titulo: "Deixe a IA perguntar primeiro",
+        texto: `Antes de responder, me faça até 5 perguntas pra entender o que eu preciso ${s.em}. Só depois escreva a resposta. O que eu quero é: [o que você quer].`,
+      },
+      {
+        titulo: "Ajustar sem recomeçar",
+        texto: "Gostei da estrutura. Agora corte pela metade, troque as palavras difíceis por palavras do dia a dia e termine com uma pergunta pro cliente.",
+      },
+    ],
+  },
+  atendimento: {
     acao: [
       "Minutos 0 a 5: olhe o WhatsApp e anote as 5 perguntas que mais chegam.",
       "Minutos 5 a 10: cole o primeiro prompt abaixo com essas perguntas.",
@@ -259,8 +280,7 @@ const DORES: Dor[] = [
       },
     ],
   },
-  // Fazer orçamento e proposta em minutos
-  {
+  orcamento: {
     acao: [
       "Minutos 0 a 5: pegue o último orçamento que você mandou.",
       "Minutos 5 a 10: cole o primeiro prompt abaixo e monte o seu modelo.",
@@ -281,30 +301,7 @@ const DORES: Dor[] = [
       },
     ],
   },
-  // Organizar a rotina e as tarefas da semana
-  {
-    acao: [
-      "Minutos 0 a 5: escreva tudo o que está pendente, sem ordem.",
-      "Minutos 5 a 10: cole a lista no primeiro prompt abaixo.",
-      "Minutos 10 a 15: passe os 3 blocos de amanhã pra agenda do celular.",
-    ],
-    prompts: (s) => [
-      {
-        titulo: "Prioridades da semana",
-        texto: `Esta é a lista de pendências ${s.de}: [cole a lista]. Classifique em urgente e importante, em tabela, e distribua o que é importante nos meus horários livres: [seus horários]. No máximo 3 blocos por dia.`,
-      },
-      {
-        titulo: "Rotina fixa",
-        texto: `Monte uma rotina semanal pra quem toca ${s.exemplo}: atendimento, compras ou estoque, conteúdo, financeiro e descanso. Em tabela, de segunda a sábado, com blocos de no máximo 2 horas.`,
-      },
-      {
-        titulo: "Mensagem difícil",
-        texto: `Preciso mandar esta mensagem pra [um cliente, fornecedor ou alguém da equipe] ${s.de}: [o que você quer dizer]. Escreva 2 versões, uma mais direta e uma mais gentil, com até 5 linhas cada.`,
-      },
-    ],
-  },
-  // Colocar no papel o passo a passo da equipe (POP)
-  {
+  processo: {
     acao: [
       "Minutos 0 a 5: escolha a tarefa que mais se repete no seu negócio.",
       "Minutos 5 a 10: grave um áudio explicando como você faz e transcreva, ou escreva do seu jeito.",
@@ -325,30 +322,7 @@ const DORES: Dor[] = [
       },
     ],
   },
-  // Vender mais e atrair clientes novos
-  {
-    acao: [
-      "Minutos 0 a 5: liste 5 clientes que compraram e sumiram.",
-      "Minutos 5 a 10: cole o segundo prompt abaixo e escolha a melhor mensagem.",
-      "Minutos 10 a 15: mande pros 5 hoje, do seu WhatsApp.",
-    ],
-    prompts: (s) => [
-      {
-        titulo: "Campanha de 2 semanas",
-        texto: `Tenho ${s.exemplo} em [sua cidade]. Meus clientes são ${s.cliente}. Planeje uma campanha de 2 semanas pra vender mais, começando por ${s.produto}: o que postar, o que mandar no WhatsApp e como eu vou saber se funcionou. Sem gastar com anúncio.`,
-      },
-      {
-        titulo: "Chamar de volta quem sumiu",
-        texto: `Escreva 3 mensagens curtas pra chamar de volta clientes ${s.de} que compraram há mais de 2 meses e não voltaram. Tom próximo, sem parecer cobrança, com um motivo pra voltar esta semana.`,
-      },
-      {
-        titulo: "O que o cliente pergunta antes de comprar",
-        texto: `Quais são as 10 dúvidas e medos mais comuns de ${s.cliente} antes de comprar ${s.produto}? Pra cada uma, sugira um post curto que responda.`,
-      },
-    ],
-  },
-  // Criar uma automação ou um assistente
-  {
+  automacao: {
     acao: [
       "Minutos 0 a 5: anote 5 tarefas repetitivas do seu dia.",
       "Minutos 5 a 10: cole o primeiro prompt abaixo e escolha a melhor candidata.",
@@ -369,7 +343,21 @@ const DORES: Dor[] = [
       },
     ],
   },
-];
+};
+
+/** Opção da pergunta "objetivo" (pelo `id`) → conteúdo da ação e dos prompts. */
+const DOR_DA_OPCAO: Record<string, keyof typeof DORES> = {
+  consultor: "consultor",
+  pedidos: "pedidos",
+  seguranca: "pedidos",
+  celular: "pedidos",
+  atendimento: "atendimento",
+  orcamento: "orcamento",
+  tarefa: "processo",
+  equipe: "processo",
+  assistente: "automacao",
+  automacao: "automacao",
+};
 
 /* ------------------------------------------------------------------ *
  * Raio-x por competência
@@ -394,15 +382,6 @@ const RAIOX: Record<string, { nome: string; baixo: string; medio: string; alto: 
     alto:
       "Você sabe conduzir a IA. Guarde os seus melhores pedidos numa nota do celular: eles são um ativo do negócio.",
   },
-  critico: {
-    nome: "Senso crítico e segurança",
-    baixo:
-      "Aqui está o maior risco: a IA erra com toda a confiança, e dado de cliente colado numa IA gratuita sai do seu controle. Antes de usar mais, siga o cuidado de segurança abaixo.",
-    medio:
-      "Você desconfia, mas nem sempre confere onde devia. Número, lei e preço: sempre na fonte oficial antes de mandar pro cliente.",
-    alto:
-      "Você confere e protege dados. Se tiver equipe, vale escrever essa regra pra ela não depender só de você.",
-  },
   processos: {
     nome: "Processos do negócio",
     baixo:
@@ -426,8 +405,10 @@ export function aprofundarIA(
   r: RespostasPorChave,
   dims: { key: string; pct: number }[],
 ): Aprofundamento {
-  const seg = SEGMENTOS[r.segmento?.idx ?? SEGMENTOS.length - 1] ?? SEGMENTOS[SEGMENTOS.length - 1];
-  const dor = DORES[r.objetivo?.idx ?? 0] ?? DORES[0];
+  const ultimo = SEGMENTOS[SEGMENTOS.length - 1];
+  const seg = SEGMENTOS[r.segmento?.idx ?? -1] ?? ultimo;
+  const chave = DOR_DA_OPCAO[r.objetivo?.ids?.[0] ?? ""] ?? "pedidos";
+  const dor = DORES[chave];
 
   const raiox = dims
     .filter((d) => RAIOX[d.key])
@@ -441,35 +422,33 @@ export function aprofundarIA(
       };
     });
 
-  // Segurança: específico pra quem errou as perguntas de dados.
-  const colouDados = (r.k2?.pts ?? 3) <= 1;
-  const confiouNaIA = (r.k1?.pts ?? 3) <= 1;
-  let seguranca: Aprofundamento["seguranca"];
-  if (colouDados || confiouNaIA) {
-    const passos: string[] = [];
-    if (colouDados) {
-      passos.push(
-        "Nunca cole nome, telefone, CPF, endereço ou informação de saúde de cliente numa IA gratuita. Troque por \"Cliente A\" antes de colar.",
-        "Pela LGPD, o seu negócio responde pelos dados dos clientes que ele coleta e repassa, inclusive pra uma IA.",
-      );
-    }
-    if (confiouNaIA) {
-      passos.push(
-        "Preço, lei, prazo e número: confira sempre num site oficial antes de mandar pro cliente. A IA escreve bem até quando está errada.",
-      );
-    }
-    passos.push("Use a IA pra rascunhar. Quem decide e quem manda é você.");
-    seguranca = {
-      titulo: "Um cuidado antes de tudo",
-      texto: colouDados
-        ? "Na pergunta sobre dados, você colaria informação de cliente numa IA gratuita. Isso é o que mais expõe um negócio hoje."
-        : "Na pergunta sobre a LGPD, você usaria a resposta da IA sem conferir. Ela estava errada de propósito: a lei é de 2018 e quem fiscaliza é a ANPD.",
-      passos,
-    };
-  }
+  // Comparação: pra quem escreve como no Google ou ainda não conversa com IA.
+  const conversa = r.conversa?.ids ?? [];
+  const comoGoogle = conversa.includes("google") || conversa.includes("nunca") || conversa.length === 0;
+  const duvida = seg.duvidas.split(",")[0].trim();
+  const comparacao: Aprofundamento["comparacao"] = comoGoogle
+    ? {
+        titulo: "O mesmo pedido, de dois jeitos",
+        texto:
+          "A IA não é o Google: quanto mais ela sabe do seu negócio, melhor ela responde. Veja a diferença num pedido do dia a dia.",
+        antes: `resposta cliente ${duvida}`,
+        depois: `Tenho ${seg.exemplo}. Um cliente me perguntou no WhatsApp sobre ${duvida}. Escreva uma resposta de até 3 linhas, num tom próximo, que termine perguntando o que mais ele precisa. Onde tiver preço ou prazo, escreva [preencher] em vez de inventar.`,
+      }
+    : undefined;
 
-  // POP: pra quem ainda não tem passo a passo escrito (pergunta o1 com 0 ou 1 ponto).
-  const semPOP = (r.o1?.pts ?? 3) <= 1;
+  // A regra da casa: vale pra todo mundo, é o primeiro assunto do sábado.
+  const seguranca: Aprofundamento["seguranca"] = {
+    titulo: "A regra da casa",
+    texto: "Três cuidados que valem pra qualquer IA, antes de usar no seu negócio.",
+    passos: [
+      "Nunca cole nome, telefone, CPF, endereço ou informação de saúde de cliente numa IA gratuita. Troque por \"Cliente A\" antes de colar.",
+      "Preço, lei, prazo e número: confira num site oficial antes de mandar pro cliente. A IA escreve bem até quando está errada.",
+      "Nada vai pro cliente sem você revisar. A IA rascunha, quem decide é você.",
+    ],
+  };
+
+  // POP: pra quem respondeu que o negócio para ou anda de cabeça sem ela.
+  const semPOP = (r.semana?.pts ?? 3) <= 1;
   const pop: Aprofundamento["pop"] = semPOP
     ? {
         titulo: `POP: ${seg.pop.tarefa}`,
@@ -489,6 +468,7 @@ export function aprofundarIA(
 
   return {
     raiox,
+    comparacao,
     seguranca,
     acao: { titulo: "Sua ação de 15 minutos pra hoje", passos: dor.acao },
     prompts: dor.prompts(seg),

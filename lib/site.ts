@@ -371,7 +371,7 @@ export const SHEET_ENDPOINT_MOMENTO_UGC =
  * Diagnóstico de IA (`/diagnostico/ia`): grava nome, e-mail, WhatsApp,
  * profissão, faixa etária e o resultado na planilha "Leads Diagnóstico de IA"
  * (Drive, criada em 18/10/2026), aba "IA", com a aba "Painel" montada pelo
- * script. Backend: `docs/apps-script/diagnostico-ia-google-sheets.gs` (v3),
+ * script. Backend: `docs/apps-script/diagnostico-ia-google-sheets.gs` (v5),
  * implantado em 18/10/2026 (a v1 usava a URL `AKfycbxr7wy…`) como App da Web (Executar como: Eu; acesso:
  * Qualquer pessoa, senão o Google pede login e nada grava). Testar com GET:
  * deve responder "Diagnóstico de IA online". Vazio = o teste funciona, mas
