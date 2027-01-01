@@ -69,6 +69,7 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
   textoConsentimento: "conteúdos sobre IA e sobre o curso",
   tituloResumo: "Seu ponto de partida no curso",
   tituloPlano: "Seu caminho no curso",
+  aprofundamento: "ia",
   dimensoes: [
     {
       key: "experiencia",
@@ -429,7 +430,7 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
         titulo: "Primeiros Passos de IA para Empreendedores",
         texto:
           "O curso foi feito pra quem está exatamente onde você está: duas manhãs presenciais, sábado 30 e domingo 31/01, das 9h ao meio-dia, mais 4h online. Sem programação, só com planos gratuitos, começando do zero no sábado.",
-        botao: "Garantir minha vaga",
+        botao: "Conhecer o curso",
         href: CURSO,
       },
     },
@@ -456,7 +457,7 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
         titulo: "Primeiros Passos de IA para Empreendedores",
         texto:
           "No curso, o seu ponto de virada está no Método RECEITA, no sábado 30/01, e no conteúdo, atendimento e orçamento do domingo 31/01. São duas manhãs presenciais, das 9h ao meio-dia, mais 4h online.",
-        botao: "Garantir minha vaga",
+        botao: "Conhecer o curso",
         href: CURSO,
       },
     },
@@ -483,7 +484,7 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
         titulo: "Primeiros Passos de IA para Empreendedores",
         texto:
           "O conteúdo mais denso do curso está no domingo 31/01 (conteúdo, atendimento, orçamento e plano da semana) e na parte online (automação e assistentes). O sábado 30/01 serve de revisão rápida e de base pros seus prompts fixos.",
-        botao: "Garantir minha vaga",
+        botao: "Conhecer o curso",
         href: CURSO,
       },
     },
@@ -502,7 +503,7 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
         "Escolha um processo que se repete no seu negócio e desenhe uma solução com IA: o gatilho, os passos, os dados envolvidos, quem confere e como você vai medir.",
       plano: [
         { semana: "Antes do curso", foco: "Escolher o processo com mais ganho e menos risco", onde: "Em casa" },
-        { semana: "Sábado 30/01", foco: "Prompts fixos da equipe, documentados junto com os POPs", onde: "Presencial 1 · 9h ao meio-dia" },
+        { semana: "Sábado 30/01", foco: "Prompts fixos do negócio, documentados junto com os POPs", onde: "Presencial 1 · 9h ao meio-dia" },
         { semana: "Domingo 31/01", foco: "Atendimento e orçamento padronizados com IA", onde: "Presencial 2 · 9h ao meio-dia" },
         { semana: "Online", foco: "Assistente ou automação com ponto de conferência humana", onde: "4h online" },
       ],
@@ -511,7 +512,7 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
         titulo: "O curso presencial e, depois, consultoria",
         texto:
           "No curso você sai com os assistentes e automações da parte online montados pro seu negócio, e troca com outros empreendedores da região. Se quiser levar IA pra todos os processos da empresa, a gente também conversa sobre consultoria.",
-        botao: "Garantir minha vaga",
+        botao: "Conhecer o curso",
         href: CURSO,
         extraWhatsapp: {
           botao: "Falar sobre consultoria",

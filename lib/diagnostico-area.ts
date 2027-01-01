@@ -85,6 +85,33 @@ export type DestinoArea =
       extra?: { botao: string; href: string };
     };
 
+/** Resposta de cada pergunta, pela `key`: índice da opção, texto e pontos. */
+export type RespostasPorChave = Record<string, { idx: number; lab: string; pts?: number }>;
+
+/**
+ * Resultado aprofundado (hoje só no Diagnóstico de IA): conteúdo fixo,
+ * montado a partir das respostas, que entrega valor antes do convite ao curso.
+ */
+export type Aprofundamento = {
+  /** O que a nota de cada competência significa pro negócio. */
+  raiox: { titulo: string; nota: string; nivel: string; texto: string }[];
+  /** Cuidado específico pra quem errou as perguntas de dados. */
+  seguranca?: { titulo: string; texto: string; passos: string[] };
+  /** Ação curta pra fazer hoje. */
+  acao: { titulo: string; passos: string[] };
+  /** Prompts prontos pra copiar. */
+  prompts: { titulo: string; texto: string }[];
+  /** Modelo de POP, pra quem ainda não tem passo a passo escrito. */
+  pop?: {
+    titulo: string;
+    intro: string;
+    linhas: { rotulo: string; texto: string }[];
+    passos: string[];
+    conferir: string;
+    comando: string;
+  };
+};
+
 export type NivelArea = {
   id: string;
   nome: string;
@@ -141,6 +168,13 @@ export type DiagnosticoArea = {
   tituloPlano?: string;
   /** Título do resumo das perguntas com `campo`. Padrão: "Seu ponto de partida". */
   tituloResumo?: string;
+  /**
+   * Qual montador de resultado aprofundado usar (ver `APROFUNDAR` em
+   * `components/diagnostico-area/QuizArea.tsx`). É um nome, não uma função,
+   * porque a config vai da página (servidor) pro quiz (cliente). Sem ele, o
+   * resultado fica no formato enxuto.
+   */
+  aprofundamento?: "ia";
   /** Aviso extra se a pessoa tirar 0 numa destas perguntas. */
   alerta?: { perguntas: string[]; titulo: string; destaque: string; texto: string };
 };
@@ -161,6 +195,8 @@ export type ResultadoArea = {
   campos: { campo: string; rotulo: string; resposta: string }[];
   /** Recados (`aviso`) das opções escolhidas. */
   avisos: string[];
+  /** Cada resposta pela `key` da pergunta. */
+  porChave: RespostasPorChave;
 };
 
 const pontua = (q: PerguntaArea) => q.pontua !== false;
@@ -220,11 +256,18 @@ export function calcularArea(cfg: DiagnosticoArea, respostas: number[]): Resulta
   const avisos = cfg.perguntas
     .map((q, i) => q.opcoes[respostas[i]]?.aviso)
     .filter((a): a is string => Boolean(a));
+  const porChave: RespostasPorChave = Object.fromEntries(
+    cfg.perguntas
+      .map((q, i) => [q, respostas[i]] as const)
+      .filter(([q, idx]) => q.opcoes[idx])
+      .map(([q, idx]) => [q.key, { idx, lab: q.opcoes[idx].lab, pts: q.opcoes[idx].pts }]),
+  );
   return {
     total,
     max,
     nivel,
     campos,
+    porChave,
     avisos,
     barrado: nivel !== naFaixa,
     dims,
