@@ -1,31 +1,27 @@
 /**
  * Diagnóstico de IA da Ousadia (`/diagnostico/ia`).
  *
- * Versão 3 (01/01/2027), pedida pelo usuário para o curso presencial
- * "Primeiros Passos de IA para Empreendedores" (sábado 30 e domingo
- * 31/01/2027, das 9h ao meio-dia, mais 4h online):
- * - 12 perguntas. 3 sem ponto sobre o negócio (se tem negócio e o tamanho,
- *   o segmento e o que mais quer resolver hoje), 8 com ponto em 4
- *   competências e 1 sem ponto sobre a dificuldade.
- * - A competência "Produtividade" deu lugar a "Processos do negócio": as
- *   perguntas medem se as tarefas têm passo a passo escrito (POP, processo
- *   operacional padrão) e se o atendimento tem respostas prontas. IA acelera
- *   processo, não cria processo.
- * - Negócio e segmento viram colunas próprias (`negocio`, `segmento`) na
- *   planilha e no CRM, pra montar a turma. O que a pessoa quer resolver segue
- *   na coluna `objetivo`.
- * - O resultado leva todos os níveis ao curso presencial. O plano deixou de
- *   ser de 4 semanas: é o caminho no curso (antes, sábado, domingo, online).
- *   O Estrategista ganha um segundo botão pra conversar sobre consultoria.
+ * Versão 5 (01/01/2027), pedida pelo usuário para alinhar a imersão
+ * "Primeiros Passos de IA para Empreendedores" (encontro 0 online, sábado 30
+ * e domingo 31/01/2027 das 9h ao meio-dia, e dois encontros online):
+ * - 10 perguntas, sem "certo ou errado": se tem negócio, a área, se o negócio
+ *   anda sem a pessoa (POP), como ela usa IA hoje (frequência, quais IAs, como
+ *   conversa, o que já fez, que tipo de pedido já montou), o que precisa sair
+ *   sabendo no domingo (até 3) e, com as palavras dela, o que faria os dois
+ *   dias valerem a pena.
+ * - Caixas de seleção (`tipo: "varias"`) e uma pergunta aberta obrigatória.
+ * - O nível sai de 5 perguntas (3, 4, 6, 7 e 8) em 3 competências.
+ * - Cada resposta vira uma coluna própria (`campo`) na planilha, no e-mail de
+ *   aviso e no CRM. O cadastro pede escolaridade (obrigatória) e o nome é
+ *   opcional.
+ * - O curso não promete mais conteúdo pra redes: sábado é a IA como consultora
+ *   (documento-base, diagnóstico, o problema que vale resolver primeiro) e
+ *   domingo é atendimento, orçamento e a tarefa que mais se repete.
  *
- * Conteúdo amarrado à página do curso (`app/escola/ia-para-iniciantes`) e ao
- * PPC (`lib/PPC/PPC - IA Para Iniciantes.md`): o exemplo da LGPD é o da aula
- * 1.2 e o pedido da açaiteria segue o Método RECEITA.
- *
- * Planilha: `docs/apps-script/diagnostico-ia-google-sheets.gs` (versão 4,
- * grava numa aba nova, "IA 2027", com as colunas novas).
+ * Planilha: `docs/apps-script/diagnostico-ia-google-sheets.gs` (versão 5,
+ * grava na aba "Diagnóstico IA 2027").
  */
-import type { DiagnosticoArea } from "@/lib/diagnostico-area";
+import type { DiagnosticoArea, NivelArea } from "@/lib/diagnostico-area";
 import { SHEET_ENDPOINT_DIAGNOSTICO_IA } from "@/lib/site";
 
 const CURSO = "/escola/ia-para-iniciantes";
@@ -33,13 +29,27 @@ const CURSO = "/escola/ia-para-iniciantes";
 const SEM_NEGOCIO =
   "O curso usa o seu negócio como exemplo em cada exercício. Se você ainda não tem um, leve o negócio onde trabalha, o de alguém da família ou a ideia que você quer tirar do papel.";
 
+const ONDE = {
+  antes: "Online · 1h, antes do sábado",
+  sab: "Presencial · 9h ao meio-dia",
+  dom: "Presencial · 9h ao meio-dia",
+  online: "Online · 3h em 2 encontros",
+};
+
+const plano = (antes: string, sab: string, dom: string, online: string): NivelArea["plano"] => [
+  { semana: "Preparação", foco: antes, onde: ONDE.antes },
+  { semana: "Sábado 30/01", foco: sab, onde: ONDE.sab },
+  { semana: "Domingo 31/01", foco: dom, onde: ONDE.dom },
+  { semana: "Depois", foco: online, onde: ONDE.online },
+];
+
 export const DIAGNOSTICO_IA: DiagnosticoArea = {
   teste: "ia",
   endpoint: SHEET_ENDPOINT_DIAGNOSTICO_IA,
   nome: "Diagnóstico de IA da Ousadia",
   rotuloResultado: "o nível de IA do seu negócio",
   intro:
-    "Responda 12 perguntas e descubra como a Inteligência Artificial pode trabalhar no seu negócio: o que você já faz, o quanto seus processos estão prontos pra IA e por onde começar. Algumas perguntas são situações do dia a dia: não tem pegadinha, responda o que você faria.",
+    "Responda 10 perguntas sobre o seu negócio e o seu jeito de usar IA hoje. Nas caixas de seleção, marque tudo o que vale pra você: não tem resposta certa nem errada.",
   dado: {
     texto:
       "Em 2025, 32% dos usuários de internet no Brasil, cerca de 50 milhões de pessoas, já tinham usado IA generativa.",
@@ -49,28 +59,31 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
   comoFunciona: [
     {
       k: "01",
-      t: "12 perguntas",
-      d: "Sobre o seu negócio, o seu uso de IA e algumas situações práticas. Leva uns 3 minutos.",
+      t: "10 perguntas",
+      d: "Sobre o seu negócio, como você usa IA hoje e o que quer da imersão. Leva uns 3 minutos.",
     },
     {
       k: "02",
       t: "Seu painel",
-      d: "Seu nível, um gráfico das 4 competências e o que mais trava o seu negócio.",
+      d: "Seu nível e um gráfico das 3 competências que o curso trabalha.",
     },
     {
       k: "03",
       t: "Seu caminho",
-      d: "Uma missão pra fazer hoje e o que resolver em cada encontro do curso.",
+      d: "Uma ação pra hoje, prompts prontos pro seu negócio e o que resolver em cada encontro.",
     },
   ],
   textoBotaoInicio: "Quero fazer o diagnóstico",
   textoCaptura:
-    "Com esses dados a gente entende quem está chegando na IA e prepara o curso pro seu tipo de negócio. O resultado aparece aqui na hora.",
+    "Com esses dados a gente entende quem está chegando na IA e prepara a imersão pro seu tipo de negócio. O resultado aparece aqui na hora.",
   textoConsentimento: "conteúdos sobre IA e sobre o curso",
   tituloResumo: "Seu ponto de partida no curso",
   tituloPlano: "Seu caminho no curso",
+  tituloObjetivo: "O que você quer sair sabendo",
   aprofundamento: "ia",
   duracao: "~3 minutos",
+  nomeOpcional: true,
+  pedeEscolaridade: true,
   dimensoes: [
     {
       key: "experiencia",
@@ -87,22 +100,15 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
         "Aprender a pedir: dar contexto, objetivo, formato e um exemplo, e ajustar a resposta sem recomeçar.",
     },
     {
-      key: "critico",
-      nome: "Senso crítico e segurança",
-      curto: "Senso crítico",
-      prioridade:
-        "Conferir fatos, números e leis na fonte original e nunca colar dados pessoais seus ou de clientes.",
-    },
-    {
       key: "processos",
       nome: "Processos do negócio",
       curto: "Processos",
       prioridade:
-        "Escrever o passo a passo (POP) das 3 tarefas que mais se repetem antes de pedir pra IA automatizar qualquer coisa. IA acelera processo, não cria processo.",
+        "Escrever o passo a passo (POP) das tarefas que mais se repetem antes de pedir pra IA automatizar qualquer coisa. IA acelera processo, não cria processo.",
     },
   ],
   perguntas: [
-    /* ---------------- Seu negócio (sem ponto) ---------------- */
+    /* ---------------- Você e o seu negócio ---------------- */
     {
       key: "negocio",
       pontua: false,
@@ -111,7 +117,7 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
       fixa: true,
       tema: "Seu negócio",
       titulo: "Qual destas frases descreve você hoje?",
-      dica: "As 3 primeiras perguntas não valem ponto: servem pra preparar o curso pro seu negócio.",
+      dica: "As 2 primeiras perguntas não valem ponto: servem pra preparar o curso pro seu negócio.",
       opcoes: [
         { lab: "Tenho um negócio e trabalho sozinho(a)" },
         { lab: "Tenho um negócio com 2 a 5 pessoas" },
@@ -140,271 +146,216 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
       ],
     },
     {
+      key: "semana",
+      dim: "processos",
+      campo: "semana_fora",
+      rotuloResumo: "Uma semana sem você",
+      ocultarNoResumo: true,
+      fixa: true,
+      tema: "Seu negócio",
+      titulo: "Se você ficasse uma semana fora, o que aconteceria com o negócio?",
+      opcoes: [
+        { lab: "Pararia: quase tudo depende de mim", pts: 0 },
+        { lab: "Alguém faria do jeito que lembra", pts: 1 },
+        { lab: "Algumas tarefas têm passo a passo escrito", pts: 2 },
+        { lab: "As principais tarefas têm POP escrito e atualizado", pts: 3 },
+      ],
+    },
+
+    /* ---------------- Como você usa IA hoje ---------------- */
+    {
+      key: "frequencia",
+      dim: "experiencia",
+      campo: "frequencia",
+      rotuloResumo: "Uso de IA",
+      ocultarNoResumo: true,
+      fixa: true,
+      tema: "Seu uso de IA",
+      titulo: "Com que frequência você usa IA?",
+      opcoes: [
+        { lab: "Nunca usei", pts: 0 },
+        { lab: "Testei poucas vezes", pts: 0 },
+        { lab: "Uso de vez em quando", pts: 1 },
+        { lab: "Uso toda semana", pts: 2 },
+        { lab: "Uso todo dia", pts: 3 },
+      ],
+    },
+    {
+      key: "ias",
+      pontua: false,
+      tipo: "varias",
+      campo: "ias_usadas",
+      rotuloResumo: "IAs que já usou",
+      ocultarNoResumo: true,
+      fixa: true,
+      tema: "Seu uso de IA",
+      titulo: "Quais IAs você já usou?",
+      opcoes: [
+        { lab: "ChatGPT" },
+        { lab: "Gemini" },
+        { lab: "Claude" },
+        { lab: "Copilot" },
+        { lab: "Meta AI (no WhatsApp ou no Instagram)" },
+        { lab: "IA de imagem (Canva, Midjourney ou outra)" },
+        { lab: "Outra" },
+        { lab: "Nenhuma ainda", exclusiva: true },
+      ],
+    },
+    {
+      key: "conversa",
+      dim: "comunicacao",
+      tipo: "varias",
+      teto: 3,
+      campo: "como_conversa",
+      rotuloResumo: "Como conversa com a IA",
+      ocultarNoResumo: true,
+      fixa: true,
+      tema: "Seu uso de IA",
+      titulo: "Como você costuma falar com a IA?",
+      opcoes: [
+        { id: "google", lab: "Como no Google: escrevo poucas palavras", pts: 0 },
+        { id: "completo", lab: "Escrevo um pedido completo, explicando o contexto", pts: 1 },
+        { id: "ajusta", lab: "Converso e vou ajustando até ficar bom", pts: 1 },
+        { id: "audio", lab: "Mando áudio", pts: 1 },
+        { id: "arquivo", lab: "Mando foto, print ou arquivo", pts: 1 },
+        { id: "pronto", lab: "Uso prompt pronto que peguei na internet", pts: 0 },
+        { id: "nunca", lab: "Ainda não converso com IA", pts: 0, exclusiva: true },
+      ],
+    },
+    {
+      key: "usos",
+      dim: "experiencia",
+      tipo: "varias",
+      teto: 3,
+      campo: "ja_fez",
+      rotuloResumo: "O que já fez com IA",
+      ocultarNoResumo: true,
+      fixa: true,
+      tema: "Seu uso de IA",
+      titulo: "O que você já fez com IA?",
+      opcoes: [
+        { lab: "Textos e legendas", pts: 1 },
+        { lab: "Ideias de post e de conteúdo", pts: 1 },
+        { lab: "Respostas para clientes", pts: 1 },
+        { lab: "Orçamento ou proposta", pts: 1 },
+        { lab: "Imagens ou artes", pts: 1 },
+        { lab: "Roteiro de vídeo", pts: 1 },
+        { lab: "Planilhas e contas", pts: 1 },
+        { lab: "Resumo de documentos, áudios ou reuniões", pts: 1 },
+        { lab: "Estudar ou tirar dúvidas", pts: 1 },
+        { lab: "Uma automação ou um assistente", pts: 2 },
+        { lab: "Nada ainda", pts: 0, exclusiva: true },
+      ],
+    },
+    {
+      key: "prompt",
+      dim: "comunicacao",
+      tipo: "varias",
+      teto: 3,
+      campo: "tipo_prompt",
+      rotuloResumo: "Pedidos que já montou",
+      ocultarNoResumo: true,
+      fixa: true,
+      tema: "Seu uso de IA",
+      titulo: "Que tipo de pedido (prompt) você já montou?",
+      opcoes: [
+        { lab: "Só perguntas soltas", pts: 0 },
+        { lab: "Dei um papel pra IA (\"aja como…\")", pts: 1 },
+        { lab: "Expliquei quem é meu cliente e meu negócio", pts: 1 },
+        { lab: "Mostrei um exemplo do que eu queria", pts: 1 },
+        { lab: "Pedi um formato (lista, tabela, tamanho)", pts: 1 },
+        { lab: "Tenho prompts salvos que uso de novo", pts: 1 },
+        { lab: "Criei um assistente ou GPT personalizado", pts: 2 },
+        { lab: "Nunca montei um prompt", pts: 0, exclusiva: true },
+      ],
+    },
+
+    /* ---------------- A imersão ---------------- */
+    {
       key: "objetivo",
       pontua: false,
       papel: "objetivo",
+      tipo: "varias",
+      maxEscolhas: 3,
+      campo: "sair_sabendo",
+      rotuloResumo: "Sair sabendo",
+      ocultarNoResumo: true,
       fixa: true,
-      tema: "O que resolver",
-      titulo: "Se a IA pudesse resolver uma coisa no seu negócio hoje, qual seria?",
-      dica: "Escolha a que mais pesa no seu dia a dia.",
+      tema: "A imersão",
+      titulo: "No domingo (31/01), no fim da imersão, o que você precisa saber fazer pra ter valido a pena?",
       opcoes: [
         {
-          lab: "Postar com frequência sem perder horas",
+          id: "consultor",
+          lab: "Fazer o diagnóstico do meu negócio com a IA e saber o que resolver primeiro",
           noCurso:
-            "No domingo (31/01) você monta o calendário de posts do mês do seu negócio e sai com ele pronto.",
-          oportunidades: [
-            "Ter 30 ideias de conteúdo e escolher as 5 que têm a cara do seu negócio.",
-            "Transformar uma história real do negócio em roteiro de vídeo curto.",
-            "Planejar o mês inteiro numa tarde.",
-          ],
-          comando:
-            "Tenho [seu negócio] em [sua cidade], pra [seu público]. Dê 30 ideias de conteúdo pro Instagram: 10 informativas, 10 de bastidores e 10 divertidas. Evite ideias que serviriam pra qualquer negócio.",
+            "No sábado (30/01) a IA entrevista você, monta o documento-base do negócio, faz o diagnóstico e ajuda a escolher o problema que vale resolver primeiro.",
         },
         {
-          lab: "Responder clientes no WhatsApp mais rápido",
+          id: "pedidos",
+          lab: "Escrever pedidos que dão resposta boa de primeira",
           noCurso:
-            "No domingo (31/01) você escreve as respostas prontas pro que o cliente mais pergunta e um roteiro de atendimento.",
-          oportunidades: [
-            "Respostas prontas pras 10 perguntas que você mais recebe.",
-            "Um roteiro de atendimento que qualquer pessoa da equipe consegue seguir.",
-            "Etiquetas e respostas rápidas no WhatsApp Business.",
-          ],
-          comando:
-            "Estas são as perguntas que mais recebo no meu negócio: [lista]. Escreva respostas de até 3 linhas pro WhatsApp, em tom cordial. Onde houver preço, prazo ou garantia, escreva [preencher] em vez de inventar.",
+            "No sábado (30/01) você aprende o Método RECEITA com um exemplo real do seu negócio.",
         },
         {
-          lab: "Fazer orçamento e proposta em minutos",
+          id: "atendimento",
+          lab: "Responder clientes no WhatsApp com respostas prontas",
           noCurso:
-            "No domingo (31/01) você monta o seu modelo de orçamento e proposta com a IA e testa com um pedido real.",
-          oportunidades: [
-            "Um modelo de orçamento com o que entra, o que fica de fora e o prazo.",
-            "Propostas claras, com valor e prazo conferidos por você.",
-            "Respostas prontas pras objeções de preço.",
-          ],
-          comando:
-            "Tenho [seu negócio]. Monte um modelo de orçamento pro WhatsApp com: o que está incluído, o que não está, prazo, forma de pagamento e validade. Deixe [preço] e [prazo] pra eu preencher e não invente valores.",
+            "No domingo (31/01) você escreve as respostas pro que o cliente mais pergunta e um roteiro de atendimento.",
         },
         {
-          lab: "Organizar a rotina e as tarefas da semana",
+          id: "orcamento",
+          lab: "Fazer orçamento e proposta com a IA",
           noCurso:
-            "No domingo (31/01) você sai com o plano da semana do seu negócio numa página só.",
-          oportunidades: [
-            "Transformar a lista de pendências numa agenda com prioridades.",
-            "Escrever mensagens difíceis em minutos, no tom certo.",
-            "Resumir documentos longos pra quem tem pressa.",
-          ],
-          comando:
-            "Esta é a minha lista de pendências da semana: [cole a lista]. Classifique em urgente e importante, em tabela, e distribua o que é importante nos meus horários livres: [seus horários]. No máximo 3 blocos por dia.",
+            "No domingo (31/01) você monta o seu modelo de orçamento a partir do documento-base.",
         },
         {
-          lab: "Colocar no papel o passo a passo da equipe (POP)",
+          id: "tarefa",
+          lab: "Tirar do improviso a tarefa que mais se repete",
           noCurso:
-            "No sábado (30/01), com o Método RECEITA, você pode usar um dos seus prompts pra escrever o primeiro POP do seu negócio.",
-          oportunidades: [
-            "Escrever o POP das 3 tarefas que mais se repetem.",
-            "Transformar um áudio explicando a tarefa num passo a passo organizado.",
-            "Fazer uma lista de conferência pra equipe seguir no dia a dia.",
-          ],
-          comando:
-            "Vou explicar como fazemos [tarefa] no meu negócio: [explique do seu jeito]. Transforme isso num POP (procedimento operacional padrão) com objetivo, quem faz, material, passo a passo numerado e o que conferir no fim. Onde faltar informação, escreva [preencher].",
+            "No domingo (31/01) você mede quanto tempo a tarefa leva hoje e monta o passo a passo dela com a IA.",
         },
         {
-          lab: "Vender mais e atrair clientes novos",
+          id: "assistente",
+          lab: "Ter um assistente do negócio funcionando",
           noCurso:
-            "O domingo (31/01) é o encontro \"IA que vende\": conteúdo, atendimento e orçamento trabalhando juntos.",
-          oportunidades: [
-            "Entender o que o seu cliente pergunta antes de comprar.",
-            "Planejar uma campanha de 2 semanas com objetivo e forma de medir.",
-            "Chamar de volta quem pediu orçamento e sumiu.",
-          ],
-          comando:
-            "Tenho [seu negócio] em [sua cidade]. Planeje uma campanha de 2 semanas pra [objetivo, ex.: vender mais no fim de semana], com o que postar, o que mandar no WhatsApp e como eu vou saber se funcionou.",
+            "Nos encontros online você monta o assistente do negócio, carregado com o documento-base e testado com perguntas reais.",
         },
         {
-          lab: "Criar uma automação ou um assistente",
+          id: "automacao",
+          lab: "Criar uma automação simples, sem código",
           noCurso:
-            "Na parte online você monta uma automação simples ou um assistente personalizado, sem código.",
-          oportunidades: [
-            "Criar um assistente com instruções fixas pra uma tarefa só.",
-            "Ligar um formulário a uma planilha e a um aviso por e-mail, sem programar.",
-            "Desenhar o fluxo antes: gatilho, passos, dados e quem confere.",
-          ],
-          comando:
-            "Estas são tarefas repetitivas do meu negócio: [lista]. Para cada uma, avalie se é frequente, se segue os mesmos passos, se os dados já são digitais e se o erro é barato. Sugira como automatizar as 2 melhores com ferramentas gratuitas e sem código.",
-        },
-      ],
-    },
-
-    /* ---------------- Experiência e uso ---------------- */
-    {
-      key: "e1",
-      dim: "experiencia",
-      tema: "Experiência",
-      titulo: "Qual destas frases descreve melhor a sua experiência com IA hoje?",
-      opcoes: [
-        { lab: "Nunca usei ou testei só uma vez", pts: 0 },
-        { lab: "Uso de vez em quando, por curiosidade", pts: 1 },
-        { lab: "Uso toda semana pra estudar ou trabalhar", pts: 2 },
-        { lab: "Uso todo dia, em tarefas bem diferentes", pts: 3 },
-      ],
-    },
-    {
-      key: "e2",
-      dim: "experiencia",
-      tema: "Experiência",
-      titulo: "Como a IA entra na rotina do seu negócio ou trabalho?",
-      opcoes: [
-        { lab: "Ainda não faz parte da minha rotina", pts: 0 },
-        { lab: "Uso quando lembro ou quando aperta o prazo", pts: 1 },
-        { lab: "Uso nas tarefas que repito toda semana", pts: 2 },
-        { lab: "Tenho um jeito fixo de usar e reviso tudo", pts: 3 },
-      ],
-    },
-
-    /* ---------------- Comunicação com a IA ---------------- */
-    {
-      key: "c1",
-      dim: "comunicacao",
-      tema: "Comunicação",
-      titulo:
-        "Você quer ideias de post pra uma açaiteria. Qual destes pedidos dá a melhor resposta?",
-      dica: "Leia os quatro com calma. Não precisa ter usado IA pra responder.",
-      opcoes: [
-        {
-          lab: "“Você é o maior gênio do marketing do mundo. Crie posts incríveis e virais de açaí que façam todo mundo comprar.”",
-          pts: 1,
+            "Nos encontros online você monta uma automação simples, como um formulário que cai numa planilha.",
         },
         {
-          lab: "“Faça vários posts sobre açaí pro Instagram da minha loja, bem criativos, modernos, bonitos e chamativos, por favor.”",
-          pts: 0,
+          id: "seguranca",
+          lab: "Usar IA com segurança, sem expor dados",
+          noCurso:
+            "No sábado (30/01) você aprende o que nunca colar na IA e a conferir o que ela diz antes de mandar pro cliente.",
         },
         {
-          lab: "“Tenho uma açaiteria em Altamira (PA). Crie 5 ideias de post pro Instagram que façam famílias pedirem no fim de semana.”",
-          pts: 2,
+          id: "celular",
+          lab: "Usar a IA no celular, no dia a dia",
+          noCurso:
+            "O curso inteiro é feito no celular, com os aplicativos gratuitos das IAs.",
         },
         {
-          lab: "“Tenho uma açaiteria em Altamira (PA). Quero 5 ideias de post pra atrair famílias, em tabela: ideia, legenda e foto.”",
-          pts: 3,
+          id: "equipe",
+          lab: "Ensinar minha equipe a usar",
+          noCurso:
+            "Nos encontros online você escreve a rotina de uso: quando usar, quem revisa e onde guardar os modelos.",
         },
       ],
     },
     {
-      key: "c2",
-      dim: "comunicacao",
-      tema: "Comunicação",
-      titulo:
-        "A resposta da IA veio genérica e comprida demais. Qual destes pedidos de ajuste funciona melhor?",
-      opcoes: [
-        { lab: "“Não ficou bom. Melhore a resposta e tente de novo.”", pts: 0 },
-        { lab: "“Faça outra vez, mais criativo e mais profissional.”", pts: 1 },
-        { lab: "“Deixe mais curto e use uma linguagem mais simples.”", pts: 2 },
-        { lab: "“Corte pra 3 linhas, tire o tom formal e cite o bairro.”", pts: 3 },
-      ],
-    },
-
-    /* ---------------- Senso crítico e segurança ---------------- */
-    {
-      key: "k1",
-      dim: "critico",
-      tema: "Senso crítico",
-      titulo: "Você perguntou sobre proteção de dados e a IA respondeu isto. O que você faz?",
-      contexto: {
-        rotulo: "Resposta da IA",
-        texto:
-          "“A LGPD foi aprovada em 2005, e quem fiscaliza o cumprimento dela no Brasil é o Procon.”",
-      },
-      opcoes: [
-        { lab: "Uso a informação: ela veio clara e segura", pts: 0 },
-        { lab: "Pergunto pra própria IA se ela tem certeza", pts: 1 },
-        { lab: "Confiro num site oficial antes de usar", pts: 2 },
-        { lab: "Desconfio: a lei é de 2018 e quem fiscaliza é a ANPD", pts: 3 },
-      ],
-    },
-    {
-      key: "k2",
-      dim: "critico",
-      tema: "Segurança",
-      titulo: "Qual destes você colaria numa IA gratuita pra pedir um resumo?",
-      opcoes: [
-        { lab: "A lista de clientes da loja, com nome e telefone", pts: 0 },
-        { lab: "A ficha de saúde de um cliente, pra entender melhor", pts: 0 },
-        { lab: "O e-mail de um cliente, apagando só o telefone", pts: 1 },
-        { lab: "Um edital público baixado do site da prefeitura", pts: 3 },
-      ],
-    },
-
-    /* ---------------- Processos do negócio ---------------- */
-    {
-      key: "o1",
-      dim: "processos",
-      tema: "Processos",
-      titulo: "Se você ficasse uma semana fora, como as tarefas do dia a dia seriam feitas?",
-      dica: "Pense em atender cliente, fazer pedido, fechar o caixa, postar.",
-      opcoes: [
-        { lab: "Parariam: quase tudo depende de mim", pts: 0 },
-        { lab: "Alguém faria do jeito que lembra", pts: 1 },
-        { lab: "Algumas tarefas têm passo a passo escrito", pts: 2 },
-        { lab: "As principais têm POP escrito e atualizado", pts: 3 },
-      ],
-    },
-    {
-      key: "o2",
-      dim: "processos",
-      tema: "Processos",
-      titulo: "Como você responde às perguntas que todo cliente faz?",
-      opcoes: [
-        { lab: "Respondo cada uma na hora, do zero", pts: 0 },
-        { lab: "Copio de uma conversa antiga", pts: 1 },
-        { lab: "Tenho respostas prontas salvas no celular", pts: 2 },
-        { lab: "Tenho respostas prontas e um roteiro de atendimento", pts: 3 },
-      ],
-    },
-
-    /* ---------------- Dificuldade (sem ponto) ---------------- */
-    {
-      key: "dificuldade",
+      key: "valeu",
       pontua: false,
-      papel: "dificuldade",
-      tema: "Sua dificuldade",
-      titulo: "O que mais te atrapalha a usar IA no seu negócio hoje?",
-      dica: "Esta não vale ponto: serve pra montar o seu resultado.",
-      opcoes: [
-        {
-          lab: "Tenho medo de não conseguir aprender",
-          leitura:
-            "Esse medo é comum e quase nunca é falta de capacidade: é falta de um primeiro passo pequeno e bem guiado. Ninguém aqui precisa saber programar, e a primeira conversa com uma IA leva cinco minutos.",
-        },
-        {
-          lab: "Não sei por onde começar",
-          leitura:
-            "Começar é escolher uma ferramenta só e uma tarefa do seu negócio, real. O resto vem na prática: é por isso que a sua missão abaixo é pra hoje.",
-        },
-        {
-          lab: "Conheço ferramentas, mas uso mal",
-          leitura:
-            "O problema raramente é a ferramenta: é o pedido. Quando você dá contexto, objetivo e formato, a mesma IA entrega uma resposta muito melhor.",
-        },
-        {
-          lab: "Não tenho tempo pra aprender",
-          leitura:
-            "É por isso que o curso cabe em duas manhãs: você aprende fazendo as tarefas do seu próprio negócio e volta pra casa com elas prontas.",
-        },
-        {
-          lab: "Minha equipe não ia saber usar",
-          leitura:
-            "Equipe usa IA quando existe um jeito combinado de fazer. Por isso o passo a passo escrito (POP) vem antes: com ele, a IA vira ferramenta de todo mundo, não só sua.",
-        },
-        {
-          lab: "Não sei se vale o investimento",
-          leitura:
-            "A conta é de tempo: escolha uma tarefa que se repete, meça quanto leva hoje e quanto leva com IA. Os planos gratuitos já bastam pra começar.",
-        },
-        {
-          lab: "Nada me atrapalha no momento",
-          leitura:
-            "Ótimo momento pra evoluir com método: o seu painel mostra onde está a maior margem de crescimento.",
-        },
-      ],
+      tipo: "aberta",
+      campo: "valer_a_pena",
+      rotuloResumo: "Pra valer a pena",
+      tema: "A imersão",
+      titulo: "Com suas palavras: o que precisa acontecer nesses dois dias pra você dizer \"valeu muito a pena\"?",
+      placeholder: "Ex.: sair com as respostas do WhatsApp prontas e saber usar sozinho em casa",
+      opcoes: [],
     },
   ],
   niveis: [
@@ -419,18 +370,18 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
       mensagem:
         "Seu próximo passo é transformar uma ferramenta desconhecida numa aliada do seu negócio, começando por uma tarefa pequena e sua.",
       missao:
-        "Abra uma IA no celular (ChatGPT, Gemini, Claude ou Copilot), cole o comando abaixo e peça pelo menos um ajuste na resposta.",
-      plano: [
-        { semana: "Antes do curso", foco: "Fazer a missão de hoje e anotar 3 tarefas que se repetem no seu negócio", onde: "Em casa" },
-        { semana: "Sábado 30/01", foco: "O que é IA, onde ela erra e como pedir com o Método RECEITA", onde: "Presencial 1 · 9h ao meio-dia" },
-        { semana: "Domingo 31/01", foco: "Posts do mês, respostas do WhatsApp e orçamento do seu negócio", onde: "Presencial 2 · 9h ao meio-dia" },
-        { semana: "Online", foco: "Revisar o seu kit com calma antes de usar com cliente", onde: "4h online" },
-      ],
+        "Abra uma IA no celular (ChatGPT, Gemini, Claude ou Copilot), cole o primeiro prompt abaixo e peça pelo menos um ajuste na resposta.",
+      plano: plano(
+        "Conta criada, aplicativo da IA no celular e um exemplo real do seu negócio",
+        "O básico das IAs, o Método RECEITA e o documento-base do seu negócio",
+        "Respostas do WhatsApp e modelo de orçamento do seu negócio, revisados",
+        "O assistente do negócio e a sua rotina de uso, com revisão do Jackson",
+      ),
       destino: {
         tipo: "curso",
         titulo: "Primeiros Passos de IA para Empreendedores",
         texto:
-          "O curso foi feito pra quem está exatamente onde você está: duas manhãs presenciais, sábado 30 e domingo 31/01, das 9h ao meio-dia, mais 4h online. Sem programação, só com planos gratuitos, começando do zero no sábado.",
+          "O curso foi feito pra quem está exatamente onde você está: começa num encontro online de preparação, segue em duas manhãs presenciais, sábado 30 e domingo 31/01, das 9h ao meio-dia, e fecha com dois encontros online. Sem programação, só no celular e com planos gratuitos.",
         botao: "Conhecer o curso",
         href: CURSO,
       },
@@ -438,7 +389,7 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
     {
       id: "explorador",
       nome: "Explorador",
-      min: 7,
+      min: 4,
       cor: "#f08a24",
       frase: "Eu já uso IA, mas sinto que poderia aproveitar muito mais.",
       descricao:
@@ -447,17 +398,17 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
         "Você já abriu a porta. Agora é aprender a conduzir a IA pra ter respostas melhores e resultados que se repetem no seu negócio.",
       missao:
         "Pegue uma tarefa real desta semana e reescreva o seu pedido com contexto, objetivo, formato e um exemplo. Compare com a resposta que você teria do jeito antigo.",
-      plano: [
-        { semana: "Antes do curso", foco: "Guardar os 3 pedidos que você mais faz pra IA hoje", onde: "Em casa" },
-        { semana: "Sábado 30/01", foco: "Os 7 ingredientes de um bom pedido (RECEITA) e 10 prompts testados no seu negócio", onde: "Presencial 1 · 9h ao meio-dia" },
-        { semana: "Domingo 31/01", foco: "Conteúdo, atendimento e orçamento com IA: o seu ponto de virada", onde: "Presencial 2 · 9h ao meio-dia" },
-        { semana: "Online", foco: "Sua primeira automação simples, sem código", onde: "4h online" },
-      ],
+      plano: plano(
+        "Guardar os 3 pedidos que você mais faz pra IA e trazer um exemplo real",
+        "Método RECEITA nos seus pedidos e o diagnóstico do negócio com a IA",
+        "Atendimento, orçamento e a tarefa que mais se repete: o seu ponto de virada",
+        "O assistente do negócio e uma automação simples, sem código",
+      ),
       destino: {
         tipo: "curso",
         titulo: "Primeiros Passos de IA para Empreendedores",
         texto:
-          "No curso, o seu ponto de virada está no Método RECEITA, no sábado 30/01, e no conteúdo, atendimento e orçamento do domingo 31/01. São duas manhãs presenciais, das 9h ao meio-dia, mais 4h online.",
+          "No curso, o seu ponto de virada está no Método RECEITA e no diagnóstico do negócio, no sábado 30/01, e no atendimento, orçamento e tarefa que mais se repete, no domingo 31/01. São duas manhãs presenciais, das 9h ao meio-dia, mais os encontros online.",
         botao: "Conhecer o curso",
         href: CURSO,
       },
@@ -465,26 +416,26 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
     {
       id: "praticante",
       nome: "Praticante",
-      min: 13,
+      min: 8,
       cor: "#3fa7d6",
       frase: "Eu uso IA no negócio, mas quero transformar isso em resultado.",
       descricao:
-        "Você já aplica IA em tarefas reais e sabe pedir. O desafio agora é sair das tarefas soltas e montar processos: um jeito fixo de fazer, ligado a conteúdo, vendas ou atendimento, com medida de tempo e qualidade.",
+        "Você já aplica IA em tarefas reais e sabe pedir. O desafio agora é sair das tarefas soltas e montar processos: um jeito fixo de fazer, ligado ao atendimento, ao orçamento e à rotina do negócio, com medida de tempo e qualidade.",
       mensagem:
         "Seu próximo salto é transformar habilidade em processo organizado, com resultado que dá pra medir.",
       missao:
         "Faça a mesma tarefa duas vezes esta semana, uma sem IA e outra com. Anote o tempo e a qualidade das duas, contando a revisão.",
-      plano: [
-        { semana: "Antes do curso", foco: "Medir o tempo de 2 tarefas que se repetem, sem IA", onde: "Em casa" },
-        { semana: "Sábado 30/01", foco: "Revisão rápida do Método RECEITA e prompts fixos pro seu negócio", onde: "Presencial 1 · 9h ao meio-dia" },
-        { semana: "Domingo 31/01", foco: "Conteúdo, atendimento, orçamento e plano da semana com IA", onde: "Presencial 2 · 9h ao meio-dia" },
-        { semana: "Online", foco: "Seu primeiro assistente ou automação sem código", onde: "4h online" },
-      ],
+      plano: plano(
+        "Medir quanto tempo leva a tarefa que mais se repete, feita sem IA",
+        "Documento-base, diagnóstico e o problema que vale resolver primeiro",
+        "Atendimento e orçamento padronizados, com revisão em dupla",
+        "O assistente carregado com o documento-base e uma automação",
+      ),
       destino: {
         tipo: "curso",
         titulo: "Primeiros Passos de IA para Empreendedores",
         texto:
-          "O conteúdo mais denso do curso está no domingo 31/01 (conteúdo, atendimento, orçamento e plano da semana) e na parte online (automação e assistentes). O sábado 30/01 serve de revisão rápida e de base pros seus prompts fixos.",
+          "Pra você, o curso rende mais no diagnóstico do sábado 30/01, que define o problema a resolver, no domingo 31/01 (atendimento, orçamento e a tarefa que se repete) e nos encontros online (assistente e automação).",
         botao: "Conhecer o curso",
         href: CURSO,
       },
@@ -492,27 +443,27 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
     {
       id: "estrategista",
       nome: "Estrategista",
-      min: 19,
-      exige: [{ perguntas: ["k1", "k2", "o1", "o2"], min: 2 }],
+      min: 12,
+      exige: [{ perguntas: ["semana", "prompt"], min: 2 }],
       cor: "#b48cf2",
       frase: "Eu já uso IA com eficiência. Agora quero criar soluções e mudar processos.",
       descricao:
-        "Você usa IA em tarefas complexas, confere o que ela entrega, protege dados e tem processos escritos. Pra você, o próximo passo é aplicar IA nos processos do negócio, com assistentes e automações que a equipe inteira usa.",
+        "Você usa IA em tarefas variadas, sabe montar um bom pedido e tem processos escritos. Pra você, o próximo passo é aplicar IA nos processos do negócio, com assistentes e automações que a equipe inteira usa.",
       mensagem:
         "Seu desafio é transformar a IA numa capacidade do seu negócio: soluções próprias, decisões melhores e resultado que aparece no caixa.",
       missao:
         "Escolha um processo que se repete no seu negócio e desenhe uma solução com IA: o gatilho, os passos, os dados envolvidos, quem confere e como você vai medir.",
-      plano: [
-        { semana: "Antes do curso", foco: "Escolher o processo com mais ganho e menos risco", onde: "Em casa" },
-        { semana: "Sábado 30/01", foco: "Prompts fixos do negócio, documentados junto com os POPs", onde: "Presencial 1 · 9h ao meio-dia" },
-        { semana: "Domingo 31/01", foco: "Atendimento e orçamento padronizados com IA", onde: "Presencial 2 · 9h ao meio-dia" },
-        { semana: "Online", foco: "Assistente ou automação com ponto de conferência humana", onde: "4h online" },
-      ],
+      plano: plano(
+        "Escolher o processo com mais ganho e menos risco",
+        "Diagnóstico com a IA como advogada do diabo e plano de 30 dias",
+        "Atendimento e orçamento padronizados, com checklist de revisão",
+        "Assistente e automação com ponto de conferência humana",
+      ),
       destino: {
         tipo: "curso",
         titulo: "O curso presencial e, depois, consultoria",
         texto:
-          "No curso você sai com os assistentes e automações da parte online montados pro seu negócio, e troca com outros empreendedores da região. Se quiser levar IA pra todos os processos da empresa, a gente também conversa sobre consultoria.",
+          "No curso você sai com o documento-base, o diagnóstico e as aplicações do seu negócio revisadas, e monta o assistente e a automação nos encontros online. Se quiser levar IA pra todos os processos da empresa, a gente também conversa sobre consultoria.",
         botao: "Conhecer o curso",
         href: CURSO,
         extraWhatsapp: {
@@ -523,12 +474,4 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
       },
     },
   ],
-  alerta: {
-    perguntas: ["k1", "k2"],
-    titulo: "Atenção antes de tudo",
-    destaque:
-      "A IA pode inventar com toda a confiança, e o que você cola nela sai do seu controle.",
-    texto:
-      "Use o semáforo: pra criar e rascunhar, sinal verde. Fatos, números, leis e saúde, sinal amarelo: confira na fonte original. Decisões sobre pessoas e dados pessoais (CPF, telefone, lista de clientes, fichas de saúde), sinal vermelho: não delegue e não cole.",
-  },
 };

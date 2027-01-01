@@ -14,6 +14,11 @@
  *   parecidos, pra a mais completa não se destacar.
  * - O nível mais alto pode exigir nota mínima em perguntas-chave (`exige`).
  *
+ * Tipos de pergunta (pedido de 01/01/2027 para o Diagnóstico de IA):
+ * `tipo: "unica"` (padrão, uma opção), `"varias"` (caixas de seleção, com
+ * `maxEscolhas` opcional; os pontos das opções marcadas somam até `teto`) e
+ * `"aberta"` (caixa de texto, sem ponto). O Social Media usa só "unica".
+ *
  * Antes do resultado o teste pede nome, e-mail, WhatsApp, profissão e faixa
  * etária e grava tudo na planilha DO PRÓPRIO TESTE (`endpoint` de cada config,
  * um Apps Script por planilha, com aba Painel). As planilhas são separadas
@@ -38,7 +43,14 @@ export type OpcaoArea = {
   noCurso?: string;
   /** Recado que aparece no próximo passo quando esta opção é escolhida. */
   aviso?: string;
+  /** Identificador estável (o resultado aprofundado usa pra escolher conteúdo). */
+  id?: string;
+  /** Nas perguntas "varias": marcar esta desmarca as outras (ex.: "Nenhuma"). */
+  exclusiva?: boolean;
 };
+
+/** unica: índice da opção · varias: índices marcados · aberta: o texto. */
+export type RespostaArea = number | number[] | string;
 
 export type PerguntaArea = {
   key: string;
@@ -61,6 +73,19 @@ export type PerguntaArea = {
   rotuloResumo?: string;
   /** Mantém a ordem das opções (não sorteia). */
   fixa?: boolean;
+  /** "unica" (padrão), "varias" (caixas de seleção) ou "aberta" (texto). */
+  tipo?: "unica" | "varias" | "aberta";
+  /** Só nas "varias": quantas a pessoa pode marcar, no máximo. */
+  maxEscolhas?: number;
+  /** Só nas "varias" que pontuam: teto da soma dos pontos (padrão 3). */
+  teto?: number;
+  /** Pode avançar sem responder (só nas "aberta"). */
+  opcional?: boolean;
+  /** Texto de exemplo da caixa (só nas "aberta"). */
+  placeholder?: string;
+  /** Grava na planilha, mas não aparece no resumo do resultado. */
+  ocultarNoResumo?: boolean;
+  /** Vazio nas perguntas "aberta". */
   opcoes: OpcaoArea[];
 };
 
@@ -85,8 +110,15 @@ export type DestinoArea =
       extra?: { botao: string; href: string };
     };
 
-/** Resposta de cada pergunta, pela `key`: índice da opção, texto e pontos. */
-export type RespostasPorChave = Record<string, { idx: number; lab: string; pts?: number }>;
+/**
+ * Resposta de cada pergunta, pela `key`. `idx`, `lab` e `pts` são da primeira
+ * opção marcada; `idxs`, `labs` e `ids` trazem todas; `texto` é a resposta
+ * aberta. `pts` é a soma já com o teto.
+ */
+export type RespostasPorChave = Record<
+  string,
+  { idx: number; lab: string; pts?: number; idxs: number[]; labs: string[]; ids: string[]; texto?: string }
+>;
 
 /**
  * Resultado aprofundado (hoje só no Diagnóstico de IA): conteúdo fixo,
@@ -101,6 +133,8 @@ export type Aprofundamento = {
   acao: { titulo: string; passos: string[] };
   /** Prompts prontos pra copiar. */
   prompts: { titulo: string; texto: string }[];
+  /** O mesmo pedido escrito como no Google e escrito completo. */
+  comparacao?: { titulo: string; texto: string; antes: string; depois: string };
   /** Modelo de POP, pra quem ainda não tem passo a passo escrito. */
   pop?: {
     titulo: string;
@@ -177,6 +211,12 @@ export type DiagnosticoArea = {
   aprofundamento?: "ia";
   /** Selo de duração na abertura. Sem ele, "~4 minutos". */
   duracao?: string;
+  /** Nome opcional no cadastro. */
+  nomeOpcional?: boolean;
+  /** Pede escolaridade (obrigatória) no cadastro. */
+  pedeEscolaridade?: boolean;
+  /** Título do bloco com as opções da pergunta de `papel: "objetivo"`. */
+  tituloObjetivo?: string;
   /** Aviso extra se a pessoa tirar 0 numa destas perguntas. */
   alerta?: { perguntas: string[]; titulo: string; destaque: string; texto: string };
 };
@@ -193,22 +233,53 @@ export type ResultadoArea = {
   alerta: boolean;
   dificuldade?: OpcaoArea;
   objetivo?: OpcaoArea;
+  /** Todas as opções marcadas na pergunta de objetivo (quando é "varias"). */
+  objetivos: OpcaoArea[];
   /** Respostas das perguntas com `campo`, na ordem do teste. */
-  campos: { campo: string; rotulo: string; resposta: string }[];
+  campos: { campo: string; rotulo: string; resposta: string; resumo: boolean }[];
   /** Recados (`aviso`) das opções escolhidas. */
   avisos: string[];
   /** Cada resposta pela `key` da pergunta. */
   porChave: RespostasPorChave;
 };
 
-const pontua = (q: PerguntaArea) => q.pontua !== false;
-const teto = (q: PerguntaArea) => Math.max(...q.opcoes.map((o) => o.pts ?? 0));
+const tipo = (q: PerguntaArea) => q.tipo ?? "unica";
+const pontua = (q: PerguntaArea) => q.pontua !== false && tipo(q) !== "aberta";
+const teto = (q: PerguntaArea) =>
+  tipo(q) === "varias" ? (q.teto ?? 3) : Math.max(0, ...q.opcoes.map((o) => o.pts ?? 0));
 
-/** respostas: índice da opção escolhida (na ordem original de `opcoes`). */
-export function calcularArea(cfg: DiagnosticoArea, respostas: number[]): ResultadoArea {
-  const pts = cfg.perguntas.map((q, i) =>
-    pontua(q) ? (q.opcoes[respostas[i]]?.pts ?? 0) : 0,
-  );
+/** Índices marcados (na ordem original de `opcoes`). */
+export function escolhidas(q: PerguntaArea, r: RespostaArea | undefined): number[] {
+  if (tipo(q) === "varias") return Array.isArray(r) ? r.filter((k) => q.opcoes[k]) : [];
+  if (tipo(q) === "aberta") return [];
+  return typeof r === "number" && q.opcoes[r] ? [r] : [];
+}
+
+/** Texto da resposta aberta, já sem espaços nas pontas. */
+const textoDe = (q: PerguntaArea, r: RespostaArea | undefined) =>
+  tipo(q) === "aberta" && typeof r === "string" ? r.trim() : "";
+
+/** Pode avançar: escolheu, marcou pelo menos uma ou escreveu (se for obrigatória). */
+export function respondida(q: PerguntaArea, r: RespostaArea | undefined): boolean {
+  if (tipo(q) === "aberta") return Boolean(q.opcional) || textoDe(q, r).length >= 2;
+  return escolhidas(q, r).length > 0;
+}
+
+function pontosDe(q: PerguntaArea, r: RespostaArea | undefined): number {
+  if (!pontua(q)) return 0;
+  const soma = escolhidas(q, r).reduce((a, k) => a + (q.opcoes[k].pts ?? 0), 0);
+  return Math.min(soma, teto(q));
+}
+
+/** Resposta pronta pra planilha: a opção, as opções separadas por "; " ou o texto. */
+function respostaEmTexto(q: PerguntaArea, r: RespostaArea | undefined): string {
+  if (tipo(q) === "aberta") return textoDe(q, r);
+  return escolhidas(q, r).map((k) => q.opcoes[k].lab).join("; ");
+}
+
+/** respostas: uma por pergunta, na ordem de `cfg.perguntas`. */
+export function calcularArea(cfg: DiagnosticoArea, respostas: RespostaArea[]): ResultadoArea {
+  const pts = cfg.perguntas.map((q, i) => pontosDe(q, respostas[i]));
   const ptsDe = (key: string) => {
     const i = cfg.perguntas.findIndex((q) => q.key === key);
     return i >= 0 ? pts[i] : 0;
@@ -242,28 +313,45 @@ export function calcularArea(cfg: DiagnosticoArea, respostas: number[]): Resulta
       return i >= 0 && pts[i] === 0;
     }),
   );
-  const escolha = (papel: PerguntaArea["papel"]) => {
+  const marcadas = (papel: PerguntaArea["papel"]) => {
     const i = cfg.perguntas.findIndex((q) => q.papel === papel);
-    return i >= 0 ? cfg.perguntas[i].opcoes[respostas[i]] : undefined;
+    return i >= 0 ? escolhidas(cfg.perguntas[i], respostas[i]).map((k) => cfg.perguntas[i].opcoes[k]) : [];
   };
 
   const campos = cfg.perguntas
-    .map((q, i) => ({ q, o: q.opcoes[respostas[i]] }))
-    .filter(({ q, o }) => q.campo && o)
-    .map(({ q, o }) => ({
+    .map((q, i) => ({ q, resposta: respostaEmTexto(q, respostas[i]) }))
+    .filter(({ q, resposta }) => q.campo && resposta)
+    .map(({ q, resposta }) => ({
       campo: q.campo as string,
       rotulo: q.rotuloResumo ?? q.tema,
-      resposta: o.lab,
+      resposta,
+      resumo: !q.ocultarNoResumo,
     }));
   const avisos = cfg.perguntas
-    .map((q, i) => q.opcoes[respostas[i]]?.aviso)
+    .flatMap((q, i) => escolhidas(q, respostas[i]).map((k) => q.opcoes[k].aviso))
     .filter((a): a is string => Boolean(a));
   const porChave: RespostasPorChave = Object.fromEntries(
     cfg.perguntas
-      .map((q, i) => [q, respostas[i]] as const)
-      .filter(([q, idx]) => q.opcoes[idx])
-      .map(([q, idx]) => [q.key, { idx, lab: q.opcoes[idx].lab, pts: q.opcoes[idx].pts }]),
+      .map((q, i) => [q, i] as const)
+      .filter(([q, i]) => respondida(q, respostas[i]) && (tipo(q) !== "aberta" || textoDe(q, respostas[i])))
+      .map(([q, i]) => {
+        const ks = escolhidas(q, respostas[i]);
+        const primeira = ks[0] ?? -1;
+        return [
+          q.key,
+          {
+            idx: primeira,
+            lab: primeira >= 0 ? q.opcoes[primeira].lab : textoDe(q, respostas[i]),
+            pts: pontua(q) ? pts[i] : undefined,
+            idxs: ks,
+            labs: ks.map((k) => q.opcoes[k].lab),
+            ids: ks.map((k) => q.opcoes[k].id ?? ""),
+            texto: textoDe(q, respostas[i]) || undefined,
+          },
+        ];
+      }),
   );
+  const objetivos = marcadas("objetivo");
   return {
     total,
     max,
@@ -276,8 +364,9 @@ export function calcularArea(cfg: DiagnosticoArea, respostas: number[]): Resulta
     forte,
     fraca,
     alerta,
-    dificuldade: escolha("dificuldade"),
-    objetivo: escolha("objetivo"),
+    dificuldade: marcadas("dificuldade")[0],
+    objetivo: objetivos[0],
+    objetivos,
   };
 }
 
@@ -334,18 +423,31 @@ export const FAIXAS_ETARIAS = [
   "65 ou mais",
 ];
 
+export const ESCOLARIDADES = [
+  "Ensino fundamental incompleto",
+  "Ensino fundamental completo",
+  "Ensino médio incompleto",
+  "Ensino médio completo",
+  "Curso técnico",
+  "Ensino superior incompleto",
+  "Ensino superior completo",
+  "Pós-graduação",
+];
+
 export type LeadArea = {
   nome: string;
   email: string;
   whatsapp: string;
   profissao: string;
   faixa: string;
+  /** Só nos testes com `pedeEscolaridade`. */
+  escolaridade?: string;
 };
 
 /** As chaves batem com as colunas do teste no `.gs`: chave diferente vira célula vazia. */
 export function payloadPlanilhaArea(
   cfg: DiagnosticoArea,
-  respostas: number[],
+  respostas: RespostaArea[],
   res: ResultadoArea,
   lead: LeadArea,
 ): Record<string, string> {
@@ -357,18 +459,19 @@ export function payloadPlanilhaArea(
     whatsapp: lead.whatsapp,
     profissao: lead.profissao,
     faixa_etaria: lead.faixa,
+    ...(cfg.pedeEscolaridade ? { escolaridade: lead.escolaridade ?? "" } : {}),
     nivel: res.nivel.nome,
     pontos: String(res.total),
     ...pcts,
     ...Object.fromEntries(res.campos.map((c) => [c.campo, c.resposta])),
     dificuldade: res.dificuldade?.lab ?? "",
-    objetivo: res.objetivo?.lab ?? "",
+    objetivo: res.objetivos.map((o) => o.lab).join("; "),
     alerta: res.alerta ? "sim" : "",
     respostas: cfg.perguntas
       .filter(pontua)
       .map((q) => {
         const i = cfg.perguntas.indexOf(q);
-        return `${q.key}: ${q.opcoes[respostas[i]]?.pts ?? ""}`;
+        return `${q.key}: ${respondida(q, respostas[i]) ? pontosDe(q, respostas[i]) : ""}`;
       })
       .join(" | "),
     consentimento: "sim",

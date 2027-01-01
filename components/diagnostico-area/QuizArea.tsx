@@ -19,16 +19,20 @@ import {
   Velocimetro,
 } from "@/components/diagnostico-area/GraficosArea";
 import {
+  ESCOLARIDADES,
   FAIXAS_ETARIAS,
   MENOS_DE_18,
   buscarMedias,
   calcularArea,
+  escolhidas,
   payloadPlanilhaArea,
+  respondida,
   salvarNaPlanilhaArea,
   sortearOrdens,
   type DiagnosticoArea,
   type LeadArea,
   type MediasArea,
+  type RespostaArea,
   type ResultadoArea,
 } from "@/lib/diagnostico-area";
 import { waDiagnostico } from "@/lib/site";
@@ -54,8 +58,8 @@ export function QuizArea({
   const [i, setI] = useState(0);
   // Ordem das opções de cada pergunta, sorteada ao começar o teste.
   const [ordens, setOrdens] = useState<number[][]>([]);
-  // Índice da opção escolhida na ordem ORIGINAL de `opcoes`.
-  const [respostas, setRespostas] = useState<number[]>([]);
+  // Resposta de cada pergunta: índice(s) na ordem ORIGINAL de `opcoes`, ou o texto.
+  const [respostas, setRespostas] = useState<RespostaArea[]>([]);
   const [resultado, setResultado] = useState<ResultadoArea | null>(null);
   const [medias, setMedias] = useState<MediasArea | null>(null);
   const [nome, setNome] = useState("");
@@ -87,7 +91,11 @@ export function QuizArea({
   }, [tela, cfg]);
 
   const q = cfg.perguntas[i];
-  const escolhida = respostas[i];
+  const resp = respostas[i];
+  const tipoQ = q.tipo ?? "unica";
+  const marcadas = escolhidas(q, resp);
+  const pronta = respondida(q, resp);
+  const limite = tipoQ === "varias" ? q.maxEscolhas : undefined;
   const progresso = Math.round((i / cfg.perguntas.length) * 100);
   const ordem = ordens[i] ?? q.opcoes.map((_, k) => k);
 
@@ -97,16 +105,34 @@ export function QuizArea({
     irParaTopo();
   }
 
-  function escolher(k: number) {
+  function responder(valor: RespostaArea) {
     setRespostas((prev) => {
       const nova = [...prev];
-      nova[i] = k;
+      nova[i] = valor;
       return nova;
     });
   }
 
+  function escolher(k: number) {
+    if (tipoQ !== "varias") {
+      responder(k);
+      return;
+    }
+    if (marcadas.includes(k)) {
+      responder(marcadas.filter((m) => m !== k));
+      return;
+    }
+    if (q.opcoes[k].exclusiva) {
+      responder([k]);
+      return;
+    }
+    const semExclusivas = marcadas.filter((m) => !q.opcoes[m].exclusiva);
+    if (limite && semExclusivas.length >= limite) return;
+    responder([...semExclusivas, k]);
+  }
+
   function avancar() {
-    if (escolhida === undefined) return;
+    if (!pronta) return;
     if (i < cfg.perguntas.length - 1) {
       setI(i + 1);
     } else {
@@ -121,6 +147,7 @@ export function QuizArea({
     const dados = new FormData(form);
     const lead: LeadArea = {
       nome: String(dados.get("nome") ?? "").trim(),
+      escolaridade: String(dados.get("escolaridade") ?? ""),
       email: String(dados.get("email") ?? "").trim(),
       whatsapp: String(dados.get("whatsapp") ?? "").trim(),
       profissao: String(dados.get("profissao") ?? "").trim(),
@@ -129,11 +156,12 @@ export function QuizArea({
     const menor = lead.faixa === MENOS_DE_18;
 
     const invalidos: string[] = [];
-    if (lead.nome.length < 2) invalidos.push("nome");
+    if (cfg.nomeOpcional ? lead.nome.length === 1 : lead.nome.length < 2) invalidos.push("nome");
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(lead.email)) invalidos.push("email");
     if (lead.whatsapp.replace(/\D/g, "").length < 10) invalidos.push("whatsapp");
     if (lead.profissao.length < 2) invalidos.push("profissao");
     if (!lead.faixa) invalidos.push("faixa");
+    if (cfg.pedeEscolaridade && !lead.escolaridade) invalidos.push("escolaridade");
     if (!menor && !dados.get("consent")) invalidos.push("consent");
 
     form
@@ -154,7 +182,7 @@ export function QuizArea({
     if (!menor && !caiuNaArmadilha(form)) {
       salvarNaPlanilhaArea(cfg.endpoint, payloadPlanilhaArea(cfg, respostas, res, lead));
     }
-    setNome(lead.nome.split(/\s+/)[0]);
+    setNome(lead.nome ? lead.nome.split(/\s+/)[0] : "");
     setResultado(res);
     setTela("resultado");
     irParaTopo();
@@ -290,36 +318,80 @@ export function QuizArea({
             </div>
           )}
 
-          <div className="mt-7 space-y-3" role="radiogroup" aria-label={q.titulo}>
+          {tipoQ === "varias" && (
+            <p className="mt-5 font-mono text-[11px] uppercase tracking-widest text-rio" aria-live="polite">
+              {limite
+                ? `Marque até ${limite} · ${marcadas.filter((m) => !q.opcoes[m].exclusiva).length} de ${limite}`
+                : "Marque quantas quiser"}
+            </p>
+          )}
+
+          {tipoQ === "aberta" ? (
+            <div className="mt-7">
+              <label htmlFor={id(`q_${q.key}`)} className="sr-only">
+                {q.titulo}
+              </label>
+              <textarea
+                id={id(`q_${q.key}`)}
+                value={typeof resp === "string" ? resp : ""}
+                onChange={(ev) => responder(ev.target.value)}
+                maxLength={600}
+                rows={5}
+                placeholder={q.placeholder}
+                className="w-full rounded-xl border border-input bg-white/[0.03] p-4 text-sm leading-relaxed outline-none focus:border-amarelo"
+              />
+              <p className="mt-2 font-mono text-[11px] text-cinza-ink">
+                {q.opcional ? "Pode pular se preferir." : "Escreva do seu jeito, sem se preocupar com o tamanho."}
+              </p>
+            </div>
+          ) : (
+          <div
+            className="mt-7 space-y-3"
+            role={tipoQ === "varias" ? "group" : "radiogroup"}
+            aria-label={q.titulo}
+          >
             {ordem.map((k) => {
               const o = q.opcoes[k];
-              const sel = escolhida === k;
+              const sel = marcadas.includes(k);
+              const caixa = tipoQ === "varias";
+              const travada =
+                caixa && !sel && !o.exclusiva && Boolean(limite) &&
+                marcadas.filter((m) => !q.opcoes[m].exclusiva).length >= (limite ?? 0);
               return (
                 <button
                   key={`${q.key}-${k}`}
                   type="button"
-                  role="radio"
+                  role={caixa ? "checkbox" : "radio"}
                   aria-checked={sel}
+                  aria-disabled={travada || undefined}
                   onClick={() => escolher(k)}
                   className={`flex w-full items-start gap-4 rounded-xl border p-4 text-left transition-colors ${
                     sel
                       ? "border-amarelo bg-amarelo/10"
-                      : "border-border bg-white/[0.03] hover:border-amarelo/60 hover:bg-white/[0.06]"
+                      : travada
+                        ? "border-border bg-white/[0.02] opacity-50"
+                        : "border-border bg-white/[0.03] hover:border-amarelo/60 hover:bg-white/[0.06]"
                   }`}
                 >
                   <span
-                    className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border-2 ${
-                      sel ? "border-amarelo bg-amarelo" : "border-input"
-                    }`}
+                    className={`mt-0.5 flex size-5 shrink-0 items-center justify-center border-2 ${
+                      caixa ? "rounded-md" : "rounded-full"
+                    } ${sel ? "border-amarelo bg-amarelo" : "border-input"}`}
                     aria-hidden
                   >
-                    {sel && <span className="size-2 rounded-full bg-[#1a0b2e]" />}
+                    {sel &&
+                      (caixa ? (
+                        <Check size={14} strokeWidth={3} className="text-[#1a0b2e]" />
+                      ) : (
+                        <span className="size-2 rounded-full bg-[#1a0b2e]" />
+                      ))}
                   </span>
                   <span className="text-sm leading-relaxed">{o.lab}</span>
                 </button>
               );
             })}
           </div>
+          )}
 
           <div className="mt-9 flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
             <button
@@ -336,7 +408,7 @@ export function QuizArea({
             <button
               type="button"
               className="btn btn-primary"
-              disabled={escolhida === undefined}
+              disabled={!pronta}
               onClick={avancar}
             >
               {i < cfg.perguntas.length - 1 ? "Próxima" : "Ver meu resultado"}{" "}
@@ -359,7 +431,7 @@ export function QuizArea({
           >
             <Armadilha />
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field id={id("nome")} label="Nome" required>
+              <Field id={id("nome")} label={cfg.nomeOpcional ? "Nome (opcional)" : "Nome"} required={!cfg.nomeOpcional}>
                 <Input
                   id={id("nome")}
                   name="nome"
@@ -409,6 +481,20 @@ export function QuizArea({
                   ))}
                 </Select>
               </Field>
+              {cfg.pedeEscolaridade && (
+                <Field id={id("escol")} label="Escolaridade" required>
+                  <Select id={id("escol")} name="escolaridade" defaultValue="">
+                    <option value="" disabled>
+                      Escolha
+                    </option>
+                    {ESCOLARIDADES.map((e) => (
+                      <option key={e} value={e}>
+                        {e}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+              )}
             </div>
 
             <label
@@ -503,6 +589,7 @@ function Resultado({
   const proximo = cfg.niveis[cfg.niveis.indexOf(nivel) + 1];
   const destino = nivel.destino;
   const comando = res.objetivo?.comando;
+  const resumo = res.campos.filter((c) => c.resumo);
   const ap = cfg.aprofundamento
     ? APROFUNDAR[cfg.aprofundamento](res.porChave, res.dims)
     : undefined;
@@ -614,6 +701,27 @@ function Resultado({
                 <p className="text-body mt-3 text-sm">{d.texto}</p>
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {ap?.comparacao && (
+        <div className="card-surface p-7 sm:p-10">
+          <p className="eyebrow">{ap.comparacao.titulo}</p>
+          <p className="text-body mt-3 max-w-2xl text-sm">{ap.comparacao.texto}</p>
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <div className="rounded-xl border border-border bg-white/[0.03] p-5">
+              <p className="font-mono text-[10px] uppercase tracking-widest text-cinza-ink">
+                Como no Google
+              </p>
+              <p className="mt-2 font-mono text-[0.85rem] leading-relaxed">{ap.comparacao.antes}</p>
+            </div>
+            <CaixaComando
+              titulo="Pedido completo"
+              texto={ap.comparacao.depois}
+              copiado={copiado === ap.comparacao.depois}
+              onCopiar={onCopiar}
+            />
           </div>
         </div>
       )}
@@ -785,12 +893,12 @@ function Resultado({
       )}
 
       {/* Ponto de partida: respostas das perguntas com `campo` + o que quer resolver */}
-      {(res.campos.length > 0 || res.objetivo?.noCurso) && (
+      {(resumo.length > 0 || res.objetivo?.noCurso) && (
         <div className="card-surface p-7 sm:p-10">
           <p className="eyebrow">{cfg.tituloResumo ?? "Seu ponto de partida"}</p>
-          {res.campos.length > 0 && (
+          {resumo.length > 0 && (
             <dl className="mt-6 grid gap-3 sm:grid-cols-2">
-              {res.campos.map((c) => (
+              {resumo.map((c) => (
                 <div
                   key={c.campo}
                   className="rounded-xl border border-border bg-white/[0.03] p-4"
@@ -806,10 +914,16 @@ function Resultado({
           {res.objetivo?.noCurso && (
             <div className="mt-6 border-l-2 border-amarelo pl-4">
               <p className="font-mono text-[10px] uppercase tracking-widest text-cinza-ink">
-                O que você quer resolver
+                {cfg.tituloObjetivo ?? "O que você quer resolver"}
               </p>
-              <p className="font-display mt-1.5 text-lg">{res.objetivo.lab}</p>
-              <p className="text-body mt-2 text-sm">{res.objetivo.noCurso}</p>
+              <ul className="mt-1.5 space-y-4">
+                {res.objetivos.map((o) => (
+                  <li key={o.lab}>
+                    <p className="font-display text-lg">{o.lab}</p>
+                    {o.noCurso && <p className="text-body mt-1 text-sm">{o.noCurso}</p>}
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
         </div>

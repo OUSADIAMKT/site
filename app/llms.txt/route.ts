@@ -57,7 +57,7 @@ const PAGINAS = [
   [
     "/diagnostico/ia",
     "Diagnóstico de IA",
-    "12 perguntas, ~3 minutos, resultado na hora: o nível de IA do seu negócio, se os processos estão prontos e o que resolver em cada encontro do curso presencial de IA para Empreendedores.",
+    "10 perguntas, ~3 minutos, resultado na hora: o nível de IA do seu negócio, prompts prontos pra área dele e o que resolver em cada encontro do curso de IA para Empreendedores.",
   ],
   [
     "/diagnostico/social-media",
