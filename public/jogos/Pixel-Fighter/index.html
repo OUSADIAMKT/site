@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aYFdpM/ObLtAyz7ydODwIW6H5h38GJPkdXCaqvNrrps='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self'; manifest-src 'self'; connect-src 'self' wss://crm.ousadiamarketing.com.br https://crm.ousadiamarketing.com.br; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4oEZHShugjGbKjPp+CLxIy+OrsAQ0XiyKcRP90TKub4='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self'; manifest-src 'self'; connect-src 'self' wss://crm.ousadiamarketing.com.br https://crm.ousadiamarketing.com.br; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Arena Amazônia: o Guardião da Floresta</title>
 <meta name="description" content="Jogo de luta na Amazônia. Escolha teu lutador, junte as pistas e salve a floresta do Garimpeiro e do Madeireiro. Encara?">
@@ -228,9 +228,9 @@ button.forte { background: linear-gradient(#e8582c, #b42a18); border-color: #ffc
 .conversa { justify-content: flex-end; padding-top: 0 !important; } .conversa .fundoJ::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(6, 18, 12, .05) 40%, rgba(6, 18, 12, .85)); } .chefao .fundoJ::after { background: linear-gradient(rgba(90, 14, 6, .35), rgba(20, 6, 4, .88)); }
 .atores { flex: 1; min-height: 0; display: flex; align-items: flex-end; justify-content: space-between; margin: 0 -14px; } .atores div { width: 54%; height: min(100%, calc(var(--vh) * 58)); display: flex; align-items: flex-end; justify-content: center; transition: filter .25s, transform .25s; } .atores .ele { margin-left: -8%; } .atores canvas { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .6)); } .atores .ouve { filter: brightness(.45) saturate(.7); transform: scale(.94) translateY(3%); } .chefao .ele { transform: scale(1.12); transform-origin: 50% 100%; }
 .atores .caiu { height: calc(var(--vh) * 34); }
-.conversa .fala { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; width: 100%; max-width: none; min-height: 0; margin: 0; padding: 0 16px max(12px, var(--sb)); border: 0; border-radius: 0; background: none; box-shadow: none; } .fala b { padding: 1px 14px 3px; border-radius: 8px; background: var(--c, #ffd58a); color: #0a1a12; font: italic 800 21px HD, sans-serif; } .fala b:empty, .fala span { display: none; } .fala[data-q=e] b { background: #ffd24d; } .fala.leg span { display: block; max-width: 720px; font-size: 19px; line-height: 1.2; text-align: center; color: #fff; text-shadow: 0 1px 3px #000, 0 0 8px #000; } .conversa .atores { padding-bottom: 44px; }
+.fala { position: relative; display: block; width: 100%; max-width: 720px; margin: 0 auto; min-height: 148px; padding: 22px 18px 24px; text-align: left; border: 3px solid var(--c, #ffd58a); border-radius: 14px; background: rgba(8, 24, 16, .94); font-size: 24px; line-height: 1.2; } .fala:hover { background: rgba(8, 24, 16, .97); } .fala b { position: absolute; left: 14px; top: -17px; padding: 1px 12px 3px; border-radius: 8px; background: var(--c); color: #0a1a12; font: italic 800 23px HD, sans-serif; } .fala b:empty { display: none; } .fala[data-q=e] b { background: #ffd24d; } .fala[data-q=n] span { color: #ffe9b8; font-style: italic; } .fala i { position: absolute; right: 14px; bottom: 6px; opacity: 0; font-style: normal; font-size: 18px; color: var(--sol); } .fala.pronta i { opacity: 1; animation: respira .7s infinite alternate; }
 .topoJ { z-index: 3; position: absolute !important; top: max(10px, var(--st)); left: 12px; right: 12px; display: flex; justify-content: space-between; } .topoJ button { min-height: 44px; padding: 2px 14px; background: rgba(8, 24, 16, .8); font-size: 19px; }
-.baixo .fala.leg span { font-size: 16px; } .baixo .atores div { height: calc(var(--vh) * 62); width: 38%; }
+.baixo .fala { min-height: 104px; font-size: 21px; padding: 18px 16px 14px; } .baixo .atores div { height: calc(var(--vh) * 62); width: 38%; }
 .finalJ { overflow-x: hidden; overflow-y: auto; } .pe .finalJ:has(.rk) .fig canvas { height: calc(var(--vh) * 24); } .finalJ > * { position: relative; } .finalJ h1 { font-size: clamp(20px, calc(var(--vw) * 5), 36px); } .duplaM nav { margin-top: 16px; }
 @media (prefers-reduced-motion: reduce) { .brasas { display: none; } .no.aqui, #dom[data-n="1"] { animation: none; } }
 
@@ -334,7 +334,7 @@ globalThis.SITE = 1;
 // ARENA AMAZÔNIA: o Guardião da Floresta (antes, Pixel Fighter)
 // 0. AJUSTES: o que o jogo guarda neste aparelho.
 // =====================================================================
-const VERSAO = "13"; // aparece na abertura; mudar a cada versão publicada
+const VERSAO = "14"; // aparece na abertura; mudar a cada versão publicada
 // Teclado. Os números são os botões do 2a-comandos.js: 1 esquerda, 2 direita, 4 cima, 8 baixo, 16 Y, 32 B, 64 X, 128 A.
 const TECLAS_PADRAO = [
   { KeyA: 1, KeyD: 2, KeyW: 4, KeyS: 8, KeyJ: 16, KeyK: 32, KeyI: 64, KeyL: 128 },
@@ -2697,9 +2697,8 @@ const codigoFala = (t) => { let h = 2166136261; for (const c of t) h = Math.imul
 function falarJ(quem, t) {
   calar(); if (!CFG.vozJ) return;
   const doAparelho = () => { const v = CFG.voz; CFG.voz = 1; falar(t, 1); CFG.voz = v; };
-  const a = new Audio("audio/j/" + codigoFala(quem + "|" + t) + ".mp3?v=" + VERSAO); somJ = a; a.onerror = () => somJ == a && (legendaJ(), doAparelho()); a.onended = () => { const C = CONV, i = C?.i; if (somJ == a && C) C.tempo = setTimeout(() => CONV == C && C.i == i && segueJ(), 600); }; a.play().catch(() => somJ == a && legendaJ());
+  const a = new Audio("audio/j/" + codigoFala(quem + "|" + t) + ".mp3?v=" + VERSAO); somJ = a; a.onerror = () => somJ == a && doAparelho(); a.onended = () => { const C = CONV, i = C?.i; if (somJ == a && C) C.auto = setTimeout(() => { if (CONV == C && C.i == i) { C.letra = C.f[i][1].length; segueJ(); } }, 600); }; a.play().catch(() => {});
 }
-const legendaJ = () => menu.querySelector(".conversa .fala")?.classList.add("leg");
 function calar() { if (somJ) { somJ.pause(); somJ = null; } try { globalThis.speechSynthesis?.cancel(); } catch {} }
 try { globalThis.speechSynthesis?.getVoices(); } catch {}
 
@@ -3817,17 +3816,20 @@ function finalJ(p, st) {
 // ---- A conversa: fundo, os dois de corpo inteiro e a caixa de fala ----
 let CONV = null;
 function conversar(falas, o, depois) {
-  CONV = { f: falas.map(([q, t]) => [q, q == "e" && typeof t == "number" ? PORQUES[o.eu].diz[t] : t]), i: -1, o, depois }; const pal = o.palco !== undefined && querHD() ? PALCOS[o.palco].id : 0;
-  mostrar("jorn conversa" + (o.cena ? " cenaJ" : "") + (o.chefe ? " chefao" : ""), (o.cena ? '<div class="fundoJ ' + o.cena + '" style="background-image:url(' + srcHD(o.cena) + ')"></div>' : pal ? '<div class="fundoJ" style="background-image:url(' + srcHD(pal + "-meio") + "),url(" + srcHD(pal + "-fundo") + ')"></div>' : "") + '<div class="atores"><div class="eu"></div><div class="ele"></div></div><button type="button" data-a="segueJ" class="fala" autofocus><b></b><span></span></button><div class="topoJ">' + botao("Voz: " + (CFG.vozJ ? "ligada" : "desligada"), "narraJ") + botao("Pular", "pulaJ") + "</div>");
+  CONV = { f: falas.map(([q, t]) => [q, q == "e" && typeof t == "number" ? PORQUES[o.eu].diz[t] : t]), i: -1, o, depois, letra: 0 }; const pal = o.palco !== undefined && querHD() ? PALCOS[o.palco].id : 0;
+  mostrar("jorn conversa" + (o.cena ? " cenaJ" : "") + (o.chefe ? " chefao" : ""), (o.cena ? '<div class="fundoJ ' + o.cena + '" style="background-image:url(' + srcHD(o.cena) + ')"></div>' : pal ? '<div class="fundoJ" style="background-image:url(' + srcHD(pal + "-meio") + "),url(" + srcHD(pal + "-fundo") + ')"></div>' : "") + '<div class="atores"><div class="eu"></div><div class="ele"></div></div><button type="button" data-a="segueJ" class="fala" autofocus><b></b><span></span><i aria-hidden="true">▼</i></button><div class="topoJ">' + botao("Voz: " + (CFG.vozJ ? "ligada" : "desligada"), "narraJ") + botao("Pular", "pulaJ") + "</div>");
   if (!o.cena) { const a = menu.querySelectorAll(".atores div"); a[0].append(retrato(o.eu, 150, 180, 1, { corpo: 1, ok: o.caiu })); if (o.ali) { a[0].append(retrato(o.ali, 150, 180, 1, { corpo: 1 })); a[0].classList.add("doisJ"); } if (LUTADORES[o.ele]?.gigante) a[1].classList.add("gigJ"); if (o.ele) a[1].append(retrato(o.ele, 150, 180, 1, { corpo: 1, vira: 1, pose: o.caiu ? "perde" : undefined, bravo: !o.caiu })); if (o.caiu) a[1].classList.add("caiu"); }
   if (o.chefe) tocar("trovao"); segueJ();
 }
-function segueJ() {
-  const C = CONV; if (!C) return; clearTimeout(C.tempo);
-  if (++C.i >= C.f.length) return pulaJ(); const [q, t] = C.f[C.i], b = menu.querySelector(".fala"), id = q == "e" ? C.o.eu : q == "r" ? (C.o.ele == "ferido" ? "mapinguari" : C.o.ele) : q == "a" ? C.o.ali : "mapinguari"; b.dataset.q = q; b.querySelector("b").textContent = id ? LUTADORES[id].nome : ""; b.style.setProperty("--c", id ? LUTADORES[id].energia : "#ffd58a"); menu.querySelectorAll(".atores div").forEach((e, i) => e.classList.toggle("ouve", q != "n" && (q != "r") != (i == 0))); menu.querySelector(".doisJ")?.classList.toggle("aliF", q == "a"); b.querySelector("span").textContent = t; b.classList.toggle("leg", !CFG.vozJ); falarJ(id || "mapinguari", t);
+function escreverJ() { // letra por letra; tocar no meio mostra tudo
+  const C = CONV; if (!C) return; const e = menu.querySelector(".fala span"); if (!e) return; const t = C.f[C.i][1]; C.letra = Math.min(t.length, C.letra + 2); e.textContent = t.slice(0, C.letra); if (C.letra < t.length) C.tempo = setTimeout(escreverJ, 28); else menu.querySelector(".fala").classList.add("pronta");
 }
-function pulaJ() { const C = CONV; if (!C) return; clearTimeout(C.tempo); CONV = null; calar(); C.depois(); }
-Object.assign(globalThis, { ACOES_J: { jornada, mapaJ, passoJ, irJ, segueJ, pulaJ, deNovoJ: () => { const j = jornadaSalva(); if (!j) return jornada(); lutar(); }, novaJ() { JOGO.modo = "jornada"; JOGO.dupla = 0; if (!PORQUES[JOGO.p1] || !liberado(JOGO.p1)) JOGO.p1 = "tiao"; escolher1(1); }, dificJ(i) { CFG.difJ = +i; salvar(); menu.querySelectorAll(".dj button").forEach((b, k) => b.classList.toggle("sel", k == +i)); }, narraJ() { CFG.vozJ = CFG.vozJ ? 0 : 1; salvar(); if (!CFG.vozJ) { calar(); legendaJ(); } menu.querySelector("[data-a=narraJ]").textContent = "Voz: " + (CFG.vozJ ? "ligada" : "desligada"); }, arteJ(p) { L = { palco: casaDe(p) }; const modo = DIF_J[JOGO.dFim ?? difPadrao()].nome.toUpperCase(); prepararArte(p, "GUARDIÃO!", "Zerei no modo " + modo + " e salvei a floresta"); ARTE.modo = modo; L = null; imagemHD("cena3").then(() => { ARTE.fundo = HD.img.cena3; }).catch(() => {}).then(abrirArte); } } });
+function segueJ() {
+  const C = CONV; if (!C) return; clearTimeout(C.tempo); clearTimeout(C.auto); if (C.i >= 0 && C.letra < C.f[C.i][1].length) { C.letra = C.f[C.i][1].length; return escreverJ(); }
+  if (++C.i >= C.f.length) return pulaJ(); const [q, t] = C.f[C.i], b = menu.querySelector(".fala"), id = q == "e" ? C.o.eu : q == "r" ? (C.o.ele == "ferido" ? "mapinguari" : C.o.ele) : q == "a" ? C.o.ali : "mapinguari"; b.classList.remove("pronta"); b.dataset.q = q; b.querySelector("b").textContent = id ? LUTADORES[id].nome : ""; b.style.setProperty("--c", id ? LUTADORES[id].energia : "#ffd58a"); menu.querySelectorAll(".atores div").forEach((e, i) => e.classList.toggle("ouve", q != "n" && (q != "r") != (i == 0))); menu.querySelector(".doisJ")?.classList.toggle("aliF", q == "a"); C.letra = 0; escreverJ(); falarJ(id || "mapinguari", t);
+}
+function pulaJ() { const C = CONV; if (!C) return; clearTimeout(C.tempo); clearTimeout(C.auto); CONV = null; calar(); C.depois(); }
+Object.assign(globalThis, { ACOES_J: { jornada, mapaJ, passoJ, irJ, segueJ, pulaJ, deNovoJ: () => { const j = jornadaSalva(); if (!j) return jornada(); lutar(); }, novaJ() { JOGO.modo = "jornada"; JOGO.dupla = 0; if (!PORQUES[JOGO.p1] || !liberado(JOGO.p1)) JOGO.p1 = "tiao"; escolher1(1); }, dificJ(i) { CFG.difJ = +i; salvar(); menu.querySelectorAll(".dj button").forEach((b, k) => b.classList.toggle("sel", k == +i)); }, narraJ() { CFG.vozJ = CFG.vozJ ? 0 : 1; salvar(); if (!CFG.vozJ) calar(); menu.querySelector("[data-a=narraJ]").textContent = "Voz: " + (CFG.vozJ ? "ligada" : "desligada"); }, arteJ(p) { L = { palco: casaDe(p) }; const modo = DIF_J[JOGO.dFim ?? difPadrao()].nome.toUpperCase(); prepararArte(p, "GUARDIÃO!", "Zerei no modo " + modo + " e salvei a floresta"); ARTE.modo = modo; L = null; imagemHD("cena3").then(() => { ARTE.fundo = HD.img.cena3; }).catch(() => {}).then(abrirArte); } } });
 
 // =====================================================================
 // 9j. DUPLA: cada lado escolhe dois. Caiu um, entra o outro. Vence quem derrubar os dois.
