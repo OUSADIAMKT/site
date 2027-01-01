@@ -175,6 +175,8 @@ export type DiagnosticoArea = {
    * resultado fica no formato enxuto.
    */
   aprofundamento?: "ia";
+  /** Selo de duração na abertura. Sem ele, "~4 minutos". */
+  duracao?: string;
   /** Aviso extra se a pessoa tirar 0 numa destas perguntas. */
   alerta?: { perguntas: string[]; titulo: string; destaque: string; texto: string };
 };

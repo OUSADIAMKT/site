@@ -248,7 +248,7 @@ export function QuizArea({
           </ul>
 
           <ul className="mt-7 flex flex-wrap gap-2">
-            {["Gratuito", "~4 minutos", "Resultado na hora", "Sem pegadinha"].map(
+            {["Gratuito", cfg.duracao ?? "~4 minutos", "Resultado na hora", "Sem pegadinha"].map(
               (s) => (
                 <li
                   key={s}
