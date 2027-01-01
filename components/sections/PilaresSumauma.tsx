@@ -90,7 +90,7 @@ const PILARES: Pilar[] = [
         tempo: "15 perguntas",
       },
     ],
-    cursos: [{ label: "Destrave", href: "/escola/destrave" }],
+    cursos: [],
   },
   {
     n: 3,
@@ -150,7 +150,7 @@ const PILARES: Pilar[] = [
       },
     ],
     cursos: [
-      { label: "IA para iniciantes", href: "/escola/ia-para-iniciantes" },
+      { label: "IA para Empreendedores", href: "/escola/ia-para-iniciantes" },
     ],
   },
 ];
@@ -652,6 +652,7 @@ function Painel({ p }: { p: Pilar | null }) {
             </div>
           ))
         )}
+        {p.cursos.length > 0 && (
         <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-wider text-[#a89fbc]">
           Já sabe o que quer?
           {p.cursos.map((c) => (
@@ -664,6 +665,7 @@ function Painel({ p }: { p: Pilar | null }) {
             </Link>
           ))}
         </p>
+        )}
       </div>
     </div>
   );

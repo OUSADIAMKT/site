@@ -593,23 +593,23 @@ export const ROUTING: Record<ProfileKey, Route> = {
     intro:
       "Você chegou como quem quer virar profissional do digital. Seu caminho não começa em tráfego ou equipamento: começa em posicionamento, perder a vergonha de aparecer e método de execução — nessa ordem.",
     products: {
-      semente: ["Posicionamento", "Destrave"],
-      igarape: ["Destrave", "Social Media Ousado"],
+      semente: ["Posicionamento"],
+      igarape: ["Social Media Ousado"],
       travessia: ["Social Media Ousado", "UGC Creator"],
       floresta: ["UGC Creator", "Mentoria Ousadia"],
     },
     lead: "Posicionamento",
     ladder:
-      "Trilha da Escola: Posicionamento → Destrave → Social Media Ousado → UGC Creator",
+      "Trilha da Escola: Posicionamento → Social Media Ousado → UGC Creator",
   },
   creator_pro: {
     label: "Profissionalização de quem já cria conteúdo",
     intro:
       "Você já produz, agora precisa de método, portfólio e diferenciação para cobrar melhor e atender com consistência. A Ousadia te leva de executor a creator com voz e sistema.",
     products: {
-      semente: ["Posicionamento", "Destrave"],
+      semente: ["Posicionamento"],
       igarape: ["Social Media Ousado"],
-      travessia: ["UGC Creator", "IA para iniciantes"],
+      travessia: ["UGC Creator", "IA para Empreendedores"],
       floresta: ["UGC Creator", "Mentoria Ousadia"],
     },
     lead: "Social Media Ousado",
@@ -649,7 +649,7 @@ export const ROUTING: Record<ProfileKey, Route> = {
   especialista: {
     label: "Marca pessoal e autoridade para o especialista invisível",
     intro:
-      "Você é forte tecnicamente, mas o mercado ainda não sabe disso. É exatamente aqui que o Destrave brilha: transformar seu conhecimento em autoridade reconhecível, sem virar influencer, sem expor a vida íntima.",
+      "Você é forte tecnicamente, mas o mercado ainda não sabe disso. É exatamente aqui que o método Destrave brilha: transformar seu conhecimento em autoridade reconhecível, sem virar influencer, sem expor a vida íntima.",
     products: {
       semente: [
         "Igarapé + Tambatajá",
@@ -657,12 +657,10 @@ export const ROUTING: Record<ProfileKey, Route> = {
         "Aulão de autoridade",
       ],
       igarape: [
-        "Destrave Online: Trilha Cacique",
         "Mentoria de posicionamento de especialista",
         "Projeto de marca pessoal (entrada)",
       ],
       travessia: [
-        "Destrave Online",
         "Projeto de Marca Pessoal",
         "Gestão de Marca Pessoal Premium",
       ],
@@ -672,9 +670,9 @@ export const ROUTING: Record<ProfileKey, Route> = {
         "Inner Circle Floresta em Pé",
       ],
     },
-    lead: "Destrave Online / Projeto de Marca Pessoal",
+    lead: "Projeto de Marca Pessoal",
     ladder:
-      "Trilha do especialista: Destrave Online (Trilha Cacique) → Projeto de Marca Pessoal → Lançamento",
+      "Trilha do especialista: Projeto de Marca Pessoal → Gestão de Marca Pessoal Premium → Lançamento",
   },
   empresa: {
     label: "Governança e parceria estratégica de marketing",
@@ -710,13 +708,13 @@ export const ROUTING: Record<ProfileKey, Route> = {
     intro:
       "Você ainda está descobrindo seu caminho, e tudo bem. O erro seria gastar dinheiro antes de ter clareza. Comece pelos fundamentos e deixe o próprio movimento revelar sua direção.",
     products: {
-      semente: ["Posicionamento", "Destrave"],
+      semente: ["Posicionamento"],
       igarape: ["Social Media Ousado"],
       travessia: ["Social Media Ousado", "Mentoria Ousadia"],
       floresta: ["Mentoria Ousadia"],
     },
     lead: "Posicionamento",
-    ladder: "Comece na base: Posicionamento → Destrave → Social Media Ousado",
+    ladder: "Comece na base: Posicionamento → Social Media Ousado",
   },
 };
 

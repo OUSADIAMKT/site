@@ -493,7 +493,7 @@ export const CURSOS: Curso[] = [
     resumo:
       "Fundamentos de posicionamento pra quem ainda soa igual ao concorrente. Seu Sinal, seu público (Travessia) e a mensagem que sustenta tudo o que você publica depois.",
     detalhado: false,
-    /** Fora do grid da Escola — as 4 portas atuais são Social Media, UGC Creator, IA para iniciantes e Destrave. Página segue no ar pro diagnóstico e WhatsApp. */
+    /** Fora do grid da Escola — as 4 portas atuais são Social Media Ousado, UGC Creator, IA para Empreendedores e Social Media de Eventos. Página segue no ar pro diagnóstico e WhatsApp. */
     visivel: false,
   },
   {
@@ -520,24 +520,26 @@ export const CURSOS: Curso[] = [
   },
   {
     slug: "ia-para-iniciantes",
-    nome: "IA para iniciantes",
+    nome: "IA para Empreendedores",
     emoji: "🤖",
     promessa:
-      "Do zero à prática em 30 horas: use IA no trabalho com autonomia e senso crítico, sem programação e só com planos gratuitos.",
+      "Em um fim de semana, a IA trabalhando no seu negócio: posts do mês, respostas pro WhatsApp e orçamento em minutos, sem programação.",
     resumo:
-      "Pra quem nunca usou IA: assistentes, prompts, produtividade, conteúdo, negócios e automação sem código, com 70% de prática e Jackson Satoyiro conduzindo.",
+      "Primeiros passos de IA pra quem tem negócio: 10 horas, sendo 6 presenciais (sábado 30 e domingo 31/01/2027, das 9h ao meio-dia) e 4 online, com 70% de prática e Jackson Satoyiro conduzindo.",
     detalhado: false,
     visivel: true,
   },
   {
-    slug: "destrave",
-    nome: "Destrave",
-    emoji: "🎥",
+    // Destrave (Online e Imersão de 30 e 31/01/2027) saiu do site em 01/01/2027,
+    // a pedido do usuário: o curso de IA ocupa o fim de semana da imersão.
+    slug: "social-media-de-eventos",
+    nome: "Social Media de Eventos",
+    emoji: "🎤",
     promessa:
-      "O treinamento anti-vergonha de gravar. Técnica, não motivação.",
+      "Em 4 meses, aprenda a cobrir eventos do começo ao fim e saia com portfólio e pacote pra vender.",
     resumo:
-      "O treinamento anti-vergonha de gravar. Técnica, não motivação: a câmera trava no técnico e destrava no humano. Em dois formatos: Online, com 6 semanas ao vivo pelo celular, ou Imersão de 2 dias presenciais em Altamira.",
-    detalhado: true,
+      "Curso híbrido, com encontros presenciais e online, a partir de 18/02/2027: primeiro a prática em eventos de verdade, depois mentoria e escala. Pra quem trabalha de carteira assinada e quer renda extra.",
+    detalhado: false,
     visivel: true,
   },
 ];
