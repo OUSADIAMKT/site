@@ -598,6 +598,37 @@ function Resultado({
         </div>
       )}
 
+      {/* Ponto de partida: respostas das perguntas com `campo` + o que quer resolver */}
+      {(res.campos.length > 0 || res.objetivo?.noCurso) && (
+        <div className="card-surface p-7 sm:p-10">
+          <p className="eyebrow">{cfg.tituloResumo ?? "Seu ponto de partida"}</p>
+          {res.campos.length > 0 && (
+            <dl className="mt-6 grid gap-3 sm:grid-cols-2">
+              {res.campos.map((c) => (
+                <div
+                  key={c.campo}
+                  className="rounded-xl border border-border bg-white/[0.03] p-4"
+                >
+                  <dt className="font-mono text-[10px] uppercase tracking-widest text-cinza-ink">
+                    {c.rotulo}
+                  </dt>
+                  <dd className="mt-1.5 leading-snug">{c.resposta}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {res.objetivo?.noCurso && (
+            <div className="mt-6 border-l-2 border-amarelo pl-4">
+              <p className="font-mono text-[10px] uppercase tracking-widest text-cinza-ink">
+                O que você quer resolver
+              </p>
+              <p className="font-display mt-1.5 text-lg">{res.objetivo.lab}</p>
+              <p className="text-body mt-2 text-sm">{res.objetivo.noCurso}</p>
+            </div>
+          )}
+        </div>
+      )}
+
       {/* O que te trava */}
       <div className="card-surface p-7 sm:p-10">
         <p className="eyebrow">O que está te travando</p>
@@ -667,7 +698,7 @@ function Resultado({
 
       {/* Plano */}
       <div className="card-surface p-7 sm:p-10">
-        <p className="eyebrow">Seu plano de 30 dias</p>
+        <p className="eyebrow">{cfg.tituloPlano ?? "Seu plano de 30 dias"}</p>
         <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {nivel.plano.map((p) => (
             <li
@@ -690,15 +721,31 @@ function Resultado({
         <p className="eyebrow">Seu próximo passo</p>
         <h3 className="font-display mt-3 text-xl">{destino.titulo}</h3>
         <p className="text-body mt-3 max-w-2xl">{destino.texto}</p>
+        {res.avisos.map((a) => (
+          <p key={a} className="text-body mt-4 max-w-2xl border-l-2 border-amarelo pl-4 text-sm">
+            {a}
+          </p>
+        ))}
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           {destino.tipo === "curso" ? (
             <>
               <Link href={destino.href} className="btn btn-primary">
                 {destino.botao} <ArrowRight size={16} />
               </Link>
-              <a href={waHref} className="btn btn-secondary">
-                Tirar dúvidas no WhatsApp
-              </a>
+              {destino.extraWhatsapp ? (
+                <a
+                  href={waDiagnostico(destino.extraWhatsapp.mensagem)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary"
+                >
+                  {destino.extraWhatsapp.botao}
+                </a>
+              ) : (
+                <a href={waHref} className="btn btn-secondary">
+                  Tirar dúvidas no WhatsApp
+                </a>
+              )}
             </>
           ) : (
             <>

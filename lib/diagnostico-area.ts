@@ -34,6 +34,10 @@ export type OpcaoArea = {
   /** Só nas perguntas de objetivo: o que a pessoa ganha e o comando pronto. */
   oportunidades?: string[];
   comando?: string;
+  /** Só nas perguntas de objetivo: em que parte do curso isso se resolve. */
+  noCurso?: string;
+  /** Recado que aparece no próximo passo quando esta opção é escolhida. */
+  aviso?: string;
 };
 
 export type PerguntaArea = {
@@ -49,11 +53,27 @@ export type PerguntaArea = {
   pontua?: boolean;
   /** "dificuldade" ou "objetivo": de onde o resultado tira cada bloco. */
   papel?: "dificuldade" | "objetivo";
+  /**
+   * Pergunta sem ponto que vira coluna própria na planilha e no CRM (ex.:
+   * "negocio", "segmento") e aparece no resumo do resultado com `rotuloResumo`.
+   */
+  campo?: string;
+  rotuloResumo?: string;
+  /** Mantém a ordem das opções (não sorteia). */
+  fixa?: boolean;
   opcoes: OpcaoArea[];
 };
 
 export type DestinoArea =
-  | { tipo: "curso"; titulo: string; texto: string; botao: string; href: string }
+  | {
+      tipo: "curso";
+      titulo: string;
+      texto: string;
+      botao: string;
+      href: string;
+      /** Segundo botão: mensagem pronta pro WhatsApp do Diagnóstico. */
+      extraWhatsapp?: { botao: string; mensagem: string };
+    }
   | {
       tipo: "whatsapp";
       titulo: string;
@@ -117,6 +137,10 @@ export type DiagnosticoArea = {
   perguntas: PerguntaArea[];
   /** Do menor `min` para o maior. */
   niveis: NivelArea[];
+  /** Título do bloco do plano. Padrão: "Seu plano de 30 dias". */
+  tituloPlano?: string;
+  /** Título do resumo das perguntas com `campo`. Padrão: "Seu ponto de partida". */
+  tituloResumo?: string;
   /** Aviso extra se a pessoa tirar 0 numa destas perguntas. */
   alerta?: { perguntas: string[]; titulo: string; destaque: string; texto: string };
 };
@@ -133,6 +157,10 @@ export type ResultadoArea = {
   alerta: boolean;
   dificuldade?: OpcaoArea;
   objetivo?: OpcaoArea;
+  /** Respostas das perguntas com `campo`, na ordem do teste. */
+  campos: { campo: string; rotulo: string; resposta: string }[];
+  /** Recados (`aviso`) das opções escolhidas. */
+  avisos: string[];
 };
 
 const pontua = (q: PerguntaArea) => q.pontua !== false;
@@ -181,10 +209,23 @@ export function calcularArea(cfg: DiagnosticoArea, respostas: number[]): Resulta
     return i >= 0 ? cfg.perguntas[i].opcoes[respostas[i]] : undefined;
   };
 
+  const campos = cfg.perguntas
+    .map((q, i) => ({ q, o: q.opcoes[respostas[i]] }))
+    .filter(({ q, o }) => q.campo && o)
+    .map(({ q, o }) => ({
+      campo: q.campo as string,
+      rotulo: q.rotuloResumo ?? q.tema,
+      resposta: o.lab,
+    }));
+  const avisos = cfg.perguntas
+    .map((q, i) => q.opcoes[respostas[i]]?.aviso)
+    .filter((a): a is string => Boolean(a));
   return {
     total,
     max,
     nivel,
+    campos,
+    avisos,
     barrado: nivel !== naFaixa,
     dims,
     forte,
@@ -199,6 +240,7 @@ export function calcularArea(cfg: DiagnosticoArea, respostas: number[]): Resulta
 export function sortearOrdens(cfg: DiagnosticoArea): number[][] {
   return cfg.perguntas.map((q) => {
     const a = q.opcoes.map((_, i) => i);
+    if (q.fixa) return a;
     for (let i = a.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [a[i], a[j]] = [a[j], a[i]];
@@ -223,6 +265,8 @@ export async function buscarMedias(cfg: DiagnosticoArea): Promise<MediasArea | n
     const r = await fetch(`${cfg.endpoint}?medias=${encodeURIComponent(cfg.teste)}`);
     const j = (await r.json()) as { ok?: boolean; n?: number; dims?: Record<string, number> };
     if (!j.ok || !j.dims || (j.n ?? 0) < MINIMO_PARA_MEDIA) return null;
+    // Planilha de uma versão antiga do teste (competências diferentes): sem média.
+    if (cfg.dimensoes.some((d) => typeof j.dims?.[d.key] !== "number")) return null;
     return { n: j.n ?? 0, dims: j.dims };
   } catch {
     return null;
@@ -271,6 +315,7 @@ export function payloadPlanilhaArea(
     nivel: res.nivel.nome,
     pontos: String(res.total),
     ...pcts,
+    ...Object.fromEntries(res.campos.map((c) => [c.campo, c.resposta])),
     dificuldade: res.dificuldade?.lab ?? "",
     objetivo: res.objetivo?.lab ?? "",
     alerta: res.alerta ? "sim" : "",
