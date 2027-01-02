@@ -86,8 +86,8 @@ export default function EscolaPage() {
                 </span>
                 <span className="text-body mt-2 block">
                   Sábado 30 e domingo 31 de janeiro, das 9h ao meio-dia, mais 4
-                  horas online. Dez horas pra colocar a IA trabalhando no seu
-                  negócio, com Jackson Satoyiro.
+                  horas online. A IA como consultora do seu negócio, com
+                  Jackson Satoyiro.
                 </span>
               </span>
               <span className="btn btn-primary">

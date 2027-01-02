@@ -257,6 +257,62 @@ body:has(main div[data-tema="neon"]) header {
   box-shadow: 0 0 36px -4px rgba(57, 255, 136, 0.8);
 }
 
+/* Neon azul (curso Primeiros Passos de IA para Empreendedores): o mesmo tema
+   neon da Oficina Destrave, com o verde neon trocado por azul elétrico, a
+   pedido do usuário em 01/01/2027. O roxo neon dos selos continua. */
+[data-tema="neon-azul"],
+body:has(main div[data-tema="neon-azul"]) header {
+  --ink-void: #05070c;
+  --ink-deep: #090c14;
+  --ink: #0f1420;
+  --roxo: #1d1346;
+  --roxo-600: #2b1b66;
+  --roxo-700: #150f33;
+
+  --amarelo: #38b6ff;
+  --amarelo-soft: #93d8ff;
+  --floresta: #b58cff;
+  --floresta-deep: #7a4fe0;
+  --rio: #c5ccd6;
+  --rio-soft: #e3e8ee;
+
+  --foreground: #e8edf5;
+  --cinza-ink: #9ca7b8;
+
+  --background: var(--ink-deep);
+  --card: #111725;
+  --card-foreground: #e8edf5;
+  --muted: #161d2c;
+  --border: rgba(190, 205, 225, 0.16);
+  --ring: #38b6ff;
+}
+[data-tema="neon-azul"] {
+  background:
+    radial-gradient(60rem 38rem at 8% 0%, rgba(124, 92, 255, 0.2), transparent 62%),
+    radial-gradient(52rem 36rem at 96% 55%, rgba(56, 182, 255, 0.13), transparent 62%),
+    linear-gradient(rgba(190, 205, 225, 0.035) 1px, transparent 1px) 0 0 / 3rem 3rem,
+    linear-gradient(90deg, rgba(190, 205, 225, 0.035) 1px, transparent 1px) 0 0 / 3rem 3rem,
+    var(--ink-deep);
+  color: var(--foreground);
+}
+[data-tema="neon-azul"] .card-surface {
+  border-color: rgba(56, 182, 255, 0.26);
+  box-shadow:
+    0 0 38px -16px rgba(56, 182, 255, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+[data-tema="neon-azul"] .eyebrow { color: var(--floresta); }
+[data-tema="neon-azul"] .text-amarelo { text-shadow: 0 0 22px rgba(56, 182, 255, 0.45); }
+[data-tema="neon-azul"] .btn-primary {
+  background: var(--amarelo);
+  color: #03111c;
+  font-weight: 700;
+  box-shadow: 0 0 26px -6px rgba(56, 182, 255, 0.6);
+}
+[data-tema="neon-azul"] .btn-primary:hover {
+  box-shadow: 0 0 36px -4px rgba(56, 182, 255, 0.85);
+}
+
 /* Azul Xingu (#149BD2): teste no Diagnóstico de IA. Azul petróleo escuro nas
    dobras, o `--amarelo` vira o azul Xingu (botões e destaques de texto) e o
    `--floresta` vira um azul-gelo para selos e marcadores. */
