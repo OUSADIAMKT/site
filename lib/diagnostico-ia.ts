@@ -50,7 +50,7 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
     {
       k: "01",
       t: "12 perguntas",
-      d: "Sobre o seu negócio, o seu uso de IA e algumas situações práticas. Leva uns 5 minutos.",
+      d: "Sobre o seu negócio, o seu uso de IA e algumas situações práticas. Leva uns 3 minutos.",
     },
     {
       k: "02",
@@ -70,7 +70,7 @@ export const DIAGNOSTICO_IA: DiagnosticoArea = {
   tituloResumo: "Seu ponto de partida no curso",
   tituloPlano: "Seu caminho no curso",
   aprofundamento: "ia",
-  duracao: "~5 minutos",
+  duracao: "~3 minutos",
   dimensoes: [
     {
       key: "experiencia",
